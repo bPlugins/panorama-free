@@ -2,21 +2,21 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Panorama – Turn Photos into Immersive Virtual Tours 1.9.0\n"
+"Project-Id-Version: Panorama – 360 Panorama Viewer, Virtual Tour Builder & 360 Video Player 1.9.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/panorama\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-17T19:04:14+00:00\n"
+"POT-Creation-Date: 2026-12-02T05:11:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: panorama\n"
 
 #. Plugin Name of the plugin
 #: panorama.php
-msgid "Panorama – Turn Photos into Immersive Virtual Tours"
+msgid "Panorama – 360 Panorama Viewer, Virtual Tour Builder & 360 Video Player"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -71,11 +71,7 @@ msgstr ""
 msgid "Export CSV (PRO Feature)"
 msgstr ""
 
-#: inc/Base/Admin.php:59
-msgid "🎉 Black Friday Sale - Get up to 80% OFF Now!"
-msgstr ""
-
-#: inc/Base/Admin.php:67
+#: inc/Base/Admin.php:58
 msgid "Help &amp; Demos"
 msgstr ""
 
@@ -565,8 +561,8 @@ msgstr ""
 #: inc/Base/registerPostType.php:48
 #: inc/Base/registerPostType.php:49
 #: inc/Base/registerPostType.php:50
-#: inc/class-panorama-promo-banner.php:453
-#: inc/class-panorama-promo-banner.php:454
+#: inc/class-panorama-promo-banner.php:426
+#: inc/class-panorama-promo-banner.php:427
 #: inc/Elementor/Elementor.php:60
 msgid "Panorama Viewer"
 msgstr ""
@@ -669,47 +665,83 @@ msgstr ""
 msgid "Shortcode updated "
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:153
-msgid "Black Friday Sale – 45% OFF"
+#. translators: %d: Lifetime discount percentage.
+#: inc/class-panorama-deal.php:98
+#, php-format
+msgid "up to %d%%"
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:461
-msgid "Panorama Viewer's Biggest Black Friday Sale is Live – Up to 45% OFF!"
+#. translators: %d: Discount percentage.
+#: inc/class-panorama-deal.php:100
+#, php-format
+msgid "%d%%"
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:464
+#. translators: %d: Lifetime discount percentage.
+#: inc/class-panorama-deal.php:127
+#, php-format
+msgid "UP TO %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: inc/class-panorama-deal.php:129
+#, php-format
+msgid "%d%% OFF"
+msgstr ""
+
+#: inc/class-panorama-deal.php:133
+msgid "Black Friday Deal"
+msgstr ""
+
+#: inc/class-panorama-deal.php:134
+msgid "Black Friday"
+msgstr ""
+
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: inc/class-panorama-promo-banner.php:130
+#, php-format
+msgid "Get Pro Now and Save %s in this BFCM!"
+msgstr ""
+
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: inc/class-panorama-promo-banner.php:439
+#, php-format
+msgid "Panorama Viewer's Biggest Black Friday Sale is Live – Save %s!"
+msgstr ""
+
+#: inc/class-panorama-promo-banner.php:447
 msgid "The biggest deal of the year is here! This is your once-a-year opportunity to upgrade to Panorama Viewer Pro at an exclusive price."
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:464
+#: inc/class-panorama-promo-banner.php:447
 msgid "Unlock unlimited scenes, floor plan mini-map, cinematic transitions, and everything you need for immersive virtual tours!"
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:467
+#: inc/class-panorama-promo-banner.php:450
 msgid "Unlimited Scenes & Hotspots"
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:468
+#: inc/class-panorama-promo-banner.php:451
 msgid "Floor Plan Mini-Map"
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:469
+#: inc/class-panorama-promo-banner.php:452
 msgid "Cinematic Scene Transitions"
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:470
+#: inc/class-panorama-promo-banner.php:453
 msgid "WooCommerce 360° Hotspots"
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:476
+#: inc/class-panorama-promo-banner.php:459
 msgid "Unlock PRO Features →"
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:483
+#: inc/class-panorama-promo-banner.php:466
 msgid "Dismiss"
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:484
+#: inc/class-panorama-promo-banner.php:467
 msgid "Dismiss banner"
 msgstr ""
 
@@ -851,6 +883,7 @@ msgid "Initial view and zoom for each item"
 msgstr ""
 
 #: inc/Elementor/Widgets/GoogleStreet.php:20
+#: src/bplugins-admin/utils/data.js:262
 msgid "Google Street View"
 msgstr ""
 
@@ -2876,6 +2909,68 @@ msgstr ""
 
 #: src/bplugins-admin/Components/Settings.js:68
 msgid "Data will be preserved on uninstall"
+msgstr ""
+
+#: src/bplugins-admin/utils/data.js:251
+msgid "Black Friday · Cyber Monday"
+msgstr ""
+
+#: src/bplugins-admin/utils/data.js:255
+msgid "You are on the free version. Upgrade at our lowest price of the year and unlock virtual tours with hotspots, Google Street View, 3D images and more."
+msgstr ""
+
+#: src/bplugins-admin/utils/data.js:261
+msgid "Virtual Tours with Hotspots"
+msgstr ""
+
+#: src/bplugins-admin/utils/data.js:261
+msgid "Link 360° scenes together with clickable hotspots"
+msgstr ""
+
+#: src/bplugins-admin/utils/data.js:262
+msgid "Show a Street View location with its panorama ID"
+msgstr ""
+
+#: src/bplugins-admin/utils/data.js:263
+msgid "3D Images and 360° Video"
+msgstr ""
+
+#: src/bplugins-admin/utils/data.js:263
+msgid "Play 3D images, 360° photos and 360° videos"
+msgstr ""
+
+#: src/bplugins-admin/utils/data.js:264
+msgid "Auto-Rotate and Initial View"
+msgstr ""
+
+#: src/bplugins-admin/utils/data.js:264
+msgid "Set the starting angle and rotate after inactivity"
+msgstr ""
+
+#: src/bplugins-admin/utils/data.js:265
+msgid "Picture-in-Picture and Speed"
+msgstr ""
+
+#: src/bplugins-admin/utils/data.js:265
+msgid "Picture-in-picture and playback speed for panorama videos"
+msgstr ""
+
+#: src/bplugins-admin/utils/data.js:266
+msgid "Gallery Controls"
+msgstr ""
+
+#: src/bplugins-admin/utils/data.js:266
+msgid "Columns, spacing, item limits and a Load More button"
+msgstr ""
+
+#: src/bplugins-admin/utils/data.js:270
+msgid "View Demos"
+msgstr ""
+
+#. translators: %s: Last day of the sale.
+#: src/bplugins-admin/utils/data.js:278
+#, js-format
+msgid "Sale ends %s. Prices are in USD."
 msgstr ""
 
 #: src/components/ClipBoard/ClipBoard.js:53

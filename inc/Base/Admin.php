@@ -9,7 +9,6 @@ class Admin {
 
 	public function register() {
 		add_action( 'admin_enqueue_scripts', [ $this, 'bppiv_popup_modal' ] );
-		add_filter( 'plugin_row_meta', [ $this, 'bppiv_plugin_row_meta' ], 10, 2 );
 		add_filter( 'plugin_action_links_' . plugin_basename( BPPIV__FILE__ ), [ $this, 'bppiv_plugin_action_links' ] );
 		add_action( 'init', [ $this, 'bppiv_load_metaboxes' ], 0 );
 	}
@@ -51,14 +50,6 @@ class Admin {
 			});
 JS
 		);
-	}
-
-	public function bppiv_plugin_row_meta( $plugin_meta, $plugin_file ) {
-		if ( false !== strpos( $plugin_file, 'panorama/panorama.php' ) && time() < strtotime( '2025-12-05' ) ) {
-			$url           = 'https://bplugins.com/coupons/?from=plugins.php&plugin=panorama';
-			$plugin_meta[] = '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" style="font-weight:600;color:#146ef5;">' . esc_html__( '🎉 Black Friday Sale - Get up to 80% OFF Now!', 'panorama' ) . '</a>';
-		}
-		return $plugin_meta;
 	}
 
 	public function bppiv_plugin_action_links( $links ) {

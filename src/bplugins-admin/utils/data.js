@@ -1,3 +1,4 @@
+import { __, sprintf } from '@wordpress/i18n';
 import { gutenbergTabIcon, shortcodeTabIcon, elementorTabIcon } from "./icons";
 
 const slug = 'panorama';
@@ -228,3 +229,55 @@ export const welcomeInfo = (adminUrl) => ({
 	]
 })
 
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (BPPIV\Admin\Deal).
+export const dealPageInfo = (info) => {
+	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+	const { media, freemius } = dashboardInfo({ version });
+	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+	return {
+		name: 'Panorama Viewer',
+		version,
+		media,
+		freemius,
+		deal: {
+			endTime,
+			discount,
+			upTo,
+			coupon,
+			label: __('Black Friday · Cyber Monday', 'panorama'),
+			licenses: [1, 3, null],
+			featured: 3,
+			hero: {
+				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock virtual tours with hotspots, Google Street View, 3D images and more.', 'panorama')
+			},
+			spotlight: {
+				licenses: 1,
+				cycle: 'lifetime',
+				items: [
+					{ title: __('Virtual Tours with Hotspots', 'panorama'), description: __('Link 360° scenes together with clickable hotspots', 'panorama') },
+					{ title: __('Google Street View', 'panorama'), description: __('Show a Street View location with its panorama ID', 'panorama') },
+					{ title: __('3D Images and 360° Video', 'panorama'), description: __('Play 3D images, 360° photos and 360° videos', 'panorama') },
+					{ title: __('Auto-Rotate and Initial View', 'panorama'), description: __('Set the starting angle and rotate after inactivity', 'panorama') },
+					{ title: __('Picture-in-Picture and Speed', 'panorama'), description: __('Picture-in-picture and playback speed for panorama videos', 'panorama') },
+					{ title: __('Gallery Controls', 'panorama'), description: __('Columns, spacing, item limits and a Load More button', 'panorama') }
+				]
+			},
+			secondaryBtn: {
+				label: __('View Demos', 'panorama'),
+				link: `https://bplugins.com/products/${slug}/#demos`
+			},
+			pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
+			supportUrl: 'https://bplugins.com/support/',
+			dashboardUrl,
+			terms: sprintf(
+				/* translators: %s: Last day of the sale. */
+				__('Sale ends %s. Prices are in USD.', 'panorama'),
+				endDate
+			)
+		}
+	};
+};
