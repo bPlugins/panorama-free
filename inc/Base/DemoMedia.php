@@ -54,13 +54,13 @@ class DemoMedia {
         $file = self::file( $type );
 
         if ( 'video' === $type ) {
-            /* translators: %s: link "Download our demo video". */
-            $text = __( 'No 360° video yet? %s and upload it here to test the viewer.', 'panorama' );
-            $link = __( 'Download our demo video', 'panorama' );
+            /* translators: %s: link "Download demo video". */
+            $text = __( 'Need a sample? %s', 'panorama' );
+            $link = __( 'Download demo video', 'panorama' );
         } else {
-            /* translators: %s: link "Download our demo image". */
-            $text = __( 'No 360° image yet? %s and upload it here to test the viewer.', 'panorama' );
-            $link = __( 'Download our demo image', 'panorama' );
+            /* translators: %s: link "Download demo image". */
+            $text = __( 'Need a sample? %s', 'panorama' );
+            $link = __( 'Download demo image', 'panorama' );
         }
 
         $anchor = sprintf(

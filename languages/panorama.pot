@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T05:31:17+00:00\n"
+"POT-Creation-Date: 2026-12-03T05:40:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: panorama\n"
@@ -91,24 +91,20 @@ msgstr ""
 msgid "Data will be preserved on uninstall."
 msgstr ""
 
-#. translators: %s: link "Download our demo video".
+#. translators: %s: link "Download demo video".
+#. translators: %s: link "Download demo image".
 #: inc/Base/DemoMedia.php:58
+#: inc/Base/DemoMedia.php:62
 #, php-format
-msgid "No 360° video yet? %s and upload it here to test the viewer."
+msgid "Need a sample? %s"
 msgstr ""
 
 #: inc/Base/DemoMedia.php:59
-msgid "Download our demo video"
-msgstr ""
-
-#. translators: %s: link "Download our demo image".
-#: inc/Base/DemoMedia.php:62
-#, php-format
-msgid "No 360° image yet? %s and upload it here to test the viewer."
+msgid "Download demo video"
 msgstr ""
 
 #: inc/Base/DemoMedia.php:63
-msgid "Download our demo image"
+msgid "Download demo image"
 msgstr ""
 
 #: inc/Base/EnqueueAssets.php:105
@@ -3071,11 +3067,11 @@ msgid "Upload 6 square images (1:1 aspect ratio, e.g. 1024×1024) of identical d
 msgstr ""
 
 #: src/components/DemoMedia/DemoMedia.js:17
-msgid "No 360° video yet? <a>Download our demo video</a> and upload it here to test the viewer."
+msgid "Need a sample? <a>Download demo video</a>"
 msgstr ""
 
 #: src/components/DemoMedia/DemoMedia.js:18
-msgid "No 360° image yet? <a>Download our demo image</a> and upload it here to test the viewer."
+msgid "Need a sample? <a>Download demo image</a>"
 msgstr ""
 
 #: src/utils/elementorBridge.js:69

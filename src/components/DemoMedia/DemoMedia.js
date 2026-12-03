@@ -14,8 +14,8 @@ const DemoMedia = ({ type = "image" }) => {
 
   const text =
     type === "video"
-      ? __("No 360° video yet? <a>Download our demo video</a> and upload it here to test the viewer.", "panorama")
-      : __("No 360° image yet? <a>Download our demo image</a> and upload it here to test the viewer.", "panorama");
+      ? __("Need a sample? <a>Download demo video</a>", "panorama")
+      : __("Need a sample? <a>Download demo image</a>", "panorama");
 
   return (
     <p className="bppivDemoText">

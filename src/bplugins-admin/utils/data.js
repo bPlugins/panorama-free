@@ -190,7 +190,7 @@ export const welcomeInfo = (adminUrl) => ({
 			type: 'new',
 			version: '1.9.2 - 3 Dec, 2026',
 			list: [
-				'<strong>New:</strong> Demo 360° image and video: under the image and video fields (panorama settings, WooCommerce product settings, block editor and Elementor) a link to download a demo file, to upload and test the viewer with.',
+				'<strong>New:</strong> Demo 360° image and video: under the image and video fields (panorama settings, WooCommerce product settings, block editor and Elementor) a "Download demo" link, to upload and test the viewer with.',
 				'<strong>Improved:</strong> A short help text under every field in the panorama settings, instead of the "?" tooltip.',
 				'<strong>Improved:</strong> Redesigned Shortcode and Embed boxes on the panorama edit screen, with the buttons on the right.',
 				'<strong>Fixed:</strong> The control bar of the 360° Video block was cut off at the bottom for videos that are not 16:9.'
