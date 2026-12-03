@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - settings defined as one long list are grouped into tabs (Configuration, Rotation &
  *   Controls, Dimensions, Styles), like the free version;
  * - a short line under each field says what the field does;
- * - the image / video upload fields get a "try our demo" row.
+ * - the image / video upload fields get a link to download a demo image / video.
  */
 class MetaboxLayout {
 
@@ -338,7 +338,7 @@ class MetaboxLayout {
 
     /**
      * One short line under the field that says what it does (instead of a "?" icon), and the
-     * "try our demo" row under the image / video upload fields.
+     * link to download a demo under the image / video upload fields.
      *
      * @param array $field Field.
      * @param array $texts Field id => help text.
@@ -390,7 +390,7 @@ class MetaboxLayout {
 
         $demos = self::demo_fields();
         if ( isset( $demos[ $field['id'] ] ) && class_exists( __NAMESPACE__ . '\DemoMedia' ) ) {
-            $field['desc'] = ( isset( $field['desc'] ) ? $field['desc'] : '' ) . DemoMedia::strip( $demos[ $field['id'] ] );
+            $field['desc'] = ( isset( $field['desc'] ) ? $field['desc'] : '' ) . ' ' . DemoMedia::sentence( $demos[ $field['id'] ] );
         }
 
         return $field;

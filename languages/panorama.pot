@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T05:06:49+00:00\n"
+"POT-Creation-Date: 2026-12-03T05:31:17+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: panorama\n"
@@ -91,76 +91,24 @@ msgstr ""
 msgid "Data will be preserved on uninstall."
 msgstr ""
 
-#: inc/Base/DemoMedia.php:31
-msgid "Panorama demo: 360° image"
+#. translators: %s: link "Download our demo video".
+#: inc/Base/DemoMedia.php:58
+#, php-format
+msgid "No 360° video yet? %s and upload it here to test the viewer."
 msgstr ""
 
-#: inc/Base/DemoMedia.php:32
-msgid "A 360° demo panorama of green hills under a blue sky"
+#: inc/Base/DemoMedia.php:59
+msgid "Download our demo video"
 msgstr ""
 
-#: inc/Base/DemoMedia.php:37
-msgid "Panorama demo: 360° video"
+#. translators: %s: link "Download our demo image".
+#: inc/Base/DemoMedia.php:62
+#, php-format
+msgid "No 360° image yet? %s and upload it here to test the viewer."
 msgstr ""
 
-#: inc/Base/DemoMedia.php:79
-msgid "Adding…"
-msgstr ""
-
-#: inc/Base/DemoMedia.php:80
-msgid "Could not add the demo. Please try again."
-msgstr ""
-
-#: inc/Base/DemoMedia.php:93
-#: src/components/DemoMedia/DemoMedia.js:48
-msgid "No 360° video handy?"
-msgstr ""
-
-#: inc/Base/DemoMedia.php:94
-#: src/components/DemoMedia/DemoMedia.js:49
-msgid "Try our demo video to see how it looks."
-msgstr ""
-
-#: inc/Base/DemoMedia.php:95
-#: src/components/DemoMedia/DemoMedia.js:53
-msgid "Use demo video"
-msgstr ""
-
-#: inc/Base/DemoMedia.php:100
-#: src/components/DemoMedia/DemoMedia.js:48
-msgid "No 360° photo handy?"
-msgstr ""
-
-#: inc/Base/DemoMedia.php:101
-#: src/components/DemoMedia/DemoMedia.js:49
-msgid "Try our demo image to see how it looks."
-msgstr ""
-
-#: inc/Base/DemoMedia.php:102
-#: src/components/DemoMedia/DemoMedia.js:53
-msgid "Use demo image"
-msgstr ""
-
-#: inc/Base/DemoMedia.php:129
-#: src/components/DemoMedia/DemoMedia.js:56
-msgid "Download"
-msgstr ""
-
-#: inc/Base/DemoMedia.php:178
-msgid "You are not allowed to upload files."
-msgstr ""
-
-#: inc/Base/DemoMedia.php:184
-msgid "Unknown demo."
-msgstr ""
-
-#: inc/Base/DemoMedia.php:197
-#: inc/Base/DemoMedia.php:251
-msgid "The demo file could not be found."
-msgstr ""
-
-#: inc/Base/DemoMedia.php:260
-msgid "The demo file could not be copied."
+#: inc/Base/DemoMedia.php:63
+msgid "Download our demo image"
 msgstr ""
 
 #: inc/Base/EnqueueAssets.php:105
@@ -831,13 +779,13 @@ msgstr ""
 msgid "External URL"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:338
+#: inc/Elementor/Widgets/Base.php:329
 #: src/blocks/gallery/Components/Backend/Settings/General/General.js:31
 #: src/blocks/gallery/Components/Backend/Settings/General/General.js:36
 msgid "Layout"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:346
+#: inc/Elementor/Widgets/Base.php:337
 #: inc/Elementor/Widgets/ProductSpot.php:301
 #: src/blocks/google-street/Components/Backend/Settings/Style/Style.js:25
 #: src/blocks/image-3d/Components/Backend/Settings/Style/Style.js:29
@@ -850,7 +798,7 @@ msgstr ""
 msgid "Width"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:362
+#: inc/Elementor/Widgets/Base.php:353
 #: inc/Elementor/Widgets/ProductSpot.php:302
 #: src/blocks/google-street/Components/Backend/Settings/Style/Style.js:39
 #: src/blocks/image-3d/Components/Backend/Settings/Style/Style.js:42
@@ -861,41 +809,41 @@ msgstr ""
 msgid "Height"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:377
+#: inc/Elementor/Widgets/Base.php:368
 #: inc/Elementor/Widgets/ProductSpot.php:139
 msgid "Alignment"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:381
+#: inc/Elementor/Widgets/Base.php:372
 #: inc/Elementor/Widgets/ProductSpot.php:143
 #: inc/Elementor/Widgets/VirtualTour.php:169
 msgid "Left"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:385
+#: inc/Elementor/Widgets/Base.php:376
 #: inc/Elementor/Widgets/ProductSpot.php:147
 msgid "Center"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:389
+#: inc/Elementor/Widgets/Base.php:380
 #: inc/Elementor/Widgets/ProductSpot.php:151
 #: inc/Elementor/Widgets/VirtualTour.php:173
 msgid "Right"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:429
+#: inc/Elementor/Widgets/Base.php:420
 msgid "Custom Initial View"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:433
+#: inc/Elementor/Widgets/Base.php:424
 msgid "Rotate the preview to the view you want and click \"Set as Initial View\", or type the values below."
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:472
+#: inc/Elementor/Widgets/Base.php:463
 msgid "Pro Features"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:479
+#: inc/Elementor/Widgets/Base.php:470
 #: inc/Elementor/Widgets/Video.php:95
 #: inc/metabox-options-free.php:759
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:42
@@ -906,22 +854,22 @@ msgstr ""
 msgid "NEW"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:489
+#: inc/Elementor/Widgets/Base.php:480
 msgid "Unlock with Panorama Pro"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:490
+#: inc/Elementor/Widgets/Base.php:481
 msgid "Get these extra features for this widget:"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:493
+#: inc/Elementor/Widgets/Base.php:484
 #: inc/metabox-options-free.php:767
 #: inc/Woocommerce/ProductMeta.php:191
 #: src/blocks/qr-code/index.js:27
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:494
+#: inc/Elementor/Widgets/Base.php:485
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -3120,6 +3068,14 @@ msgstr ""
 
 #: src/components/CubeMapUpload/CubeMapUpload.js:61
 msgid "Upload 6 square images (1:1 aspect ratio, e.g. 1024×1024) of identical dimensions."
+msgstr ""
+
+#: src/components/DemoMedia/DemoMedia.js:17
+msgid "No 360° video yet? <a>Download our demo video</a> and upload it here to test the viewer."
+msgstr ""
+
+#: src/components/DemoMedia/DemoMedia.js:18
+msgid "No 360° image yet? <a>Download our demo image</a> and upload it here to test the viewer."
 msgstr ""
 
 #: src/utils/elementorBridge.js:69

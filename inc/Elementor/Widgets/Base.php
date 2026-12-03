@@ -288,28 +288,19 @@ abstract class Base extends Widget_Base {
 			)
 		);
 
-		$this->add_control(
-			$id,
-			array(
-				'type'        => Controls_Manager::MEDIA,
-				'media_types' => array( $media_type ),
-				'default'     => array( 'url' => '' ),
-				'condition'   => array_merge( $condition, array( $id . '_source' => 'library' ) ),
-			)
+		$media = array(
+			'type'        => Controls_Manager::MEDIA,
+			'media_types' => array( $media_type ),
+			'default'     => array( 'url' => '' ),
+			'condition'   => array_merge( $condition, array( $id . '_source' => 'library' ) ),
 		);
 
-		// "Try our demo" under the main image / video field.
+		// The main image / video field: a link to download a demo to try the viewer with.
 		if ( in_array( $id, array( 'image', 'video' ), true ) && class_exists( '\BPPIV\Base\DemoMedia' ) ) {
-			$this->add_control(
-				$id . '_demo',
-				array(
-					'type'            => Controls_Manager::RAW_HTML,
-					'raw'             => \BPPIV\Base\DemoMedia::strip( $media_type, $id ),
-					'content_classes' => 'bppiv-demo-control',
-					'condition'       => array_merge( $condition, array( $id . '_source' => 'library' ) ),
-				)
-			);
+			$media['description'] = \BPPIV\Base\DemoMedia::sentence( $media_type );
 		}
+
+		$this->add_control( $id, $media );
 
 		$this->add_control(
 			$id . '_url',

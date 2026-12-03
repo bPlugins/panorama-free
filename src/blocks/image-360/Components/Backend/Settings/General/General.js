@@ -114,7 +114,7 @@ const General = ({ attributes, setAttributes }) => {
               setAttributes({ imageUrl: updateData(imageUrl, v) });
             }}
           />
-          <DemoMedia type="image" onUse={(v) => setAttributes({ imageUrl: updateData(imageUrl, v) })} />
+          <DemoMedia type="image" />
         </>
       )}
 

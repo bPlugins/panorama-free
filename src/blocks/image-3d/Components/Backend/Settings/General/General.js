@@ -27,7 +27,7 @@ const General = ({ attributes, setAttributes }) => {
           setAttributes({ imageUrl: updateData(imageUrl, v) });
         }}
       />
-      <DemoMedia type="image" onUse={(v) => setAttributes({ imageUrl: updateData(imageUrl, v) })} />
+      <DemoMedia type="image" />
 
       <Notice status='premium' isIcon={true} className="mt15">
         <strong>{__("Original Resolution", "panorama")}</strong><NewBadge />{" "}
