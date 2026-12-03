@@ -188,6 +188,16 @@ export const welcomeInfo = (adminUrl) => ({
 	changelogs: [
 		{
 			type: 'new',
+			version: '1.9.2 - 3 Dec, 2026',
+			list: [
+				'<strong>New:</strong> Demo 360° image and video: a "Try our demo" row next to the image and video fields in the panorama settings, the WooCommerce product settings, the block editor and Elementor. Use it with one click or download it to try the viewers.',
+				'<strong>Improved:</strong> A short help text under every field in the panorama settings, instead of the "?" tooltip.',
+				'<strong>Improved:</strong> Redesigned Shortcode and Embed boxes on the panorama edit screen, with the buttons on the right.',
+				'<strong>Fixed:</strong> The control bar of the 360° Video block was cut off at the bottom for videos that are not 16:9.'
+			]
+		},
+		{
+			type: 'new',
 			version: '1.9.0 - 18 Nov, 2026',
 			list: [
 				'<strong>New:</strong> Elementor widgets for all panorama types — 360° Image, 3D Image, Video, 360° Video, Google Street View, Virtual Tour, Product Spot and Saved Panorama.',

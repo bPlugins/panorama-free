@@ -1,5 +1,6 @@
 import { useBlockProps } from "@wordpress/block-editor";
 import { __ } from "@wordpress/i18n";
+import DemoMedia from "../../../../components/DemoMedia/DemoMedia";
 import { withSelect } from "@wordpress/data";
 import { MediaPlaceholder } from "../../../../../../bpl-tools/Components/MediaControl/MediaControl";
 import ImageViewer from "../Common/ImageViewer";
@@ -109,12 +110,15 @@ const Edit = (props) => {
             />
           </div>
         ) : (
-          <MediaPlaceholder
-            placeholder={__("Paste or type a image URL", "panorama")}
-            onChange={({ url }) =>
-              setAttributes({ imageUrl: updateData(imageUrl, url) })
-            }
-          />
+          <>
+            <MediaPlaceholder
+              placeholder={__("Paste or type a image URL", "panorama")}
+              onChange={({ url }) =>
+                setAttributes({ imageUrl: updateData(imageUrl, url) })
+              }
+            />
+            <DemoMedia type="image" onUse={(url) => setAttributes({ imageUrl: updateData(imageUrl, url) })} />
+          </>
         )}
       </div>
     </>

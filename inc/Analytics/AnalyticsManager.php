@@ -140,7 +140,7 @@ class AnalyticsManager {
         $page_hook = add_submenu_page(
             'edit.php?post_type=bppiv-image-viewer',
             esc_html__('Interaction Analytics', 'panorama'),
-            '<span style="white-space:nowrap;">' . esc_html__('Analytics', 'panorama') . ' <span style="background:#146ef5;color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;text-transform:uppercase;line-height:1.2;display:inline-block;vertical-align:middle;margin-left:4px;">NEW</span></span>',
+            '<span style="white-space:nowrap;">' . esc_html__('Analytics', 'panorama') . '</span>',
             'manage_options',
             'bppiv-analytics',
             [$this, 'render_analytics_admin_page']

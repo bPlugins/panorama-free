@@ -1,5 +1,6 @@
 import { PanelBody, RangeControl, ToggleControl, SelectControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
+import DemoMedia from "../../../../../../components/DemoMedia/DemoMedia";
 import NewBadge from "../../../../../../components/NewBadge/NewBadge";
 import { updateData } from "../../../../../../../../bpl-tools/utils/functions";
 import { InlineMediaUpload, Notice } from "../../../../../../../../bpl-tools/Components";
@@ -103,15 +104,18 @@ const General = ({ attributes, setAttributes }) => {
           onChange={(v) => setAttributes({ cubeMap: v })}
         />
       ) : (
-        <InlineMediaUpload
-          className="mt15"
-          label={__("Image URL", "panorama")}
-          placeholder={__("Enter or upload image URL", "panorama")}
-          value={imageUrl}
-          onChange={(v) => {
-            setAttributes({ imageUrl: updateData(imageUrl, v) });
-          }}
-        />
+        <>
+          <InlineMediaUpload
+            className="mt15"
+            label={__("Image URL", "panorama")}
+            placeholder={__("Enter or upload image URL", "panorama")}
+            value={imageUrl}
+            onChange={(v) => {
+              setAttributes({ imageUrl: updateData(imageUrl, v) });
+            }}
+          />
+          <DemoMedia type="image" onUse={(v) => setAttributes({ imageUrl: updateData(imageUrl, v) })} />
+        </>
       )}
 
       {panoramaFormat !== "cubemap" && (

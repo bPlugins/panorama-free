@@ -1,5 +1,6 @@
 import { PanelBody, RangeControl, ToggleControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
+import DemoMedia from "../../../../../../components/DemoMedia/DemoMedia";
 import { InlineMediaUpload, Notice } from "../../../../../../../../bpl-tools/Components";
 import { updateData } from "../../../../../../../../bpl-tools/utils/functions";
 import NewBadge from "../../../../../../components/NewBadge/NewBadge";
@@ -31,6 +32,7 @@ const General = ({ attributes, setAttributes }) => {
           setAttributes({ videoUrl: updateData(videoUrl, v) });
         }}
       />
+      <DemoMedia type="video" onUse={(v) => setAttributes({ videoUrl: updateData(videoUrl, v) })} />
 
       <ToggleControl
         className="mt15"

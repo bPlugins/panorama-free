@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Panorama – 360 Panorama Viewer, Virtual Tour Builder & 360 Video Player 1.9.1\n"
+"Project-Id-Version: Panorama – 360 Panorama Viewer, Virtual Tour Builder & 360 Video Player 1.9.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/panorama\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T05:11:03+00:00\n"
+"POT-Creation-Date: 2026-12-03T05:06:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: panorama\n"
@@ -89,6 +89,78 @@ msgstr ""
 
 #: inc/Base/Ajax.php:36
 msgid "Data will be preserved on uninstall."
+msgstr ""
+
+#: inc/Base/DemoMedia.php:31
+msgid "Panorama demo: 360° image"
+msgstr ""
+
+#: inc/Base/DemoMedia.php:32
+msgid "A 360° demo panorama of green hills under a blue sky"
+msgstr ""
+
+#: inc/Base/DemoMedia.php:37
+msgid "Panorama demo: 360° video"
+msgstr ""
+
+#: inc/Base/DemoMedia.php:79
+msgid "Adding…"
+msgstr ""
+
+#: inc/Base/DemoMedia.php:80
+msgid "Could not add the demo. Please try again."
+msgstr ""
+
+#: inc/Base/DemoMedia.php:93
+#: src/components/DemoMedia/DemoMedia.js:48
+msgid "No 360° video handy?"
+msgstr ""
+
+#: inc/Base/DemoMedia.php:94
+#: src/components/DemoMedia/DemoMedia.js:49
+msgid "Try our demo video to see how it looks."
+msgstr ""
+
+#: inc/Base/DemoMedia.php:95
+#: src/components/DemoMedia/DemoMedia.js:53
+msgid "Use demo video"
+msgstr ""
+
+#: inc/Base/DemoMedia.php:100
+#: src/components/DemoMedia/DemoMedia.js:48
+msgid "No 360° photo handy?"
+msgstr ""
+
+#: inc/Base/DemoMedia.php:101
+#: src/components/DemoMedia/DemoMedia.js:49
+msgid "Try our demo image to see how it looks."
+msgstr ""
+
+#: inc/Base/DemoMedia.php:102
+#: src/components/DemoMedia/DemoMedia.js:53
+msgid "Use demo image"
+msgstr ""
+
+#: inc/Base/DemoMedia.php:129
+#: src/components/DemoMedia/DemoMedia.js:56
+msgid "Download"
+msgstr ""
+
+#: inc/Base/DemoMedia.php:178
+msgid "You are not allowed to upload files."
+msgstr ""
+
+#: inc/Base/DemoMedia.php:184
+msgid "Unknown demo."
+msgstr ""
+
+#: inc/Base/DemoMedia.php:197
+#: inc/Base/DemoMedia.php:251
+msgid "The demo file could not be found."
+msgstr ""
+
+#: inc/Base/DemoMedia.php:260
+msgid "The demo file could not be copied."
 msgstr ""
 
 #: inc/Base/EnqueueAssets.php:105
@@ -197,363 +269,363 @@ msgstr ""
 msgid "Choose a panorama type and add an image or video to see the preview."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:61
+#: inc/Base/MetaboxLayout.php:62
 msgid "What to show: a 3D image, a 360° image or video, a gallery, a virtual tour or a Google Street View."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:62
+#: inc/Base/MetaboxLayout.php:63
 msgid "The image to show. Upload it or paste an image link."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:63
+#: inc/Base/MetaboxLayout.php:64
 msgid "Equirectangular for a normal 360° photo, Cubemap for 6 cube face images, Cylindrical for a phone panorama."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:64
+#: inc/Base/MetaboxLayout.php:65
 msgid "How many degrees the image covers left to right. A full 360° photo is 360."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:65
+#: inc/Base/MetaboxLayout.php:66
 msgid "How many degrees the image covers top to bottom. A full 360° photo is 180."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:66
+#: inc/Base/MetaboxLayout.php:67
 msgid "Moves a partial panorama up or down, in degrees. Usually 0."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:67
+#: inc/Base/MetaboxLayout.php:68
 msgid "The 360° (equirectangular) photo to show. Upload it or paste an image link."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:68
+#: inc/Base/MetaboxLayout.php:69
 msgid "The cube face that looks forward."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:69
+#: inc/Base/MetaboxLayout.php:70
 msgid "The cube face on the right."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:70
+#: inc/Base/MetaboxLayout.php:71
 msgid "The cube face behind the viewer."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:71
+#: inc/Base/MetaboxLayout.php:72
 msgid "The cube face on the left."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:72
+#: inc/Base/MetaboxLayout.php:73
 msgid "The cube face above the viewer (sky or ceiling)."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:73
+#: inc/Base/MetaboxLayout.php:74
 msgid "The cube face below the viewer (floor or ground)."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:74
+#: inc/Base/MetaboxLayout.php:75
 msgid "The 360° video to play. Upload it or paste a video link."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:75
+#: inc/Base/MetaboxLayout.php:76
 msgid "Add the images and videos of the gallery, each with its own title and description."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:76
+#: inc/Base/MetaboxLayout.php:77
 msgid "How many items show first. The rest appear with the Load More button."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:77
+#: inc/Base/MetaboxLayout.php:78
 msgid "How many items sit side by side in one row."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:78
+#: inc/Base/MetaboxLayout.php:79
 msgid "Space between the gallery items."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:79
+#: inc/Base/MetaboxLayout.php:80
 msgid "Font, size and color of the item titles."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:80
+#: inc/Base/MetaboxLayout.php:81
 msgid "Font, size and color of the item descriptions."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:81
+#: inc/Base/MetaboxLayout.php:82
 msgid "Cuts long descriptions short and adds a Read More link."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:82
+#: inc/Base/MetaboxLayout.php:83
 msgid "Color of the Read More / Read Less link."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:83
+#: inc/Base/MetaboxLayout.php:84
 msgid "Text on the button that loads more gallery items."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:84
+#: inc/Base/MetaboxLayout.php:85
 msgid "Text color of the Load More button."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:85
+#: inc/Base/MetaboxLayout.php:86
 msgid "Background color of the Load More button."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:86
+#: inc/Base/MetaboxLayout.php:87
 msgid "Text color of the Load More button on mouse over."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:87
+#: inc/Base/MetaboxLayout.php:88
 msgid "Background color of the Load More button on mouse over."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:88
+#: inc/Base/MetaboxLayout.php:89
 msgid "Add the scenes of the tour and the hotspots that move visitors from one scene to another."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:89
+#: inc/Base/MetaboxLayout.php:90
 msgid "The ID of the Google Street View panorama to show."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:90
+#: inc/Base/MetaboxLayout.php:91
 msgid "Width of the viewer, e.g. 100% or 800px."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:91
+#: inc/Base/MetaboxLayout.php:92
 msgid "Height of the viewer."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:92
+#: inc/Base/MetaboxLayout.php:93
 msgid "Places the viewer on the left, center or right of the page."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:93
+#: inc/Base/MetaboxLayout.php:94
 msgid "The view turns by itself after the page loads."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:94
+#: inc/Base/MetaboxLayout.php:95
 msgid "How fast the view turns. A negative value turns the other way."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:95
+#: inc/Base/MetaboxLayout.php:96
 msgid "Wait time (in milliseconds) before rotation starts again after the visitor stops moving the view."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:96
+#: inc/Base/MetaboxLayout.php:97
 msgid "Hides the built-in zoom and fullscreen buttons."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:97
+#: inc/Base/MetaboxLayout.php:98
 msgid "Choose the angle and zoom the panorama opens with."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:98
+#: inc/Base/MetaboxLayout.php:99
 msgid "Opening angle and zoom: Pitch = up/down, Yaw = left/right, HFOV = zoom (smaller is closer)."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:99
-#: inc/Base/MetaboxLayout.php:101
+#: inc/Base/MetaboxLayout.php:100
+#: inc/Base/MetaboxLayout.php:102
 msgid "Opening position: X = left/right, Y = up/down, Z = zoom."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:100
+#: inc/Base/MetaboxLayout.php:101
 msgid "Choose the angle and zoom the video opens with."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:102
+#: inc/Base/MetaboxLayout.php:103
 msgid "Replaces the default buttons with a styled control bar."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:103
+#: inc/Base/MetaboxLayout.php:104
 msgid "Shows a button that lets phone visitors look around by moving their device."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:104
+#: inc/Base/MetaboxLayout.php:105
 msgid "Text color of the device motion button."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:105
+#: inc/Base/MetaboxLayout.php:106
 msgid "Background color of the device motion button."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:106
+#: inc/Base/MetaboxLayout.php:107
 msgid "Text color of the device motion button on mouse over."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:107
+#: inc/Base/MetaboxLayout.php:108
 msgid "Background color of the device motion button on mouse over."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:108
+#: inc/Base/MetaboxLayout.php:109
 msgid "Loads the panorama with the page. When off, visitors click a button to load it (faster pages)."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:109
+#: inc/Base/MetaboxLayout.php:110
 msgid "Image shown before the panorama loads, mostly when Autoload is off."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:110
+#: inc/Base/MetaboxLayout.php:111
 msgid "Text on the button that loads the panorama when Autoload is off."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:111
+#: inc/Base/MetaboxLayout.php:112
 msgid "Visitors can look around by dragging with the mouse or a finger."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:112
+#: inc/Base/MetaboxLayout.php:113
 msgid "Shows a compass that points to where the visitor is looking."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:113
+#: inc/Base/MetaboxLayout.php:114
 msgid "Phone and tablet visitors can look around by tilting their device."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:114
-#: inc/Base/MetaboxLayout.php:116
+#: inc/Base/MetaboxLayout.php:115
+#: inc/Base/MetaboxLayout.php:117
 msgid "The video starts playing by itself. Browsers allow this only when the video is muted."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:115
+#: inc/Base/MetaboxLayout.php:116
 msgid "The video starts without sound. Needed for Auto Play."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:117
+#: inc/Base/MetaboxLayout.php:118
 msgid "The video starts again when it ends."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:118
+#: inc/Base/MetaboxLayout.php:119
 msgid "Shows the video control bar."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:119
-#: inc/Base/MetaboxLayout.php:127
+#: inc/Base/MetaboxLayout.php:120
+#: inc/Base/MetaboxLayout.php:128
 msgid "Shows the fullscreen button."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:120
+#: inc/Base/MetaboxLayout.php:121
 msgid "Shows the settings (quality) button."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:121
+#: inc/Base/MetaboxLayout.php:122
 msgid "Shows the seek bar and the play/pause button."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:122
+#: inc/Base/MetaboxLayout.php:123
 msgid "Shows a volume button and slider, so visitors can turn the sound up or down."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:123
+#: inc/Base/MetaboxLayout.php:124
 #: inc/metabox-options-free.php:482
 msgid "The volume the video starts at. Visitors can change it with the volume control."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:124
+#: inc/Base/MetaboxLayout.php:125
 msgid "Shows the play/pause button."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:125
+#: inc/Base/MetaboxLayout.php:126
 msgid "Shows the bar to jump to any part of the video."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:126
+#: inc/Base/MetaboxLayout.php:127
 msgid "Shows the volume button."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:128
+#: inc/Base/MetaboxLayout.php:129
 msgid "Shows how much of the video is left."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:129
+#: inc/Base/MetaboxLayout.php:130
 msgid "Shows the picture-in-picture button, to watch in a small floating window."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:130
+#: inc/Base/MetaboxLayout.php:131
 msgid "Shows the button to play the video slower or faster."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:131
+#: inc/Base/MetaboxLayout.php:132
 msgid "Shows a title and an author name on the panorama."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:132
+#: inc/Base/MetaboxLayout.php:133
 msgid "The title shown on the panorama."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:133
+#: inc/Base/MetaboxLayout.php:134
 msgid "The author name shown on the panorama."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:134
 #: inc/Base/MetaboxLayout.php:135
+#: inc/Base/MetaboxLayout.php:136
 msgid "Adds \"by\" before the author name, e.g. \"by Alex Doe\"."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:136
+#: inc/Base/MetaboxLayout.php:137
 msgid "Visitors can zoom with the mouse wheel."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:137
+#: inc/Base/MetaboxLayout.php:138
 msgid "Turns off moving the view with the arrow keys."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:138
+#: inc/Base/MetaboxLayout.php:139
 msgid "Visitors can zoom in with a double click."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:169
+#: inc/Base/MetaboxLayout.php:170
 msgid "Show a 360° image or a video on the product page."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:171
+#: inc/Base/MetaboxLayout.php:172
 msgid "The 360° (equirectangular) photo of the product. Upload it or paste an image link."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:181
+#: inc/Base/MetaboxLayout.php:182
 msgid "The video of the product. Upload it or paste a video link."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:182
+#: inc/Base/MetaboxLayout.php:183
 msgid "Turn on for a 360° video, so visitors can drag to look around."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:183
+#: inc/Base/MetaboxLayout.php:184
 msgid "Where the viewer shows on the product page: above or below the product images, instead of the main image, or in a \"360° View\" tab. \"None\" shows it only where you add the shortcode."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:186
+#: inc/Base/MetaboxLayout.php:187
 msgid "Shows the zoom and fullscreen buttons on the viewer."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:191
+#: inc/Base/MetaboxLayout.php:192
 msgid "Shows the play, progress and volume controls on the video."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:192
+#: inc/Base/MetaboxLayout.php:193
 msgid "A title shown in the top-left corner of the viewer."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:193
+#: inc/Base/MetaboxLayout.php:194
 msgid "A credit name shown under the title."
-msgstr ""
-
-#: inc/Base/MetaboxLayout.php:219
-#: inc/Base/MetaboxLayout.php:229
-msgid "Configuration"
 msgstr ""
 
 #: inc/Base/MetaboxLayout.php:220
 #: inc/Base/MetaboxLayout.php:230
-msgid "Rotation & Controls"
+msgid "Configuration"
 msgstr ""
 
 #: inc/Base/MetaboxLayout.php:221
-msgid "Dimensions"
+#: inc/Base/MetaboxLayout.php:231
+msgid "Rotation & Controls"
 msgstr ""
 
 #: inc/Base/MetaboxLayout.php:222
+msgid "Dimensions"
+msgstr ""
+
+#: inc/Base/MetaboxLayout.php:223
 #: src/blocks/gallery/Components/Backend/Settings/Style/Style.js:17
 msgid "Styles"
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:231
+#: inc/Base/MetaboxLayout.php:232
 #: inc/Woocommerce/ProductMeta.php:187
 msgid "Title & Author"
 msgstr ""
@@ -602,7 +674,7 @@ msgid "Shortcode"
 msgstr ""
 
 #: inc/Base/registerPostType.php:323
-msgid "Paste it into any post, page or widget."
+msgid "Paste it in any post or page."
 msgstr ""
 
 #: inc/Base/registerPostType.php:325
@@ -613,55 +685,55 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-#: inc/Base/registerPostType.php:336
+#: inc/Base/registerPostType.php:334
 #: src/components/ClipBoard/ClipBoard.js:73
 msgid "Embed"
 msgstr ""
 
-#: inc/Base/registerPostType.php:337
+#: inc/Base/registerPostType.php:335
 msgid "Show this panorama on other websites."
 msgstr ""
 
-#: inc/Base/registerPostType.php:339
+#: inc/Base/registerPostType.php:338
 msgid "Get Embed Code"
 msgstr ""
 
-#: inc/Base/registerPostType.php:347
+#: inc/Base/registerPostType.php:345
 msgid "Close"
 msgstr ""
 
-#: inc/Base/registerPostType.php:348
+#: inc/Base/registerPostType.php:346
 msgid "Embed Panorama"
 msgstr ""
 
-#: inc/Base/registerPostType.php:349
+#: inc/Base/registerPostType.php:347
 msgid "Copy this code and paste it into an HTML or Custom HTML block on any website."
 msgstr ""
 
-#: inc/Base/registerPostType.php:355
+#: inc/Base/registerPostType.php:353
 #: src/components/ClipBoard/ClipBoard.js:114
 msgid "Copy Embed Code"
 msgstr ""
 
-#: inc/Base/registerPostType.php:358
+#: inc/Base/registerPostType.php:356
 msgid "<strong>Note:</strong> For Video 360°, the iframe and the height-resizer script work together. If the video looks misaligned on your page, wrap both inside a <code>&lt;div&gt;</code> container."
 msgstr ""
 
-#: inc/Base/registerPostType.php:360
+#: inc/Base/registerPostType.php:358
 msgid "<strong>Note:</strong> If the panorama looks misaligned on your page, wrap the iframe inside a <code>&lt;div&gt;</code> container. This fixes alignment in some editors."
 msgstr ""
 
-#: inc/Base/registerPostType.php:362
+#: inc/Base/registerPostType.php:360
 msgid "<strong>Note:</strong> If the embedded panorama does not show, go to <em>Settings → Permalinks</em> in your WordPress dashboard and click <em>Save Changes</em> to refresh the URLs."
 msgstr ""
 
 #. translators: %s: Rating URL.
-#: inc/Base/registerPostType.php:374
+#: inc/Base/registerPostType.php:372
 #, php-format
 msgid "If you like <strong> Panorama Viewer </strong> please leave us a <a href=\"%s\" target=\"_blank\">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. "
 msgstr ""
 
-#: inc/Base/registerPostType.php:396
+#: inc/Base/registerPostType.php:394
 msgid "Shortcode updated "
 msgstr ""
 
@@ -759,13 +831,13 @@ msgstr ""
 msgid "External URL"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:325
+#: inc/Elementor/Widgets/Base.php:338
 #: src/blocks/gallery/Components/Backend/Settings/General/General.js:31
 #: src/blocks/gallery/Components/Backend/Settings/General/General.js:36
 msgid "Layout"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:333
+#: inc/Elementor/Widgets/Base.php:346
 #: inc/Elementor/Widgets/ProductSpot.php:301
 #: src/blocks/google-street/Components/Backend/Settings/Style/Style.js:25
 #: src/blocks/image-3d/Components/Backend/Settings/Style/Style.js:29
@@ -778,7 +850,7 @@ msgstr ""
 msgid "Width"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:349
+#: inc/Elementor/Widgets/Base.php:362
 #: inc/Elementor/Widgets/ProductSpot.php:302
 #: src/blocks/google-street/Components/Backend/Settings/Style/Style.js:39
 #: src/blocks/image-3d/Components/Backend/Settings/Style/Style.js:42
@@ -789,67 +861,67 @@ msgstr ""
 msgid "Height"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:364
+#: inc/Elementor/Widgets/Base.php:377
 #: inc/Elementor/Widgets/ProductSpot.php:139
 msgid "Alignment"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:368
+#: inc/Elementor/Widgets/Base.php:381
 #: inc/Elementor/Widgets/ProductSpot.php:143
 #: inc/Elementor/Widgets/VirtualTour.php:169
 msgid "Left"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:372
+#: inc/Elementor/Widgets/Base.php:385
 #: inc/Elementor/Widgets/ProductSpot.php:147
 msgid "Center"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:376
+#: inc/Elementor/Widgets/Base.php:389
 #: inc/Elementor/Widgets/ProductSpot.php:151
 #: inc/Elementor/Widgets/VirtualTour.php:173
 msgid "Right"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:416
+#: inc/Elementor/Widgets/Base.php:429
 msgid "Custom Initial View"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:420
+#: inc/Elementor/Widgets/Base.php:433
 msgid "Rotate the preview to the view you want and click \"Set as Initial View\", or type the values below."
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:459
+#: inc/Elementor/Widgets/Base.php:472
 msgid "Pro Features"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:466
+#: inc/Elementor/Widgets/Base.php:479
 #: inc/Elementor/Widgets/Video.php:95
 #: inc/metabox-options-free.php:759
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:41
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:197
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:42
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:201
 #: src/blocks/virtual/Components/Backend/Settings/General/General.js:188
 #: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:157
 #: src/components/NewBadge/NewBadge.js:5
 msgid "NEW"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:476
+#: inc/Elementor/Widgets/Base.php:489
 msgid "Unlock with Panorama Pro"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:477
+#: inc/Elementor/Widgets/Base.php:490
 msgid "Get these extra features for this widget:"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:480
+#: inc/Elementor/Widgets/Base.php:493
 #: inc/metabox-options-free.php:767
 #: inc/Woocommerce/ProductMeta.php:191
 #: src/blocks/qr-code/index.js:27
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:481
+#: inc/Elementor/Widgets/Base.php:494
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -883,7 +955,7 @@ msgid "Initial view and zoom for each item"
 msgstr ""
 
 #: inc/Elementor/Widgets/GoogleStreet.php:20
-#: src/bplugins-admin/utils/data.js:262
+#: src/bplugins-admin/utils/data.js:272
 msgid "Google Street View"
 msgstr ""
 
@@ -939,8 +1011,8 @@ msgstr ""
 #: inc/Elementor/Widgets/Image360.php:138
 #: inc/Elementor/Widgets/VirtualTour.php:189
 #: src/blocks/google-street/Components/Backend/Settings/General/General.js:70
-#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:38
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:127
+#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:40
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:131
 #: src/blocks/tour/Components/Backend/Settings/General/General.js:101
 #: src/blocks/virtual/Components/Backend/Settings/General/General.js:105
 msgid "Auto Rotate"
@@ -1411,14 +1483,14 @@ msgid "Most browsers only autoplay muted videos."
 msgstr ""
 
 #: inc/Elementor/Widgets/Video.php:71
-#: src/blocks/video/Components/Backend/Settings/General/General.js:65
+#: src/blocks/video/Components/Backend/Settings/General/General.js:67
 msgid "Muted"
 msgstr ""
 
 #: inc/Elementor/Widgets/Video.php:80
 #: inc/Elementor/Widgets/Video360.php:60
-#: src/blocks/video-360/Components/Backend/Settings/General/General.js:47
-#: src/blocks/video/Components/Backend/Settings/General/General.js:76
+#: src/blocks/video-360/Components/Backend/Settings/General/General.js:49
+#: src/blocks/video/Components/Backend/Settings/General/General.js:78
 msgid "Loop"
 msgstr ""
 
@@ -1429,19 +1501,19 @@ msgstr ""
 #: inc/Elementor/Widgets/Video.php:100
 #: inc/Elementor/Widgets/Video360.php:63
 #: inc/metabox-options-free.php:473
-#: src/blocks/video-360/Components/Backend/Settings/General/General.js:80
-#: src/blocks/video/Components/Backend/Settings/General/General.js:99
+#: src/blocks/video-360/Components/Backend/Settings/General/General.js:82
+#: src/blocks/video/Components/Backend/Settings/General/General.js:101
 msgid "Volume Control"
 msgstr ""
 
 #: inc/Elementor/Widgets/Video.php:103
-#: src/blocks/video/Components/Backend/Settings/General/General.js:100
+#: src/blocks/video/Components/Backend/Settings/General/General.js:102
 msgid "A volume button and slider in the control bar, so visitors can turn the sound up or down."
 msgstr ""
 
 #: inc/Elementor/Widgets/Video.php:111
 #: inc/metabox-options-free.php:481
-#: src/blocks/video/Components/Backend/Settings/General/General.js:107
+#: src/blocks/video/Components/Backend/Settings/General/General.js:109
 msgid "Default Volume"
 msgstr ""
 
@@ -1474,7 +1546,7 @@ msgid "Play / Pause Button"
 msgstr ""
 
 #: inc/Elementor/Widgets/Video360.php:62
-#: src/blocks/video-360/Components/Backend/Settings/General/General.js:69
+#: src/blocks/video-360/Components/Backend/Settings/General/General.js:71
 msgid "Progress Bar"
 msgstr ""
 
@@ -1633,7 +1705,7 @@ msgstr ""
 
 #: inc/metabox-options-free.php:139
 #: inc/Woocommerce/ProductMeta.php:27
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:27
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:28
 msgid "Panorama Format"
 msgstr ""
 
@@ -1644,7 +1716,7 @@ msgstr ""
 
 #: inc/metabox-options-free.php:142
 #: inc/Woocommerce/ProductMeta.php:30
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:47
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:48
 #: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:163
 msgid "Equirectangular (Default)"
 msgstr ""
@@ -1656,7 +1728,7 @@ msgstr ""
 
 #: inc/metabox-options-free.php:152
 #: inc/Woocommerce/ProductMeta.php:96
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:63
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:64
 #: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:179
 msgid "Horizontal Angle of View (HAOV)"
 msgstr ""
@@ -1668,7 +1740,7 @@ msgstr ""
 
 #: inc/metabox-options-free.php:163
 #: inc/Woocommerce/ProductMeta.php:107
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:75
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:76
 #: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:191
 msgid "Vertical Angle of View (VAOV)"
 msgstr ""
@@ -1680,7 +1752,7 @@ msgstr ""
 
 #: inc/metabox-options-free.php:174
 #: inc/Woocommerce/ProductMeta.php:118
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:87
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:88
 #: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:203
 msgid "Vertical Offset (vOffset)"
 msgstr ""
@@ -1777,8 +1849,8 @@ msgid "PRO FEATURE"
 msgstr ""
 
 #: inc/metabox-options-free.php:250
-#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:32
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:120
+#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:34
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:124
 msgid "With Pro, show your image at the size you uploaded it instead of the 2560px copy WordPress makes of big images, for a sharper panorama."
 msgstr ""
 
@@ -1887,8 +1959,8 @@ msgstr ""
 #: inc/Woocommerce/ProductMeta.php:171
 #: src/blocks/google-street/Components/Backend/Settings/General/General.js:81
 #: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:140
-#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:49
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:138
+#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:51
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:142
 #: src/blocks/tour/Components/Backend/Settings/General/General.js:112
 #: src/blocks/virtual/Components/Backend/Settings/General/General.js:116
 msgid "Auto Rotate Speed"
@@ -2198,8 +2270,8 @@ msgid "Select Video"
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
-#: src/blocks/video-360/Components/Backend/Settings/General/General.js:25
-#: src/blocks/video/Components/Backend/Settings/General/General.js:27
+#: src/blocks/video-360/Components/Backend/Settings/General/General.js:26
+#: src/blocks/video/Components/Backend/Settings/General/General.js:28
 #: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:341
 #: src/blocks/virtual/Components/Common/VideoHotspotInput.js:54
 #: public/elementor/elementor-editor.js:1090
@@ -2256,8 +2328,8 @@ msgid "Select Image"
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
-#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:23
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:109
+#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:24
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:111
 #: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:224
 #: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:225
 #: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:360
@@ -2279,7 +2351,7 @@ msgid "Paste or type a 360° panorama image URL"
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
-#: src/blocks/image-360/Components/Backend/Edit.js:68
+#: src/blocks/image-360/Components/Backend/Edit.js:69
 #: src/blocks/virtual/Components/Backend/Edit.js:63
 #: src/blocks/virtual/Components/Common/TourViewer.js:329
 #: public/elementor/elementor-editor.js:799
@@ -2287,7 +2359,7 @@ msgid "Cubemap (6 Cube Faces) Mode"
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
-#: src/blocks/image-360/Components/Backend/Edit.js:73
+#: src/blocks/image-360/Components/Backend/Edit.js:74
 #: src/blocks/virtual/Components/Backend/Edit.js:68
 #: src/blocks/virtual/Components/Common/TourViewer.js:334
 #: public/elementor/elementor-editor.js:804
@@ -2349,10 +2421,10 @@ msgid "Set as Initial View"
 msgstr ""
 
 #: src/blocks/google-street/Components/Backend/Settings/General/General.js:15
-#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:19
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:21
-#: src/blocks/video-360/Components/Backend/Settings/General/General.js:20
-#: src/blocks/video/Components/Backend/Settings/General/General.js:22
+#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:20
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:22
+#: src/blocks/video-360/Components/Backend/Settings/General/General.js:21
+#: src/blocks/video/Components/Backend/Settings/General/General.js:23
 msgid "View Adjustment Controls"
 msgstr ""
 
@@ -2362,26 +2434,26 @@ msgstr ""
 
 #: src/blocks/google-street/Components/Backend/Settings/General/General.js:44
 #: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:92
-#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:77
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:166
+#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:79
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:170
 #: src/blocks/tour/Components/Backend/Settings/General/General.js:141
-#: src/blocks/video-360/Components/Backend/Settings/General/General.js:91
-#: src/blocks/video/Components/Backend/Settings/General/General.js:38
+#: src/blocks/video-360/Components/Backend/Settings/General/General.js:93
+#: src/blocks/video/Components/Backend/Settings/General/General.js:40
 msgid "Set As Initial View Button"
 msgstr ""
 
 #: src/blocks/google-street/Components/Backend/Settings/General/General.js:45
-#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:78
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:167
+#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:80
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:171
 #: src/blocks/tour/Components/Backend/Settings/General/General.js:142
-#: src/blocks/video-360/Components/Backend/Settings/General/General.js:92
-#: src/blocks/video/Components/Backend/Settings/General/General.js:39
+#: src/blocks/video-360/Components/Backend/Settings/General/General.js:94
+#: src/blocks/video/Components/Backend/Settings/General/General.js:41
 msgid "Shows a button on the viewer that lets you save the current camera angle as the initial view."
 msgstr ""
 
 #: src/blocks/google-street/Components/Backend/Settings/General/General.js:59
-#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:66
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:155
+#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:68
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:159
 #: src/blocks/tour/Components/Backend/Settings/General/General.js:130
 #: src/blocks/virtual/Components/Backend/Settings/General/General.js:150
 msgid "Hide Default Control"
@@ -2462,22 +2534,22 @@ msgstr ""
 msgid "Device Motion Button & Inactivity Delay are available in the Pro version."
 msgstr ""
 
-#: src/blocks/image-3d/Components/Backend/Edit.js:34
-#: src/blocks/image-360/Components/Backend/Edit.js:113
+#: src/blocks/image-3d/Components/Backend/Edit.js:36
+#: src/blocks/image-360/Components/Backend/Edit.js:115
 msgid "Paste or type a image URL"
 msgstr ""
 
-#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:22
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:108
+#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:23
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:110
 msgid "Image URL"
 msgstr ""
 
-#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:31
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:119
+#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:33
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:123
 msgid "Original Resolution"
 msgstr ""
 
-#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:90
+#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:92
 msgid "Auto Rotate Inactivity Delay & Device Motion Button (with Colors, Hover Colors) are available in the Pro version."
 msgstr ""
 
@@ -2499,47 +2571,47 @@ msgstr ""
 msgid "Device Motion Button Colors & Hover Colors are available in the Pro version."
 msgstr ""
 
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:48
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:49
 #: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:164
 msgid "Cubemap (6 Cube Faces)"
 msgstr ""
 
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:49
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:50
 #: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:165
 msgid "Cylindrical (Smartphone Pano)"
 msgstr ""
 
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:51
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:52
 #: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:167
 msgid "Choose 'Equirectangular' for standard 360° panoramic images, 'Cubemap' to upload 6 cube face images, or 'Cylindrical' for smartphone panoramas."
 msgstr ""
 
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:70
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:71
 #: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:186
 msgid "Degree of horizontal coverage (default 360°)."
 msgstr ""
 
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:82
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:83
 #: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:198
 msgid "Degree of vertical coverage (default 180°)."
 msgstr ""
 
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:94
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:95
 #: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:210
 msgid "Vertical offset in degrees (default 0°)."
 msgstr ""
 
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:183
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:187
 #: src/blocks/virtual/Components/Backend/Settings/General/General.js:174
 msgid "Device Orientation (Gyroscope)"
 msgstr ""
 
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:201
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:205
 #: src/blocks/virtual/Components/Backend/Settings/General/General.js:192
 msgid "Allow mobile and tablet visitors to look around by tilting and rotating their physical device."
 msgstr ""
 
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:213
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:217
 msgid "Auto Rotate Inactivity Delay, Custom Controls, Autoload, Preview Image, Load Button Text, Draggable, Compass, Title & Author, Mouse Zoom, Disable Keyboard Control & Double Click Zoom are available in the Pro version."
 msgstr ""
 
@@ -2713,26 +2785,26 @@ msgstr ""
 msgid "Tour ID, Scene Image, Cubemap (6 Faces) Format (NEW), Title & Author, \"by\" Prefix, HotSpot Settings, and Starting Scene options are available in the Pro version."
 msgstr ""
 
-#: src/blocks/video-360/Components/Backend/Edit.js:35
-#: src/blocks/video/Components/Backend/Edit.js:35
+#: src/blocks/video-360/Components/Backend/Edit.js:37
+#: src/blocks/video/Components/Backend/Edit.js:37
 msgid "Paste or type a video URL"
 msgstr ""
 
-#: src/blocks/video-360/Components/Backend/Settings/General/General.js:24
-#: src/blocks/video/Components/Backend/Settings/General/General.js:26
+#: src/blocks/video-360/Components/Backend/Settings/General/General.js:25
+#: src/blocks/video/Components/Backend/Settings/General/General.js:27
 msgid "Video URL"
 msgstr ""
 
-#: src/blocks/video-360/Components/Backend/Settings/General/General.js:36
-#: src/blocks/video/Components/Backend/Settings/General/General.js:53
+#: src/blocks/video-360/Components/Backend/Settings/General/General.js:38
+#: src/blocks/video/Components/Backend/Settings/General/General.js:55
 msgid "Auto Play"
 msgstr ""
 
-#: src/blocks/video-360/Components/Backend/Settings/General/General.js:58
+#: src/blocks/video-360/Components/Backend/Settings/General/General.js:60
 msgid "Play/Pause Control"
 msgstr ""
 
-#: src/blocks/video-360/Components/Backend/Settings/General/General.js:104
+#: src/blocks/video-360/Components/Backend/Settings/General/General.js:106
 msgid "Remaining Time, Picture in Picture, Fullscreen Control & Playback Speed Control are available in the Pro version."
 msgstr ""
 
@@ -2741,19 +2813,19 @@ msgstr ""
 msgid "Video Viewer Style"
 msgstr ""
 
-#: src/blocks/video/Components/Backend/Settings/General/General.js:54
+#: src/blocks/video/Components/Backend/Settings/General/General.js:56
 msgid "To enable autoplay, please make sure 'Muted' is also turned on."
 msgstr ""
 
-#: src/blocks/video/Components/Backend/Settings/General/General.js:87
+#: src/blocks/video/Components/Backend/Settings/General/General.js:89
 msgid "Control Bar"
 msgstr ""
 
-#: src/blocks/video/Components/Backend/Settings/General/General.js:108
+#: src/blocks/video/Components/Backend/Settings/General/General.js:110
 msgid "The volume the video starts at, from 0 to 100%."
 msgstr ""
 
-#: src/blocks/video/Components/Backend/Settings/General/General.js:117
+#: src/blocks/video/Components/Backend/Settings/General/General.js:119
 msgid "Setting Control, Range & Play/Pause Control & Full-Screen Control are available in the Pro version."
 msgstr ""
 
@@ -2911,64 +2983,64 @@ msgstr ""
 msgid "Data will be preserved on uninstall"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:251
+#: src/bplugins-admin/utils/data.js:261
 msgid "Black Friday · Cyber Monday"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:255
+#: src/bplugins-admin/utils/data.js:265
 msgid "You are on the free version. Upgrade at our lowest price of the year and unlock virtual tours with hotspots, Google Street View, 3D images and more."
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:261
+#: src/bplugins-admin/utils/data.js:271
 msgid "Virtual Tours with Hotspots"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:261
+#: src/bplugins-admin/utils/data.js:271
 msgid "Link 360° scenes together with clickable hotspots"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:262
+#: src/bplugins-admin/utils/data.js:272
 msgid "Show a Street View location with its panorama ID"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:263
+#: src/bplugins-admin/utils/data.js:273
 msgid "3D Images and 360° Video"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:263
+#: src/bplugins-admin/utils/data.js:273
 msgid "Play 3D images, 360° photos and 360° videos"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:264
+#: src/bplugins-admin/utils/data.js:274
 msgid "Auto-Rotate and Initial View"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:264
+#: src/bplugins-admin/utils/data.js:274
 msgid "Set the starting angle and rotate after inactivity"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:265
+#: src/bplugins-admin/utils/data.js:275
 msgid "Picture-in-Picture and Speed"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:265
+#: src/bplugins-admin/utils/data.js:275
 msgid "Picture-in-picture and playback speed for panorama videos"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:266
+#: src/bplugins-admin/utils/data.js:276
 msgid "Gallery Controls"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:266
+#: src/bplugins-admin/utils/data.js:276
 msgid "Columns, spacing, item limits and a Load More button"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:270
+#: src/bplugins-admin/utils/data.js:280
 msgid "View Demos"
 msgstr ""
 
 #. translators: %s: Last day of the sale.
-#: src/bplugins-admin/utils/data.js:278
+#: src/bplugins-admin/utils/data.js:288
 #, js-format
 msgid "Sale ends %s. Prices are in USD."
 msgstr ""

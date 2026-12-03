@@ -10,7 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * the fields are shown; field ids and saved data never change):
  * - settings defined as one long list are grouped into tabs (Configuration, Rotation &
  *   Controls, Dimensions, Styles), like the free version;
- * - the lines under a field title become a "?" tooltip that says what the field does.
+ * - a short line under each field says what the field does;
+ * - the image / video upload fields get a "try our demo" row.
  */
 class MetaboxLayout {
 
@@ -54,7 +55,7 @@ class MetaboxLayout {
     }
 
     /**
-     * Field id => what the field does, shown in its "?" tooltip.
+     * Field id => what the field does, shown under the field.
      */
     private static function help_texts() {
         return array(
@@ -237,7 +238,7 @@ class MetaboxLayout {
      * @param array $sections Sections of the metabox.
      * @param array $map      Field id => tab.
      * @param array $titles   Tab => array( title, icon ); the first one is the default tab.
-     * @param array $texts    Field id => tooltip text.
+     * @param array $texts    Field id => help text.
      * @return array
      */
     private function layout( $sections, $map, $titles, $texts ) {
@@ -324,10 +325,23 @@ class MetaboxLayout {
     }
 
     /**
-     * Short tooltip instead of a long description, and a hook class for the type picker.
+     * Field id => kind of demo media offered next to the field.
+     */
+    private static function demo_fields() {
+        return array(
+            'bppiv_image_src' => 'image',
+            'image_src_360'   => 'image',
+            'image_src'       => 'image',
+            'bppiv_video_src' => 'video',
+        );
+    }
+
+    /**
+     * One short line under the field that says what it does (instead of a "?" icon), and the
+     * "try our demo" row under the image / video upload fields.
      *
      * @param array $field Field.
-     * @param array $texts Field id => tooltip text.
+     * @param array $texts Field id => help text.
      * @return array
      */
     private function field( $field, $texts ) {
@@ -345,30 +359,38 @@ class MetaboxLayout {
             return $field;
         }
 
-        // A text with a link (e.g. "How to find it?") stays under the field.
+        // A text with a link (e.g. "How to find it?") is kept as it is.
         $movable = function ( $text ) {
             return is_string( $text ) && '' !== trim( $text ) && false === stripos( $text, '<a' );
         };
+
+        $desc     = isset( $field['desc'] ) ? $field['desc'] : '';
+        $subtitle = isset( $field['subtitle'] ) ? $field['subtitle'] : '';
 
         if ( isset( $texts[ $field['id'] ] ) ) {
             $help = $texts[ $field['id'] ];
         } elseif ( ! empty( $field['help'] ) ) {
             $help = $field['help'];
-        } elseif ( $movable( isset( $field['desc'] ) ? $field['desc'] : '' ) ) {
-            $help = $field['desc'];
-        } elseif ( $movable( isset( $field['subtitle'] ) ? $field['subtitle'] : '' ) ) {
-            $help = $field['subtitle'];
+        } elseif ( $movable( $desc ) ) {
+            $help = $desc;
+        } elseif ( $movable( $subtitle ) ) {
+            $help = $subtitle;
         } else {
-            return $field;
+            $help = '';
         }
 
-        // The tooltip says what the field does, so the lines under the title go.
-        $field['help'] = $help;
-        if ( isset( $field['subtitle'] ) && $movable( $field['subtitle'] ) ) {
-            unset( $field['subtitle'] );
+        if ( '' !== $help ) {
+            // The text under the field says what the field does; the lines under the title go.
+            unset( $field['help'] );
+            if ( $movable( $subtitle ) ) {
+                unset( $field['subtitle'] );
+            }
+            $field['desc'] = ( '' !== $desc && ! $movable( $desc ) ) ? $help . ' ' . $desc : $help;
         }
-        if ( isset( $field['desc'] ) && $movable( $field['desc'] ) ) {
-            unset( $field['desc'] );
+
+        $demos = self::demo_fields();
+        if ( isset( $demos[ $field['id'] ] ) && class_exists( __NAMESPACE__ . '\DemoMedia' ) ) {
+            $field['desc'] = ( isset( $field['desc'] ) ? $field['desc'] : '' ) . DemoMedia::strip( $demos[ $field['id'] ] );
         }
 
         return $field;

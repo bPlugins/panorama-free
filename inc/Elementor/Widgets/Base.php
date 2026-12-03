@@ -298,6 +298,19 @@ abstract class Base extends Widget_Base {
 			)
 		);
 
+		// "Try our demo" under the main image / video field.
+		if ( in_array( $id, array( 'image', 'video' ), true ) && class_exists( '\BPPIV\Base\DemoMedia' ) ) {
+			$this->add_control(
+				$id . '_demo',
+				array(
+					'type'            => Controls_Manager::RAW_HTML,
+					'raw'             => \BPPIV\Base\DemoMedia::strip( $media_type, $id ),
+					'content_classes' => 'bppiv-demo-control',
+					'condition'       => array_merge( $condition, array( $id . '_source' => 'library' ) ),
+				)
+			);
+		}
+
 		$this->add_control(
 			$id . '_url',
 			array(

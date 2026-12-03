@@ -141,6 +141,10 @@ const Video360Viewer = ({ attributes, setAttributes, isButton = true, isBackend 
         if (videoHeight && videoWidth) {
           const ratio = videoHeight / videoWidth;
 
+          // The player keeps 16:9 unless told otherwise, so a video of another shape (2:1 360° video)
+          // ended up taller than its box and the control bar was cut off. Follow the video's shape.
+          player.aspectRatio(videoWidth + ":" + videoHeight);
+
           const container = player.el().closest(".panoramaVideo360Viewer");
 
           if (container && container.offsetWidth) {

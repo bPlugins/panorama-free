@@ -1,5 +1,6 @@
 import { PanelBody, RangeControl, ToggleControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
+import DemoMedia from "../../../../../../components/DemoMedia/DemoMedia";
 import NewBadge from "../../../../../../components/NewBadge/NewBadge";
 import { InlineMediaUpload, Notice } from "../../../../../../../../bpl-tools/Components";
 import { updateData } from '../../../../../../../../bpl-tools/utils/functions';
@@ -26,6 +27,7 @@ const General = ({ attributes, setAttributes }) => {
           setAttributes({ imageUrl: updateData(imageUrl, v) });
         }}
       />
+      <DemoMedia type="image" onUse={(v) => setAttributes({ imageUrl: updateData(imageUrl, v) })} />
 
       <Notice status='premium' isIcon={true} className="mt15">
         <strong>{__("Original Resolution", "panorama")}</strong><NewBadge />{" "}

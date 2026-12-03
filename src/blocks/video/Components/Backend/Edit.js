@@ -1,5 +1,6 @@
 import { useBlockProps } from "@wordpress/block-editor";
 import { __ } from "@wordpress/i18n";
+import DemoMedia from "../../../../components/DemoMedia/DemoMedia";
 import { withSelect } from "@wordpress/data";
 import { MediaPlaceholder } from "../../../../../../bpl-tools/Components/MediaControl/MediaControl";
 import Style from "../Common/Style";
@@ -29,14 +30,17 @@ const Edit = (props) => {
             <VideoViewer {...{ attributes, setAttributes, isButton: true, isBackend: true, isSelected }} />
           </div>
         ) : (
-          <MediaPlaceholder
-            icon="format-video"
-            type="video"
-            placeholder={__("Paste or type a video URL", "panorama")}
-            onChange={({ url }) =>
-              setAttributes({ videoUrl: updateData(videoUrl, url) })
-            }
-          />
+          <>
+            <MediaPlaceholder
+              icon="format-video"
+              type="video"
+              placeholder={__("Paste or type a video URL", "panorama")}
+              onChange={({ url }) =>
+                setAttributes({ videoUrl: updateData(videoUrl, url) })
+              }
+            />
+            <DemoMedia type="video" onUse={(url) => setAttributes({ videoUrl: updateData(videoUrl, url) })} />
+          </>
         )}
       </div>
     </>
