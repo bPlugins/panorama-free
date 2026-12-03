@@ -39,7 +39,7 @@ const Edit = (props) => {
                 setAttributes({ videoUrl: updateData(videoUrl, url) })
               }
             />
-            <DemoMedia type="video" />
+            <DemoMedia type="video" onUse={(url) => setAttributes({ videoUrl: updateData(videoUrl, url) })} />
           </>
         )}
       </div>

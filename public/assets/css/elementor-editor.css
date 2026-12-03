@@ -119,3 +119,22 @@
 	clip: rect(1px, 1px, 1px, 1px);
 	white-space: nowrap;
 }
+
+/* "Click our demo" link in the description under the image / video field. */
+.bppiv-demo__use {
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.bppiv-demo__use[aria-busy] {
+	opacity: 0.6;
+	cursor: wait;
+}
+
+.bppiv-demo__error {
+	color: #d63638;
+}
+
+.bppiv-demo__error[hidden] {
+	display: none;
+}

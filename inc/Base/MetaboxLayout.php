@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * - settings defined as one long list are grouped into tabs (Configuration, Rotation &
  *   Controls, Dimensions, Styles), like the free version;
  * - a short line under each field says what the field does;
- * - the image / video upload fields get a link to download a demo image / video.
+ * - the image / video upload fields get a "try our demo" row.
  */
 class MetaboxLayout {
 
@@ -60,7 +60,7 @@ class MetaboxLayout {
     private static function help_texts() {
         return array(
             'bppiv_type'                     => __( 'What to show: a 3D image, a 360° image or video, a gallery, a virtual tour or a Google Street View.', 'panorama' ),
-            'bppiv_image_src'                => __( 'The image to show. Upload it or paste an image link.', 'panorama' ),
+            'bppiv_image_src'                => __( 'The image to show. Upload one or choose it from the Media Library.', 'panorama' ),
             'panorama_format_360'            => __( 'Equirectangular for a normal 360° photo, Cubemap for 6 cube face images, Cylindrical for a phone panorama.', 'panorama' ),
             'haov_360'                       => __( 'How many degrees the image covers left to right. A full 360° photo is 360.', 'panorama' ),
             'vaov_360'                       => __( 'How many degrees the image covers top to bottom. A full 360° photo is 180.', 'panorama' ),
@@ -72,7 +72,7 @@ class MetaboxLayout {
             'cubemap_left_360'               => __( 'The cube face on the left.', 'panorama' ),
             'cubemap_up_360'                 => __( 'The cube face above the viewer (sky or ceiling).', 'panorama' ),
             'cubemap_down_360'               => __( 'The cube face below the viewer (floor or ground).', 'panorama' ),
-            'bppiv_video_src'                => __( 'The 360° video to play. Upload it or paste a video link.', 'panorama' ),
+            'bppiv_video_src'                => __( 'The 360° video to play. Upload one or choose it from the Media Library.', 'panorama' ),
             'bppiv_pan_gallery'              => __( 'Add the images and videos of the gallery, each with its own title and description.', 'panorama' ),
             'bppiv_gallery_limit'            => __( 'How many items show first. The rest appear with the Load More button.', 'panorama' ),
             'bppiv_gallery_column'           => __( 'How many items sit side by side in one row.', 'panorama' ),
@@ -179,7 +179,7 @@ class MetaboxLayout {
             'haov_360'            => $panorama['haov_360'],
             'vaov_360'            => $panorama['vaov_360'],
             'voffset_360'         => $panorama['voffset_360'],
-            'video_src'           => __( 'The video of the product. Upload it or paste a video link.', 'panorama' ),
+            'video_src'           => __( 'The video of the product. Upload one or choose it from the Media Library.', 'panorama' ),
             'video360'            => __( 'Turn on for a 360° video, so visitors can drag to look around.', 'panorama' ),
             'viewer_position'     => __( 'Where the viewer shows on the product page: above or below the product images, instead of the main image, or in a "360° View" tab. "None" shows it only where you add the shortcode.', 'panorama' ),
             'autoRotate'          => $panorama['bppiv_auto_rotate'],
@@ -329,7 +329,7 @@ class MetaboxLayout {
      */
     private static function demo_fields() {
         return array(
-            'bppiv_image_src' => 'image',
+            'bppiv_image_src' => 'image3d',
             'image_src_360'   => 'image',
             'image_src'       => 'image',
             'bppiv_video_src' => 'video',
@@ -338,7 +338,7 @@ class MetaboxLayout {
 
     /**
      * One short line under the field that says what it does (instead of a "?" icon), and the
-     * link to download a demo under the image / video upload fields.
+     * "try our demo" row under the image / video upload fields.
      *
      * @param array $field Field.
      * @param array $texts Field id => help text.
@@ -390,7 +390,7 @@ class MetaboxLayout {
 
         $demos = self::demo_fields();
         if ( isset( $demos[ $field['id'] ] ) && class_exists( __NAMESPACE__ . '\DemoMedia' ) ) {
-            $field['desc'] = ( isset( $field['desc'] ) ? $field['desc'] : '' ) . ' ' . DemoMedia::sentence( $demos[ $field['id'] ] );
+            $field['desc'] = ( isset( $field['desc'] ) ? $field['desc'] : '' ) . ' ' . DemoMedia::strip( $demos[ $field['id'] ] );
         }
 
         return $field;

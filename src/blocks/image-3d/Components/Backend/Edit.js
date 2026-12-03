@@ -38,7 +38,7 @@ const Edit = (props) => {
                 setAttributes({ imageUrl: updateData(imageUrl, url) })
               }
             />
-            <DemoMedia type="image" />
+            <DemoMedia type="image3d" onUse={(url) => setAttributes({ imageUrl: updateData(imageUrl, url) })} />
           </>
         )}
       </div>

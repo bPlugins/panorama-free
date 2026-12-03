@@ -30,7 +30,7 @@ const General = ({ attributes, setAttributes }) => {
           setAttributes({ videoUrl: updateData(videoUrl, v) });
         }}
       />
-      <DemoMedia type="video" />
+      <DemoMedia type="video" onUse={(v) => setAttributes({ videoUrl: updateData(videoUrl, v) })} />
 
       <ToggleControl
         className="mt15"

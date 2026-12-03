@@ -295,9 +295,9 @@ abstract class Base extends Widget_Base {
 			'condition'   => array_merge( $condition, array( $id . '_source' => 'library' ) ),
 		);
 
-		// The main image / video field: a link to download a demo to try the viewer with.
-		if ( in_array( $id, array( 'image', 'video' ), true ) && class_exists( '\BPPIV\Base\DemoMedia' ) ) {
-			$media['description'] = \BPPIV\Base\DemoMedia::sentence( $media_type );
+		// The main image / video field: a link that adds a demo to try the viewer with.
+		if ( in_array( $id, array( 'image', 'video' ), true ) && class_exists( '\\BPPIV\\Base\\DemoMedia' ) ) {
+			$media['description'] = \BPPIV\Base\DemoMedia::strip( ( 'image' === $media_type && 'bppiv-image-3d' === $this->get_name() ) ? 'image3d' : $media_type, $id );
 		}
 
 		$this->add_control( $id, $media );

@@ -82,7 +82,7 @@
   }
 }
 
-// Link to a demo file under the image / video upload fields.
+// "Click our demo" link under the image / video upload fields.
 .bppivDemoText {
   margin: 6px 0 12px;
   color: #64748b;
@@ -91,6 +91,10 @@
 
   a {
     font-weight: 600;
-    white-space: nowrap;
+  }
+
+  &__error {
+    color: #b91c1c;
   }
 }
+

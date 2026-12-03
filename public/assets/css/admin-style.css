@@ -168,8 +168,9 @@
   }
 }
 
-/* Help text under every settings field. */
-.csf-field .csf-desc-text {
+/* Help text under every settings field, with the "demo" link. */
+.csf-field .csf-desc-text,
+.bppiv-demo-wrap .csf-desc-text {
   margin-top: 6px;
   color: #64748b;
   font-size: 12.5px;
@@ -177,9 +178,29 @@
   line-height: 1.55;
 }
 
-.csf-field .csf-desc-text .bppiv-demo-link {
+.bppiv-demo__use {
+  color: #146ef5;
   font-weight: 600;
-  white-space: nowrap;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.bppiv-demo__use:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+.bppiv-demo__use[aria-busy] {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.bppiv-demo__error {
+  color: #b91c1c;
+}
+
+.bppiv-demo__error[hidden] {
+  display: none;
 }
 
 /* Embed dialog */

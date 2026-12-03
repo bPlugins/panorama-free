@@ -275,7 +275,7 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 == Changelog ==
 
 = 1.9.2 - 03 Dec, 2026 =
-* **New:** Demo 360° image and video: under the image and video fields (panorama settings, WooCommerce product settings, block editor and Elementor) a "Download demo" link, to upload and test the viewer with.
+* **New:** Demo 360° image and video: a "Click our demo image" link under the image and video fields (panorama settings, WooCommerce product settings, block editor and Elementor) that adds a demo with one click, to see how the viewer looks.
 * **Improved:** A short help text under every field in the panorama settings, instead of the "?" tooltip.
 * **Improved:** Redesigned Shortcode and Embed boxes on the panorama edit screen, with the buttons on the right.
 * **Fixed:** The control bar of the 360° Video block was cut off at the bottom for videos that are not 16:9.

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T05:40:35+00:00\n"
+"POT-Creation-Date: 2026-12-03T06:34:17+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: panorama\n"
@@ -91,20 +91,59 @@ msgstr ""
 msgid "Data will be preserved on uninstall."
 msgstr ""
 
-#. translators: %s: link "Download demo video".
-#. translators: %s: link "Download demo image".
-#: inc/Base/DemoMedia.php:58
-#: inc/Base/DemoMedia.php:62
+#: inc/Base/DemoMedia.php:30
+msgid "Panorama demo: 360° image"
+msgstr ""
+
+#: inc/Base/DemoMedia.php:31
+msgid "A 360° demo panorama of green hills under a blue sky"
+msgstr ""
+
+#: inc/Base/DemoMedia.php:35
+msgid "Panorama demo: 360° video"
+msgstr ""
+
+#: inc/Base/DemoMedia.php:65
+msgid "Adding…"
+msgstr ""
+
+#: inc/Base/DemoMedia.php:66
+msgid "Could not add the demo. Please try again."
+msgstr ""
+
+#. translators: %s: link "demo image", "demo image 3D" or "demo video".
+#: inc/Base/DemoMedia.php:80
 #, php-format
-msgid "Need a sample? %s"
+msgid "Click our %s to see how it looks."
 msgstr ""
 
-#: inc/Base/DemoMedia.php:59
-msgid "Download demo video"
+#: inc/Base/DemoMedia.php:82
+msgid "demo video"
 msgstr ""
 
-#: inc/Base/DemoMedia.php:63
-msgid "Download demo image"
+#: inc/Base/DemoMedia.php:84
+msgid "demo image 3D"
+msgstr ""
+
+#: inc/Base/DemoMedia.php:86
+msgid "demo image"
+msgstr ""
+
+#: inc/Base/DemoMedia.php:140
+msgid "You are not allowed to upload files."
+msgstr ""
+
+#: inc/Base/DemoMedia.php:146
+msgid "Unknown demo."
+msgstr ""
+
+#: inc/Base/DemoMedia.php:159
+#: inc/Base/DemoMedia.php:213
+msgid "The demo file could not be found."
+msgstr ""
+
+#: inc/Base/DemoMedia.php:222
+msgid "The demo file could not be copied."
 msgstr ""
 
 #: inc/Base/EnqueueAssets.php:105
@@ -218,7 +257,7 @@ msgid "What to show: a 3D image, a 360° image or video, a gallery, a virtual to
 msgstr ""
 
 #: inc/Base/MetaboxLayout.php:63
-msgid "The image to show. Upload it or paste an image link."
+msgid "The image to show. Upload one or choose it from the Media Library."
 msgstr ""
 
 #: inc/Base/MetaboxLayout.php:64
@@ -266,7 +305,7 @@ msgid "The cube face below the viewer (floor or ground)."
 msgstr ""
 
 #: inc/Base/MetaboxLayout.php:75
-msgid "The 360° video to play. Upload it or paste a video link."
+msgid "The 360° video to play. Upload one or choose it from the Media Library."
 msgstr ""
 
 #: inc/Base/MetaboxLayout.php:76
@@ -523,7 +562,7 @@ msgid "The 360° (equirectangular) photo of the product. Upload it or paste an i
 msgstr ""
 
 #: inc/Base/MetaboxLayout.php:182
-msgid "The video of the product. Upload it or paste a video link."
+msgid "The video of the product. Upload one or choose it from the Media Library."
 msgstr ""
 
 #: inc/Base/MetaboxLayout.php:183
@@ -3066,12 +3105,16 @@ msgstr ""
 msgid "Upload 6 square images (1:1 aspect ratio, e.g. 1024×1024) of identical dimensions."
 msgstr ""
 
-#: src/components/DemoMedia/DemoMedia.js:17
-msgid "Need a sample? <a>Download demo video</a>"
+#: src/components/DemoMedia/DemoMedia.js:44
+msgid "Click our <a>demo image</a> to see how it looks."
 msgstr ""
 
-#: src/components/DemoMedia/DemoMedia.js:18
-msgid "Need a sample? <a>Download demo image</a>"
+#: src/components/DemoMedia/DemoMedia.js:46
+msgid "Click our <a>demo video</a> to see how it looks."
+msgstr ""
+
+#: src/components/DemoMedia/DemoMedia.js:48
+msgid "Click our <a>demo image 3D</a> to see how it looks."
 msgstr ""
 
 #: src/utils/elementorBridge.js:69
