@@ -75,24 +75,6 @@ const Edit = (props) => {
               <span className="text"> Video 360°</span>
             </button>
             <button
-              className="panorama-button gallery"
-              onClick={() => {
-                insertBlockType("gallery");
-              }}
-            >
-              <span className="icon">🖼️</span>
-              <span className="text">Gallery</span>
-            </button>
-            <button
-              className="panorama-button tour"
-              onClick={() => {
-                insertBlockType("tour");
-              }}
-            >
-              <span className="icon">🏛️</span>
-              <span className="text">Tour 360°</span>
-            </button>
-            <button
               className="panorama-button google-street"
               onClick={() => {
                 insertBlockType("google-street");
@@ -119,8 +101,6 @@ const Edit = (props) => {
               "panorama/video",
               "panorama/video-360",
               "panorama/google-street",
-              "panorama/gallery",
-              "panorama/tour",
               "panorama/virtual-tour",
               "bpgb/panorama"
             ]}
@@ -141,8 +121,6 @@ const Edit = (props) => {
           "panorama/video",
           "panorama/video-360",
           "panorama/google-street",
-          "panorama/gallery",
-          "panorama/tour",
           "bpgb/panorama",
         ]}
         renderAppender={() => appenderToUse()}

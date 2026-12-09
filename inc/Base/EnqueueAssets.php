@@ -13,30 +13,16 @@ class EnqueueAssets{
         add_action('admin_enqueue_scripts', [$this, 'bppiv_registerFrontEndAssets']);
         add_action('admin_enqueue_scripts', [$this, 'printAnalyticsEditorData'], 1);
         add_action('enqueue_block_editor_assets', [$this, 'printAnalyticsEditorData'], 1);
-        add_action('wp_head', [$this, 'printAnalyticsFrontendData'], 1);
     }
 
     public function printAnalyticsEditorData() {
         $analytics_data = [
             'endpoint'   => esc_url_raw(rest_url('bppiv/v1/track-analytics')),
             'enabled'    => true,
-            'isWcActive' => class_exists('WooCommerce'),
         ];
         wp_register_script('bppiv-editor-analytics-data', '', [], BPPIV_VERSION, false);
         wp_enqueue_script('bppiv-editor-analytics-data');
-        wp_add_inline_script('bppiv-editor-analytics-data', 'window.bppivAnalyticsData = ' . wp_json_encode( $analytics_data, JSON_HEX_TAG | JSON_HEX_AMP ) . '; window.bppivEditorData = ' . wp_json_encode( $analytics_data, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before');
-    }
-
-    public function printAnalyticsFrontendData() {
-        if (is_admin()) {
-            return;
-        }
-        $analytics_data = [
-            'endpoint'   => esc_url_raw(rest_url('bppiv/v1/track-analytics')),
-            'enabled'    => true,
-            'isWcActive' => class_exists('WooCommerce'),
-        ];
-        echo "<script id='bppiv-analytics-data-js'>window.bppivAnalyticsData = " . wp_json_encode( $analytics_data, JSON_HEX_TAG | JSON_HEX_AMP ) . ";</script>\n";
+        wp_add_inline_script('bppiv-editor-analytics-data', 'window.bppivAnalyticsData = ' . wp_json_encode( $analytics_data, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before');
     }
 
     public function bppiv_registerFrontEndAssets(){
@@ -44,11 +30,11 @@ class EnqueueAssets{
         wp_register_script( 'bppiv-panolens', BPPIV_PLUGIN_DIR . 'public/assets/js/panolens.min.js', array( 'bppiv-three' ), BPPIV_VERSION, true );
 
         //videojs
-        wp_register_script( 'videojs', BPPIV_PLUGIN_DIR . 'public/assets/js/lib/video.min.js', [], BPPIV_VERSION, true );
-        wp_register_script( 'videojs-vr', BPPIV_PLUGIN_DIR . 'public/assets/js/lib/videojs-vr.min.js', array( 'videojs' ), BPPIV_VERSION, true );
-        wp_register_script( 'videojs-init', BPPIV_PLUGIN_DIR . 'build/videojs-init.js', array( 'videojs', 'videojs-vr' ), BPPIV_VERSION, true );
-        wp_register_style( 'videojs', BPPIV_PLUGIN_DIR . 'public/assets/css/lib/video-js.min.css', [], BPPIV_VERSION, 'all' );
-        wp_register_style( 'videojs-vr', BPPIV_PLUGIN_DIR . 'public/assets/css/lib/videojs-vr.css', array( 'videojs' ), BPPIV_VERSION, 'all' );
+        wp_register_script( 'bppiv-videojs', BPPIV_PLUGIN_DIR . 'public/assets/js/lib/video.min.js', [], BPPIV_VERSION, true );
+        wp_register_script( 'bppiv-videojs-vr', BPPIV_PLUGIN_DIR . 'public/assets/js/lib/videojs-vr.min.js', array( 'bppiv-videojs' ), BPPIV_VERSION, true );
+        wp_register_script( 'bppiv-videojs-init', BPPIV_PLUGIN_DIR . 'build/videojs-init.js', array( 'bppiv-videojs', 'bppiv-videojs-vr' ), BPPIV_VERSION, true );
+        wp_register_style( 'bppiv-videojs', BPPIV_PLUGIN_DIR . 'public/assets/css/lib/video-js.min.css', [], BPPIV_VERSION, 'all' );
+        wp_register_style( 'bppiv-videojs-vr', BPPIV_PLUGIN_DIR . 'public/assets/css/lib/videojs-vr.css', array( 'bppiv-videojs' ), BPPIV_VERSION, 'all' );
         
         
         //Pannellum
@@ -59,10 +45,9 @@ class EnqueueAssets{
         wp_register_style( 'bppiv-product', BPPIV_PLUGIN_DIR . 'public/assets/css/product.css', array(), BPPIV_VERSION, 'all' );
         
         //Pannellum CSS
-        wp_register_style( 'bppiv-pannellum-css', BPPIV_PLUGIN_DIR . 'public/assets/css/library/pannellum.min.css', [], '2.5.6' );
+        wp_register_style( 'bppiv-pannellum-css', BPPIV_PLUGIN_DIR . 'public/assets/css/library/pannellum.min.css', [], '2.5.7' );
         
         // style
-        wp_register_style( 'bppiv-font-material', 'https://fonts.googleapis.com/icon?family=Material+Icons', [], BPPIV_VERSION );
         wp_register_style( 'bppiv-main-style', BPPIV_PLUGIN_DIR . 'public/assets/css/style.css', [], BPPIV_VERSION );
 
         $analytics_data = [
@@ -89,7 +74,6 @@ class EnqueueAssets{
             wp_register_script( 'bppiv-admin-script', BPPIV_PLUGIN_DIR . 'public/assets/js/admin-scripts.js', ['jquery'], LivePreview::asset_version( 'public/assets/js/admin-scripts.js' ), true );
             wp_enqueue_script( 'bppiv-admin-script' );
             
-            wp_register_style( 'bppiv-readonly', BPPIV_PLUGIN_DIR . 'public/assets/css/readonly.css', [], BPPIV_VERSION );
             
 
             // meta fields
@@ -108,6 +92,25 @@ class EnqueueAssets{
                         'changeType' => __( 'Change the panorama type in Configuration', 'panorama' ),
                         'image'      => __( 'Image', 'panorama' ),
                         'video360'   => __( '360° Video', 'panorama' ),
+                    ) );
+                }
+                if ( isset( $post ) && 'bppiv-image-viewer' === $post->post_type ) {
+                    // Shows the settings tabs and fields of the chosen panorama type.
+                    wp_enqueue_script( 'bppiv-metabox-fields', BPPIV_PLUGIN_DIR . 'public/assets/js/metabox-fields.js', array( 'jquery' ), BPPIV_VERSION, true );
+                    // "How to find it?" help for the Google Street View Panorama ID.
+                    wp_localize_script( 'bppiv-metabox-fields', 'bppivPanoIdHelp', array(
+                        'title' => __( 'How to Find Google Street View Panorama ID', 'panorama' ),
+                        'steps' => array(
+                            __( 'Open Google Maps', 'panorama' ),
+                            __( 'Search your location', 'panorama' ),
+                            __( 'Drag the yellow Street View icon onto a road', 'panorama' ),
+                            __( 'Copy the URL from your browser', 'panorama' ),
+                            __( 'Find panoid= in the URL', 'panorama' ),
+                            __( 'Copy the text after panoid=', 'panorama' ),
+                        ),
+                        'example' => __( 'Example:', 'panorama' ),
+                        'idLabel' => __( 'Panorama ID:', 'panorama' ),
+                        'close'   => __( 'Close', 'panorama' ),
                     ) );
                 }
             }

@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import useGutenbergDragFix from "../../../../hooks/useGutenbergDragFix";
 
-const PanoramicImageViewer = ({ attributes, setAttributes, isButton = true, device = "desktop", isBackend = false, isSelected = false }) => {
+const PanoramicImageViewer = ({ attributes, setAttributes, isButton = true, isBackend = false, isSelected = false }) => {
   const { imageUrl, options = {} } = attributes;
-  const { autoRotate, autoRotateSpeed, autoRotateInactivityDelay, hideDefaultCtrl, initialView, initialPosition, isDeviceMotion } = options;
+  // Only the options that have a control in the free version are read from the block.
+  const { autoRotate, autoRotateSpeed, hideDefaultCtrl, initialView, initialPosition } = options;
 
   const imageContainerRef = useRef(null);
-  const [isDeviceMotionActive, setIsDeviceMotionActive] = useState(false);
   const viewerRef = useRef(null);
   const buttonRef = useRef(null);
 
@@ -22,30 +22,15 @@ const PanoramicImageViewer = ({ attributes, setAttributes, isButton = true, devi
       autoRotate,
       autoRotateSpeed,
       controlButtons: !hideDefaultCtrl ? ["setting", "fullscreen"] : [],
-      autoRotateActivationDuration: autoRotateInactivityDelay,
+      autoRotateActivationDuration: 3000,
     });
 
     viewerRef.current.add(panorama);
-    window.viewer = viewerRef.current;
-    window.panorama = panorama;
 
     if (initialPosition) {
       const { x, y, z } = initialPosition;
       viewerRef.current.camera.position.set(x, y, z);
     }
-
-    const onControlChange = () => {
-      setIsDeviceMotionActive(viewerRef.current.getControl().id !== "orbit");
-    };
-
-    viewerRef.current.addUpdateCallback(() => {
-      if (
-        viewerRef.current.getControl() !== viewerRef.current.previousControl
-      ) {
-        onControlChange();
-        viewerRef.current.previousControl = viewerRef.current.getControl();
-      }
-    });
 
     if (buttonRef.current && imageContainerRef.current) {
       imageContainerRef.current.appendChild(buttonRef.current);
@@ -58,55 +43,11 @@ const PanoramicImageViewer = ({ attributes, setAttributes, isButton = true, devi
     imageUrl,
     autoRotate,
     autoRotateSpeed,
-    autoRotateInactivityDelay,
     initialView,
     hideDefaultCtrl,
-    isDeviceMotion,
   ]);
 
   useGutenbergDragFix(imageContainerRef, imageContainerRef, isBackend, isSelected);
-
-  const handleDeviceMotionToggle = () => {
-    if (!window.isSecureContext) {
-      toast.warning("Device Motion requires a secure HTTPS connection!", { position: "top-right" });
-      return;
-    }
-
-    if (!("DeviceOrientationEvent" in window)) {
-      toast.error("Device orientation sensors are not supported on this device or browser.", { position: "top-right" });
-      return;
-    }
-
-    if (
-      typeof window.DeviceOrientationEvent?.requestPermission === "function"
-    ) {
-      window.DeviceOrientationEvent.requestPermission()
-        .then((response) => {
-          if (response === "granted") {
-            setIsDeviceMotionActive((prev) => !prev);
-          } else {
-            toast.error("Permission to access motion sensors was denied.", { position: "top-right" });
-          }
-        })
-        .catch((err) => {
-          console.error(err);
-          toast.error("Failed to request permission for motion sensors.", { position: "top-right" });
-        });
-    } else {
-      setIsDeviceMotionActive((prev) => !prev);
-    }
-  };
-
-  useEffect(() => {
-    if (isDeviceMotionActive) {
-      viewerRef.current?.enableControl(
-        window.PANOLENS.CONTROLS.DEVICEORIENTATION
-      );
-    } else {
-      viewerRef.current?.enableControl(window.PANOLENS.CONTROLS.ORBIT);
-    }
-    window.viewerRef = viewerRef;
-  }, [isDeviceMotionActive]);
 
   const handleSetInitialView = () => {
 
@@ -137,15 +78,10 @@ const PanoramicImageViewer = ({ attributes, setAttributes, isButton = true, devi
     <>
       <ToastContainer />
 
-      {isDeviceMotion && device !== "desktop" && (
-        <button className="motionBtn" onClick={handleDeviceMotionToggle}>
-          {isDeviceMotionActive ? "Stop Device Motion" : "Start Device Motion"}
-        </button>
-      )}
       <div
         ref={imageContainerRef}
         className="panoramaImg3dViewer"
-        key={`${imageUrl}-${autoRotate}-${autoRotateSpeed}-${autoRotateInactivityDelay}-${initialView}-${hideDefaultCtrl}-${isDeviceMotion}`}
+        key={`${imageUrl}-${autoRotate}-${autoRotateSpeed}-${initialView}-${hideDefaultCtrl}`}
       >
         {isButton && initialView && (
           <button

@@ -34,15 +34,14 @@ const Settings = (settingprops) => {
 		</InspectorControls>
 
 		<BlockControls>
-			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('Product Spot Alignment')} alignmentControls={[
-				{ title: __('left', 'product-spot'), align: 'left', icon: 'align-left' },
-				{ title: __('center', 'product-spot'), align: 'center', icon: 'align-center' },
-				{ title: __('right', 'product-spot'), align: 'right', icon: 'align-right' }
+			<AlignmentToolbar value={alignment} onChange={val => setAttributes({ alignment: val })} describedBy={__('Product Spot Alignment', 'panorama')} alignmentControls={[
+				{ title: __('left', 'panorama'), align: 'left', icon: 'align-left' },
+				{ title: __('center', 'panorama'), align: 'center', icon: 'align-center' },
+				{ title: __('right', 'panorama'), align: 'right', icon: 'align-right' }
 			]} />
 
 			<BlockPreview
 				options={toolTipPresets}
-				isPremium={true}
 				value={themeSl}
 				onChange={(val) => setAttributes(themeSwitch(val, attributes))}
 			/>

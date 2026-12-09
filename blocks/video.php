@@ -13,9 +13,10 @@ $bppiv_block = call_user_func( function() use ( $get_value, $bppiv_meta, $bppiv_
                 "loop" => $get_value('bppiv_video_loop', true, true),
                 "muted" => $get_value('bppiv_video_mute', true),
                 "controlBar" => $get_value('control_show_hide_video', true, true),
-                "fullscreen" => $get_value('video_fullscreen_ctrl', true, true),
-                "setting" => $get_value('video_setting_ctrl', true, true),
-                "video" => $get_value('video_video_range_ctrl', true, true),
+                // Pro settings are not read from the saved meta: the free plugin always uses their default values.
+                "fullscreen" => true,
+                "setting" => true,
+                "video" => true,
             "volume" => $get_value('video_volume_control', true, true),
             // Videos made before this setting played at full volume.
             "defaultVolume" => isset( $bppiv_meta['video_default_volume'] ) && is_numeric( $bppiv_meta['video_default_volume'] ) ? min( 100, max( 0, (int) $bppiv_meta['video_default_volume'] ) ) : 100,

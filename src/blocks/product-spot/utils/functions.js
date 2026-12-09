@@ -1,3 +1,7 @@
+// Theme preview images ship with the plugin (no remote files).
+import simpleImg from '../images/simple.png';
+import sidepanelImg from '../images/sidepanel.png';
+import tippyImg from '../images/tippy.png';
 import { produce } from 'immer';
 import { defaultHotspotIcon } from './icons';
 
@@ -30,26 +34,23 @@ export const toolTipPresets = [
   {
     label: "Simple",
     value: "simple",
-    img: "https://i.ibb.co.com/Ndb58JkY/simple.png",
+    img: simpleImg,
     height: "auto",
-    width: "160px",
-    isPro:false
+    width: "160px"
   },
   {
     label: "Sidepanel",
     value: "sidepanel",
-    img: "https://i.ibb.co.com/BVvNNQMW/sidepanel.png",
+    img: sidepanelImg,
     height: "auto",
-    width: "160px",
-    isPro:false
+    width: "160px"
   },
   {
     label: "Tippy",
     value: "tippy",
-    img: "https://i.ibb.co.com/8Ld4Fktb/tippy.png",
+    img: tippyImg,
     height: "auto",
-    width: "160px",
-    isPro:false
+    width: "160px"
   }
 ];
 
@@ -84,9 +85,34 @@ export const themeSwitch = (theme = 'simple', attributes) => produce(attributes,
 	}
 });
 
-export const getSpotIcon = (iconMode, globalIcon, singleIcon) => {
-  const globalIconVal =  globalIcon || defaultHotspotIcon;
-  const singleIconVal = singleIcon || globalIconVal;  
+// A different icon for each hotspot (single icon mode) is a Pro feature: the free plugin uses the global icon.
+export const getSpotIcon = (iconMode, globalIcon) => globalIcon || defaultHotspotIcon;
 
-  return 'single'=== iconMode ? singleIconVal : globalIconVal
-}
+// Pro-only options always use their default values in the free plugin, whatever is saved:
+// single icon mode, Show/Hide Title & Description, Image Radius, hotspot Border & Padding,
+// info Radius & Padding (the theme's value), Typography and the Info Index Group.
+export const freeAttributes = (attributes) => produce(attributes || {}, (draft) => {
+  draft.iconMode = 'global';
+  draft.options = { ...(draft.options || {}), isTitle: true, isDesc: true };
+
+  const styles = draft.styles;
+  if (!styles) return;
+
+  styles.imgRadius = '8px';
+  if (styles.hotspot) {
+    styles.hotspot.padding = '10px';
+    styles.hotspot.border = { width: '2px', style: 'solid', color: '#fff', radius: '50%' };
+  }
+  if (styles.info) {
+    styles.info.radius = '8px';
+    styles.info.padding = 'tippy' === draft.themeSl ? '0px' : '15px';
+  }
+  if (styles.title) styles.title.typo = { fontSize: 16, fontWeight: '700', fontFamily: 'inter' };
+  if (styles.desc) styles.desc.typo = { fontSize: 14, fontFamily: 'inter' };
+  styles.btnGroup = {
+    column: 6,
+    gap: '10px',
+    index: { colors: { color: '#4b5563', bg: '#f9f9f9' }, hoverColors: { color: '#4b5563', bg: '#c8c0c091' }, radius: '50%' },
+    activeIndex: { colors: { color: '#ffffff', bg: '#0f34da' } },
+  };
+});

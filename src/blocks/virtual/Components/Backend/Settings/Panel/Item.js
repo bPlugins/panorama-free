@@ -1,19 +1,15 @@
 import { TextControl, __experimentalNumberControl as NumberControl, Button, SelectControl, ToggleControl, RangeControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 import { produce } from "immer";
-import { useState } from "react";
 import { InlineMediaUpload } from "../../../../../../../../bpl-tools/Components";
 import { PanelRepeater } from "./PanelRepeater/PanelRepeater";
 import { updateData } from "../../../../../../../../bpl-tools/utils/functions";
-import CustomModal from "../../../Common/CustomModal";
 import CubeMapUpload from "../../../../../../components/CubeMapUpload/CubeMapUpload";
 
-const Item = ({ attributes, setAttributes, premiumProps, arrKey, index, setActiveIndex = false, siteLocation }) => {
+const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false }) => {
   const { scenes } = attributes;
   const items = attributes[arrKey][index];
   const hotspots = items.hotSpots;
-  const [isHotspotModalOpen, setIsHotspotModalOpen] = useState(false);
-  const [isProFeatureModalOpen, setIsProFeatureModalOpen] = useState(false);
 
   const updateHotspots = (val, ...props) => {
     setAttributes({ scenes: updateData(scenes, val, index, 'hotSpots', ...props) });
@@ -36,10 +32,6 @@ const Item = ({ attributes, setAttributes, premiumProps, arrKey, index, setActiv
   };
 
   const addNewHotspot = () => {
-    if (!premiumProps?.isPremium && hotspots?.length >= 6) {
-      setIsHotspotModalOpen(true);
-      return;
-    }
     const newItems = produce(scenes, (draft) => {
       const tour_id = draft[index]?.tour_id;
       draft[index].hotSpots.push({
@@ -271,20 +263,11 @@ const Item = ({ attributes, setAttributes, premiumProps, arrKey, index, setActiv
               label={__("Type :", "panorama")}
               labelPosition="left"
               value={val?.type}
-              onChange={(value) => {
-                if ((value === 'video' || value === 'image' || value === 'product') && !premiumProps?.isPremium) {
-                  setIsProFeatureModalOpen(true);
-                  return;
-                }
-                updateHotspots(value, i, 'type');
-              }}
+              onChange={(value) => updateHotspots(value, i, 'type')}
               options={[
                 { value: "scene", label: "Scene" },
                 { value: "info", label: "Info" },
                 { value: "link", label: "Link" },
-                { value: "video", label: "Video" },
-                { value: "image", label: "Image" },
-                { value: "product", label: "WooCommerce Product" },
               ]}
             />
 
@@ -317,52 +300,6 @@ const Item = ({ attributes, setAttributes, premiumProps, arrKey, index, setActiv
               </>
             )}
 
-            {val?.type === 'video' && (
-              <>
-                <SelectControl
-                  className="mt10"
-                  label={__("Video Source :", "panorama")}
-                  labelPosition="left"
-                  value={val?.videoSource || 'youtube'}
-                  onChange={(value) => {
-                    updateHotspots(value, i, 'videoSource');
-                    updateHotspots('', i, 'videoUrl');
-                  }}
-                  options={[
-                    { value: "youtube", label: "YouTube" },
-                    { value: "vimeo", label: "Vimeo" },
-                    { value: "self-hosted", label: "Self Hosted" },
-                  ]}
-                />
-                {(val?.videoSource || 'youtube') === 'self-hosted' ? (
-                  <InlineMediaUpload
-                    className="mt10"
-                    label={__("Select Video", "panorama")}
-                    placeholder={__("Enter or upload video URL", "panorama")}
-                    value={val?.videoUrl || ''}
-                    onChange={(value) => updateHotspots(value, i, 'videoUrl')}
-                  />
-                ) : (
-                  <TextControl
-                    className="mt10"
-                    label={__("Video URL / ID", "panorama")}
-                    value={val?.videoUrl || ''}
-                    onChange={(value) => updateHotspots(value, i, 'videoUrl')}
-                  />
-                )}
-              </>
-            )}
-
-            {val?.type === 'image' && (
-              <InlineMediaUpload
-                className="mt10"
-                label={__("Select Image", "panorama")}
-                placeholder={__("Enter or upload image URL", "panorama")}
-                value={val?.imageUrl || ''}
-                onChange={(value) => updateHotspots(value, i, 'imageUrl')}
-              />
-            )}
-
           </PanelRepeater>
         )}
         <Button
@@ -378,23 +315,7 @@ const Item = ({ attributes, setAttributes, premiumProps, arrKey, index, setActiv
         > Add New Hotspot</Button>
       </div>
 
-      {isHotspotModalOpen && (
-        <CustomModal
-          title="Maximum Hotspots Limit"
-          des="You can only add up to 6 hotspots in the free version. Please upgrade to premium for unlimited hotspots."
-          setFn={setIsHotspotModalOpen}
-          link={siteLocation}
-        />
-      )}
 
-      {isProFeatureModalOpen && (
-        <CustomModal
-          title="Premium Feature"
-          des="Video, Image, and WooCommerce Product hotspots are premium features. Please upgrade to premium to use them."
-          setFn={setIsProFeatureModalOpen}
-          link={siteLocation}
-        />
-      )}
 
     </>
   );

@@ -12,48 +12,56 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-// Check if user chose to delete data on uninstall.
+// The analytics cleanup task always stops with the plugin.
+wp_clear_scheduled_hook( 'bppiv_analytics_cleanup' );
+delete_option( 'bppiv_do_activation_redirect' );
+
+// Everything else is deleted only when the user chose "Delete data on uninstall".
 if ( (bool) get_option( 'bppiv_delete_data_on_uninstall', false ) ) {
-	// Delete options.
+	global $wpdb;
+
+	// Panoramas, virtual tours and product spots (their settings are post meta and go with them).
+	foreach ( array( 'bppiv-image-viewer', 'virtual_tour', 'product_spot' ) as $bppiv_post_type ) {
+		$bppiv_posts = get_posts(
+			array(
+				'post_type'   => $bppiv_post_type,
+				'numberposts' => -1,
+				'post_status' => 'any',
+				'fields'      => 'ids',
+			)
+		);
+
+		foreach ( $bppiv_posts as $bppiv_post_id ) {
+			wp_delete_post( $bppiv_post_id, true );
+		}
+	}
+
+	// Settings the plugin saved on WooCommerce products and on its demo images.
+	foreach ( array( '_bppiv_product_', '_product_spot_blocks', '_product_spot_position', '_bppiv_demo_media' ) as $bppiv_meta_key ) {
+		delete_post_meta_by_key( $bppiv_meta_key );
+	}
+
+	// The "don't show again" choice of the promo banner.
+	delete_metadata( 'user', 0, 'panorama_promo_banner_dismissed_permanent', '', true );
+
+	// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery
+	// Analytics tables (plugin classes are not loaded during uninstall, so this is done directly).
+	foreach ( array( 'bppiv_analytics_logs', 'bppiv_analytics_summary' ) as $bppiv_table ) {
+		$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . $bppiv_table ) );
+	}
+
+	// Analytics request counters.
+	$wpdb->query(
+		$wpdb->prepare(
+			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+			$wpdb->esc_like( '_transient_bppiv_rl_' ) . '%',
+			$wpdb->esc_like( '_transient_timeout_bppiv_rl_' ) . '%'
+		)
+	);
+	// phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery
+
+	// Options.
 	delete_option( 'panoramaUtils' );
+	delete_option( 'bppiv_analytics_db_version' );
 	delete_option( 'bppiv_delete_data_on_uninstall' );
-
-	// Delete bppiv-image-viewer posts.
-	$bppiv_posts = get_posts( array(
-		'post_type'   => 'bppiv-image-viewer',
-		'numberposts' => -1,
-		'post_status' => 'any',
-	) );
-
-	if ( ! empty( $bppiv_posts ) ) {
-		foreach ( $bppiv_posts as $post ) {
-			wp_delete_post( $post->ID, true );
-		}
-	}
-
-	// Delete product_spot posts.
-	$bppiv_psb_posts = get_posts( array(
-		'post_type'   => 'product_spot',
-		'numberposts' => -1,
-		'post_status' => 'any',
-	) );
-
-	if ( ! empty( $bppiv_psb_posts ) ) {
-		foreach ( $bppiv_psb_posts as $post ) {
-			wp_delete_post( $post->ID, true );
-		}
-	}
-
-	// Delete virtual_tour posts.
-	$bppiv_vt_posts = get_posts( array(
-		'post_type'   => 'virtual_tour',
-		'numberposts' => -1,
-		'post_status' => 'any',
-	) );
-
-	if ( ! empty( $bppiv_vt_posts ) ) {
-		foreach ( $bppiv_vt_posts as $post ) {
-			wp_delete_post( $post->ID, true );
-		}
-	}
 }

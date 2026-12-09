@@ -5,14 +5,10 @@ export const config = (attributes, containerEl) => {
     panoVideo,
     autoRotate,
     rotateSpeed,
-    autoRotateInactivityDelay,
     hideControl,
     autoPlay,
     videoMute,
     videoLoop,
-    fullscreen,
-    setting,
-    video,
   } = attributes;
 
   let viewer;
@@ -20,11 +16,7 @@ export const config = (attributes, containerEl) => {
   if (panoType === "video") {
     const videoSource = panoVideo.url || "";
 
-    const controlButtons = [
-      ...(fullscreen ? ["fullscreen"] : []),
-      ...(setting ? ["setting"] : []),
-      ...(video ? ["video"] : []),
-    ];
+    const controlButtons = ["fullscreen", "setting", "video"];
 
     const panoramaVideo = new PANOLENS.VideoPanorama(videoSource, {
       autoplay: autoPlay,
@@ -47,7 +39,7 @@ export const config = (attributes, containerEl) => {
       container: containerEl,
       autoRotate,
       autoRotateSpeed: rotateSpeed,
-      autoRotateActivationDuration: autoRotateInactivityDelay,
+      autoRotateActivationDuration: 3000,
       controlBar: hideControl,
     });
 

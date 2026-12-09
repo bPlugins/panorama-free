@@ -73,12 +73,12 @@
     "attributes": {}
   },
   "editorScript": [
-    "file:../index.js",
+    "bppiv-blocks-editor",
     "bppiv-panolens",
     "bppiv-three",
     "wp-api"
   ],
-  "editorStyle": "file:../index.css",
+  "editorStyle": "bppiv-blocks-editor",
   "style": "file:./view.css",
   "render": "file:./render.php",
   "viewScript": [

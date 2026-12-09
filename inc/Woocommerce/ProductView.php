@@ -15,9 +15,9 @@ class ProductView{
         // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
         add_filter('woocommerce_product_tabs', [$this, 'add_panorama_product_tab']);
         // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-        add_action('bp3d_product_model_before', [$this, 'model']);
+        add_action('bppiv_product_viewer_before', [$this, 'model']);
         // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-        add_action('bp3d_product_model_after', [$this, 'model']);
+        add_action('bppiv_product_viewer_after', [$this, 'model']);
     }
 
     public function woocommerce_loaded(){
@@ -40,11 +40,32 @@ class ProductView{
         // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
         remove_action('woocommerce_before_single_product_summary', 'woocommerce_show_product_images', 20);
         // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-        add_action('woocommerce_before_single_product_summary',[$this, 'bp3d_product_models'], 25);
+        add_action('woocommerce_before_single_product_summary',[$this, 'bppiv_product_viewer_gallery'], 25);
     }
 
     /**
-     * Whether the product panorama settings have the image or video to show.
+     * The free settings of the product viewer. Video Panorama, Auto Rotate Speed, Show/Hide Controls,
+     * Initial View and Title & Author are Pro features, so their saved values are not used:
+     * the viewer always shows the image with its default view and controls.
+     *
+     * @param mixed $meta Saved product panorama settings.
+     * @return array
+     */
+    public static function free_meta( $meta ) {
+        $meta = is_array( $meta ) ? $meta : array();
+        $keys = array(
+            'panorama_format_360', 'image_src', 'haov_360', 'vaov_360', 'voffset_360', 'viewer_position', 'autoRotate',
+            'cubemap_front_360', 'cubemap_right_360', 'cubemap_back_360', 'cubemap_left_360', 'cubemap_up_360', 'cubemap_down_360',
+        );
+        $free                 = array_intersect_key( $meta, array_flip( $keys ) );
+        $free['type']         = 'image';
+        $free['initialView']  = array( 'top' => 0, 'right' => 0, 'bottom' => 100 );
+        $free['showControls'] = '1';
+        return $free;
+    }
+
+    /**
+     * Whether the product panorama settings have the image to show.
      *
      * @param array $meta Product panorama settings.
      * @return bool
@@ -53,8 +74,7 @@ class ProductView{
         if ( ! is_array( $meta ) ) {
             return false;
         }
-        $type = isset( $meta['type'] ) ? $meta['type'] : 'image';
-        $keys = 'video' === $type ? array( 'video_src' ) : array( 'image_src', 'cubemap_front_360' );
+        $keys = array( 'image_src', 'cubemap_front_360' );
         foreach ( $keys as $key ) {
             $value = isset( $meta[ $key ] ) ? $meta[ $key ] : '';
             if ( is_array( $value ) ) {
@@ -89,19 +109,14 @@ class ProductView{
     }
 
     public function enqueue_assets(){
-        $type = $this->meta['type'] ?? 'image';
-        if(isset($this->meta['video360']) && $this->meta['video360'] === '1' && $type == 'video'){
-            wp_enqueue_script('bppiv-panolens');
-        }else if($type == 'image') {
-            wp_enqueue_script('bppiv-pannellum-js');
-            wp_enqueue_style('bppiv-pannellum-css');
-        }
+        wp_enqueue_script('bppiv-pannellum-js');
+        wp_enqueue_style('bppiv-pannellum-css');
 
         wp_enqueue_script('bppiv-product');
         wp_enqueue_style('bppiv-product');
     }
 
-    public function bp3d_product_models(){
+    public function bppiv_product_viewer_gallery(){
         if ( ! function_exists( 'wc_get_gallery_image_html' ) ) {
             return;
         }
@@ -139,20 +154,13 @@ class ProductView{
         
         ?>
         
-        <div class="product-panorama-wrap images">
+        <div class="product-panorama-wrap images<?php echo 'top' === $viewer_position ? ' bppiv-viewer-top' : ''; ?>">
             <div class="<?php echo esc_attr( implode( ' ', array_map( 'sanitize_html_class', $wrapper_classes ) ) ); ?>" data-columns="<?php echo esc_attr( $columns ); ?>">
-                <!-- Custom hook for 3d-viewer -->
+                <!-- Panorama viewer above / instead of the product images -->
                 <?php  
                 if($viewer_position === 'top') {
                     // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-                    do_action( 'bp3d_product_model_before' ); ?>
-                        <style>
-                            .woocommerce div.product div.images .woocommerce-product-gallery__trigger {
-                                position: absolute;
-                                top: 385px;
-                            }
-                        </style>
-                    <?php		
+                    do_action( 'bppiv_product_viewer_before' );
                 }
         
                 if($viewer_position === 'replace') {
@@ -161,7 +169,7 @@ class ProductView{
                         return '';
                     }, 10, 2 );
                     // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-                    do_action( 'bp3d_product_model_before' ); 	
+                    do_action( 'bppiv_product_viewer_before' ); 	
                 }
                 ?>
         
@@ -186,7 +194,7 @@ class ProductView{
             <?php  
                 if( $viewer_position === 'bottom') {
                     // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-                    do_action( 'bp3d_product_model_after' ); 
+                    do_action( 'bppiv_product_viewer_after' ); 
                 }
             ?>
         
@@ -195,60 +203,16 @@ class ProductView{
     }
 
     public function model(){
-        $meta = $this->meta;
-        if(!is_array($meta)){
-            $meta = [];
-        }
+        $meta = self::free_meta( $this->meta );
 
-        // Set default parameters to prevent JavaScript type crashes
-        if(!isset($meta['type'])){
-            $meta['type'] = 'image';
-        }
-        if(!isset($meta['initialView'])){
-            $meta['initialView'] = [
-                'top' => 0,
-                'right' => 0,
-                'bottom' => 100
-            ];
-        }
-        if(!isset($meta['showControls'])){
-            $meta['showControls'] = '1';
-        }
-
-        $type = $meta['type'];
-        if(isset($meta['video360']) && $meta['video360'] === '1' && $type == 'video'){
-            wp_enqueue_script('bppiv-panolens');
-        }else if($type == 'image') {
-            wp_enqueue_script('bppiv-pannellum-js');
-            wp_enqueue_style('bppiv-pannellum-css');
-        }
-
+        wp_enqueue_script('bppiv-pannellum-js');
+        wp_enqueue_style('bppiv-pannellum-css');
         wp_enqueue_script('bppiv-product');
         wp_enqueue_style('bppiv-product');
-
-        $attributes = '';
-        if(isset($meta['video_autoplay']) && $meta['video_autoplay']){
-            $attributes .= ' autoplay';
-        }
-
-        if(isset($meta['video_mute']) && $meta['video_mute']){
-            $attributes .= ' muted';
-        }
-
-        if(isset($meta['video_loop']) && $meta['video_loop']){
-            $attributes .= ' loop';
-        }
-
-        if(isset($meta['video_show_controls']) && $meta['video_show_controls']){
-            $attributes .= ' controls';
-        }
 
         $resolved_meta = $meta;
         if ( ! empty( $resolved_meta['image_src'] ) ) {
             $resolved_meta['image_src'] = bppiv_resolve_media_url( $resolved_meta['image_src'] );
-        }
-        if ( ! empty( $resolved_meta['video_src'] ) ) {
-            $resolved_meta['video_src'] = bppiv_resolve_media_url( $resolved_meta['video_src'] );
         }
         foreach ( array( 'cubemap_front_360', 'cubemap_right_360', 'cubemap_back_360', 'cubemap_left_360', 'cubemap_up_360', 'cubemap_down_360' ) as $bppiv_face_key ) {
             if ( ! empty( $resolved_meta[ $bppiv_face_key ] ) ) {
@@ -257,11 +221,7 @@ class ProductView{
         }
 
        ?>
-       <div id="bppiv_product_panorama" data-settings="<?php echo esc_attr(wp_json_encode($resolved_meta)) ?>">
-            <?php if($type === 'video' && isset($meta['video360']) && $meta['video360'] === '0') { ?>
-                <video style="max-width: 100%;" <?php echo esc_attr($attributes);  ?> src="<?php echo esc_url($resolved_meta['video_src'] ?? '') ?>"></video>
-            <?php } ?>
-        </div>
+       <div id="bppiv_product_panorama" data-settings="<?php echo esc_attr(wp_json_encode($resolved_meta)) ?>"></div>
 
        <?php
     }

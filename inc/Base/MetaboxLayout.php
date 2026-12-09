@@ -59,7 +59,7 @@ class MetaboxLayout {
      */
     private static function help_texts() {
         return array(
-            'bppiv_type'                     => __( 'What to show: a 3D image, a 360° image or video, a gallery, a virtual tour or a Google Street View.', 'panorama' ),
+            'bppiv_type'                     => __( 'What to show: a 3D image, a 360° image or video or a Google Street View.', 'panorama' ),
             'bppiv_image_src'                => __( 'The image to show. Upload one or choose it from the Media Library.', 'panorama' ),
             'panorama_format_360'            => __( 'Equirectangular for a normal 360° photo, Cubemap for 6 cube face images, Cylindrical for a phone panorama.', 'panorama' ),
             'haov_360'                       => __( 'How many degrees the image covers left to right. A full 360° photo is 360.', 'panorama' ),

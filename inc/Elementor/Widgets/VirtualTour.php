@@ -18,9 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class VirtualTour extends Base {
 
-	const FREE_SCENE_LIMIT   = 6;
-	const FREE_HOTSPOT_LIMIT = 6;
-	const CUBE_FACES         = array( 'front', 'right', 'back', 'left', 'up', 'down' );
+	const CUBE_FACES = array( 'front', 'right', 'back', 'left', 'up', 'down' );
 
 	public function get_name() {
 		return 'bppiv-virtual-tour';
@@ -44,16 +42,6 @@ class VirtualTour extends Base {
 
 	protected function get_placeholder_text() {
 		return esc_html__( 'Add at least one scene with a 360° image to display the tour.', 'panorama' );
-	}
-
-	/** @return int|null Maximum scenes (null = unlimited). */
-	protected function get_scene_limit() {
-		return self::FREE_SCENE_LIMIT;
-	}
-
-	/** @return int|null Maximum hotspots per scene (null = unlimited). */
-	protected function get_hotspot_limit() {
-		return self::FREE_HOTSPOT_LIMIT;
 	}
 
 	/** @return string[] Hotspot types that are rendered. */
@@ -82,23 +70,6 @@ class VirtualTour extends Base {
 				'title_field' => '{{ scene_title }}',
 			)
 		);
-
-		$limit = $this->get_scene_limit();
-		if ( $limit ) {
-			$this->add_control(
-				'scenes_limit_notice',
-				array(
-					'type'            => Controls_Manager::RAW_HTML,
-					'raw'             => sprintf(
-						/* translators: 1: maximum scenes, 2: maximum hotspots per scene. */
-						esc_html__( 'The free version shows up to %1$d scenes and %2$d hotspots per scene.', 'panorama' ),
-						$limit,
-						(int) $this->get_hotspot_limit()
-					),
-					'content_classes' => 'elementor-descriptor',
-				)
-			);
-		}
 
 		$this->add_control(
 			'edit_hotspots',
@@ -438,8 +409,6 @@ class VirtualTour extends Base {
 	protected function register_extra_controls() {
 		$this->register_pro_notice(
 			array(
-				esc_html__( 'Unlimited scenes', 'panorama' ),
-				esc_html__( 'Unlimited hotspots per scene', 'panorama' ),
 				esc_html__( 'Video, image and WooCommerce product hotspots', 'panorama' ),
 				esc_html__( 'Compass', 'panorama' ),
 				esc_html__( 'Mouse wheel, keyboard & double-click zoom control', 'panorama' ),
@@ -520,7 +489,7 @@ class VirtualTour extends Base {
 		$type = $spot['type'];
 		$text = isset( $spot['text'] ) ? $spot['text'] : '';
 
-		// Product titles can arrive as a REST "rendered" object.
+		// The text can arrive as a REST "rendered" object.
 		if ( is_array( $text ) ) {
 			$text = isset( $text['rendered'] ) ? $text['rendered'] : '';
 		}
@@ -554,31 +523,6 @@ class VirtualTour extends Base {
 			$clean['linkTarget'] = isset( $spot['linkTarget'] ) && '_self' === $spot['linkTarget'] ? '_self' : '_blank';
 		}
 
-		if ( 'video' === $type ) {
-			$clean['videoSource'] = isset( $spot['videoSource'] ) && in_array( $spot['videoSource'], array( 'youtube', 'vimeo', 'self-hosted' ), true ) ? $spot['videoSource'] : 'youtube';
-
-			$video = isset( $spot['videoUrl'] ) && is_string( $spot['videoUrl'] ) ? trim( $spot['videoUrl'] ) : '';
-
-			// YouTube / Vimeo also accept a bare video id (e.g. "dQw4w9WgXcQ").
-			if ( 'self-hosted' !== $clean['videoSource'] && preg_match( '/^[A-Za-z0-9_-]+$/', $video ) ) {
-				$clean['videoUrl'] = $video;
-			} else {
-				$clean['videoUrl'] = esc_url_raw( $video );
-			}
-		}
-
-		if ( 'image' === $type ) {
-			$clean['imageUrl'] = isset( $spot['imageUrl'] ) && is_string( $spot['imageUrl'] ) ? esc_url_raw( $spot['imageUrl'] ) : '';
-		}
-
-		if ( 'product' === $type ) {
-			$clean['productId']    = isset( $spot['productId'] ) ? absint( $spot['productId'] ) : 0;
-			$clean['productTitle'] = isset( $spot['productTitle'] ) && is_string( $spot['productTitle'] ) ? self::plain_entities( wp_kses_post( $spot['productTitle'] ) ) : '';
-			$clean['productPrice'] = isset( $spot['productPrice'] ) && is_string( $spot['productPrice'] ) ? wp_kses_post( $spot['productPrice'] ) : '';
-			$clean['productImage'] = isset( $spot['productImage'] ) && is_string( $spot['productImage'] ) ? esc_url_raw( $spot['productImage'] ) : '';
-			$clean['productUrl']   = isset( $spot['productUrl'] ) && is_string( $spot['productUrl'] ) ? esc_url_raw( $spot['productUrl'] ) : '';
-		}
-
 		return $clean;
 	}
 
@@ -587,11 +531,6 @@ class VirtualTour extends Base {
 	 */
 	protected function get_scenes( $settings ) {
 		$items = isset( $settings['scenes'] ) && is_array( $settings['scenes'] ) ? array_values( $settings['scenes'] ) : array();
-		$limit = $this->get_scene_limit();
-
-		if ( $limit ) {
-			$items = array_slice( $items, 0, $limit );
-		}
 
 		$scenes = array();
 
@@ -640,17 +579,12 @@ class VirtualTour extends Base {
 
 		$data      = self::decode_tour_data( $settings );
 		$scene_ids = wp_list_pluck( $scenes, 'tour_id' );
-		$hotspot_limit = $this->get_hotspot_limit();
 
 		foreach ( $scenes as $i => $scene ) {
 			$saved = isset( $data[ $scene['tour_id'] ] ) && is_array( $data[ $scene['tour_id'] ] ) ? $data[ $scene['tour_id'] ] : array();
 
 			$spots = isset( $saved['hotSpots'] ) && is_array( $saved['hotSpots'] ) ? $saved['hotSpots'] : array();
 			foreach ( $spots as $spot ) {
-				if ( $hotspot_limit && count( $scenes[ $i ]['hotSpots'] ) >= $hotspot_limit ) {
-					break;
-				}
-
 				$clean = $this->sanitize_hotspot( $spot, $scene_ids );
 				if ( $clean ) {
 					$scenes[ $i ]['hotSpots'][] = $clean;

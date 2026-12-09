@@ -13,8 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class ProductSpot extends Base {
 
-	const FREE_HOTSPOT_LIMIT = 3;
-
 	public function get_name() {
 		return 'bppiv-product-spot';
 	}
@@ -37,15 +35,6 @@ class ProductSpot extends Base {
 
 	protected function get_placeholder_text() {
 		return esc_html__( 'Select an image to add product hotspots.', 'panorama' );
-	}
-
-	/**
-	 * Maximum hotspots rendered (null = unlimited).
-	 *
-	 * @return int|null
-	 */
-	protected function get_hotspot_limit() {
-		return self::FREE_HOTSPOT_LIMIT;
 	}
 
 	protected function register_controls() {
@@ -98,19 +87,6 @@ class ProductSpot extends Base {
 				'title_field' => '{{ title }}',
 			)
 		);
-
-		$limit = $this->get_hotspot_limit();
-		if ( $limit ) {
-			$this->add_control(
-				'hotspots_limit_notice',
-				array(
-					'type'            => Controls_Manager::RAW_HTML,
-					/* translators: %d: maximum number of hotspots. */
-					'raw'             => sprintf( esc_html__( 'The free version shows up to %d hotspots. Upgrade to Pro for unlimited hotspots.', 'panorama' ), $limit ),
-					'content_classes' => 'elementor-descriptor',
-				)
-			);
-		}
 
 		$this->end_controls_section();
 
@@ -237,7 +213,6 @@ class ProductSpot extends Base {
 	protected function register_extra_controls() {
 		$this->register_pro_notice(
 			array(
-				esc_html__( 'Unlimited hotspots', 'panorama' ),
 				esc_html__( 'Custom icon for each hotspot', 'panorama' ),
 				esc_html__( 'Show / hide hotspot title and description', 'panorama' ),
 				esc_html__( 'Image border radius', 'panorama' ),
@@ -392,51 +367,7 @@ class ProductSpot extends Base {
 	 * Keeps only safe SVG markup (the block expects icons as SVG code).
 	 */
 	protected static function sanitize_svg( $svg ) {
-		if ( ! is_string( $svg ) || '' === trim( $svg ) ) {
-			return '';
-		}
-
-		$common = array(
-			'class'           => true,
-			'id'              => true,
-			'fill'            => true,
-			'fill-rule'       => true,
-			'clip-rule'       => true,
-			'stroke'          => true,
-			'stroke-width'    => true,
-			'stroke-linecap'  => true,
-			'stroke-linejoin' => true,
-			'opacity'         => true,
-			'transform'       => true,
-		);
-
-		$allowed = array(
-			'svg'      => array_merge(
-				$common,
-				array(
-					'xmlns'       => true,
-					'viewbox'     => true,
-					'width'       => true,
-					'height'      => true,
-					'aria-hidden' => true,
-					'role'        => true,
-					'focusable'   => true,
-				)
-			),
-			'g'        => $common,
-			'path'     => array_merge( $common, array( 'd' => true ) ),
-			'circle'   => array_merge( $common, array( 'cx' => true, 'cy' => true, 'r' => true ) ),
-			'ellipse'  => array_merge( $common, array( 'cx' => true, 'cy' => true, 'rx' => true, 'ry' => true ) ),
-			'rect'     => array_merge( $common, array( 'x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true, 'ry' => true ) ),
-			'line'     => array_merge( $common, array( 'x1' => true, 'y1' => true, 'x2' => true, 'y2' => true ) ),
-			'polyline' => array_merge( $common, array( 'points' => true ) ),
-			'polygon'  => array_merge( $common, array( 'points' => true ) ),
-			'title'    => array(),
-		);
-
-		$svg = trim( wp_kses( $svg, $allowed ) );
-
-		return 0 === strpos( $svg, '<svg' ) ? $svg : '';
+		return bppiv_kses_svg( $svg );
 	}
 
 	/**
@@ -491,11 +422,6 @@ class ProductSpot extends Base {
 
 		$hotspots = array();
 		$items    = isset( $settings['hotspots'] ) && is_array( $settings['hotspots'] ) ? $settings['hotspots'] : array();
-		$limit    = $this->get_hotspot_limit();
-
-		if ( $limit ) {
-			$items = array_slice( $items, 0, $limit );
-		}
 
 		foreach ( array_values( $items ) as $index => $item ) {
 			$hotspots[] = $this->get_hotspot_attributes( $item, $index + 1 );

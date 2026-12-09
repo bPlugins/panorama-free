@@ -7,18 +7,25 @@ function bundle() {
       "**/*",
       "!node_modules/**",
       "!**/*.map",
-      "!src/**",
       "!zip/**",
       "!bundled/**",
       "!.git/**",
       "!gulpfile.js",
-      "!package.json",
       "!package-lock.json",
-      "!webpack.config.js",
       "!.gitignore",
       "!.eslintrc.js",
       "!README.md",
       "!todo.txt",
+      "!screenshot-assets/**",
+      // English is the plugin's own language: no English translation files.
+      "!languages/panorama-en_US*",
+      "!vendor/freemius/README.md",
+      "!vendor/freemius/composer.json",
+      // The source code is on GitHub (linked in readme.txt), so it is not shipped in the zip.
+      "!src/**",
+      "!bin/**",
+      "!package.json",
+      "!webpack.config.js",
       "!i18n.js",
     ])
     .pipe(gulp.dest("bundled/panorama"));

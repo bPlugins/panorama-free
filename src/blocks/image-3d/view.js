@@ -15,19 +15,6 @@ const mountViewers = () => {
     const attributes = JSON.parse(PanoramicImageViewerEl.dataset.attributes);
     const editorSetAttributes = getElementorSetAttributes(PanoramicImageViewerEl);
 
-      // const device = window.innerWidth < 768 ? "mobile" : "desktop";
-     // -------- Device detection --------
-     let device = "desktop";
-
-     if (window.innerWidth < 768) {
-       device = "mobile";
-     } else if (window.innerWidth < 1024) {
-       device = "tablet";
-     }
- 
-     // -------- Sensor support check --------
-     const isMotionSupported = "DeviceOrientationEvent" in window;
-    
     trackRoot(PanoramicImageViewerEl, createRoot(PanoramicImageViewerEl)).render(
       <>
         <Style attributes={attributes} id={PanoramicImageViewerEl.id} />
@@ -35,8 +22,6 @@ const mountViewers = () => {
         <div className="bBlocksImg3dViewer">
           <PanoramicImageViewer
             attributes={attributes}
-            device={device}
-            isMotionSupported={isMotionSupported}
             isButton={Boolean(editorSetAttributes)} setAttributes={editorSetAttributes || undefined}
           />
         </div>

@@ -1,14 +1,6 @@
 import { __ } from '@wordpress/i18n';
 
-const TypeSelectionButtons = ({ popupData, setPopupData, isPremium, setIsProFeatureModalOpen }) => {
-    const handleProClick = (type) => {
-        if (isPremium) {
-            setPopupData({ ...popupData, type });
-        } else {
-            setIsProFeatureModalOpen(true);
-        }
-    };
-
+const TypeSelectionButtons = ({ popupData, setPopupData }) => {
     return (
         <div className='infoAndSceneBtnWrap' style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
             <button
@@ -31,27 +23,6 @@ const TypeSelectionButtons = ({ popupData, setPopupData, isPremium, setIsProFeat
                 style={{ background: popupData.type === 'link' ? '#1e90ff' : '#2a4e6f' }}
             >
                 <span> 🔗 </span> {__('Link', 'panorama')}
-            </button>
-            <button
-                onClick={() => handleProClick('video')}
-                className='sceneBtn'
-                style={{ background: popupData.type === 'video' ? '#1e90ff' : '#2a4e6f' }}
-            >
-                <span> 🎥 </span> {__('Video', 'panorama')} {!isPremium && '🔒'}
-            </button>
-            <button
-                onClick={() => handleProClick('image')}
-                className='sceneBtn'
-                style={{ background: popupData.type === 'image' ? '#1e90ff' : '#2a4e6f' }}
-            >
-                <span> 🖼️ </span> {__('Image', 'panorama')} {!isPremium && '🔒'}
-            </button>
-            <button
-                onClick={() => handleProClick('product')}
-                className='sceneBtn'
-                style={{ background: popupData.type === 'product' ? '#1e90ff' : '#2a4e6f' }}
-            >
-                <span> 🛒 </span> {__('WooCommerce Product', 'panorama')} {!isPremium && '🔒'}
             </button>
             <button
                 onClick={() => setPopupData({ ...popupData, type: 'default-view' })}

@@ -1,11 +1,9 @@
 import { sanitizeStyleAttributes } from '../../../../utils/sanitize';
-import { getColorsCSS,
-} from "../../../../../../bpl-tools/utils/getCSS";
 import { isEmbedFrame } from '../../../../utils/embed';
 
 const Style = ({ attributes: rawAttributes, id, device = "desktop" }) => {
   const attributes = sanitizeStyleAttributes(rawAttributes);
-  let { alignSl, width, height, buttonColors, buttonHoverColors } = attributes.layout || {};
+  let { alignSl, width, height } = attributes.layout || {};
 
    if (isEmbedFrame()) {
     height = {
@@ -18,7 +16,6 @@ const Style = ({ attributes: rawAttributes, id, device = "desktop" }) => {
   const mainSl = `#${id}`;
   const blockSl = `${mainSl} .bBlocksImg3dViewer`;
   const imageSl = `${blockSl} .panoramaImg3dViewer`;
-  const buttonSl = `${blockSl} .motionBtn`;
 
   return (
     <style
@@ -28,9 +25,6 @@ const Style = ({ attributes: rawAttributes, id, device = "desktop" }) => {
 		${blockSl}{align-items: ${alignSl[device]}}
 
 		${imageSl}{width: ${width[device]};height: ${height[device]}}
-
-    ${buttonSl}{${getColorsCSS(buttonColors)}}
-    ${buttonSl}:hover{${getColorsCSS(buttonHoverColors)}}
 
 		@media only screen and (min-width:641px) and (max-width: 1024px){
 			${blockSl}{align-items: ${alignSl.tablet}}

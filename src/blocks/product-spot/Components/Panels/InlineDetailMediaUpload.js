@@ -6,7 +6,7 @@ import {__} from "@wordpress/i18n";
 import { Button } from "@wordpress/components";
 
 export const InlineDetailMediaUpload = props => {
-	const { className, label = '', value = {}, types = ['image'], onChange, placeholder = __('Enter URL'),isMeta=false } = props;
+	const { className, label = '', value = {}, types = ['image'], onChange, placeholder = __('Enter URL', 'panorama'),isMeta=false } = props;
 
 	return <div className={className}>
 		{label && <Label className='mb5'>{label}</Label>}

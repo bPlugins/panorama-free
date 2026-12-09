@@ -1,8 +1,8 @@
 import { __ } from '@wordpress/i18n';
 
 export const generalStyleTabs = [
-	{ name: 'general', title: __('General', 'textdomain') },
-	{ name: 'style', title: __('Style', 'textdomain') }
+	{ name: 'general', title: __('General', 'panorama') },
+	{ name: 'style', title: __('Style', 'panorama') }
 ];
 export const purposeTypeOptions = [
 	{ label: "Default", value: "default" },

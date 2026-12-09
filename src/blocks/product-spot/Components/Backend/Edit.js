@@ -1,5 +1,4 @@
 import { __ } from '@wordpress/i18n';
-import { useState } from "@wordpress/element";
 import { useBlockProps } from "@wordpress/block-editor";
 import { withSelect } from "@wordpress/data";
 import Settings from "./Settings/Settings";
@@ -8,25 +7,20 @@ import Theme from "../Common/theme";
 import DraggableHotspot from "./DraggableHotspot/DraggableHotspot";
 import { updateData } from '../../../../../../bpl-tools/utils/functions';
 import { MediaPlaceholder } from '../Panels/MediaPlaceholder';
-import ClipBoard from '../../../../components/ClipBoard/ClipBoard';
+import ClipBoard from '../../../../components/ClipBoard/ShortcodeBox';
+import { freeAttributes } from '../../utils/functions';
 
 
 const Edit = (props) => {
   const { attributes, setAttributes, clientId, device, currentPostId, CPTType, siteUrl } = props;
   const { img = {} } = attributes || {};
-
-  const isPremium = false;
-
-  const [isSpotModalOpen, setIsSpotModalOpen] = useState(false);
+  const viewAttributes = freeAttributes(attributes);
 
   const settingprops = {
     attributes,
     setAttributes,
     device,
-    clientId,
-    isSpotModalOpen,
-    setIsSpotModalOpen,
-    isPremium
+    clientId
   }
 
   const shortcode = `[product_spot id=${currentPostId}]`;
@@ -44,14 +38,14 @@ const Edit = (props) => {
       {CPTType === "product_spot" && <ClipBoard {...{ shortcode, embedCode, title: 'Product Spot' }} />}
 
       <div {...useBlockProps({ draggable: false })}>
-        <Style {...{ attributes, id: `block-${clientId}`, device }} />
+        <Style {...{ attributes: viewAttributes, id: `block-${clientId}`, device }} />
 
         <div className="productSpotWrapper">
           {
             img?.url ? <div className="productSpot">
-              <Theme {...{ attributes, setAttributes, isPremium, setIsSpotModalOpen, Hotspot: DraggableHotspot }} />
+              <Theme {...{ attributes: viewAttributes, setAttributes, Hotspot: DraggableHotspot }} />
             </div> : <MediaPlaceholder
-              placeholder={__("Paste or type a image URL", "product-spot")}
+              placeholder={__("Paste or type a image URL", "panorama")}
               onChange={(v) =>
                 setAttributes({ img: updateData(img, v) })
               }

@@ -7,11 +7,9 @@ import Item from "../Panel/Item";
 import { Notice } from "../../../../../../../../bpl-tools/Components";
 import { updateData } from "../../../../../../../../bpl-tools/utils/functions";
 import defaultImage from './../../../../../../default_panorama_image.png';
-import CustomModal from "../../../Common/CustomModal";
 
-const General = ({ attributes, setAttributes, premiumProps, setCurrentScene, siteLocation }) => {
+const General = ({ attributes, setAttributes, setCurrentScene }) => {
   const { scenes = [], options = {} } = attributes;
-  const [isSceneModalOpen, setIsSceneModalOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const { isLabel, tabSl, isShowSceneHotspot, showSceneListAlign, isRotate, autoRotateSpeed, autoRotateInactivityDelay, hideDefaultCtrl, draggable, orientation = false } = options || {};
 
@@ -34,7 +32,7 @@ const General = ({ attributes, setAttributes, premiumProps, setCurrentScene, sit
     <>
       <PanelBody className="bPlPanelBody" title={__("Tours", "panorama")}>
         <CustomItemsPanel
-          {...{ attributes, setAttributes, premiumProps, activeIndex, setActiveIndex, siteLocation }}
+          {...{ attributes, setAttributes, activeIndex, setActiveIndex }}
           arrKey="scenes"
           newItem={{
             "tour_id": getNextSceneId(),
@@ -52,7 +50,6 @@ const General = ({ attributes, setAttributes, premiumProps, setCurrentScene, sit
           itemLabel="Scene"
           title="tour_id"
           design="sortable"
-          setIsSceneModalOpen={setIsSceneModalOpen}
         />
       </PanelBody>
 
@@ -89,7 +86,7 @@ const General = ({ attributes, setAttributes, premiumProps, setCurrentScene, sit
             <>
               {"index" === tab.name && <SelectControl
                 className="mt15"
-                label={__("Scene List Align:", "services-section")}
+                label={__("Scene List Align:", "panorama")}
                 labelPosition="left"
                 value={showSceneListAlign}
                 onChange={(v) => setAttributes({ options: updateData(options, v, "showSceneListAlign") })}
@@ -224,15 +221,6 @@ const General = ({ attributes, setAttributes, premiumProps, setCurrentScene, sit
           {__('Floor Plan is available in the Pro version! Show a mini-map of the place over the tour, with a dot for each scene: visitors see where they are and which way they look, and click a dot to go there.', 'panorama')}
         </Notice>
       </PanelBody>
-
-      {isSceneModalOpen && (
-        <CustomModal
-          title="Maximum Scenes Limit"
-          des="You can only add up to 6 scenes in the free version. Please upgrade to premium for unlimited scenes."
-          setFn={setIsSceneModalOpen}
-          link={siteLocation}
-        />
-      )}
     </>
   );
 };

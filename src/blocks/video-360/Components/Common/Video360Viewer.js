@@ -16,7 +16,7 @@ const isCrossOrigin = (url) => {
 
 const Video360Viewer = ({ attributes, setAttributes, isButton = true, isBackend = false, isSelected = false }) => {
   const { videoUrl, options } = attributes;
-  const { autoplay = true, loop, initialView, initialPosition, play, progress, remainingTime, volume, pip, fullscreen, playbackSpeed } = options || {};
+  const { autoplay = true, loop, initialView, initialPosition, play, progress, volume } = options || {};
 
   const videoRef = useRef(null);
   const playerRef = useRef(null);
@@ -77,12 +77,8 @@ const Video360Viewer = ({ attributes, setAttributes, isButton = true, isBackend 
 
     const controlBarOptions = [
       ...(play ? ["playToggle"] : []),
-      ...(remainingTime ? ["remainingTimeDisplay"] : []),
       ...(progress ? ["progressControl"] : []),
       ...(volume ? ["volumePanel"] : []),
-      ...(pip ? ["pictureInPictureToggle"] : []),
-      ...(fullscreen ? ["fullscreenToggle"] : []),
-      ...(playbackSpeed ? ["playbackRateMenuButton"] : []),
     ];
 
     playerRef.current = window.videojs(videoElement, {
@@ -94,7 +90,6 @@ const Video360Viewer = ({ attributes, setAttributes, isButton = true, isBackend 
       fluid: true,
       aspectRatio: "16:9",
       responsive: true,
-      playbackRates: playbackSpeed ? [0.5, 1, 1.5, 2] : [],
       sources: [{
         src: videoUrl,
         type: "video/mp4"
@@ -175,11 +170,7 @@ const Video360Viewer = ({ attributes, setAttributes, isButton = true, isBackend 
     loop,
     play,
     progress,
-    remainingTime,
     volume,
-    pip,
-    fullscreen,
-    playbackSpeed,
   ]);
 
   useGutenbergDragFix(videoRef, videoRef, isBackend, isSelected);
@@ -206,7 +197,7 @@ const Video360Viewer = ({ attributes, setAttributes, isButton = true, isBackend 
 
   return (
     <div
-      key={`${autoplay}-${videoUrl}-${initialView}-${loop}-${play}-${progress}-${remainingTime}-${volume}-${pip}-${fullscreen}-${playbackSpeed}`}
+      key={`${autoplay}-${videoUrl}-${initialView}-${loop}-${play}-${progress}-${volume}`}
       className="panoramaVideo360Viewer"
     >
       <ToastContainer />

@@ -8,9 +8,6 @@ $bppiv_resolved_attributes = $attributes;
 if ( ! empty( $bppiv_resolved_attributes['imageUrl'] ) ) {
 	$bppiv_resolved_attributes['imageUrl'] = bppiv_resolve_media_url( $bppiv_resolved_attributes['imageUrl'] );
 }
-if ( ! empty( $bppiv_resolved_attributes['previewImgUrl'] ) ) {
-	$bppiv_resolved_attributes['previewImgUrl'] = bppiv_resolve_media_url( $bppiv_resolved_attributes['previewImgUrl'] );
-}
 if ( ! empty( $bppiv_resolved_attributes['cubeMap'] ) && is_array( $bppiv_resolved_attributes['cubeMap'] ) ) {
 	foreach ( $bppiv_resolved_attributes['cubeMap'] as $bppiv_face => $bppiv_face_url ) {
 		if ( ! empty( $bppiv_face_url ) ) {

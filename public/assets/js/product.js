@@ -2,14 +2,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   const panoramas = document.querySelectorAll("#bppiv_product_panorama");
 
   if (panoramas.length > 0 && window.bppivAnalyticsData && window.bppivAnalyticsData.enabled && window.bppivAnalyticsData.endpoint) {
-    const match = document.body ? document.body.className.match(/postid-(\d+)|product-(\d+)/) : null;
-    const productId = match ? parseInt(match[1] || match[2], 10) : 0;
-    if (productId) {
-      const formData = new FormData();
-      formData.append('event_type', 'impression');
-      formData.append('product_id', productId);
-      fetch(window.bppivAnalyticsData.endpoint, { method: 'POST', body: formData, keepalive: true }).catch(() => {});
-    }
+    const formData = new FormData();
+    formData.append('event_type', 'impression');
+    fetch(window.bppivAnalyticsData.endpoint, { method: 'POST', body: formData, keepalive: true }).catch(() => {});
   }
 
   panoramas.forEach((container) => {
@@ -36,34 +31,12 @@ document.addEventListener("DOMContentLoaded", async () => {
       cubemap_down_360,
       initialView,
       autoRotate,
-      title,
-      author,
       showControls,
-      video_src,
-      type,
-      video360,
-      video_show_controls,
-      video_autoplay,
-      video_mute,
-      video_loop
+      type
     } = settings;
     container.removeAttribute("data-settings");
 
-    if (type === "video" && Boolean(parseInt(video360))) {
-      const videoeSource = video_src || [];
-
-      const panoramaVideo = new PANOLENS.VideoPanorama(videoeSource, {
-        autoplay: Boolean(parseInt(video_autoplay)),
-        loop: Boolean(parseInt(video_loop)),
-        muted: Boolean(parseInt(video_mute)),
-      });
-
-      const panoramaViewer = new PANOLENS.Viewer({
-        container,
-        controlBar: Boolean(parseInt(video_show_controls)),
-      });
-      panoramaViewer.add(panoramaVideo);
-    } else if (type === "image") {
+    if (type === "image") {
       const isCubemap = panorama_format_360 === "cubemap";
       const isAllFacesUploaded = Boolean(
         cubemap_front_360 &&
@@ -115,14 +88,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         options.panorama = image_src;
       }
 
-      if (title) {
-        options.title = title;
-      }
-      if (author) {
-        options.author = author;
-      }
-
-      // Title and author are plain text: let Pannellum escape them.
       options.escapeHTML = true;
       const pViewer = pannellum.viewer(container, options);
 
@@ -151,10 +116,3 @@ function jsonParse(json) {
     console.warn(error.message);
   }
 }
-
-const getMeta = (url, cb) => {
-  const img = new Image();
-  img.onload = () => cb(null, img);
-  img.onerror = (err) => cb(err);
-  img.src = url;
-};

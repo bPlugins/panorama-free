@@ -1,4 +1,4 @@
-import { registerPlugin } from '@wordpress/plugins';
+import { registerPlugin, getPlugin } from '@wordpress/plugins';
 import { useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 import NewBadge from '../../components/NewBadge/NewBadge';
@@ -30,4 +30,7 @@ const QrCodePanel = () => {
 	);
 };
 
-registerPlugin('bppiv-qr-code', { render: QrCodePanel });
+// Every Panorama block loads this script, so the panel is registered only once.
+if (!getPlugin('bppiv-qr-code')) {
+	registerPlugin('bppiv-qr-code', { render: QrCodePanel });
+}

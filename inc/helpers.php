@@ -75,3 +75,67 @@ if ( ! function_exists( 'bppiv_resolve_media_url' ) ) {
 		return $resolved_url ? $resolved_url : $url;
 	}
 }
+
+if ( ! function_exists( 'bppiv_kses_svg' ) ) {
+    /**
+     * Keeps only safe SVG markup (hotspot icons are saved as SVG code): no scripts, event handlers or links.
+     *
+     * @param mixed $svg SVG code.
+     * @return string Safe SVG code, or '' when it is not an SVG.
+     */
+    function bppiv_kses_svg( $svg ) {
+        if ( ! is_string( $svg ) || '' === trim( $svg ) ) {
+            return '';
+        }
+
+        $common = array(
+            'class'           => true,
+            'id'              => true,
+            'fill'            => true,
+            'fill-rule'       => true,
+            'fill-opacity'    => true,
+            'clip-rule'       => true,
+            'clip-path'       => true,
+            'stroke'          => true,
+            'stroke-width'    => true,
+            'stroke-linecap'  => true,
+            'stroke-linejoin' => true,
+            'stroke-opacity'  => true,
+            'opacity'         => true,
+            'transform'       => true,
+        );
+
+        $allowed = array(
+            'svg'            => array_merge(
+                $common,
+                array(
+                    'xmlns'       => true,
+                    'viewbox'     => true,
+                    'width'       => true,
+                    'height'      => true,
+                    'aria-hidden' => true,
+                    'role'        => true,
+                    'focusable'   => true,
+                )
+            ),
+            'g'              => $common,
+            'defs'           => array(),
+            'clippath'       => array( 'id' => true ),
+            'path'           => array_merge( $common, array( 'd' => true ) ),
+            'circle'         => array_merge( $common, array( 'cx' => true, 'cy' => true, 'r' => true ) ),
+            'ellipse'        => array_merge( $common, array( 'cx' => true, 'cy' => true, 'rx' => true, 'ry' => true ) ),
+            'rect'           => array_merge( $common, array( 'x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true, 'ry' => true ) ),
+            'line'           => array_merge( $common, array( 'x1' => true, 'y1' => true, 'x2' => true, 'y2' => true ) ),
+            'polyline'       => array_merge( $common, array( 'points' => true ) ),
+            'polygon'        => array_merge( $common, array( 'points' => true ) ),
+            'lineargradient' => array( 'id' => true, 'x1' => true, 'y1' => true, 'x2' => true, 'y2' => true, 'gradientunits' => true, 'gradienttransform' => true ),
+            'radialgradient' => array( 'id' => true, 'cx' => true, 'cy' => true, 'r' => true, 'fx' => true, 'fy' => true, 'gradientunits' => true, 'gradienttransform' => true ),
+            'stop'           => array( 'offset' => true, 'stop-color' => true, 'stop-opacity' => true ),
+            'title'          => array(),
+        );
+
+        $svg = trim( wp_kses( $svg, $allowed ) );
+
+        return 0 === strpos( $svg, '<svg' ) ? $svg : '';
+    }
+}

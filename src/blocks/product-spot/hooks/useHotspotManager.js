@@ -81,13 +81,8 @@ const useHotspotManager = (attributes = {}, setAttributes = () => { }) => {
         setActiveHotspot(null);
     };
 
-    const addSpot = (e, isPremium = false, setIsSpotModalOpen = () => { }) => {
-        if (!isPremium && hotspots?.length >= 3) {
-            setIsSpotModalOpen(true);
-            return;
-        } else {
-            handleAddHotspot(e);
-        }
+    const addSpot = (e) => {
+        handleAddHotspot(e);
     }
 
     return {

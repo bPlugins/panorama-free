@@ -2,8 +2,8 @@
 
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
-if ( !class_exists( 'PSBPlugin' ) ) {
-	class PSBPlugin {
+if ( !class_exists( 'BPPIV_Product_Spot' ) ) {
+	class BPPIV_Product_Spot {
 		function __construct(){
 			add_action('init', [ $this, 'psb_init' ] );
 			add_shortcode('product_spot', [$this, 'psb_product_spotshortcode']);
@@ -17,25 +17,7 @@ if ( !class_exists( 'PSBPlugin' ) ) {
 		}
 
 		function psb_init(){
-			register_post_type('product_spot', [
-				'label' => __('Product Spot', 'panorama'),
-				'labels' => [
-					'add_new' => __('Add New', 'panorama'),
-					'add_new_item' => __('Add New Product Spot', 'panorama'),
-					'edit_item' => __('Edit Product Spot', 'panorama'),
-					'not_found' => __('There was no product spot please add one', 'panorama')
-				],
-				'show_in_rest' => true,
-				'public' => true,
-				'publicly_queryable' => false,
-				'exclude_from_search' => true,
-				'has_archive' => false,
-				'menu_icon' => 'dashicons-products',
-				'item_published' => __('Product Spot Block Published', 'panorama'),
-				'item_updated' => __('Product Spot Block Updated', 'panorama'),
-				'template' => [['psb/product-spot']],
-				'template_lock' => 'all',
-			]);
+			// The product_spot post type is registered in inc/Base/registerPostType.php.
 
 			add_action('wp', [$this, 'psb_woocommerce_loaded']);
 		}
@@ -125,9 +107,9 @@ if ( !class_exists( 'PSBPlugin' ) ) {
 				
 			";
 		
-			wp_register_style( 'psb-inline-style', false, [], BPPIV_VERSION );
-			wp_enqueue_style( 'psb-inline-style' );
-			wp_add_inline_style( 'psb-inline-style', $inline_styles );
+			wp_register_style( 'bppiv-psb-inline-style', false, [], BPPIV_VERSION );
+			wp_enqueue_style( 'bppiv-psb-inline-style' );
+			wp_add_inline_style( 'bppiv-psb-inline-style', $inline_styles );
 		}
 
 		function psb_sanitize_blocks_meta_recursive( $value, $key = '' ) {
@@ -140,7 +122,7 @@ if ( !class_exists( 'PSBPlugin' ) ) {
 
 			if ( is_string( $value ) ) {
 				if ( $key === 'globalIcon' || $key === 'icon' ) {
-					return $value; // Preserve custom SVG icons with their original casing (e.g. viewBox, linearGradient)
+					return bppiv_kses_svg( $value ); // Icons are SVG code: only safe SVG markup is kept.
 				} elseif ( $key === 'description' ) {
 					return wp_kses_post( $value );
 				} else {
@@ -168,12 +150,16 @@ if ( !class_exists( 'PSBPlugin' ) ) {
 				// Only valid data is saved; invalid JSON keeps the previous value.
 				if (is_array($blocks)) {
 					$blocks = $this->psb_sanitize_blocks_meta_recursive($blocks);
-					update_post_meta( $post_id, '_product_spot_blocks', wp_json_encode($blocks) );
+					// update_post_meta() unslashes the value, so the JSON is slashed first to keep its escaped quotes.
+					update_post_meta( $post_id, '_product_spot_blocks', wp_slash( wp_json_encode($blocks) ) );
 				}
             }
 
             if ( isset( $_POST['position'] ) ) {
-                update_post_meta( $post_id, '_product_spot_position', sanitize_text_field( wp_unslash( $_POST['position'] ) ) );
+                $position = sanitize_key( wp_unslash( $_POST['position'] ) );
+                if ( in_array( $position, array( 'top', 'bottom', 'replace', 'none' ), true ) ) {
+                    update_post_meta( $post_id, '_product_spot_position', $position );
+                }
             }
         }
 
@@ -183,10 +169,18 @@ if ( !class_exists( 'PSBPlugin' ) ) {
             $post_id     = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
             // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
             $blocks_json = isset( $_POST['blocks'] )   ? wp_unslash( $_POST['blocks'] ) : '';
-            $position    = isset( $_POST['position'] )  ? sanitize_text_field( wp_unslash( $_POST['position'] ) ) : '';
+            $position    = isset( $_POST['position'] )  ? sanitize_key( wp_unslash( $_POST['position'] ) ) : '';
+            if ( '' !== $position && ! in_array( $position, array( 'top', 'bottom', 'replace', 'none' ), true ) ) {
+                $position = '';
+            }
 
             if ( ! $post_id || ! $blocks_json ) {
                 wp_send_json_error( array( 'message' => __( 'Invalid post ID or blocks data', 'panorama' ) ) );
+            }
+
+            // Product Spots are saved on WooCommerce products only.
+            if ( 'product' !== get_post_type( $post_id ) ) {
+                wp_send_json_error( array( 'message' => __( 'Invalid post ID or blocks data', 'panorama' ) ), 400 );
             }
 
             // Capability check: user must be able to edit this specific post.
@@ -203,7 +197,8 @@ if ( !class_exists( 'PSBPlugin' ) ) {
             $blocks = $this->psb_sanitize_blocks_meta_recursive($blocks);
 
             $blocks_json = wp_json_encode( $blocks );
-            $saved       = update_post_meta( $post_id, '_product_spot_blocks', $blocks_json );
+            // update_post_meta() unslashes the value, so the JSON is slashed first to keep its escaped quotes.
+            $saved       = update_post_meta( $post_id, '_product_spot_blocks', wp_slash( $blocks_json ) );
             $savedPos    = false;
 
             if ( $position ) {
@@ -249,13 +244,13 @@ if ( !class_exists( 'PSBPlugin' ) ) {
 			global $typenow;
 			
 			if ('product_spot' === $typenow) {
-				wp_enqueue_script( 'admin-post-js', BPPIV_PLUGIN_DIR . 'build/admin-post.js', [], BPPIV_VERSION, true );
-				wp_enqueue_style( 'admin-post-css', BPPIV_PLUGIN_DIR . 'build/admin-post.css', [], BPPIV_VERSION );
+				wp_enqueue_script( 'bppiv-admin-post', BPPIV_PLUGIN_DIR . 'build/admin-post.js', [], BPPIV_VERSION, true );
+				wp_enqueue_style( 'bppiv-admin-post', BPPIV_PLUGIN_DIR . 'build/admin-post.css', [], BPPIV_VERSION );
 			}
 
 			else if ($typenow === "product") {
 				wp_enqueue_script( 
-					'product_spot-dashboard-editor-script', 
+					'bppiv-product-spot-dashboard-editor', 
 					BPPIV_PLUGIN_DIR . 'build/dashboardBlockEditor.js', 
 					[ 'react', 'react-dom', 'wp-block-library', 'wp-editor','wp-components',
 					  'wp-block-editor', 'wp-i18n', 'wp-api', 'wp-util', 'media-upload', 
@@ -265,7 +260,7 @@ if ( !class_exists( 'PSBPlugin' ) ) {
 					true 
 				);
 
-				wp_localize_script('product_spot-dashboard-editor-script', 'psb_ajax', [
+				wp_localize_script('bppiv-product-spot-dashboard-editor', 'psb_ajax', [
 					'ajaxUrl' => admin_url('admin-ajax.php'),
 					'nonce'   => wp_create_nonce('psb_nonce'),
 					'postId'  => get_the_ID(),
@@ -301,7 +296,7 @@ if ( !class_exists( 'PSBPlugin' ) ) {
 					return $this->displayContent( $post );
 					
 				case 'private':
-					if (current_user_can('read_private_posts')) {
+					if ( current_user_can( 'read_post', $post->ID ) ) {
 						return $this->displayContent( $post );
 					}
 					return '';
@@ -319,12 +314,14 @@ if ( !class_exists( 'PSBPlugin' ) ) {
 			}
 		}
 
+		// Renders only the Product Spot block of the post, and escapes the output.
 		function displayContent( $post ){
-			$blocks = parse_blocks( $post->post_content );
-			if ( empty( $blocks ) ) {
-				return '';
+			foreach ( parse_blocks( $post->post_content ) as $block ) {
+				if ( 'psb/product-spot' === $block['blockName'] ) {
+					return wp_kses_post( render_block( $block ) );
+				}
 			}
-			return render_block( $blocks[0] );
+			return '';
 		}
 	
 		function psb_ManageColumns($defaults){
@@ -344,7 +341,7 @@ if ( !class_exists( 'PSBPlugin' ) ) {
 		}
 	}
 
-	new PSBPlugin();
+	new BPPIV_Product_Spot();
 }
 
 

@@ -1,5 +1,5 @@
 import { useBlockProps } from "@wordpress/block-editor";
-import { __ } from "@wordpress/i18n";
+import { __, sprintf } from "@wordpress/i18n";
 import DemoMedia from "../../../../components/DemoMedia/DemoMedia";
 import { withSelect } from "@wordpress/data";
 import { MediaPlaceholder } from "../../../../../../bpl-tools/Components/MediaControl/MediaControl";
@@ -70,7 +70,7 @@ const Edit = (props) => {
               </p>
               <p style={{ margin: "0 0 14px 0", fontSize: "13px", color: "#3b82f6" }}>
                 {uploadedFacesCount > 0
-                  ? __(`Uploaded ${uploadedFacesCount} of 6 cube faces. Please upload all 6 faces in the sidebar.`, "panorama")
+                  ? sprintf(/* translators: %d: number of cube faces uploaded so far. */ __("Uploaded %d of 6 cube faces. Please upload all 6 faces in the sidebar.", "panorama"), uploadedFacesCount)
                   : __("Please upload all 6 square cube faces (Front, Right, Back, Left, Up, Down) in the right sidebar settings.", "panorama")}
               </p>
               <div style={{ display: "inline-flex", flexWrap: "wrap", justifyContent: "center", gap: "6px", fontSize: "11px", fontWeight: "600" }}>

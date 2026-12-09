@@ -4,7 +4,7 @@ import "react-toastify/dist/ReactToastify.css";
 import useGutenbergDragFix from "../../../../hooks/useGutenbergDragFix";
 
 const ViewerOfVideo = ({ attributes, setAttributes, isButton = false, isBackend = false, isSelected = false }) => {
-  const { panoVideo, hideControl, initialView, initialPosition = {}, autoPlay, videoMute, videoLoop, fullscreen, setting, video } = attributes;
+  const { panoVideo, hideControl, initialView, initialPosition = {}, autoPlay, videoMute, videoLoop } = attributes;
 
   const { url } = panoVideo || {};
 
@@ -17,11 +17,7 @@ const ViewerOfVideo = ({ attributes, setAttributes, isButton = false, isBackend 
 
     if (!PANOLENS || !THREE) return;
 
-    const controlButtons = [
-      ...(fullscreen ? ["fullscreen"] : []),
-      ...(setting ? ["setting"] : []),
-      ...(video ? ["video"] : []),
-    ];
+    const controlButtons = ["fullscreen", "setting", "video"];
 
     const panorama = new PANOLENS.VideoPanorama(url,
       {
@@ -61,9 +57,6 @@ const ViewerOfVideo = ({ attributes, setAttributes, isButton = false, isBackend 
     autoPlay,
     videoMute,
     videoLoop,
-    fullscreen,
-    setting,
-    video,
   ]);
 
   useGutenbergDragFix(videoRef, videoRef, isBackend, isSelected);
@@ -91,7 +84,7 @@ const ViewerOfVideo = ({ attributes, setAttributes, isButton = false, isBackend 
     <div
       ref={videoRef}
       className="bpgbPanorama"
-      key={`${url}-${autoPlay}-${videoLoop}-${initialView}-${initialPosition}-${videoMute}-${hideControl}-${setting}-${fullscreen}-${video}`}
+      key={`${url}-${autoPlay}-${videoLoop}-${initialView}-${initialPosition}-${videoMute}-${hideControl}`}
     >
       <ToastContainer />
 

@@ -1,31 +1,20 @@
-import { guardPannellum, sanitizeHTML } from '../../../../utils/sanitize';
+import { guardPannellum } from '../../../../utils/sanitize';
 import { useEffect, useRef } from "react";
-import { panoDown, panoLeft, panoRight, panoUp } from "../../utils/icons";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import useGutenbergDragFix from "../../../../hooks/useGutenbergDragFix";
 
 const ImageViewer = ({ attributes, setAttributes, isButton = true, isBackend = false, isSelected = false }) => {
-  const { imageUrl, panoramaFormat = "equirectangular", haov = 360, vaov = 180, vOffset = 0, cubeMap = {}, previewImgUrl = "", loadButtonText = "Click to Load Panorama", options, customControl } = attributes || {};
+  const { imageUrl, panoramaFormat = "equirectangular", haov = 360, vaov = 180, vOffset = 0, cubeMap = {}, options } = attributes || {};
 
+  // Only the options that have a control in the free version are read from the block.
   const {
-    autoLoad,
     hideDefaultCtrl,
     initialViewPosition,
-    draggable,
-    mouseZoom,
     initialView,
-    disableKeyboardCtrl,
-    doubleClickZoom,
     isRotate,
     autoRotateSpeed,
-    compass,
     orientation = false,
-    autoRotateInactivityDelay,
-    titleAuthor,
-    title,
-    author,
-    isByline,
   } = options || {};
 
   const { pitch, yaw, hfov } = initialViewPosition || {};
@@ -33,7 +22,6 @@ const ImageViewer = ({ attributes, setAttributes, isButton = true, isBackend = f
   const panoramaRef = useRef(null);
   const viewerInstance = useRef(null);
   const buttonRef = useRef(null);
-  const controlsRef = useRef(null);
 
   useGutenbergDragFix(panoramaRef, panoramaRef, isBackend, isSelected);
 
@@ -59,26 +47,20 @@ const ImageViewer = ({ attributes, setAttributes, isButton = true, isBackend = f
       }
 
       const config = {
-        preview: previewImgUrl,
-        autoLoad,
+        autoLoad: true,
         showZoomCtrl: !hideDefaultCtrl,
-        draggable,
-        mouseZoom,
+        draggable: true,
+        mouseZoom: true,
         showFullscreenCtrl: !hideDefaultCtrl,
         pitch,
         yaw,
         hfov,
-        disableKeyboardCtrl,
-        doubleClickZoom,
+        disableKeyboardCtrl: false,
+        doubleClickZoom: true,
         autoRotate: isRotate ? autoRotateSpeed : 0,
-        compass,
+        compass: false,
         orientationOnByDefault: !isBackend && Boolean(orientation),
-        autoRotateInactivityDelay,
-        title: titleAuthor ? title : "",
-        author: titleAuthor && author ? author : "",
-        strings: {
-          bylineLabel: (titleAuthor && author) ? (isByline ? `by ${author}` : author) : "",
-        }
+        autoRotateInactivityDelay: 3000,
       };
 
       if (isCubemap && isAllFacesUploaded) {
@@ -115,70 +97,14 @@ const ImageViewer = ({ attributes, setAttributes, isButton = true, isBackend = f
 
       viewerInstance.current = guardPannellum().viewer(panoramaRef.current, config);
 
-      if (!autoLoad) {
-        setTimeout(() => {
-          const loadBtn = panoramaRef.current?.querySelector(".pnlm-load-button p");
-          if (loadBtn) loadBtn.innerHTML = sanitizeHTML(String(loadButtonText || "").replace(/\n/g, "<br>"));
-        }, 120);
-      }
-
-
-      if (!titleAuthor || (!title && !author)) {
-        setTimeout(() => {
-          const infoBox = panoramaRef.current?.querySelector(".pnlm-panorama-info");
-          if (infoBox) infoBox.remove();
-        }, 50);
-      }
+      // The free viewer shows no title or author box.
+      setTimeout(() => {
+        const infoBox = panoramaRef.current?.querySelector(".pnlm-panorama-info");
+        if (infoBox) infoBox.remove();
+      }, 50);
 
       if (buttonRef.current && panoramaRef.current) {
         panoramaRef.current.appendChild(buttonRef.current);
-      }
-
-      // Add custom control event listeners if controlsRef exists
-      const controlListeners = [];
-      if (controlsRef.current) {
-        const panUp = controlsRef.current.querySelector(".pan-up");
-        const panDown = controlsRef.current.querySelector(".pan-down");
-        const panLeft = controlsRef.current.querySelector(".pan-left");
-        const panRight = controlsRef.current.querySelector(".pan-right");
-
-        const onPanUp = () => {
-          if (viewerInstance.current) {
-            viewerInstance.current.setPitch(viewerInstance.current.getPitch() + 10);
-          }
-        };
-        const onPanDown = () => {
-          if (viewerInstance.current) {
-            viewerInstance.current.setPitch(viewerInstance.current.getPitch() - 10);
-          }
-        };
-        const onPanLeft = () => {
-          if (viewerInstance.current) {
-            viewerInstance.current.setYaw(viewerInstance.current.getYaw() - 10);
-          }
-        };
-        const onPanRight = () => {
-          if (viewerInstance.current) {
-            viewerInstance.current.setYaw(viewerInstance.current.getYaw() + 10);
-          }
-        };
-
-        if (panUp) {
-          panUp.addEventListener("click", onPanUp);
-          controlListeners.push({ el: panUp, handler: onPanUp });
-        }
-        if (panDown) {
-          panDown.addEventListener("click", onPanDown);
-          controlListeners.push({ el: panDown, handler: onPanDown });
-        }
-        if (panLeft) {
-          panLeft.addEventListener("click", onPanLeft);
-          controlListeners.push({ el: panLeft, handler: onPanLeft });
-        }
-        if (panRight) {
-          panRight.addEventListener("click", onPanRight);
-          controlListeners.push({ el: panRight, handler: onPanRight });
-        }
       }
 
       return () => {
@@ -187,10 +113,6 @@ const ImageViewer = ({ attributes, setAttributes, isButton = true, isBackend = f
           viewerInstance.current.destroy();
         }
 
-        // Clean up control listeners
-        controlListeners.forEach(({ el, handler }) => {
-          el.removeEventListener("click", handler);
-        });
       };
     }
   }, [
@@ -200,26 +122,12 @@ const ImageViewer = ({ attributes, setAttributes, isButton = true, isBackend = f
     vaov,
     vOffset,
     JSON.stringify(cubeMap),
-    previewImgUrl,
-    loadButtonText,
-    autoLoad,
     hideDefaultCtrl,
-    draggable,
-    mouseZoom,
     initialView,
     initialViewPosition,
-    disableKeyboardCtrl,
-    doubleClickZoom,
     isRotate,
     autoRotateSpeed,
-    compass,
     orientation,
-    autoRotateInactivityDelay,
-    titleAuthor,
-    title,
-    author,
-    customControl,
-    isByline
   ]);
 
 
@@ -251,7 +159,7 @@ const ImageViewer = ({ attributes, setAttributes, isButton = true, isBackend = f
       <ToastContainer />
 
       <div
-        key={`${panoramaFormat}-${JSON.stringify(cubeMap)}-${autoLoad}-${title}-${author}-${isByline}-${titleAuthor}-${loadButtonText}-${hideDefaultCtrl}-${compass}-${doubleClickZoom}`}
+        key={`${panoramaFormat}-${JSON.stringify(cubeMap)}-${hideDefaultCtrl}`}
         ref={panoramaRef}
         className="panoramaImgViewer"
       >
@@ -263,14 +171,6 @@ const ImageViewer = ({ attributes, setAttributes, isButton = true, isBackend = f
           >
             Set as Initial View
           </button>
-        )}
-        {customControl && (
-          <div id="controls" ref={controlsRef}>
-            <div className="ctrl pan-left">{panoUp}</div>
-            <div className="ctrl pan-right">{panoDown}</div>
-            <div className="ctrl pan-up">{panoLeft}</div>
-            <div className="ctrl pan-down">{panoRight}</div>
-          </div>
         )}
       </div>
 

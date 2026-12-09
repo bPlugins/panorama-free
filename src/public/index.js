@@ -43,7 +43,7 @@ function panoramaRenderer(wrapper, params) {
     scenes: newScenes,
   });
 
-  window.viewer = viewer;
+  window.bppivViewer = viewer;
 
   // next prev button
   if (nextBtn && prevBtn) {

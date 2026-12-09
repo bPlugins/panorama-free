@@ -12,9 +12,6 @@ const VideoViewer = ({ attributes, setAttributes, isButton = true, isBackend = f
     loop,
     muted,
     controlBar,
-    fullscreen,
-    setting,
-    video,
     volume = true,
     defaultVolume = 100,
     initialView,
@@ -30,11 +27,7 @@ const VideoViewer = ({ attributes, setAttributes, isButton = true, isBackend = f
 
     if (!PANOLENS || !THREE) return;
 
-    const controlButtons = [
-      ...(fullscreen ? ["fullscreen"] : []),
-      ...(setting ? ["setting"] : []),
-      ...(video ? ["video"] : []),
-    ];
+    const controlButtons = ["fullscreen", "setting", "video"];
 
     const panorama = new PANOLENS.VideoPanorama(videoUrl, {
       autoplay,
@@ -80,9 +73,6 @@ const VideoViewer = ({ attributes, setAttributes, isButton = true, isBackend = f
     loop,
     muted,
     controlBar,
-    setting,
-    fullscreen,
-    video,
     volume,
     defaultVolume,
     initialView,
@@ -117,7 +107,7 @@ const VideoViewer = ({ attributes, setAttributes, isButton = true, isBackend = f
     <div
       ref={videoRef}
       className="panoramaVideoViewer"
-      key={`${videoUrl}-${autoplay}-${loop}-${initialView}-${initialPosition}-${muted}-${controlBar}-${setting}-${fullscreen}-${video}-${volume}-${defaultVolume}`}
+      key={`${videoUrl}-${autoplay}-${loop}-${initialView}-${initialPosition}-${muted}-${controlBar}-${volume}-${defaultVolume}`}
     >
       <ToastContainer />
 

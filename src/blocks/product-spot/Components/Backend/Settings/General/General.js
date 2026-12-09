@@ -9,10 +9,9 @@ import { iconModeOptions, themeOptions } from "../../../../utils/options";
 import { InlineDetailMediaUpload } from "../../../Panels/InlineDetailMediaUpload";
 import { PremiumBadge, PremiumPanel } from "../../../../../../../../bpl-tools/ProControls";
 import CustomItemsPanel from "../panel/CustomItemPanel";
-import { Modal } from "@wordpress/components";
 
-const General = ({ attributes, setAttributes, isSpotModalOpen, setIsSpotModalOpen, siteLocation }) => {
-  const { iconMode, globalIcon, themeSl, img = {}, hotspots = [], activeIndex = 0 } = attributes || {};
+const General = ({ attributes, setAttributes, siteLocation }) => {
+  const { globalIcon, themeSl, img = {}, hotspots = [], activeIndex = 0 } = attributes || {};
 
   return (
     <>
@@ -53,7 +52,7 @@ const General = ({ attributes, setAttributes, isSpotModalOpen, setIsSpotModalOpe
           <SelectControl
             label={__("Hotspot Icon Mode:", "panorama")}
             labelPosition="left"
-            value={iconMode}
+            value="global"
             options={iconModeOptions}
             onChange={(val) => setAttributes({ iconMode: val })}
           />
@@ -61,7 +60,7 @@ const General = ({ attributes, setAttributes, isSpotModalOpen, setIsSpotModalOpe
             {__('Single mode icon is available in the Pro version.', 'panorama')}
           </Notice>
 
-          {iconMode === "global" &&
+          {
             <IconLibrary
               className="mt10"
               label={__("Select Icon:", "panorama")}
@@ -74,7 +73,7 @@ const General = ({ attributes, setAttributes, isSpotModalOpen, setIsSpotModalOpe
 
         <CustomItemsPanel
           className="mt15"
-          {...{ attributes, setAttributes, activeIndex, siteLocation }}
+          {...{ attributes, setAttributes, activeIndex }}
           arrKey="hotspots"
           newItem={{
             id: getNextId(hotspots),
@@ -86,7 +85,6 @@ const General = ({ attributes, setAttributes, isSpotModalOpen, setIsSpotModalOpe
           }}
           ItemSettings={HotspotItemPanel}
           itemLabel="Spot"
-          setIsSpotModalOpen={setIsSpotModalOpen}
         />
 
       </PanelBody>
@@ -114,24 +112,6 @@ const General = ({ attributes, setAttributes, isSpotModalOpen, setIsSpotModalOpe
           <PremiumPanel title={__('Info Index Group', 'panorama')} description={__('Custom Info Index Group (Column & Gap) are available in the Pro version.', 'panorama')} pricingUrl={siteLocation} />
         </PanelBody>}
       </>}
-
-      {isSpotModalOpen && (
-        <Modal
-          title={__("Maximum Spot Limit", "panorama")}
-          onRequestClose={() => setIsSpotModalOpen(false)}
-          className="bpl-modal"
-        >
-          <p className="psb_hotspotDes"> You can only add up to 3 spot in the free version. Please upgrade to premium for unlimited spots. </p>
-          <a
-            className='psb_hotspot-modal-button'
-            href={siteLocation} target='_blank'
-            rel='noreferrer'
-            onClick={() => setIsSpotModalOpen(false)}
-          >
-            Upgrade Now
-          </a>
-        </Modal>
-      )}
     </>
   );
 };

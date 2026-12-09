@@ -4,6 +4,7 @@ import './style.scss';
 import Style from './Components/Common/Style';
 import Theme from './Components/Common/theme';
 import Hotspot from './Components/frontend/Hotspot/Hotspot';
+import { freeAttributes } from './utils/functions';
 
 // Also mounts on "bppiv:mount" (fired by the Elementor integration); already-mounted viewers are skipped.
 const mountViewers = () => {
@@ -12,7 +13,7 @@ const mountViewers = () => {
 	const productSpotEls = document.querySelectorAll('.wp-block-psb-product-spot[data-attributes]');
 
 	productSpotEls.forEach(productSpotEl => {
-		const attributes = JSON.parse(productSpotEl.dataset.attributes);
+		const attributes = freeAttributes(JSON.parse(productSpotEl.dataset.attributes));
 
 		trackRoot(productSpotEl, createRoot(productSpotEl)).render(<>
 			<Style attributes={attributes} id={productSpotEl.id} />

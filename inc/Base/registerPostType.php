@@ -19,8 +19,7 @@ class registerPostType{
         add_filter( 'admin_footer_text', [$this, 'bppiv_admin_footer'] );
         add_filter( 'gettext', [$this, 'bppiv_change_publish_button'], 10, 2 );
         add_filter( 'post_updated_messages', [$this, 'bppiv_updated_messages'] );
-        add_action( 'admin_head-post.php', [$this, 'bppiv_hide_publishing_actions'] );
-        add_action( 'admin_head-post-new.php', [$this, 'bppiv_hide_publishing_actions'] );
+        add_action( 'admin_enqueue_scripts', [$this, 'bppiv_hide_publishing_actions'] );
         if ( is_admin() ) {
             add_filter('post_row_actions', [$this, 'bppiv_remove_row_actions'],  10, 2 );
         }
@@ -70,7 +69,8 @@ class registerPostType{
         'capability_type' => 'post',
         'has_archive'     => false,
         'hierarchical'    => false,
-        'menu_position'   => 20,
+        // 21: right below Pages (20 is a core menu position; WordPress already moved the menu here).
+        'menu_position'   => 21,
         'supports'        => array( 'title' ),
         );
         \register_post_type( 'bppiv-image-viewer', $args );
@@ -78,39 +78,40 @@ class registerPostType{
        
         register_post_type('virtual_tour', [
             'labels' => [
-                'name' => '360° Virtual Tour',
-                'singular_name' => 'Virtual Tour',
-                'add_new' => 'Add New',
-                'add_new_item' => 'Add New Tour',
-                'edit_item' => 'Edit Tour',
-                'not_found' => 'There was no tour please add one',
-                'search_items' => 'Search Tour',
-                'view_item' => 'View Tour',
-                'not_found_in_trash' => 'No Tour found in trash',
-                'item_updated' => 'Tour updated',
+                'name' => __( '360° Virtual Tour', 'panorama' ),
+                'singular_name' => __( 'Virtual Tour', 'panorama' ),
+                'add_new' => __( 'Add New', 'panorama' ),
+                'add_new_item' => __( 'Add New Tour', 'panorama' ),
+                'edit_item' => __( 'Edit Tour', 'panorama' ),
+                'not_found' => __( 'There was no tour please add one', 'panorama' ),
+                'search_items' => __( 'Search Tour', 'panorama' ),
+                'view_item' => __( 'View Tour', 'panorama' ),
+                'not_found_in_trash' => __( 'No Tour found in trash', 'panorama' ),
+                'item_updated' => __( 'Tour updated', 'panorama' ),
             ],
             'public' => true,
             'publicly_queryable' => false,
             'exclude_from_search' => true,
             'has_archive' => false,
             "show_in_rest" => true,
-            "template_lock" => "all",
+            // A new tour starts with the Virtual Tour block; it is not locked, so other blocks can be used too.
+            // [virtual-tour] only renders the Virtual Tour block.
             "template" => [["panorama/virtual-tour"]],
             'show_in_menu' => 'edit.php?post_type=bppiv-image-viewer', 
         ]);
 
         register_post_type('product_spot', [
             'labels' => [
-                'name' => 'Product Spot',
-                'singular_name' => 'Product Spot',
-                'add_new' => 'Add New',
-                'add_new_item' => 'Add New Product Spot',
-                'edit_item' => 'Edit Product Spot',
-                'not_found' => 'There was no product spot please add one',
-                'search_items' => 'Search Product Spot',
-                'view_item' => 'View Product Spot',
-                'not_found_in_trash' => 'No Product Spot found in trash',
-                'item_updated' => 'Product Spot updated',
+                'name' => __( 'Product Spot', 'panorama' ),
+                'singular_name' => __( 'Product Spot', 'panorama' ),
+                'add_new' => __( 'Add New', 'panorama' ),
+                'add_new_item' => __( 'Add New Product Spot', 'panorama' ),
+                'edit_item' => __( 'Edit Product Spot', 'panorama' ),
+                'not_found' => __( 'There was no product spot please add one', 'panorama' ),
+                'search_items' => __( 'Search Product Spot', 'panorama' ),
+                'view_item' => __( 'View Product Spot', 'panorama' ),
+                'not_found_in_trash' => __( 'No Product Spot found in trash', 'panorama' ),
+                'item_updated' => __( 'Product Spot updated', 'panorama' ),
             ],
             'public' => true,
             'publicly_queryable' => false,
@@ -118,8 +119,8 @@ class registerPostType{
             'has_archive' => false,
             'show_in_rest' => true,
             'menu_icon' => 'dashicons-products',
+            // Not locked: other blocks can be added. [product_spot] only renders the Product Spot block.
             'template' => [['psb/product-spot']],
-            'template_lock' => 'all',
             'show_in_menu' => 'edit.php?post_type=bppiv-image-viewer', 
         ]);
     }
@@ -149,7 +150,7 @@ class registerPostType{
                 return $this->displayContent( $post );
                 
             case 'private':
-                if (current_user_can('read_private_posts')) {
+                if ( current_user_can( 'read_post', $post->ID ) ) {
                     return $this->displayContent( $post );
                 }
                 return '';
@@ -184,7 +185,7 @@ class registerPostType{
                 return $this->displayContent( $post );
                 
             case 'private':
-                if (current_user_can('read_private_posts')) {
+                if ( current_user_can( 'read_post', $post->ID ) ) {
                     return $this->displayContent( $post );
                 }
                 return '';
@@ -202,12 +203,14 @@ class registerPostType{
         }
     }
     
+    // Renders only the Virtual Tour block of the post, and escapes the output.
     function displayContent( $post ){
-        $blocks = parse_blocks( $post->post_content );
-        if (empty($blocks)) {
-            return '';
+        foreach ( parse_blocks( $post->post_content ) as $block ) {
+            if ( 'panorama/virtual-tour' === $block['blockName'] ) {
+                return wp_kses_post( render_block( $block ) );
+            }
         }
-        return render_block( $blocks[0] );
+        return '';
     }
 
     function bppiv_columns_head_only_panorama( $defaults ){
@@ -369,7 +372,7 @@ class registerPostType{
         if ( 'bppiv-image-viewer' == get_post_type() ) {
             $url = 'https://wordpress.org/support/plugin/panorama/reviews/#new-post';
             /* translators: %s: Rating URL. */
-            $text = sprintf( __( 'If you like <strong> Panorama Viewer </strong> please leave us a <a href="%s" target="_blank">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'panorama' ), $url );
+            $text = sprintf( __( 'If you like <strong> Panorama Viewer </strong> please leave us a <a href="%s" target="_blank" rel="noopener noreferrer">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'panorama' ), esc_url( $url ) );
         }
         
         return $text;
@@ -396,19 +399,15 @@ class registerPostType{
     }
 
     // HIDE everything in PUBLISH metabox except Move to Trash & PUBLISH button
-    function bppiv_hide_publishing_actions() {
+    function bppiv_hide_publishing_actions( $hook ) {
         global $post;
+        if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+            return;
+        }
         if ( is_object($post) && in_array($post->post_type, array('bppiv-image-viewer', 'virtual_tour', 'product_spot'), true) ) {
-            echo '
-            <style type="text/css">
-                #misc-publishing-actions,
-                #minor-publishing-actions,
-                #edit-slug-box,
-                #sample-permalink {
-                    display:none !important;
-                }
-            </style>
-            ';
+            wp_register_style( 'bppiv-hide-publishing', false, [], BPPIV_VERSION );
+            wp_enqueue_style( 'bppiv-hide-publishing' );
+            wp_add_inline_style( 'bppiv-hide-publishing', '#misc-publishing-actions,#minor-publishing-actions,#edit-slug-box,#sample-permalink{display:none !important;}' );
         }
     }
 

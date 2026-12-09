@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { PRO_HOTSPOT_TYPES } from "../../utils/functions";
 
 const HotspotList = ({ scenes, viewerRef, setIsHamMenuOpen, tabSl, currentScene }) => {
     const [selectedSceneId, setSelectedSceneId] = useState(null);
@@ -38,8 +39,9 @@ const HotspotList = ({ scenes, viewerRef, setIsHamMenuOpen, tabSl, currentScene 
 
                             {isSelected && (
                                 <div className="hotspot-list">
-                                    {scene.hotSpots?.length > 0 ? (
+                                    {scene.hotSpots?.some((spot) => !PRO_HOTSPOT_TYPES.includes(spot.type)) ? (
                                         scene.hotSpots.map((spot, i) => {
+                                            if (PRO_HOTSPOT_TYPES.includes(spot.type)) return null;
                                             const key = `${scene.tour_id}-${i}`;
                                             return (
                                                 <div
@@ -56,8 +58,6 @@ const HotspotList = ({ scenes, viewerRef, setIsHamMenuOpen, tabSl, currentScene 
                                                     <span className={`hotspot-icon ${spot.type}`}>
                                                         {spot.type === 'scene' && '↑'}
                                                         {spot.type === 'link' && '🔗'}
-                                                        {spot.type === 'video' && '🎥'}
-                                                        {spot.type === 'image' && '🖼️'}
                                                         {spot.type === 'info' && 'ⓘ'}
                                                     </span>
                                                     <span className="hotspot-text">{spot.text || spot.type}</span>

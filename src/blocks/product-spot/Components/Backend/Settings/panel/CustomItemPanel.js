@@ -13,17 +13,11 @@ const CustomItemsPanel = (properties) => {
     itemLabel = "Item",
     activeIndex,
     setActiveIndex,
-    premiumProps,
-    setIsSpotModalOpen = () => {},
   } = properties;
 
   const items = attributes[arrKey];
 
   const addNewItem = () => {
-    if ( !premiumProps?.isPremium && items?.length >= 3 ) {
-      setIsSpotModalOpen(true);
-      return;
-    }
     setAttributes({ [arrKey]: [...items, newItem] });
 
     setActiveIndex && setActiveIndex(items.length);
@@ -31,11 +25,6 @@ const CustomItemsPanel = (properties) => {
 
   const duplicateItem = (e, index) => {
     e.preventDefault();
-
-    if ( !premiumProps?.isPremium && items?.length >= 3 ) {
-      setIsSpotModalOpen(true);
-      return;
-    }
 
     setAttributes({
       [arrKey]: [
@@ -65,7 +54,6 @@ const CustomItemsPanel = (properties) => {
     clientId,
     arrKey,
     setActiveIndex,
-    premiumProps,
   };
 
   return (
@@ -75,7 +63,7 @@ const CustomItemsPanel = (properties) => {
             <PanelBody
               key={index}
               className="bPlPanelBody itemPanelBody"
-              title={__(`${itemLabel} ${index + 1}:`)}
+              title={`${itemLabel} ${index + 1}:`}
               initialOpen={
                 activeIndex
                   ? activeIndex === index
@@ -101,11 +89,11 @@ const CustomItemsPanel = (properties) => {
        <Flex justify="center" className="addItem mt15">
         <Button
           variant="primary"
-          label={__("Add New") + " " + itemLabel}
+          label={__("Add New", "panorama") + " " + itemLabel}
           onClick={addNewItem}
         >
           <Dashicon icon="plus" />
-          {__("Add New") + " " + itemLabel}
+          {__("Add New", "panorama") + " " + itemLabel}
         </Button>
       </Flex>
     </>
@@ -118,21 +106,21 @@ const ItemAction = ({ items, index, duplicateItem, removeItem }) => (
   <PanelRow className="itemAction mt20 mb15">
     <Button
       className="duplicateItem"
-      label={__("Duplicate")}
+      label={__("Duplicate", "panorama")}
       onClick={(e) => duplicateItem(e, index)}
     >
       {copyIcon}
-      {__("Duplicate")}
+      {__("Duplicate", "panorama")}
     </Button>
 
     {1 < items?.length && (
       <Button
         className="removeItem"
-        label={__("Remove")}
+        label={__("Remove", "panorama")}
         onClick={(e) => removeItem(e, index)}
       >
         <Dashicon icon="no" />
-        {__("Remove")}
+        {__("Remove", "panorama")}
       </Button>
     )}
   </PanelRow>

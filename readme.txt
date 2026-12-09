@@ -1,10 +1,10 @@
 === Panorama – 360 Panorama Viewer, Virtual Tour Builder & 360 Video Player ===
-Contributors: bplugins, abuhayat, freemius, shamim10, farazi1
+Contributors: bplugins, abuhayat, shamim10, farazi1
 Tags: 360 panorama, virtual tour, panorama viewer, 360 video, 360 image
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.1
-Stable tag: 1.9.2
+Stable tag: 1.9.3
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -19,14 +19,14 @@ https://youtu.be/yU92XDtcyWg
 
 **Panorama** is a 360 panorama viewer and virtual tour builder for WordPress. Add 360 images, 3D images, 360 videos, Google Street View and multi-scene virtual tours to any page, post, widget area or WooCommerce product. Use Gutenberg blocks, Elementor widgets or a shortcode. No coding required.
 
-The free version is complete. You get nine Gutenberg blocks, ten Elementor widgets, shortcodes, WooCommerce product integration, a built-in analytics dashboard, gyroscope navigation, a custom starting view, and virtual tours with up to 6 scenes and 6 hotspots per scene.
+The free version is complete. You get seven Gutenberg blocks, eight Elementor widgets, shortcodes, WooCommerce product integration, a built-in analytics dashboard, gyroscope navigation, a custom starting view, and virtual tours with as many scenes and hotspots as you need.
 
 = What You Get for Free =
 
-* **9 Gutenberg blocks:** Image 360, Image 3D, Video, Video 360, Google Street View, Gallery, Tour 360, Virtual Tour and Product Spot.
-* **10 Elementor widgets** with a live preview inside the Elementor editor.
-* **Virtual tours:** Up to 6 scenes per tour and 6 hotspots per scene.
-* **Gyroscope navigation:** Phone and tablet visitors look around by moving their device.
+* **7 Gutenberg blocks:** Image 360, Image 3D, Video, Video 360, Google Street View, Virtual Tour and Product Spot.
+* **8 Elementor widgets** with a live preview inside the Elementor editor.
+* **Virtual tours:** As many scenes and hotspots as you need.
+* **Gyroscope navigation:** In Image 360 and Virtual Tour, phone and tablet visitors look around by moving their device.
 * **Custom starting view:** Set pitch, yaw and zoom with one click.
 * **WooCommerce 360 product viewer** and interactive Product Spot markers.
 * **360 analytics dashboard** with a Today view and a 7-day overview.
@@ -38,7 +38,6 @@ Show any panoramic photo in a smooth, draggable viewer that works on desktop, ta
 
 * **360 image viewer:** Equirectangular (standard 360 photos), cubemap (6-face box) and cylindrical (smartphone panorama) images.
 * **3D image viewer:** Flat or curved photos with drag-to-explore navigation.
-* **Gallery viewer:** Several panoramas and videos in a responsive column or grid layout with Load More.
 * **Google Street View:** Embed a public Street View location with its Panorama ID.
 
 = Virtual Tour Builder with Hotspots =
@@ -50,7 +49,6 @@ Connect panoramas into a walkthrough that visitors move through room by room.
 * **Scene hotspots:** Move visitors between rooms.
 * **Link hotspots:** Open any page.
 * **Visual hotspot editor:** Place and drag hotspots on the live 360 preview in the block editor.
-* **Thumbnail drawer:** The Tour 360 viewer lets visitors jump between scenes.
 
 = 360 Video and Panorama Video Player =
 
@@ -70,14 +68,13 @@ Show products from every angle on the product page. WooCommerce is optional. Eve
 See which panoramas and hotspots visitors actually use. Tracking is private and light: no cookies, no external calls and no slowdown.
 
 * **Key numbers:** 360 viewer impressions, hotspot interactions, average dwell time and unique hotspots clicked.
-* **Today and 7-day views:** An hour-by-hour chart for today and a rolling weekly overview.
-* **Top 5 hotspots:** Find the rooms or product angles that get the most attention.
+* **Today and 7-day views:** The key numbers for today or for the last 7 days. Only the last 7 days of data are kept.
 
 = Works With Gutenberg, Elementor and Shortcodes =
 
-* **Gutenberg:** Nine dedicated blocks with settings in the sidebar.
-* **Elementor:** Ten drag-and-drop widgets with content and style controls.
-* **Shortcodes:** `[panorama id="123"]`, `[virtual-tour id="456"]`, `[product_spot id="789"]` and `[panorama_product_viewer]`.
+* **Gutenberg:** Seven dedicated blocks with settings in the sidebar.
+* **Elementor:** Eight drag-and-drop widgets with content and style controls.
+* **Shortcodes:** `[panorama id="123"]`, `[virtual-tour id="456"]` and `[product_spot id="789"]`.
 
 = Who Uses a 360 Panorama and Virtual Tour Plugin? =
 
@@ -92,20 +89,18 @@ See which panoramas and hotspots visitors actually use. Tracking is private and 
 
 = Panorama Pro - More Power for Bigger Tours =
 
-* **Unlimited scenes and hotspots** in every virtual tour.
 * **Cinematic scene transitions:** Crossfade, zoom and walk-through, dip to black, or blur to clear.
 * **Floor plan mini-map** with room pins and radar vision cones.
 * **Instant QR code sharing** with PNG download and Copy Link.
 * **Original resolution images:** Serve 4K, 8K and 12K panoramas without WordPress downsizing.
 * **WooCommerce product hotspots** with price badges and Add to Cart buttons, plus sales and revenue tracking.
-* **Extended analytics:** 15-day, 30-day, all-time and custom ranges, a live activity stream and CSV export.
+* **Extended analytics:** 15-day, 30-day, all-time and custom ranges, an engagement trend chart, top clicked hotspots, a content performance table, a live activity stream and CSV export.
+* **Gallery and Tour 360 blocks and widgets:** Several panoramas and videos in a grid with Load More, and a tour viewer with a thumbnail drawer.
 * **Rich media hotspots:** Photo galleries and YouTube or Vimeo video popups.
 * **Custom player controls:** Pan, zoom, fullscreen, video speed and picture-in-picture buttons.
 * **Preview cover image** and load button for faster pages.
-* **External CDN and direct URL support**, including Amazon S3 and other cloud hosts.
+* **WooCommerce 360 product video**, initial view and title overlay.
 * **Compass guide and Kiosk mode** for showrooms and exhibitions.
-
-A 7-day free trial of Pro is available from the plugin's upgrade screen.
 
 = How to Add a 360 Panorama or Virtual Tour to WordPress =
 
@@ -120,13 +115,13 @@ A 7-day free trial of Pro is available from the plugin's upgrade screen.
 **Elementor:**
 
 1. Open the page in Elementor and search for **Panorama**.
-2. Drag any of the 10 Panorama widgets into a section or container.
+2. Drag any of the 8 Panorama widgets into a section or container.
 3. Set the media and controls under **Content**, then adjust size and colors under **Style**.
 
 **WooCommerce:**
 
 1. Edit a product under **Products → All Products**.
-2. Find the **Panorama Settings** box and upload your 360 image or video.
+2. Find the **Panorama Settings** box and upload your 360 image.
 3. Choose a **Viewer Position**, check the live preview and click **Update**.
 
 **Shortcode:**
@@ -154,20 +149,41 @@ https://youtu.be/bs-U13KtYEA
 
 = External Services =
 
-This plugin connects to external services in specific scenarios:
+The plugin connects to the services below only in the situations described. Nothing is sent from your visitors' browsers to bPlugins, and the analytics are stored in your own database only.
 
-1. **Google Street View Embeds:** When embedding a Google Street View panorama, the viewer loads Street View imagery directly from Google's servers (`maps.google.com` and `maps.googleapis.com`). Service: [Google Maps Platform](https://cloud.google.com/maps-platform). Terms: [Google Maps Terms](https://maps.google.com/help/terms_maps.html). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
-2. **Freemius SDK:** This plugin uses the Freemius SDK for optional diagnostic telemetry and Pro license management. When opting in, non-sensitive diagnostic data is transmitted to Freemius. Service: [Freemius](https://freemius.com/). Privacy: [Freemius Privacy Policy](https://freemius.com/privacy/).
-3. **Patchstack VDP:** Security vulnerability reporting is managed via Patchstack VDP. Service: [Patchstack](https://patchstack.com/). Privacy: [Patchstack Privacy Policy](https://patchstack.com/privacy-policy/).
+1. **Google Street View (Google Maps):** Only on a page that shows a Google Street View panorama, the visitor's browser loads the Google Maps JavaScript API from `maps.googleapis.com` and the Street View images of that Panorama ID from Google's servers. Google receives the visitor's IP address and browser details. Nothing is loaded if you do not use Street View. Terms: [Google Maps Terms](https://maps.google.com/help/terms_maps.html). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
+2. **Freemius:** Freemius handles the optional usage-data opt-in and the checkout for the Pro version. Data is sent only if you opt in, or when you click a buy button on the Pricing or Feature Comparison tab of the Help & Demos page, which opens `checkout.freemius.com`. See [what the opt-in sends](https://freemius.com/help/documentation/wordpress-sdk/opt-in-message/). Terms: [Freemius Terms](https://freemius.com/terms/). Privacy: [Freemius Privacy Policy](https://freemius.com/privacy/).
+3. **bPlugins product API:** The Help & Demos page (admin only) loads the current Pro plans, prices and offers from `api.bplugins.com` (`wp-json/bpl/v1/products`) when you open its Pricing, Feature Comparison or deal page. The request contains only this plugin's product ID; no personal data or site data is sent. Terms: [bPlugins Terms of Service](https://bplugins.com/terms-of-service/). Privacy: [bPlugins Privacy Policy](https://bplugins.com/privacy-policy/).
+4. **Demo pages and videos on the Help & Demos page:** The admin-only Help & Demos page shows live demos from `bblockswp.com` in a frame and a tutorial video from YouTube. They load only when you open that page and view a demo or the video; the demo site and YouTube receive your IP address and browser details. bblockswp.com is run by bPlugins: [Terms](https://bplugins.com/terms-of-service/), [Privacy](https://bplugins.com/privacy-policy/). YouTube: [Terms](https://www.youtube.com/t/terms), [Privacy](https://policies.google.com/privacy).
+5. **WordPress.org:** The "Our Plugins" tab of the Help & Demos page (admin only) asks `api.wordpress.org/plugins/info/1.2/` for the list of bPlugins plugins (title, icon, short description, version, rating) when an administrator opens it, and the plugin icons in that list load from `ps.w.org`. The request contains only the author name "bplugins"; no data about your site or visitors is sent. WordPress.org receives the administrator's IP address and browser details. Privacy: [WordPress.org Privacy Policy](https://wordpress.org/about/privacy/).
+6. **Your own media hosts:** If you paste a direct image or video link from another server (a CDN, cloud storage and so on), visitors' browsers load that file from that server. The terms and privacy policy of that host apply.
+
+= Privacy =
+
+* The plugin sets no cookies.
+* The 360 analytics count viewer loads, hotspot clicks (with the hotspot's label) and view time in your own WordPress database, and keep only the last 7 days. No IP address, product, page or visitor data is stored. To stop the tracking endpoint from being flooded, a hash of the visitor's IP address and browser is used as a counter key for 10 minutes and is then deleted.
+* Outside connections happen only in the situations listed under "External Services" above.
+
+= Source Code =
+
+The human-readable source of every compiled file in `build/` and `public/elementor/` (the `src/` folder, `package.json`, `webpack.config.js`, `i18n.js` and `bin/`) is on GitHub: [**Panorama on GitHub**](https://github.com/bPlugins/panorama-free). The code of this version is under the tag [v1.9.3](https://github.com/bPlugins/panorama-free/tree/v1.9.3). You can also report bugs and contribute there. The shared editor and dashboard components come from [bpl-tools](https://github.com/bPlugins/bpl-tools).
+
+To build: put `bpl-tools` version [2.0.2](https://github.com/bPlugins/bpl-tools/tree/v2.0.2) (git tag v2.0.2) next to the plugin folder (`wp-content/plugins/bpl-tools`), then run `npm install` and `npx wp-scripts build --webpack-copy-php` in the plugin folder.
 
 = Third-Party Libraries =
 
-This plugin bundles and uses the following open-source libraries:
+This plugin bundles the following open-source libraries. All are GPL-compatible.
 
-* **Pannellum** — Panoramas and virtual tour WebGL rendering. Author: Matthew Petroff. License: MIT License (https://pannellum.org/).
-* **Video.js** — HTML5 video player foundation. Author: Brightcove. License: Apache 2.0 (https://videojs.com/).
-* **VideoJS VR** — 360° video projection engine. Author: Brightcove. License: MIT License.
-* **Three.js** — 3D graphics rendering helper. Author: Ricardo Cabello. License: MIT License (https://threejs.org/).
+* **Pannellum 2.5.7** — Image 360 and Virtual Tour viewer. Source: https://github.com/mpetroff/pannellum. License: MIT. The minified file `public/assets/js/library/pannellum.js` has small bPlugins fixes: it skips an empty image, makes cubemap faces the same size and checks for device orientation support before using it.
+* **Panolens.js 0.12.0** — Image 3D, Video and Google Street View viewer. Source: https://github.com/pchen66/panolens.js. License: MIT. Panolens is no longer developed. Its last release, 0.12.1, only adds a debug event and a check that uses Node's `process` object, which stops it from running in a browser, so 0.12.0 is kept. Change by bPlugins: several Google Street View viewers on one page share one Google Maps script.
+* **three.js r117** — WebGL rendering used by Panolens.js. Source: https://github.com/mrdoob/three.js. License: MIT. Panolens.js is built for three.js r105 to r117. Newer three.js versions removed features Panolens uses, so r117 is the newest version that works with it.
+* **Video.js 7.21.7** — 360 video player. Source: https://github.com/videojs/video.js. License: Apache 2.0. videojs-vr 2.0.0 (the latest version) supports Video.js 6 and 7 only, so 7.21.7 (the latest 7.x release) is used. The player stylesheet is the one from Video.js 8.16.1.
+* **videojs-vr 2.0.0** — 360 projection for Video.js. Source: https://github.com/videojs/videojs-vr. License: MIT. Change by bPlugins: the device-data request to a remote server (DPDB) is removed.
+* **Codestar Framework 2.3.1** — Panorama and WooCommerce product settings boxes. Source: https://codestarframework.com. License: GPLv2 or later. Only the Metabox part is used; changes by bPlugins: user-rights checks, Font Awesome bundled locally, no files loaded from CDNs or Google, and the plugin's own text domain.
+* **Font Awesome Free 5.15.4** — Icons in the settings boxes (inside the Codestar Framework folder). Source: https://github.com/FortAwesome/Font-Awesome. License: icons CC BY 4.0, fonts SIL OFL 1.1, code MIT.
+* **Freemius SDK 2.13.5** — Opt-in usage data, licenses and checkout for Pro. Source: https://github.com/Freemius/wordpress-sdk. License: GPLv3.
+* **DOMPurify, Tippy.js, react-toastify, immer, dnd kit, React Router and Lucide** — Bundled in `build/` from npm (see `package.json`). Licenses: Apache 2.0 / MPL 2.0 (DOMPurify), MIT (the others), ISC (Lucide).
+* **bpl-tools 2.0.2** — Shared editor and dashboard components. Source: https://github.com/bPlugins/bpl-tools. License: GPLv2 or later. When the plugin is built, the texts of these components get this plugin's text domain (`panorama`) so they can be translated (see `bin/add-text-domain-loader.js` on GitHub).
 
 = Other Plugins by bPlugins =
 
@@ -209,7 +225,7 @@ To embed it in a theme template, use:
 Insert the Image 360 block, upload an equirectangular, cubemap or cylindrical image, and publish. You can also use the Elementor widget or create a panorama under Panorama Viewer → Add New Panorama, and paste its shortcode anywhere.
 
 = How do I create a 360 virtual tour in WordPress? =
-Insert the Virtual Tour block. In the sidebar, click Add New Scene, choose a panoramic image from the Media Library and give the scene a title. Click anywhere on the 360 preview to place Info, Scene or Link hotspots. The free version allows up to 6 scenes per tour. Pro removes the limit.
+Insert the Virtual Tour block. In the sidebar, click Add New Scene, choose a panoramic image from the Media Library and give the scene a title. Click anywhere on the 360 preview to place Info, Scene or Link hotspots. There is no limit on the number of scenes or hotspots.
 
 = What panorama formats and projections are supported? =
 Three projections: equirectangular (standard 360 photos with a 2:1 aspect ratio), cubemap (six cube-face images: front, back, left, right, up and down) and cylindrical (photos from a smartphone panorama mode).
@@ -218,13 +234,13 @@ Three projections: equirectangular (standard 360 photos with a 2:1 aspect ratio)
 Images: JPG, JPEG, PNG and WebP. Panoramic videos: MP4 (H.264 video with AAC audio) and WebM, which work in all modern browsers.
 
 = How do I add a 360 view to a WooCommerce product page? =
-Edit the product under WooCommerce → Products. In the Panorama Settings box, choose Image or Video, upload your media and select a Viewer Position: top of the product image, bottom, replace the product image, or a 360 View tab.
+Edit the product under WooCommerce → Products. In the Panorama Settings box, upload your 360 image and select a Viewer Position: top of the product image, bottom, replace the product image, or a 360 View tab.
 
 = Does this plugin require WooCommerce? =
 No. WooCommerce is optional. All panorama types, virtual tours and blocks work on standard posts, pages and custom layouts.
 
 = Can I use Elementor with this plugin? =
-Yes. Panorama includes 10 Elementor widgets. Search for Panorama in the widget panel and drag one onto the canvas for live visual editing.
+Yes. Panorama includes 8 Elementor widgets. Search for Panorama in the widget panel and drag one onto the canvas for live visual editing.
 
 = How do I embed a panorama with a shortcode? =
 Go to Panorama Viewer → Add New Panorama, choose a type, set your options and save. Copy the shortcode shown under the title, such as `[panorama id="123"]`, and paste it anywhere on your site.
@@ -242,19 +258,16 @@ For a sharp standard view, use 4096 × 2048 (4K). With the Pro Original Resoluti
 Yes. The viewer is fully responsive, supports touch swipe, and offers gyroscope-based Device Orientation so visitors can look around by tilting their phone.
 
 = What is the Analytics Dashboard? =
-It tracks total 360 viewer impressions, hotspot clicks, average dwell time and unique hotspots clicked. The free version includes Today and 7-day analytics. Pro adds 15-day, 30-day and custom ranges, WooCommerce sales and conversion tracking, and CSV export.
+It tracks total 360 viewer impressions, hotspot clicks, average dwell time and unique hotspots clicked. The free version shows these numbers for today and the last 7 days and keeps 7 days of data. Pro adds 15-day, 30-day and custom ranges, the trend chart, top clicked hotspots, WooCommerce sales and conversion tracking, and CSV export.
 
 = Can I embed a panorama on an external website? =
 Yes. Every saved panorama and virtual tour has a direct embed link that works inside an iframe on any site.
 
 = Can I use external image or video links from a CDN? =
-Direct CDN links for images and videos are a Pro feature. The free version needs media uploaded to your WordPress Media Library.
+Yes. Paste the direct link of the image or video into the media field instead of choosing a file from the Media Library. The visitor's browser then loads the file from that host.
 
 = What is the difference between the Free and Pro versions? =
-Free includes all 9 Gutenberg blocks, 10 Elementor widgets, up to 6 scenes and 6 hotspots per tour, WooCommerce product page embeds, and Today and 7-day analytics. Pro adds unlimited scenes and hotspots, floor plan mini-maps, cinematic transitions, original resolution images, QR code sharing, WooCommerce product hotspots and CSV export.
-
-= Is there a free trial of Pro? =
-Yes. You can start a 7-day free trial from the plugin's upgrade screen, with no upfront payment.
+Free includes 7 Gutenberg blocks, 8 Elementor widgets, virtual tours with as many scenes and hotspots as you need, WooCommerce product page embeds, and Today and 7-day analytics. Pro adds floor plan mini-maps, cinematic transitions, original resolution images, QR code sharing, WooCommerce product hotspots and CSV export.
 
 = Where can I report security vulnerabilities? =
 Report them through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fb819-4b62-4820-a920-21dde4762ab6).
@@ -262,17 +275,36 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 == Screenshots ==
 
 1. Frontend 360° Image Viewer — equirectangular panorama with navigation controls and auto-rotate.
-2. Virtual Tour — multi-scene tour with scene list panel, hotspots, and compass overlay.
+2. Virtual Tour — multi-scene tour with scene list panel and hotspots.
 3. Gutenberg block editor — Virtual Tour block with live 360° preview and visual hotspot placement.
 4. Gutenberg block editor — Panorama blocks in the block inserter.
 5. Panorama Settings metabox — panorama type selector, format options, and viewer configuration.
-6. Analytics Dashboard — viewer impressions, hotspot clicks, engagement time, and 7-day activity chart.
+6. Analytics Dashboard — viewer impressions, hotspot clicks and engagement time for today or the last 7 days.
 7. Elementor widget — Image 360° widget with live preview in the Elementor editor.
 8. WooCommerce product page — 360° panorama embedded in a product page with auto-rotate.
 9. WooCommerce Panorama Settings — 360° product viewer configuration metabox on the product edit screen.
-10. Frontend Gallery Viewer — responsive multi-panorama grid gallery with Load More pagination.
 
 == Changelog ==
+
+= 1.9.3 - 09 Dec, 2026 =
+* **Security:** Product Spot icons are saved as safe SVG only, and Product Spots are saved on WooCommerce products only.
+* **Security:** Panorama settings are saved only by users who can edit the post. The settings framework and the promo banner check user rights on their AJAX actions.
+* **Security:** The [product_spot] and [virtual-tour] shortcodes show only their own block and escape the output.
+* **Security:** Updated Pannellum to 2.5.7 (hotspot link security fix) and Video.js to 7.21.7.
+* **Privacy:** Analytics saves only what the free dashboard shows (no product or tour data), skips bots, limits how many counts one visitor can send and adds no script to every page.
+* **Privacy:** The dashboard images, settings icons and Product Spot previews load from the plugin, not from other servers. The 360° video player no longer asks a remote server for device data.
+* **Improvement:** Pro-only settings are no longer read by the free viewers, shortcodes, WooCommerce viewer and Elementor widgets. They use their default values.
+* **Improvement:** Removed the locked Video, Image and WooCommerce Product hotspots, the Gallery and Tour 360° blocks, the Pro analytics charts and the Activation tab from the free plugin.
+* **Improvement:** Virtual Tours and Product Spots have no limit on scenes or hotspots.
+* **Improvement:** Virtual Tour and Product Spot posts can use other blocks too, and the admin menu no longer uses a core menu position.
+* **Improvement:** No Pro trial notice, plain menu and plugin links, and scripts and styles load as files instead of inline code.
+* **Improvement:** Deleting the plugin (with Delete Data on) removes all its data. Deactivating it stops its cleanup task.
+* **Improvement:** The readme links to the source code on GitHub and lists the external services and third-party libraries.
+* **Fix:** Every text uses the panorama text domain, including the settings boxes and the shared editor and dashboard components, so all of them can be translated.
+* **Fix:** Product Spots on WooCommerce products are saved correctly when an icon or text has quotes.
+* **Fix:** Two or more Google Street View viewers on one page all load, and the other viewers on the page keep working.
+* **Fix:** The block editor loads the Panorama blocks once instead of once per block.
+* **Fix:** Removed an invalid line from the Product Spot styles.
 
 = 1.9.2 - 03 Dec, 2026 =
 * **New:** Demo 360° image and video: a "Click our demo image" link under the image and video fields (panorama settings, WooCommerce product settings, block editor and Elementor) that adds a demo with one click, to see how the viewer looks.

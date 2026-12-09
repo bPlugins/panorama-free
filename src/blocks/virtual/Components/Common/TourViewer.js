@@ -1,16 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { safeUrl } from '../../../../utils/sanitize';
-import { __ } from '@wordpress/i18n';
-import { addTempHotspot, createModifiedHotspots, handleMouseDownEvent, handleMouseUpEvent, initializePannellumViewer, saveHotspot } from '../../utils/functions';
+import { __, sprintf } from '@wordpress/i18n';
+import { PRO_HOTSPOT_TYPES, addTempHotspot, createModifiedHotspots, handleMouseDownEvent, handleMouseUpEvent, initializePannellumViewer, saveHotspot } from '../../utils/functions';
 import PopupWrapper from './PopupWrapper';
 import defaultImage from './../../../../default_panorama_image.png'
 import UploadImage from './UploadImage';
 import HotspotList from './HotspotList';
 import { hambergerMenu } from '../../utils/icons';
-import CustomModal from './CustomModal';
 import useGutenbergDragFix from '../../../../hooks/useGutenbergDragFix';
 
-const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected = false, currentScene, setCurrentScene, selectBlock, clientId, isPremium, siteLocation }) => {
+const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected = false, currentScene, setCurrentScene, selectBlock, clientId }) => {
     const { scenes, options = {} } = attributes;
     const { tabSl, isShowSceneHotspot } = options;
     const { hotSpots: hotspotData = [] } = currentScene || {};
@@ -25,10 +23,7 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected =
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [loaded, setLoaded] = useState(false);
     const [isHamMenuOpen, setIsHamMenuOpen] = useState(false);
-    const [isHotspotModalViewerOpen, setIsHotspotModalViewerOpen] = useState(false);
-    const [isProFeatureModalOpen, setIsProFeatureModalOpen] = useState(false);
     const [isFullscreen, setIsFullscreen] = useState(false);
-    const [activePopupHotspot, setActivePopupHotspot] = useState(null);
 
     const trackAnalyticsEvent = (eventType, extraData = {}) => {
         if (isBackend) return;
@@ -37,10 +32,7 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected =
 
         const formData = new FormData();
         formData.append('event_type', eventType);
-        if (extraData.productId) formData.append('product_id', extraData.productId);
-        if (extraData.hotspotId) formData.append('hotspot_id', extraData.hotspotId);
         if (extraData.hotspotLabel) formData.append('hotspot_label', extraData.hotspotLabel);
-        if (extraData.tourId) formData.append('tour_id', extraData.tourId || currentScene?.tour_id || '');
         if (extraData.dwellTime) formData.append('dwell_time', extraData.dwellTime);
 
         if (eventType === 'dwell_time' && navigator.sendBeacon) {
@@ -55,18 +47,7 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected =
     useEffect(() => {
         if (isBackend) return;
 
-        let productId = 0;
-        if (window.bppivProductData && window.bppivProductData.productId) {
-            productId = window.bppivProductData.productId;
-        } else if (document.body) {
-            const bodyClass = document.body.className;
-            const match = bodyClass.match(/postid-(\d+)|product-(\d+)/);
-            if (match) {
-                productId = parseInt(match[1] || match[2], 10);
-            }
-        }
-
-        trackAnalyticsEvent('impression', { productId });
+        trackAnalyticsEvent('impression');
 
         const startTime = Date.now();
         let dwellBeaconSent = false;
@@ -76,7 +57,7 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected =
             dwellBeaconSent = true;
             const duration = Math.round((Date.now() - startTime) / 1000);
             if (duration >= 1) {
-                trackAnalyticsEvent('dwell_time', { dwellTime: duration, productId });
+                trackAnalyticsEvent('dwell_time', { dwellTime: duration });
             }
         };
 
@@ -208,14 +189,14 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected =
             modifiedScenes[scene.tour_id] = {
                 ...sceneWithTitleAuthor,
                 ...scenePanoramaConfig,
-                hotSpots: scene.hotSpots.map((spot, index) =>
-                    createModifiedHotspots(scenes, scene, spot, isBackend, index, setPopupData, setAttributes, options?.isLabel, setActivePopupHotspot)
+                hotSpots: scene.hotSpots.flatMap((spot, index) =>
+                    PRO_HOTSPOT_TYPES.includes(spot.type) ? [] : [createModifiedHotspots(scenes, scene, spot, isBackend, index, setPopupData, setAttributes, options?.isLabel)]
                 )
             };
         });
 
         const viewer = initializePannellumViewer(panoRef, modifiedScenes, options, isBackend, currentScene?.tour_id);
-        window.viewer = viewer;
+        window.bppivTourViewer = viewer;
 
         {
             isBackend && viewer.on('scenechange', (sceneId) => {
@@ -307,7 +288,7 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected =
     }, [tempHotspot]);
 
     const handleSaveHotspot = () => {
-        saveHotspot(popupData, scenes, currentScene, setAttributes, setPopupData, setTempHotspot, isPremium, setIsHotspotModalViewerOpen);
+        saveHotspot(popupData, scenes, currentScene, setAttributes, setPopupData, setTempHotspot);
     }
 
     const renderSceneViewer = () => {
@@ -330,7 +311,7 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected =
                     </p>
                     <p style={{ margin: "0 0 16px 0", fontSize: "13px", color: "#3b82f6" }}>
                         {uploadedFacesCount > 0
-                            ? __(`Uploaded ${uploadedFacesCount} of 6 cube faces. Please upload all 6 faces in the right sidebar settings.`, "panorama")
+                            ? sprintf(/* translators: %d: number of cube faces uploaded so far. */ __("Uploaded %d of 6 cube faces. Please upload all 6 faces in the right sidebar settings.", "panorama"), uploadedFacesCount)
                             : __("Please upload all 6 square cube faces (Front, Right, Back, Left, Up, Down) in the right sidebar settings.", "panorama")}
                     </p>
                     <div style={{ display: "inline-flex", flexWrap: "wrap", justifyContent: "center", gap: "6px", fontSize: "11px", fontWeight: "600" }}>
@@ -367,7 +348,7 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected =
 
                 <div ref={panoRef} />
 
-                {(activeScene?.panorama || (isCurrentSceneCubemap && isCurrentSceneAllFacesUploaded)) && popupData && isBackend && <PopupWrapper {...{ scenes, setAttributes, currentScene: activeScene, hotspotData, popupData, setPopupData, isDropdownOpen, setIsDropdownOpen, setTempHotspot, handleSaveHotspot, isPremium, setIsProFeatureModalOpen }} />}
+                {(activeScene?.panorama || (isCurrentSceneCubemap && isCurrentSceneAllFacesUploaded)) && popupData && isBackend && <PopupWrapper {...{ scenes, setAttributes, currentScene: activeScene, hotspotData, popupData, setPopupData, isDropdownOpen, setIsDropdownOpen, setTempHotspot, handleSaveHotspot }} />}
             </>
         );
     };
@@ -395,80 +376,8 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected =
 
             }
 
-            {isBackend && isHotspotModalViewerOpen &&
-                <CustomModal
-                    title="Maximum Hotspots Limit"
-                    des="You can only add up to 6 hotspots in the free version. Please upgrade to premium for unlimited hotspots."
-                    setFn={setIsHotspotModalViewerOpen}
-                    link={siteLocation}
-                />
-            }
-
-            {isBackend && isProFeatureModalOpen &&
-                <CustomModal
-                    title="Premium Feature"
-                    des="Video, Image, and WooCommerce Product hotspots are premium features. Please upgrade to premium to use them."
-                    setFn={setIsProFeatureModalOpen}
-                    link={siteLocation}
-                />
-            }
-
-            {activePopupHotspot && (
-                <div className="rich-hotspot-modal-overlay" onClick={() => setActivePopupHotspot(null)}>
-                    <div className={`rich-hotspot-modal-content modal-${activePopupHotspot.type}`} onClick={(e) => e.stopPropagation()}>
-                        <div className="rich-hotspot-modal-header">
-                            <h3>{activePopupHotspot.text || (activePopupHotspot.type === 'video' ? 'Video' : 'Image')}</h3>
-                            <button className="rich-hotspot-modal-close" onClick={() => setActivePopupHotspot(null)}>&times;</button>
-                        </div>
-                        <div className="rich-hotspot-modal-body">
-                            {activePopupHotspot.type === 'video' && (
-                                <div className="video-container-wrapper">
-                                    {activePopupHotspot.videoSource === 'self-hosted' ? (
-                                        <video src={safeUrl(activePopupHotspot.videoUrl)} controls autoPlay />
-                                    ) : (
-                                        <iframe
-                                            src={safeUrl(getEmbedUrl(activePopupHotspot.videoSource, activePopupHotspot.videoUrl))}
-                                            frameBorder="0"
-                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                            allowFullScreen
-                                        />
-                                    )}
-                                </div>
-                            )}
-                            {activePopupHotspot.type === 'image' && (
-                                <div className="image-container-wrapper">
-                                    <img src={safeUrl(activePopupHotspot.imageUrl)} alt={activePopupHotspot.text || 'Hotspot Preview'} />
-                                </div>
-                            )}
-                        </div>
-                    </div>
-                </div>
-            )}
-
         </div>
     );
-};
-
-const getEmbedUrl = (source, urlOrId) => {
-    if (!urlOrId) return '';
-    if (source === 'youtube') {
-        let videoId = urlOrId;
-        const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-        const match = urlOrId.match(regExp);
-        if (match && match[2].length === 11) {
-            videoId = match[2];
-        }
-        return `https://www.youtube.com/embed/${videoId}`;
-    }
-    if (source === 'vimeo') {
-        let videoId = urlOrId;
-        const match = urlOrId.match(/(?:www\.|player\.)?vimeo.com\/(?:channels\/(?:\w+\/)?|groups\/(?:[^/]*)\/posts\/|album\/(?:\d+)\/video\/|video\/|)(\d+)(?:[a-zA-Z0-9_-]*)/);
-        if (match) {
-            videoId = match[1];
-        }
-        return `https://player.vimeo.com/video/${videoId}`;
-    }
-    return urlOrId;
 };
 
 export default TourViewer;

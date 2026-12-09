@@ -10,21 +10,13 @@ document.addEventListener("DOMContentLoaded", () => {
   panoramaEls.forEach((panoramaEl) => {
     const attributes = JSON.parse(panoramaEl.dataset.attributes);
 
-    let device = "desktop";
-
-    if (window.innerWidth < 768) {
-      device = "mobile";
-    } else if (window.innerWidth < 1024) {
-      device = "tablet";
-    }
-
     createRoot(panoramaEl).render(
       <>
         <Style attributes={attributes} id={panoramaEl.id} />
 
         <div className="bBlocksViewer">
           {attributes.panoType === "image" ? (
-            <ViewerOfImage {...{attributes,device}} />
+            <ViewerOfImage attributes={attributes} />
           ) : (
             <ViewerOfVideo attributes={attributes} />
           )}

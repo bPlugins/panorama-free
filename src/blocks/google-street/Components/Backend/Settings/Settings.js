@@ -47,7 +47,7 @@ const Settings = ({ attributes, setAttributes, device, siteUrl }) => {
               layout: updateData(layout, val, "alignSl", device),
             })
           }
-          describedBy={__("Panorama Image Viewer Alignment")}
+          describedBy={__("Panorama Image Viewer Alignment", "panorama")}
           alignmentControls={[
             {
               title: __("Panorama in left", "panorama"),

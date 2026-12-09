@@ -15,7 +15,6 @@ class Elementor {
 
 	const MIN_ELEMENTOR_VERSION = '3.5.0';
 	const CATEGORY              = 'bppiv-panorama';
-	const PRO_URL               = 'https://bplugins.com/products/panorama/pricing';
 
 	public function register() {
 		add_action( 'elementor/elements/categories_registered', array( $this, 'register_category' ) );
@@ -40,13 +39,6 @@ class Elementor {
 
 	protected function is_compatible() {
 		return defined( 'ELEMENTOR_VERSION' ) && version_compare( ELEMENTOR_VERSION, self::MIN_ELEMENTOR_VERSION, '>=' );
-	}
-
-	/**
-	 * Whether Pro features are unlocked.
-	 */
-	protected function is_premium() {
-		return false;
 	}
 
 	public function register_category( $elements_manager ) {
@@ -99,7 +91,7 @@ class Elementor {
 		}
 
 		if ( ! wp_style_is( 'bppiv-pannellum-css', 'registered' ) ) {
-			wp_register_style( 'bppiv-pannellum-css', BPPIV_PLUGIN_DIR . 'public/assets/css/library/pannellum.min.css', array(), '2.5.6' );
+			wp_register_style( 'bppiv-pannellum-css', BPPIV_PLUGIN_DIR . 'public/assets/css/library/pannellum.min.css', array(), '2.5.7' );
 		}
 
 		wp_enqueue_script(
@@ -108,17 +100,6 @@ class Elementor {
 			array_merge( $asset['dependencies'], array( 'jquery', 'bppiv-pannellum-js' ) ),
 			$asset['version'],
 			true
-		);
-
-		wp_add_inline_script(
-			'bppiv-elementor-editor-app',
-			'window.bppivElementor = ' . wp_json_encode(
-				array(
-					'isPremium'  => $this->is_premium(),
-					'pricingUrl' => self::PRO_URL,
-				)
-			) . ';',
-			'before'
 		);
 
 		wp_set_script_translations( 'bppiv-elementor-editor-app', 'panorama', BPPIV_PATH . 'languages' );
@@ -153,8 +134,6 @@ class Elementor {
 			'GoogleStreet'  => 'GoogleStreet',
 			'VirtualTour'   => 'VirtualTour',
 			'ProductSpot'   => 'ProductSpot',
-			'Gallery'       => 'Gallery',
-			'Tour'          => 'Tour',
 			'SavedPanorama' => 'SavedPanorama',
 		);
 	}

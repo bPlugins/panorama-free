@@ -28,7 +28,7 @@ const Edit = (props) => {
 
         {imageUrl ? (
           <div className="bBlocksImg3dViewer" >
-            <PanoramicImageViewer {...{ attributes, setAttributes, device, isButton: true, isBackend: true, isSelected }} />
+            <PanoramicImageViewer {...{ attributes, setAttributes, isButton: true, isBackend: true, isSelected }} />
           </div>
         ) : (
           <>

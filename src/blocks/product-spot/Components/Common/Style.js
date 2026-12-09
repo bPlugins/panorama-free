@@ -72,12 +72,10 @@ const Style = ({ attributes: rawAttributes, id, device = "desktop" }) => {
 
 		${titleSl} {
 			color: ${title.color};
-			${getTypoCSS(title.typo || {})}
 		}
 
 		${descSl} {
 			color: ${desc.color};
-			${getTypoCSS(desc.typo || {})}
 		}
 
 		${btnGroupSl} {

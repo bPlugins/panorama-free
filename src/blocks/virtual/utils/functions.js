@@ -19,11 +19,14 @@ export const updateData = (attr, value, ...props) => {
     });
 };
 
-export const createModifiedHotspots = (scenes, currentScene, spot, isBackend, index, setPopupData, setAttributes, isLabel, setActivePopupHotspot) => ({
+// Video, Image and WooCommerce Product hotspots are Pro features: the free tour does not show them.
+export const PRO_HOTSPOT_TYPES = ['video', 'image', 'product'];
+
+export const createModifiedHotspots = (scenes, currentScene, spot, isBackend, index, setPopupData, setAttributes, isLabel) => ({
     ...spot,
-    cssClass: ['link', 'video', 'image'].includes(spot.type) ? `pnlm-hotspot pnlm-${spot.type}` : undefined,
+    cssClass: spot.type === 'link' ? 'pnlm-hotspot pnlm-link' : undefined,
     createTooltipFunc: (hotSpotDiv) => {
-        if (['link', 'video', 'image'].includes(spot.type)) {
+        if (spot.type === 'link') {
             const innerIcon = document.createElement('div');
             innerIcon.className = 'hotspot-inner-icon';
             hotSpotDiv.appendChild(innerIcon);
@@ -31,7 +34,7 @@ export const createModifiedHotspots = (scenes, currentScene, spot, isBackend, in
 
         const tooltip = document.createElement('div');
         tooltip.className = 'hotspot-title-tooltip';
-        tooltip.innerHTML = sanitizeHTML(spot.text) || (spot.type === 'scene' ? 'Scene' : spot.type === 'link' ? 'Link' : spot.type === 'video' ? 'Video' : spot.type === 'image' ? 'Image' : 'Info');
+        tooltip.innerHTML = sanitizeHTML(spot.text) || (spot.type === 'scene' ? 'Scene' : spot.type === 'link' ? 'Link' : 'Info');
         hotSpotDiv.appendChild(tooltip);
 
         if (!isLabel) {
@@ -54,14 +57,12 @@ export const createModifiedHotspots = (scenes, currentScene, spot, isBackend, in
 
         if (window.bppivTrackAnalytics) {
             window.bppivTrackAnalytics('hotspot_click', {
-                hotspotId: spot.sceneId || spot.text || spot.type,
                 hotspotLabel: spot.text || spot.type,
-                productId: spot.productId || 0
             });
         }
 
         if (spot.type === 'scene' && spot.lookAt) {
-            window?.viewer.lookAt(spot.lookAt.pitch, spot.lookAt.yaw);
+            window.bppivTourViewer?.lookAt(spot.lookAt.pitch, spot.lookAt.yaw);
         } else if (spot.type === 'link') {
             if (safeUrl(spot.linkUrl)) {
                 if (spot.linkTarget === '_self') {
@@ -70,18 +71,14 @@ export const createModifiedHotspots = (scenes, currentScene, spot, isBackend, in
                     window.open(safeUrl(spot.linkUrl), spot.linkTarget || '_blank');
                 }
             }
-        } else if (spot.type === 'video' || spot.type === 'image') {
-            if (setActivePopupHotspot) {
-                setActivePopupHotspot(spot);
-            }
         } else {
-            window?.viewer.lookAt(spot.pitch, spot.yaw);
+            window.bppivTourViewer?.lookAt(spot.pitch, spot.yaw);
         }
     },
 });
 
 export const initializePannellumViewer = (panoRef, modifiedScenes, options = {}, isBackend = false, firstSceneId = null) => {
-    const { hideDefaultCtrl, isRotate, autoRotateSpeed, autoRotateInactivityDelay, compass, orientation = false, mouseZoom, draggable, disableKeyboardCtrl, doubleClickZoom } = options;
+    const { hideDefaultCtrl, isRotate, autoRotateSpeed, autoRotateInactivityDelay, orientation = false, draggable } = options;
 
     const firstScene = firstSceneId || Object.keys(modifiedScenes)[0] || "";
 
@@ -94,41 +91,34 @@ export const initializePannellumViewer = (panoRef, modifiedScenes, options = {},
         showZoomCtrl: !hideDefaultCtrl,
         autoRotate: isRotate ? autoRotateSpeed : 0,
         autoRotateInactivityDelay,
-        compass,
+        compass: false,
         orientationOnByDefault: !isBackend && Boolean(orientation),
-        mouseZoom,
+        mouseZoom: true,
         draggable,
-        disableKeyboardCtrl,
-        doubleClickZoom,
+        disableKeyboardCtrl: false,
+        doubleClickZoom: true,
         scenes: modifiedScenes,
     });
 
     return viewer;
 };
 
-export const saveHotspot = (popupData, scenes, currentScene, setAttributes, setPopupData, setTempHotspot, isPremium, setIsHotspotModalViewerOpen) => {
+export const saveHotspot = (popupData, scenes, currentScene, setAttributes, setPopupData, setTempHotspot) => {
     if (!popupData.type) return;
 
     if (popupData.type === 'default-view') {
         const newScenes = produce(scenes, (draft) => {
             draft.map((scene) => {
                 if (scene.tour_id === currentScene.tour_id) {
-                    scene.pitch = window.viewer.getPitch();
-                    scene.yaw = window.viewer.getYaw();
-                    scene.hfov = window.viewer.getHfov();
+                    scene.pitch = window.bppivTourViewer.getPitch();
+                    scene.yaw = window.bppivTourViewer.getYaw();
+                    scene.hfov = window.bppivTourViewer.getHfov();
                 }
             })
         })
         setAttributes({ scenes: newScenes });
         setPopupData(null);
         setTempHotspot(null);
-        return;
-    }
-
-    const currentSceneHotspots = currentScene.hotSpots || [];
-
-    if (!isPremium && currentSceneHotspots.length >= 6) {
-        setIsHotspotModalViewerOpen(true);
         return;
     }
 
@@ -140,9 +130,6 @@ export const saveHotspot = (popupData, scenes, currentScene, setAttributes, setP
         type: popupData.type,
         linkUrl: popupData.linkUrl,
         linkTarget: popupData.linkTarget || '_blank',
-        videoSource: popupData.videoSource,
-        videoUrl: popupData.videoUrl,
-        imageUrl: popupData.imageUrl,
         ...(popupData.type === 'scene' && popupData.targetHotspot && {
             lookAt: {
                 pitch: popupData.targetHotspot.pitch,
@@ -170,8 +157,8 @@ export const saveHotspot = (popupData, scenes, currentScene, setAttributes, setP
     setTempHotspot(null);
 
     setTimeout(() => {
-        if (window?.viewer) {
-            window.viewer.lookAt(newHotspot.pitch, newHotspot.yaw, window.viewer.getHfov());
+        if (window.bppivTourViewer) {
+            window.bppivTourViewer.lookAt(newHotspot.pitch, newHotspot.yaw, window.bppivTourViewer.getHfov());
         }
     }, 100);
 };
@@ -328,9 +315,6 @@ export const editAndDeleteTooltipFunc = (scenes, currentScene, hotSpotDiv, spot,
             targetHotspot: spot.lookAt || (spot.targetPitch !== undefined ? { pitch: spot.targetPitch, yaw: spot.targetYaw } : undefined),
             linkUrl: spot.linkUrl,
             linkTarget: spot.linkTarget,
-            videoSource: spot.videoSource,
-            videoUrl: spot.videoUrl,
-            imageUrl: spot.imageUrl,
             index
         });
     });

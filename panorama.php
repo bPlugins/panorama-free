@@ -4,7 +4,7 @@
  * Plugin Name: Panorama – 360 Panorama Viewer, Virtual Tour Builder & 360 Video Player
  * Description: A lite Weight Plugin that helps you, Easily display panoramic 360 degree images / videos into WordPress Website in Post, Page, Widget Area using shortCode. 
  * Plugin URI:  https://bplugins.com/products/panorama
- * Version: 1.9.2
+ * Version: 1.9.3
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv2 or later
@@ -43,13 +43,15 @@ if ( function_exists( 'panorama_fs' ) ) {
                 'has_premium_version' => true,
                 'has_addons'          => false,
                 'has_paid_plans'      => true,
-                'trial'               => array(
-                    'days'               => 7,
-                    'is_require_payment' => false,
-                ),
+                'has_affiliation'     => false,
                 'menu'                => array(
-                    'slug'       => 'edit.php?post_type=bppiv-image-viewer',
-                    'first-path' => 'edit.php?post_type=bppiv-image-viewer&page=bppiv-support#welcome',
+                    'slug'        => 'edit.php?post_type=bppiv-image-viewer',
+                    'first-path'  => 'edit.php?post_type=bppiv-image-viewer&page=bppiv-support#welcome',
+                    'support'     => false,
+                    'contact'     => false,
+                    'affiliation' => false,
+                    // Freemius's own pricing page loads remote scripts; the Help & Demos page has the pricing table.
+                    'pricing'     => false,
                 ),
             ) );
         }
@@ -62,7 +64,7 @@ if ( function_exists( 'panorama_fs' ) ) {
     do_action( 'panorama_fs_loaded' );
 
     define( 'BPPIV_PLUGIN_DIR', plugin_dir_url( __FILE__ ) );
-    define( 'BPPIV_VERSION', ( isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ) ? time() : '1.9.2' );
+    define( 'BPPIV_VERSION', '1.9.3' );
     defined( 'BPPIV_PATH' )     || define( 'BPPIV_PATH',     plugin_dir_path( __FILE__ ) );
     defined( 'BPPIV__FILE__' )  || define( 'BPPIV__FILE__',  __FILE__ );
     define( 'BPPIV_HAS_PRO', false );
@@ -93,6 +95,12 @@ if ( function_exists( 'panorama_fs' ) ) {
     register_activation_hook( __FILE__, 'bppiv_plugin_activate' );
     function bppiv_plugin_activate() {
         add_option( 'bppiv_do_activation_redirect', true );
+    }
+
+    // Deactivating the plugin stops its analytics cleanup task.
+    register_deactivation_hook( __FILE__, 'bppiv_plugin_deactivate' );
+    function bppiv_plugin_deactivate() {
+        wp_clear_scheduled_hook( 'bppiv_analytics_cleanup' );
     }
 
     // Handle redirect on admin initialization

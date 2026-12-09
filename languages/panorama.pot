@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Panorama – 360 Panorama Viewer, Virtual Tour Builder & 360 Video Player 1.9.2\n"
+"Project-Id-Version: Panorama – 360 Panorama Viewer, Virtual Tour Builder & 360 Video Player 1.9.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/panorama\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T06:34:17+00:00\n"
+"POT-Creation-Date: 2026-12-09T09:53:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: panorama\n"
@@ -39,39 +39,86 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: blocks/gallery.php:29
-msgid "No gallery items found to display."
+#: admin/ads/submenu.php:26
+#: admin/ads/submenu.php:27
+msgid "Help & Demos"
 msgstr ""
 
-#: blocks/tour360.php:6
-msgid "No tour scenes found to display."
-msgstr ""
-
-#: inc/Analytics/AnalyticsManager.php:142
+#: inc/Analytics/AnalyticsManager.php:122
 msgid "Interaction Analytics"
 msgstr ""
 
-#: inc/Analytics/AnalyticsManager.php:143
+#: inc/Analytics/AnalyticsManager.php:123
 msgid "Analytics"
 msgstr ""
 
-#: inc/Analytics/AnalyticsManager.php:167
-msgid "Permission denied"
+#: inc/Analytics/AnalyticsManager.php:140
+msgid "Analytics Template Not Found"
 msgstr ""
 
-#: inc/Analytics/AnalyticsManager.php:172
-msgid "Security check failed"
+#: inc/Analytics/templates/analytics-page.php:43
+msgid "360° Interaction Analytics Dashboard"
 msgstr ""
 
-#: inc/Analytics/templates/analytics-page.php:481
-msgid "Export Analytics Data as CSV File"
+#: inc/Analytics/templates/analytics-page.php:45
+msgid "Monitor customer engagement, hotspot interactions, and 360° tour view durations."
 msgstr ""
 
-#: inc/Analytics/templates/analytics-page.php:485
-msgid "Export CSV (PRO Feature)"
+#: inc/Analytics/templates/analytics-page.php:51
+msgid "Date Range:"
 msgstr ""
 
-#: inc/Base/Admin.php:58
+#: inc/Analytics/templates/analytics-page.php:56
+msgid "Today"
+msgstr ""
+
+#: inc/Analytics/templates/analytics-page.php:61
+msgid "7 Days"
+msgstr ""
+
+#: inc/Analytics/templates/analytics-page.php:76
+msgid "360° VIEWER IMPRESSIONS"
+msgstr ""
+
+#: inc/Analytics/templates/analytics-page.php:79
+msgid "Total 360 viewer loads"
+msgstr ""
+
+#: inc/Analytics/templates/analytics-page.php:86
+msgid "HOTSPOT INTERACTIONS"
+msgstr ""
+
+#. translators: %s: average hotspot clicks per view.
+#: inc/Analytics/templates/analytics-page.php:91
+#, php-format
+msgid "%s Avg Clicks / View"
+msgstr ""
+
+#: inc/Analytics/templates/analytics-page.php:99
+msgid "UNIQUE HOTSPOTS CLICKED"
+msgstr ""
+
+#: inc/Analytics/templates/analytics-page.php:102
+msgid "Distinct hotspots engaged"
+msgstr ""
+
+#: inc/Analytics/templates/analytics-page.php:109
+msgid "AVG. ENGAGEMENT TIME"
+msgstr ""
+
+#: inc/Analytics/templates/analytics-page.php:112
+msgid "Active 360 view duration"
+msgstr ""
+
+#: inc/Analytics/templates/analytics-page.php:118
+msgid "The engagement trend chart, top clicked hotspots, content performance table, live activity stream, longer date ranges, WooCommerce cart metrics and CSV export are available in Panorama Pro."
+msgstr ""
+
+#: inc/Analytics/templates/analytics-page.php:119
+msgid "Learn more"
+msgstr ""
+
+#: inc/Base/Admin.php:18
 msgid "Help &amp; Demos"
 msgstr ""
 
@@ -146,39 +193,79 @@ msgstr ""
 msgid "The demo file could not be copied."
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:105
-#: src/components/ClipBoard/ClipBoard.js:64
-#: src/components/ClipBoard/ClipBoard.js:114
+#: inc/Base/EnqueueAssets.php:89
+#: src/components/ClipBoard/ShortcodeBox.js:64
+#: src/components/ClipBoard/ShortcodeBox.js:114
 msgid "Copied!"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:106
+#: inc/Base/EnqueueAssets.php:90
 msgid "Press Ctrl+C to copy"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:107
+#: inc/Base/EnqueueAssets.php:91
 msgid "Type:"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:108
+#: inc/Base/EnqueueAssets.php:92
 msgid "Change the panorama type in Configuration"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:109
+#: inc/Base/EnqueueAssets.php:93
 #: inc/Elementor/Widgets/Image3D.php:49
 #: inc/Elementor/Widgets/Image360.php:65
-#: inc/Elementor/Widgets/ProductSpot.php:54
-#: inc/Elementor/Widgets/ProductSpot.php:57
-#: inc/Elementor/Widgets/ProductSpot.php:269
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/TypeSelectionButtons.js:47
+#: inc/Elementor/Widgets/ProductSpot.php:43
+#: inc/Elementor/Widgets/ProductSpot.php:46
+#: inc/Elementor/Widgets/ProductSpot.php:244
+#: src/blocks/gutenberg-block/utils/options.js:4
 #: public/elementor/elementor-editor.js:992
 msgid "Image"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:110
+#: inc/Base/EnqueueAssets.php:94
 #: inc/Elementor/Widgets/Video360.php:46
 msgid "360° Video"
+msgstr ""
+
+#: inc/Base/EnqueueAssets.php:102
+msgid "How to Find Google Street View Panorama ID"
+msgstr ""
+
+#: inc/Base/EnqueueAssets.php:104
+msgid "Open Google Maps"
+msgstr ""
+
+#: inc/Base/EnqueueAssets.php:105
+msgid "Search your location"
+msgstr ""
+
+#: inc/Base/EnqueueAssets.php:106
+msgid "Drag the yellow Street View icon onto a road"
+msgstr ""
+
+#: inc/Base/EnqueueAssets.php:107
+msgid "Copy the URL from your browser"
+msgstr ""
+
+#: inc/Base/EnqueueAssets.php:108
+msgid "Find panoid= in the URL"
+msgstr ""
+
+#: inc/Base/EnqueueAssets.php:109
+msgid "Copy the text after panoid="
+msgstr ""
+
+#: inc/Base/EnqueueAssets.php:111
+msgid "Example:"
+msgstr ""
+
+#: inc/Base/EnqueueAssets.php:112
+msgid "Panorama ID:"
+msgstr ""
+
+#: inc/Base/EnqueueAssets.php:113
+#: inc/Base/registerPostType.php:348
+msgid "Close"
 msgstr ""
 
 #: inc/Base/LivePreview.php:58
@@ -215,7 +302,7 @@ msgid "Nothing to preview yet"
 msgstr ""
 
 #: inc/Base/LivePreview.php:195
-#: inc/Base/LivePreview.php:207
+#: inc/Base/LivePreview.php:206
 msgid "Add a video in Video Source to see it here."
 msgstr ""
 
@@ -223,37 +310,20 @@ msgstr ""
 msgid "Add a 360° image in Image Source to see it here."
 msgstr ""
 
-#: inc/Base/LivePreview.php:203
+#: inc/Base/LivePreview.php:202
 msgid "Add an image in Image Source to see it here."
 msgstr ""
 
-#: inc/Base/LivePreview.php:210
+#: inc/Base/LivePreview.php:209
 msgid "Enter a Google Street View Panorama ID to see it here."
 msgstr ""
 
-#: inc/Base/LivePreview.php:213
-msgid "Add a gallery item with an image or video to see it here."
-msgstr ""
-
-#: inc/Base/LivePreview.php:213
-msgid "Gallery is available in Panorama Pro."
-msgstr ""
-
-#: inc/Base/LivePreview.php:216
-msgid "Add a scene with an image to the tour to see it here."
-msgstr ""
-
-#: inc/Base/LivePreview.php:216
-#: inc/Elementor/Widgets/Tour.php:96
-msgid "Tour 360° is available in Panorama Pro."
-msgstr ""
-
-#: inc/Base/LivePreview.php:219
+#: inc/Base/LivePreview.php:212
 msgid "Choose a panorama type and add an image or video to see the preview."
 msgstr ""
 
 #: inc/Base/MetaboxLayout.php:62
-msgid "What to show: a 3D image, a 360° image or video, a gallery, a virtual tour or a Google Street View."
+msgid "What to show: a 3D image, a 360° image or video or a Google Street View."
 msgstr ""
 
 #: inc/Base/MetaboxLayout.php:63
@@ -496,7 +566,7 @@ msgid "Shows a volume button and slider, so visitors can turn the sound up or do
 msgstr ""
 
 #: inc/Base/MetaboxLayout.php:124
-#: inc/metabox-options-free.php:482
+#: inc/metabox-options-free.php:360
 msgid "The volume the video starts at. Visitors can change it with the volume control."
 msgstr ""
 
@@ -604,119 +674,191 @@ msgid "Dimensions"
 msgstr ""
 
 #: inc/Base/MetaboxLayout.php:223
-#: src/blocks/gallery/Components/Backend/Settings/Style/Style.js:17
 msgid "Styles"
 msgstr ""
 
 #: inc/Base/MetaboxLayout.php:232
-#: inc/Woocommerce/ProductMeta.php:187
+#: inc/Woocommerce/ProductMeta.php:185
 msgid "Title & Author"
 msgstr ""
 
+#: inc/Base/registerPostType.php:47
 #: inc/Base/registerPostType.php:48
 #: inc/Base/registerPostType.php:49
-#: inc/Base/registerPostType.php:50
-#: inc/class-panorama-promo-banner.php:426
-#: inc/class-panorama-promo-banner.php:427
-#: inc/Elementor/Elementor.php:60
+#: inc/class-panorama-promo-banner.php:166
+#: inc/class-panorama-promo-banner.php:167
+#: inc/Elementor/Elementor.php:52
 msgid "Panorama Viewer"
 msgstr ""
 
+#: inc/Base/registerPostType.php:50
 #: inc/Base/registerPostType.php:51
-#: inc/Base/registerPostType.php:52
-#: product-spot.php:23
+#: inc/Base/registerPostType.php:83
+#: inc/Base/registerPostType.php:107
+#: src/blocks/product-spot/Components/Backend/Settings/panel/CustomItemPanel.js:92
+#: src/blocks/product-spot/Components/Backend/Settings/panel/CustomItemPanel.js:96
+#: src/blocks/virtual/Components/CustomItemsPanel/CustomItemsPanel.js:130
+#: src/blocks/virtual/Components/CustomItemsPanel/CustomItemsPanel.js:134
 msgid "Add New"
 msgstr ""
 
-#: inc/Base/registerPostType.php:53
+#: inc/Base/registerPostType.php:52
 msgid "New Panorama "
 msgstr ""
 
-#: inc/Base/registerPostType.php:54
+#: inc/Base/registerPostType.php:53
 msgid "Edit Panorama "
 msgstr ""
 
-#: inc/Base/registerPostType.php:55
+#: inc/Base/registerPostType.php:54
 msgid "View Panorama "
 msgstr ""
 
-#: inc/Base/registerPostType.php:56
+#: inc/Base/registerPostType.php:55
 msgid "All Panoramas"
 msgstr ""
 
-#: inc/Base/registerPostType.php:57
+#: inc/Base/registerPostType.php:56
 msgid "Sorry, we couldn't find the Panorama you are looking for."
 msgstr ""
 
-#: inc/Base/registerPostType.php:61
+#: inc/Base/registerPostType.php:60
 msgid "Panorama Options."
 msgstr ""
 
-#: inc/Base/registerPostType.php:322
-msgid "Shortcode"
+#: inc/Base/registerPostType.php:81
+#: inc/Elementor/Widgets/VirtualTour.php:28
+msgid "360° Virtual Tour"
 msgstr ""
 
-#: inc/Base/registerPostType.php:323
-msgid "Paste it in any post or page."
+#: inc/Base/registerPostType.php:82
+msgid "Virtual Tour"
+msgstr ""
+
+#: inc/Base/registerPostType.php:84
+msgid "Add New Tour"
+msgstr ""
+
+#: inc/Base/registerPostType.php:85
+msgid "Edit Tour"
+msgstr ""
+
+#: inc/Base/registerPostType.php:86
+msgid "There was no tour please add one"
+msgstr ""
+
+#: inc/Base/registerPostType.php:87
+msgid "Search Tour"
+msgstr ""
+
+#: inc/Base/registerPostType.php:88
+msgid "View Tour"
+msgstr ""
+
+#: inc/Base/registerPostType.php:89
+msgid "No Tour found in trash"
+msgstr ""
+
+#: inc/Base/registerPostType.php:90
+msgid "Tour updated"
+msgstr ""
+
+#: inc/Base/registerPostType.php:105
+#: inc/Base/registerPostType.php:106
+#: inc/Elementor/Widgets/ProductSpot.php:21
+#: product-spot.php:223
+msgid "Product Spot"
+msgstr ""
+
+#: inc/Base/registerPostType.php:108
+msgid "Add New Product Spot"
+msgstr ""
+
+#: inc/Base/registerPostType.php:109
+msgid "Edit Product Spot"
+msgstr ""
+
+#: inc/Base/registerPostType.php:110
+msgid "There was no product spot please add one"
+msgstr ""
+
+#: inc/Base/registerPostType.php:111
+msgid "Search Product Spot"
+msgstr ""
+
+#: inc/Base/registerPostType.php:112
+msgid "View Product Spot"
+msgstr ""
+
+#: inc/Base/registerPostType.php:113
+msgid "No Product Spot found in trash"
+msgstr ""
+
+#: inc/Base/registerPostType.php:114
+msgid "Product Spot updated"
 msgstr ""
 
 #: inc/Base/registerPostType.php:325
-msgid "Click to select"
+msgid "Shortcode"
+msgstr ""
+
+#: inc/Base/registerPostType.php:326
+msgid "Paste it in any post or page."
 msgstr ""
 
 #: inc/Base/registerPostType.php:328
+msgid "Click to select"
+msgstr ""
+
+#: inc/Base/registerPostType.php:331
 msgid "Copy"
 msgstr ""
 
-#: inc/Base/registerPostType.php:334
-#: src/components/ClipBoard/ClipBoard.js:73
+#: inc/Base/registerPostType.php:337
+#: src/components/ClipBoard/ShortcodeBox.js:73
 msgid "Embed"
 msgstr ""
 
-#: inc/Base/registerPostType.php:335
+#: inc/Base/registerPostType.php:338
 msgid "Show this panorama on other websites."
 msgstr ""
 
-#: inc/Base/registerPostType.php:338
+#: inc/Base/registerPostType.php:341
 msgid "Get Embed Code"
 msgstr ""
 
-#: inc/Base/registerPostType.php:345
-msgid "Close"
-msgstr ""
-
-#: inc/Base/registerPostType.php:346
+#: inc/Base/registerPostType.php:349
 msgid "Embed Panorama"
 msgstr ""
 
-#: inc/Base/registerPostType.php:347
+#: inc/Base/registerPostType.php:350
 msgid "Copy this code and paste it into an HTML or Custom HTML block on any website."
 msgstr ""
 
-#: inc/Base/registerPostType.php:353
-#: src/components/ClipBoard/ClipBoard.js:114
+#: inc/Base/registerPostType.php:356
+#: src/components/ClipBoard/ShortcodeBox.js:114
 msgid "Copy Embed Code"
 msgstr ""
 
-#: inc/Base/registerPostType.php:356
+#: inc/Base/registerPostType.php:359
 msgid "<strong>Note:</strong> For Video 360°, the iframe and the height-resizer script work together. If the video looks misaligned on your page, wrap both inside a <code>&lt;div&gt;</code> container."
 msgstr ""
 
-#: inc/Base/registerPostType.php:358
+#: inc/Base/registerPostType.php:361
 msgid "<strong>Note:</strong> If the panorama looks misaligned on your page, wrap the iframe inside a <code>&lt;div&gt;</code> container. This fixes alignment in some editors."
 msgstr ""
 
-#: inc/Base/registerPostType.php:360
+#: inc/Base/registerPostType.php:363
 msgid "<strong>Note:</strong> If the embedded panorama does not show, go to <em>Settings → Permalinks</em> in your WordPress dashboard and click <em>Save Changes</em> to refresh the URLs."
 msgstr ""
 
 #. translators: %s: Rating URL.
-#: inc/Base/registerPostType.php:372
+#: inc/Base/registerPostType.php:375
 #, php-format
-msgid "If you like <strong> Panorama Viewer </strong> please leave us a <a href=\"%s\" target=\"_blank\">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. "
+msgid "If you like <strong> Panorama Viewer </strong> please leave us a <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. "
 msgstr ""
 
-#: inc/Base/registerPostType.php:394
+#: inc/Base/registerPostType.php:397
 msgid "Shortcode updated "
 msgstr ""
 
@@ -753,50 +895,51 @@ msgid "Black Friday"
 msgstr ""
 
 #. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: inc/class-panorama-promo-banner.php:130
+#: inc/class-panorama-promo-banner.php:129
 #, php-format
 msgid "Get Pro Now and Save %s in this BFCM!"
 msgstr ""
 
 #. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: inc/class-panorama-promo-banner.php:439
+#: inc/class-panorama-promo-banner.php:179
 #, php-format
 msgid "Panorama Viewer's Biggest Black Friday Sale is Live – Save %s!"
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:447
+#: inc/class-panorama-promo-banner.php:187
 msgid "The biggest deal of the year is here! This is your once-a-year opportunity to upgrade to Panorama Viewer Pro at an exclusive price."
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:447
-msgid "Unlock unlimited scenes, floor plan mini-map, cinematic transitions, and everything you need for immersive virtual tours!"
+#: inc/class-panorama-promo-banner.php:187
+msgid "Unlock the floor plan mini-map, cinematic transitions, rich media hotspots, and everything you need for immersive virtual tours!"
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:450
-msgid "Unlimited Scenes & Hotspots"
+#: inc/class-panorama-promo-banner.php:190
+msgid "Image & Video Hotspots"
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:451
+#: inc/class-panorama-promo-banner.php:191
+#: src/bplugins-admin/utils/data.js:295
 msgid "Floor Plan Mini-Map"
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:452
+#: inc/class-panorama-promo-banner.php:192
 msgid "Cinematic Scene Transitions"
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:453
+#: inc/class-panorama-promo-banner.php:193
 msgid "WooCommerce 360° Hotspots"
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:459
+#: inc/class-panorama-promo-banner.php:199
 msgid "Unlock PRO Features →"
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:466
+#: inc/class-panorama-promo-banner.php:206
 msgid "Dismiss"
 msgstr ""
 
-#: inc/class-panorama-promo-banner.php:467
+#: inc/class-panorama-promo-banner.php:207
 msgid "Dismiss banner"
 msgstr ""
 
@@ -805,28 +948,25 @@ msgid "Select a media file to display the panorama."
 msgstr ""
 
 #: inc/Elementor/Widgets/Base.php:277
-#: inc/Elementor/Widgets/VirtualTour.php:317
+#: inc/Elementor/Widgets/VirtualTour.php:288
 msgid "Media Library"
 msgstr ""
 
 #: inc/Elementor/Widgets/Base.php:281
-#: inc/Elementor/Widgets/VirtualTour.php:321
+#: inc/Elementor/Widgets/VirtualTour.php:292
 msgid "External URL"
 msgstr ""
 
 #: inc/Elementor/Widgets/Base.php:329
-#: src/blocks/gallery/Components/Backend/Settings/General/General.js:31
-#: src/blocks/gallery/Components/Backend/Settings/General/General.js:36
 msgid "Layout"
 msgstr ""
 
 #: inc/Elementor/Widgets/Base.php:337
-#: inc/Elementor/Widgets/ProductSpot.php:301
+#: inc/Elementor/Widgets/ProductSpot.php:276
 #: src/blocks/google-street/Components/Backend/Settings/Style/Style.js:25
 #: src/blocks/image-3d/Components/Backend/Settings/Style/Style.js:29
 #: src/blocks/image-360/Components/Backend/Settings/Style/Style.js:21
 #: src/blocks/product-spot/Components/Backend/Settings/Style/Style.js:18
-#: src/blocks/tour/Components/Backend/Settings/Style/Style.js:25
 #: src/blocks/video-360/Components/Backend/Settings/Style/Style.js:22
 #: src/blocks/video/Components/Backend/Settings/Style/Style.js:22
 #: src/blocks/virtual/Components/Backend/Settings/Style/Style.js:25
@@ -834,35 +974,34 @@ msgid "Width"
 msgstr ""
 
 #: inc/Elementor/Widgets/Base.php:353
-#: inc/Elementor/Widgets/ProductSpot.php:302
+#: inc/Elementor/Widgets/ProductSpot.php:277
 #: src/blocks/google-street/Components/Backend/Settings/Style/Style.js:39
 #: src/blocks/image-3d/Components/Backend/Settings/Style/Style.js:42
 #: src/blocks/image-360/Components/Backend/Settings/Style/Style.js:35
-#: src/blocks/tour/Components/Backend/Settings/Style/Style.js:39
 #: src/blocks/video/Components/Backend/Settings/Style/Style.js:36
 #: src/blocks/virtual/Components/Backend/Settings/Style/Style.js:39
 msgid "Height"
 msgstr ""
 
 #: inc/Elementor/Widgets/Base.php:368
-#: inc/Elementor/Widgets/ProductSpot.php:139
+#: inc/Elementor/Widgets/ProductSpot.php:115
 msgid "Alignment"
 msgstr ""
 
 #: inc/Elementor/Widgets/Base.php:372
-#: inc/Elementor/Widgets/ProductSpot.php:143
-#: inc/Elementor/Widgets/VirtualTour.php:169
+#: inc/Elementor/Widgets/ProductSpot.php:119
+#: inc/Elementor/Widgets/VirtualTour.php:140
 msgid "Left"
 msgstr ""
 
 #: inc/Elementor/Widgets/Base.php:376
-#: inc/Elementor/Widgets/ProductSpot.php:147
+#: inc/Elementor/Widgets/ProductSpot.php:123
 msgid "Center"
 msgstr ""
 
 #: inc/Elementor/Widgets/Base.php:380
-#: inc/Elementor/Widgets/ProductSpot.php:151
-#: inc/Elementor/Widgets/VirtualTour.php:173
+#: inc/Elementor/Widgets/ProductSpot.php:127
+#: inc/Elementor/Widgets/VirtualTour.php:144
 msgid "Right"
 msgstr ""
 
@@ -880,11 +1019,11 @@ msgstr ""
 
 #: inc/Elementor/Widgets/Base.php:470
 #: inc/Elementor/Widgets/Video.php:95
-#: inc/metabox-options-free.php:759
+#: inc/metabox-options-free.php:549
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:42
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:201
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:188
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:157
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:185
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:149
 #: src/components/NewBadge/NewBadge.js:5
 msgid "NEW"
 msgstr ""
@@ -898,8 +1037,8 @@ msgid "Get these extra features for this widget:"
 msgstr ""
 
 #: inc/Elementor/Widgets/Base.php:484
-#: inc/metabox-options-free.php:767
-#: inc/Woocommerce/ProductMeta.php:191
+#: inc/metabox-options-free.php:557
+#: inc/Woocommerce/ProductMeta.php:189
 #: src/blocks/qr-code/index.js:27
 msgid "Upgrade to Pro"
 msgstr ""
@@ -908,37 +1047,7 @@ msgstr ""
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: inc/Elementor/Widgets/Gallery.php:22
-msgid "Panorama Gallery"
-msgstr ""
-
-#: inc/Elementor/Widgets/Gallery.php:52
-msgid "Gallery"
-msgstr ""
-
-#: inc/Elementor/Widgets/Gallery.php:59
-#: inc/Elementor/Widgets/Gallery.php:91
-msgid "Panorama Gallery is available in Panorama Pro."
-msgstr ""
-
-#: inc/Elementor/Widgets/Gallery.php:68
-msgid "Grid of 360° images and videos"
-msgstr ""
-
-#: inc/Elementor/Widgets/Gallery.php:69
-msgid "Title & description for each item"
-msgstr ""
-
-#: inc/Elementor/Widgets/Gallery.php:70
-msgid "Columns, gap and \"Load More\" button"
-msgstr ""
-
-#: inc/Elementor/Widgets/Gallery.php:71
-msgid "Initial view and zoom for each item"
-msgstr ""
-
 #: inc/Elementor/Widgets/GoogleStreet.php:20
-#: src/bplugins-admin/utils/data.js:272
 msgid "Google Street View"
 msgstr ""
 
@@ -972,7 +1081,7 @@ msgid "Street View"
 msgstr ""
 
 #: inc/Elementor/Widgets/GoogleStreet.php:52
-#: inc/metabox-options-free.php:268
+#: inc/metabox-options-free.php:202
 #: src/blocks/google-street/Components/Backend/Settings/General/General.js:18
 msgid "Panorama ID"
 msgstr ""
@@ -992,26 +1101,25 @@ msgstr ""
 #: inc/Elementor/Widgets/GoogleStreet.php:70
 #: inc/Elementor/Widgets/Image3D.php:61
 #: inc/Elementor/Widgets/Image360.php:138
-#: inc/Elementor/Widgets/VirtualTour.php:189
+#: inc/Elementor/Widgets/VirtualTour.php:160
 #: src/blocks/google-street/Components/Backend/Settings/General/General.js:70
 #: src/blocks/image-3d/Components/Backend/Settings/General/General.js:40
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:131
-#: src/blocks/tour/Components/Backend/Settings/General/General.js:101
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:105
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:102
 msgid "Auto Rotate"
 msgstr ""
 
 #: inc/Elementor/Widgets/GoogleStreet.php:79
 #: inc/Elementor/Widgets/Image3D.php:70
 #: inc/Elementor/Widgets/Image360.php:147
-#: inc/Elementor/Widgets/VirtualTour.php:199
+#: inc/Elementor/Widgets/VirtualTour.php:170
 msgid "Rotate Speed"
 msgstr ""
 
 #: inc/Elementor/Widgets/GoogleStreet.php:92
 #: inc/Elementor/Widgets/Image3D.php:83
 #: inc/Elementor/Widgets/Image360.php:161
-#: inc/Elementor/Widgets/VirtualTour.php:225
+#: inc/Elementor/Widgets/VirtualTour.php:196
 msgid "Hide Default Controls"
 msgstr ""
 
@@ -1059,39 +1167,39 @@ msgid "Select a 360° image to display the panorama."
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:39
-#: inc/Elementor/Widgets/VirtualTour.php:414
+#: inc/Elementor/Widgets/VirtualTour.php:385
 msgid "Pitch"
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:40
-#: inc/Elementor/Widgets/VirtualTour.php:415
+#: inc/Elementor/Widgets/VirtualTour.php:386
 msgid "Yaw"
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:41
-#: inc/Elementor/Widgets/VirtualTour.php:413
+#: inc/Elementor/Widgets/VirtualTour.php:384
 msgid "Zoom (HFOV)"
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:54
-#: inc/Elementor/Widgets/VirtualTour.php:296
+#: inc/Elementor/Widgets/VirtualTour.php:267
 msgid "Image Format"
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:57
-#: inc/Elementor/Widgets/VirtualTour.php:299
+#: inc/Elementor/Widgets/VirtualTour.php:270
 msgid "Equirectangular"
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:58
-#: inc/Elementor/Widgets/VirtualTour.php:300
+#: inc/Elementor/Widgets/VirtualTour.php:271
 msgid "Cubemap"
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:59
-#: inc/Elementor/Widgets/VirtualTour.php:301
-#: inc/metabox-options-free.php:144
-#: inc/Woocommerce/ProductMeta.php:32
+#: inc/Elementor/Widgets/VirtualTour.php:272
+#: inc/metabox-options-free.php:78
+#: inc/Woocommerce/ProductMeta.php:30
 msgid "Cylindrical"
 msgstr ""
 
@@ -1101,23 +1209,23 @@ msgstr ""
 
 #. translators: %s: cube face name, e.g. Front.
 #: inc/Elementor/Widgets/Image360.php:82
-#: inc/Elementor/Widgets/VirtualTour.php:356
+#: inc/Elementor/Widgets/VirtualTour.php:327
 #, php-format
 msgid "%s Face"
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:95
-#: inc/Elementor/Widgets/VirtualTour.php:369
+#: inc/Elementor/Widgets/VirtualTour.php:340
 msgid "Horizontal Angle (HAOV)"
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:107
-#: inc/Elementor/Widgets/VirtualTour.php:381
+#: inc/Elementor/Widgets/VirtualTour.php:352
 msgid "Vertical Angle (VAOV)"
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:119
-#: inc/Elementor/Widgets/VirtualTour.php:393
+#: inc/Elementor/Widgets/VirtualTour.php:364
 msgid "Vertical Offset"
 msgstr ""
 
@@ -1126,17 +1234,16 @@ msgid "Use a negative value to rotate the other way."
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:170
-#: inc/Elementor/Widgets/VirtualTour.php:243
+#: inc/Elementor/Widgets/VirtualTour.php:214
 msgid "Gyroscope (Device Orientation)"
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:173
-#: inc/Elementor/Widgets/VirtualTour.php:246
+#: inc/Elementor/Widgets/VirtualTour.php:217
 msgid "Lets mobile visitors look around by moving their device."
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:192
-#: inc/Elementor/Widgets/Tour.php:71
 msgid "Preview image with \"Click to Load\" button"
 msgstr ""
 
@@ -1145,7 +1252,7 @@ msgid "Custom navigation controls"
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:194
-#: inc/Elementor/Widgets/VirtualTour.php:444
+#: inc/Elementor/Widgets/VirtualTour.php:413
 msgid "Compass"
 msgstr ""
 
@@ -1154,7 +1261,7 @@ msgid "Title & author overlay"
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:196
-#: inc/Elementor/Widgets/VirtualTour.php:445
+#: inc/Elementor/Widgets/VirtualTour.php:414
 msgid "Mouse wheel, keyboard & double-click zoom control"
 msgstr ""
 
@@ -1162,201 +1269,187 @@ msgstr ""
 msgid "Disable dragging"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:23
-#: product-spot.php:21
-#: product-spot.php:228
-msgid "Product Spot"
-msgstr ""
-
-#: inc/Elementor/Widgets/ProductSpot.php:39
+#: inc/Elementor/Widgets/ProductSpot.php:37
 msgid "Select an image to add product hotspots."
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:62
+#: inc/Elementor/Widgets/ProductSpot.php:51
 msgid "Alt Text"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:72
-#: inc/Elementor/Widgets/ProductSpot.php:81
-#: inc/Elementor/Widgets/VirtualTour.php:107
+#: inc/Elementor/Widgets/ProductSpot.php:61
+#: inc/Elementor/Widgets/ProductSpot.php:70
+#: inc/Elementor/Widgets/VirtualTour.php:78
 msgid "Hotspots"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:86
+#: inc/Elementor/Widgets/ProductSpot.php:75
 msgid "Hotspot Title 1"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:87
+#: inc/Elementor/Widgets/ProductSpot.php:76
 msgid "Hotspot Description 1"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:92
+#: inc/Elementor/Widgets/ProductSpot.php:81
 msgid "Hotspot Title 2"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:93
+#: inc/Elementor/Widgets/ProductSpot.php:82
 msgid "Hotspot Description 2"
 msgstr ""
 
-#. translators: %d: maximum number of hotspots.
-#: inc/Elementor/Widgets/ProductSpot.php:109
-#, php-format
-msgid "The free version shows up to %d hotspots. Upgrade to Pro for unlimited hotspots."
-msgstr ""
-
-#: inc/Elementor/Widgets/ProductSpot.php:119
-#: src/components/ClipBoard/ClipBoard.js:102
+#: inc/Elementor/Widgets/ProductSpot.php:95
+#: src/components/ClipBoard/ShortcodeBox.js:102
 msgid "Settings"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:125
+#: inc/Elementor/Widgets/ProductSpot.php:101
 msgid "Tooltip Theme"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:128
+#: inc/Elementor/Widgets/ProductSpot.php:104
 msgid "Simple"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:129
+#: inc/Elementor/Widgets/ProductSpot.php:105
 msgid "Side Panel"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:130
+#: inc/Elementor/Widgets/ProductSpot.php:106
 msgid "Tippy"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:163
+#: inc/Elementor/Widgets/ProductSpot.php:139
 msgid "Hotspot Icon"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:171
+#: inc/Elementor/Widgets/ProductSpot.php:147
 msgid "Leave empty to use the default plus icon."
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:193
-#: inc/Elementor/Widgets/VirtualTour.php:268
+#: inc/Elementor/Widgets/ProductSpot.php:169
+#: inc/Elementor/Widgets/VirtualTour.php:239
+#: src/blocks/product-spot/Components/Backend/itemPanel/HotspotItemPanel.js:35
 #: src/blocks/product-spot/Components/Backend/Settings/Style/Style.js:110
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:96
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:88
 msgid "Title"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:195
+#: inc/Elementor/Widgets/ProductSpot.php:171
 msgid "Hotspot Title"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:203
+#: inc/Elementor/Widgets/ProductSpot.php:179
+#: src/blocks/product-spot/Components/Backend/itemPanel/HotspotItemPanel.js:40
 #: src/blocks/product-spot/Components/Backend/Settings/Style/Style.js:125
 msgid "Description"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:205
+#: inc/Elementor/Widgets/ProductSpot.php:181
 msgid "Hotspot Description"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:212
+#: inc/Elementor/Widgets/ProductSpot.php:188
 msgid "Horizontal Position"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:223
+#: inc/Elementor/Widgets/ProductSpot.php:199
 msgid "Vertical Position"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:240
-msgid "Unlimited hotspots"
-msgstr ""
-
-#: inc/Elementor/Widgets/ProductSpot.php:241
+#: inc/Elementor/Widgets/ProductSpot.php:216
 msgid "Custom icon for each hotspot"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:242
+#: inc/Elementor/Widgets/ProductSpot.php:217
 msgid "Show / hide hotspot title and description"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:243
+#: inc/Elementor/Widgets/ProductSpot.php:218
 msgid "Image border radius"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:244
+#: inc/Elementor/Widgets/ProductSpot.php:219
 msgid "Hotspot padding and border"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:245
+#: inc/Elementor/Widgets/ProductSpot.php:220
 msgid "Tooltip radius and padding"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:246
+#: inc/Elementor/Widgets/ProductSpot.php:221
 msgid "Title & description typography"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:247
+#: inc/Elementor/Widgets/ProductSpot.php:222
 msgid "Side panel button layout"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:277
+#: inc/Elementor/Widgets/ProductSpot.php:252
 msgid "Max Width"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:295
+#: inc/Elementor/Widgets/ProductSpot.php:270
 #: src/blocks/product-spot/Components/Backend/Settings/Style/Style.js:36
 msgid "Hotspot"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:303
+#: inc/Elementor/Widgets/ProductSpot.php:278
 msgid "Icon Width"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:304
+#: inc/Elementor/Widgets/ProductSpot.php:279
 msgid "Icon Height"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:323
+#: inc/Elementor/Widgets/ProductSpot.php:298
 msgid "Icon Color"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:324
-#: inc/Elementor/Widgets/ProductSpot.php:341
-#: inc/Elementor/Widgets/ProductSpot.php:368
+#: inc/Elementor/Widgets/ProductSpot.php:299
+#: inc/Elementor/Widgets/ProductSpot.php:316
+#: inc/Elementor/Widgets/ProductSpot.php:343
 msgid "Background Color"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:333
+#: inc/Elementor/Widgets/ProductSpot.php:308
 msgid "Tooltip"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:345
+#: inc/Elementor/Widgets/ProductSpot.php:320
 msgid "Leave empty to use the theme default."
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:349
+#: inc/Elementor/Widgets/ProductSpot.php:324
 msgid "Title Color"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:350
+#: inc/Elementor/Widgets/ProductSpot.php:325
 msgid "Description Color"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:361
+#: inc/Elementor/Widgets/ProductSpot.php:336
 msgid "Side Panel Buttons"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:367
+#: inc/Elementor/Widgets/ProductSpot.php:342
 msgid "Text Color"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:369
+#: inc/Elementor/Widgets/ProductSpot.php:344
 msgid "Hover Text Color"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:370
+#: inc/Elementor/Widgets/ProductSpot.php:345
 msgid "Hover Background Color"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:371
+#: inc/Elementor/Widgets/ProductSpot.php:346
 msgid "Active Text Color"
 msgstr ""
 
-#: inc/Elementor/Widgets/ProductSpot.php:372
+#: inc/Elementor/Widgets/ProductSpot.php:347
 msgid "Active Background Color"
 msgstr ""
 
@@ -1409,36 +1502,6 @@ msgstr ""
 msgid "The selected item no longer exists."
 msgstr ""
 
-#: inc/Elementor/Widgets/Tour.php:23
-msgid "Tour 360°"
-msgstr ""
-
-#: inc/Elementor/Widgets/Tour.php:53
-#: src/blocks/tour/Components/Backend/Settings/General/General.js:21
-msgid "Tour"
-msgstr ""
-
-#: inc/Elementor/Widgets/Tour.php:60
-msgid "Tour 360° is available in Panorama Pro. For a free multi-scene tour with hotspots, use the \"360° Virtual Tour\" widget."
-msgstr ""
-
-#: inc/Elementor/Widgets/Tour.php:69
-msgid "Multiple linked 360° scenes"
-msgstr ""
-
-#: inc/Elementor/Widgets/Tour.php:70
-msgid "Scene navigation hotspots"
-msgstr ""
-
-#: inc/Elementor/Widgets/Tour.php:72
-msgid "Compass, zoom and keyboard controls"
-msgstr ""
-
-#: inc/Elementor/Widgets/Tour.php:74
-#: inc/Elementor/Widgets/VirtualTour.php:447
-msgid "Scene transitions with adjustable duration"
-msgstr ""
-
 #: inc/Elementor/Widgets/Video.php:20
 #: inc/Elementor/Widgets/Video.php:46
 msgid "Panorama Video"
@@ -1450,8 +1513,7 @@ msgstr ""
 
 #: inc/Elementor/Widgets/Video.php:49
 #: inc/Elementor/Widgets/Video360.php:49
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/TypeSelectionButtons.js:40
+#: src/blocks/gutenberg-block/utils/options.js:5
 #: public/elementor/elementor-editor.js:985
 msgid "Video"
 msgstr ""
@@ -1483,7 +1545,7 @@ msgstr ""
 
 #: inc/Elementor/Widgets/Video.php:100
 #: inc/Elementor/Widgets/Video360.php:63
-#: inc/metabox-options-free.php:473
+#: inc/metabox-options-free.php:351
 #: src/blocks/video-360/Components/Backend/Settings/General/General.js:82
 #: src/blocks/video/Components/Backend/Settings/General/General.js:101
 msgid "Volume Control"
@@ -1495,7 +1557,7 @@ msgid "A volume button and slider in the control bar, so visitors can turn the s
 msgstr ""
 
 #: inc/Elementor/Widgets/Video.php:111
-#: inc/metabox-options-free.php:481
+#: inc/metabox-options-free.php:359
 #: src/blocks/video/Components/Backend/Settings/General/General.js:109
 msgid "Default Volume"
 msgstr ""
@@ -1549,542 +1611,473 @@ msgstr ""
 msgid "Playback speed control"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:30
-msgid "360° Virtual Tour"
-msgstr ""
-
-#: inc/Elementor/Widgets/VirtualTour.php:46
+#: inc/Elementor/Widgets/VirtualTour.php:44
 msgid "Add at least one scene with a 360° image to display the tour."
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:67
-#: inc/Elementor/Widgets/VirtualTour.php:76
+#: inc/Elementor/Widgets/VirtualTour.php:55
+#: inc/Elementor/Widgets/VirtualTour.php:64
 msgid "Scenes"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:80
+#: inc/Elementor/Widgets/VirtualTour.php:68
 msgid "Scene 1"
 msgstr ""
 
-#. translators: 1: maximum scenes, 2: maximum hotspots per scene.
-#: inc/Elementor/Widgets/VirtualTour.php:94
-#, php-format
-msgid "The free version shows up to %1$d scenes and %2$d hotspots per scene."
-msgstr ""
-
-#: inc/Elementor/Widgets/VirtualTour.php:108
+#: inc/Elementor/Widgets/VirtualTour.php:79
 #: public/elementor/elementor-editor.js:1
-#: src/elementor/editor.js:154
+#: src/elementor/editor.js:150
 #: public/elementor/elementor-editor.js:1683
 msgid "Edit Hotspots"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:111
+#: inc/Elementor/Widgets/VirtualTour.php:82
 msgid "Opens the visual editor: click on a scene to add a hotspot, click a hotspot to edit or delete it, and set each scene's default view."
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:127
+#: inc/Elementor/Widgets/VirtualTour.php:98
 msgid "Tour Settings"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:133
+#: inc/Elementor/Widgets/VirtualTour.php:104
 msgid "Always Show Hotspot Labels"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:142
+#: inc/Elementor/Widgets/VirtualTour.php:113
 msgid "Show Scene List"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:151
+#: inc/Elementor/Widgets/VirtualTour.php:122
 msgid "Scene List Style"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:154
+#: inc/Elementor/Widgets/VirtualTour.php:125
 msgid "Sidebar"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:155
+#: inc/Elementor/Widgets/VirtualTour.php:126
 msgid "Hamburger Menu"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:165
+#: inc/Elementor/Widgets/VirtualTour.php:136
 msgid "Sidebar Position"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:212
+#: inc/Elementor/Widgets/VirtualTour.php:183
 msgid "Resume Rotation After (ms)"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:217
+#: inc/Elementor/Widgets/VirtualTour.php:188
 msgid "Time without interaction before auto rotation starts again."
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:234
+#: inc/Elementor/Widgets/VirtualTour.php:205
 msgid "Allow Dragging"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:270
+#: inc/Elementor/Widgets/VirtualTour.php:241
 #: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/TypeSelectionButtons.js:26
+#: src/blocks/virtual/Components/Common/TypeSelectionButtons.js:18
 #: public/elementor/elementor-editor.js:971
 msgid "Scene"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:278
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:102
+#: inc/Elementor/Widgets/VirtualTour.php:249
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:94
 msgid "Author"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:287
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:87
+#: inc/Elementor/Widgets/VirtualTour.php:258
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:79
 msgid "Show Title & Author"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:313
+#: inc/Elementor/Widgets/VirtualTour.php:284
 msgid "360° Image"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:405
-#: inc/Woocommerce/ProductMeta.php:179
+#: inc/Elementor/Widgets/VirtualTour.php:376
+#: inc/Woocommerce/ProductMeta.php:177
 msgid "Initial View"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:408
+#: inc/Elementor/Widgets/VirtualTour.php:379
 msgid "Or use \"Set Default View\" in Edit Hotspots."
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:441
-msgid "Unlimited scenes"
-msgstr ""
-
-#: inc/Elementor/Widgets/VirtualTour.php:442
-msgid "Unlimited hotspots per scene"
-msgstr ""
-
-#: inc/Elementor/Widgets/VirtualTour.php:443
+#: inc/Elementor/Widgets/VirtualTour.php:412
 msgid "Video, image and WooCommerce product hotspots"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:451
+#: inc/Elementor/Widgets/VirtualTour.php:416
+msgid "Scene transitions with adjustable duration"
+msgstr ""
+
+#: inc/Elementor/Widgets/VirtualTour.php:420
 msgid "Floor plan mini-map with a dot for each scene"
 msgstr ""
 
-#: inc/metabox-options-free.php:112
-msgid "Experience Our Modern 360° Virtual Tour Builder"
-msgstr ""
-
-#: inc/metabox-options-free.php:113
-#: src/blocks/tour/Components/Backend/Settings/General/General.js:47
-msgid "New & Recommended"
-msgstr ""
-
-#: inc/metabox-options-free.php:116
-msgid "Create stunning, high-performance virtual tours with modern scene index lists, responsive hamburger menus, custom audio/video hotspots, and get up to 6 scenes completely FREE."
-msgstr ""
-
-#: inc/metabox-options-free.php:120
-msgid "Create Modern Virtual Tour (Free)"
-msgstr ""
-
-#: inc/metabox-options-free.php:139
-#: inc/Woocommerce/ProductMeta.php:27
+#: inc/metabox-options-free.php:73
+#: inc/Woocommerce/ProductMeta.php:25
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:28
 msgid "Panorama Format"
 msgstr ""
 
-#: inc/metabox-options-free.php:140
-#: inc/Woocommerce/ProductMeta.php:28
+#: inc/metabox-options-free.php:74
+#: inc/Woocommerce/ProductMeta.php:26
 msgid "Choose Equirectangular for standard 360° panoramic images, Cubemap to upload 6 cube face images, or Cylindrical for smartphone panoramas."
 msgstr ""
 
-#: inc/metabox-options-free.php:142
-#: inc/Woocommerce/ProductMeta.php:30
+#: inc/metabox-options-free.php:76
+#: inc/Woocommerce/ProductMeta.php:28
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:48
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:163
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:155
 msgid "Equirectangular (Default)"
 msgstr ""
 
-#: inc/metabox-options-free.php:143
-#: inc/Woocommerce/ProductMeta.php:31
+#: inc/metabox-options-free.php:77
+#: inc/Woocommerce/ProductMeta.php:29
 msgid "Cubemap (6 Faces)"
 msgstr ""
 
-#: inc/metabox-options-free.php:152
-#: inc/Woocommerce/ProductMeta.php:96
+#: inc/metabox-options-free.php:86
+#: inc/Woocommerce/ProductMeta.php:94
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:64
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:179
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:171
 msgid "Horizontal Angle of View (HAOV)"
 msgstr ""
 
-#: inc/metabox-options-free.php:153
-#: inc/Woocommerce/ProductMeta.php:97
+#: inc/metabox-options-free.php:87
+#: inc/Woocommerce/ProductMeta.php:95
 msgid "Horizontal coverage in degrees (e.g. 180° to 360°). Default is 360."
 msgstr ""
 
-#: inc/metabox-options-free.php:163
-#: inc/Woocommerce/ProductMeta.php:107
+#: inc/metabox-options-free.php:97
+#: inc/Woocommerce/ProductMeta.php:105
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:76
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:191
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:183
 msgid "Vertical Angle of View (VAOV)"
 msgstr ""
 
-#: inc/metabox-options-free.php:164
-#: inc/Woocommerce/ProductMeta.php:108
+#: inc/metabox-options-free.php:98
+#: inc/Woocommerce/ProductMeta.php:106
 msgid "Vertical coverage in degrees (e.g. 30° to 180°). Default is 180."
 msgstr ""
 
-#: inc/metabox-options-free.php:174
-#: inc/Woocommerce/ProductMeta.php:118
+#: inc/metabox-options-free.php:108
+#: inc/Woocommerce/ProductMeta.php:116
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:88
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:203
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:195
 msgid "Vertical Offset (vOffset)"
 msgstr ""
 
-#: inc/metabox-options-free.php:175
-#: inc/Woocommerce/ProductMeta.php:119
+#: inc/metabox-options-free.php:109
+#: inc/Woocommerce/ProductMeta.php:117
 msgid "Vertical offset in degrees (e.g. -30° to 30°). Default is 0."
 msgstr ""
 
-#: inc/metabox-options-free.php:186
+#: inc/metabox-options-free.php:120
 msgid "Upload Image"
 msgstr ""
 
-#: inc/metabox-options-free.php:187
+#: inc/metabox-options-free.php:121
 msgid "360° Image Source"
 msgstr ""
 
-#: inc/metabox-options-free.php:188
+#: inc/metabox-options-free.php:122
 msgid "To create an image panorama, Panoramic image is Recommended. You can also use external Panoramic Image link here."
 msgstr ""
 
-#: inc/metabox-options-free.php:195
-#: inc/Woocommerce/ProductMeta.php:49
+#: inc/metabox-options-free.php:129
+#: inc/Woocommerce/ProductMeta.php:47
 msgid "Upload Front Image"
 msgstr ""
 
-#: inc/metabox-options-free.php:196
-#: inc/Woocommerce/ProductMeta.php:50
+#: inc/metabox-options-free.php:130
+#: inc/Woocommerce/ProductMeta.php:48
 #: src/components/CubeMapUpload/CubeMapUpload.js:5
 msgid "Front Face (f)"
 msgstr ""
 
-#: inc/metabox-options-free.php:203
-#: inc/Woocommerce/ProductMeta.php:57
+#: inc/metabox-options-free.php:137
+#: inc/Woocommerce/ProductMeta.php:55
 msgid "Upload Right Image"
 msgstr ""
 
-#: inc/metabox-options-free.php:204
-#: inc/Woocommerce/ProductMeta.php:58
+#: inc/metabox-options-free.php:138
+#: inc/Woocommerce/ProductMeta.php:56
 #: src/components/CubeMapUpload/CubeMapUpload.js:6
 msgid "Right Face (r)"
 msgstr ""
 
-#: inc/metabox-options-free.php:211
-#: inc/Woocommerce/ProductMeta.php:65
+#: inc/metabox-options-free.php:145
+#: inc/Woocommerce/ProductMeta.php:63
 msgid "Upload Back Image"
 msgstr ""
 
-#: inc/metabox-options-free.php:212
-#: inc/Woocommerce/ProductMeta.php:66
+#: inc/metabox-options-free.php:146
+#: inc/Woocommerce/ProductMeta.php:64
 #: src/components/CubeMapUpload/CubeMapUpload.js:7
 msgid "Back Face (b)"
 msgstr ""
 
-#: inc/metabox-options-free.php:219
-#: inc/Woocommerce/ProductMeta.php:73
+#: inc/metabox-options-free.php:153
+#: inc/Woocommerce/ProductMeta.php:71
 msgid "Upload Left Image"
 msgstr ""
 
-#: inc/metabox-options-free.php:220
-#: inc/Woocommerce/ProductMeta.php:74
+#: inc/metabox-options-free.php:154
+#: inc/Woocommerce/ProductMeta.php:72
 #: src/components/CubeMapUpload/CubeMapUpload.js:8
 msgid "Left Face (l)"
 msgstr ""
 
-#: inc/metabox-options-free.php:227
-#: inc/Woocommerce/ProductMeta.php:81
+#: inc/metabox-options-free.php:161
+#: inc/Woocommerce/ProductMeta.php:79
 msgid "Upload Top Image"
 msgstr ""
 
-#: inc/metabox-options-free.php:228
-#: inc/Woocommerce/ProductMeta.php:82
+#: inc/metabox-options-free.php:162
+#: inc/Woocommerce/ProductMeta.php:80
 #: src/components/CubeMapUpload/CubeMapUpload.js:9
 msgid "Top / Up Face (u)"
 msgstr ""
 
-#: inc/metabox-options-free.php:235
-#: inc/Woocommerce/ProductMeta.php:89
+#: inc/metabox-options-free.php:169
+#: inc/Woocommerce/ProductMeta.php:87
 msgid "Upload Bottom Image"
 msgstr ""
 
-#: inc/metabox-options-free.php:236
-#: inc/Woocommerce/ProductMeta.php:90
+#: inc/metabox-options-free.php:170
+#: inc/Woocommerce/ProductMeta.php:88
 #: src/components/CubeMapUpload/CubeMapUpload.js:10
 msgid "Bottom / Down Face (d)"
 msgstr ""
 
-#: inc/metabox-options-free.php:246
+#: inc/metabox-options-free.php:180
 msgid "Original Resolution Images"
 msgstr ""
 
-#: inc/metabox-options-free.php:247
+#: inc/metabox-options-free.php:181
 msgid "PRO FEATURE"
 msgstr ""
 
-#: inc/metabox-options-free.php:250
+#: inc/metabox-options-free.php:184
 #: src/blocks/image-3d/Components/Backend/Settings/General/General.js:34
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:124
 msgid "With Pro, show your image at the size you uploaded it instead of the 2560px copy WordPress makes of big images, for a sharper panorama."
 msgstr ""
 
-#: inc/metabox-options-free.php:269
+#: inc/metabox-options-free.php:203
 msgid "Input here Google Street View Panorama Id. <a href=\"#\" class=\"pano-help-link\">How to find it?</a>"
 msgstr ""
 
-#: inc/metabox-options-free.php:385
+#: inc/metabox-options-free.php:263
 msgid "Device Orientation"
 msgstr ""
 
-#: inc/metabox-options-free.php:385
+#: inc/metabox-options-free.php:263
 msgid "(Gyroscope)"
 msgstr ""
 
-#: inc/metabox-options-free.php:474
+#: inc/metabox-options-free.php:352
 msgid "Show a volume button and slider in the control bar, so visitors can turn the sound up or down."
 msgstr ""
 
-#: inc/metabox-options-free.php:747
-#: inc/Woocommerce/ProductMeta.php:157
+#: inc/metabox-options-free.php:537
+#: inc/Woocommerce/ProductMeta.php:155
 msgid "Unlock More with Panorama Pro"
 msgstr ""
 
-#: inc/metabox-options-free.php:749
+#: inc/metabox-options-free.php:539
 msgid "Upgrade to use these features in your panorama:"
 msgstr ""
 
-#: inc/metabox-options-free.php:768
+#: inc/metabox-options-free.php:558
 msgid "Your panoramas and settings are kept."
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:16
+#: inc/Woocommerce/ProductMeta.php:14
 #: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:51
 msgid "Panorama Settings"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:40
+#: inc/Woocommerce/ProductMeta.php:38
 msgid "Upload Panoramic Image"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:41
+#: inc/Woocommerce/ProductMeta.php:39
 msgid "Panoramic Image"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:42
+#: inc/Woocommerce/ProductMeta.php:40
 msgid "Upload or paste the URL of a panoramic image. For best results, use an equirectangular panoramic image."
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:129
+#: inc/Woocommerce/ProductMeta.php:127
 msgid "Viewer Position"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:130
+#: inc/Woocommerce/ProductMeta.php:128
 msgid "Choose where to display the 360° viewer on the single product page"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:132
+#: inc/Woocommerce/ProductMeta.php:130
 msgid "None"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:133
+#: inc/Woocommerce/ProductMeta.php:131
 msgid "Top of the product image"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:134
+#: inc/Woocommerce/ProductMeta.php:132
 msgid "Bottom of the product image"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:135
+#: inc/Woocommerce/ProductMeta.php:133
 msgid "Replace Product Image with 360° View"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:136
+#: inc/Woocommerce/ProductMeta.php:134
 msgid "360° View Tab (Product Details Tab)"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:144
+#: inc/Woocommerce/ProductMeta.php:142
 msgid "Auto Rotate ?"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:145
+#: inc/Woocommerce/ProductMeta.php:143
 msgid "Enable or Disable Auto Rotate"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:159
+#: inc/Woocommerce/ProductMeta.php:157
 msgid "Upgrade to use these features on your product pages:"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:163
+#: inc/Woocommerce/ProductMeta.php:161
 msgid "Product Shortcode"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:163
+#: inc/Woocommerce/ProductMeta.php:161
 msgid "Use shortcode to display panorama anywhere on your product page."
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:167
+#: inc/Woocommerce/ProductMeta.php:165
 msgid "Video Panorama"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:167
+#: inc/Woocommerce/ProductMeta.php:165
 msgid "Select Video as panorama type for your WooCommerce products."
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:171
+#: inc/Woocommerce/ProductMeta.php:169
 #: src/blocks/google-street/Components/Backend/Settings/General/General.js:81
 #: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:140
 #: src/blocks/image-3d/Components/Backend/Settings/General/General.js:51
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:142
-#: src/blocks/tour/Components/Backend/Settings/General/General.js:112
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:116
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:113
 msgid "Auto Rotate Speed"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:171
+#: inc/Woocommerce/ProductMeta.php:169
 msgid "Control rotation speed in degrees per second."
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:175
+#: inc/Woocommerce/ProductMeta.php:173
 msgid "Show/Hide Controls"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:175
+#: inc/Woocommerce/ProductMeta.php:173
 msgid "Toggle default panorama controls visibility."
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:179
+#: inc/Woocommerce/ProductMeta.php:177
 msgid "Set custom starting pitch, yaw, and zoom values."
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:183
+#: inc/Woocommerce/ProductMeta.php:181
 msgid "Video Controls"
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:183
+#: inc/Woocommerce/ProductMeta.php:181
 msgid "Auto Play, Mute, Loop, and Show Controls for video panorama."
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:187
+#: inc/Woocommerce/ProductMeta.php:185
 msgid "Display custom title and author info on the panorama viewer."
 msgstr ""
 
-#: inc/Woocommerce/ProductMeta.php:192
+#: inc/Woocommerce/ProductMeta.php:190
 msgid "Your products and settings are kept."
 msgstr ""
 
-#: inc/Woocommerce/ProductView.php:78
+#: inc/Woocommerce/ProductView.php:98
 msgid "360° View"
 msgstr ""
 
-#: inc/Woocommerce/ProductView.php:175
+#: inc/Woocommerce/ProductView.php:183
 msgid "Awaiting product image"
 msgstr ""
 
-#: product-spot.php:24
-msgid "Add New Product Spot"
-msgstr ""
-
-#: product-spot.php:25
-msgid "Edit Product Spot"
-msgstr ""
-
-#: product-spot.php:26
-msgid "There was no product spot please add one"
-msgstr ""
-
-#: product-spot.php:34
-msgid "Product Spot Block Published"
-msgstr ""
-
-#: product-spot.php:35
-msgid "Product Spot Block Updated"
-msgstr ""
-
-#: product-spot.php:189
+#: product-spot.php:178
+#: product-spot.php:183
 msgid "Invalid post ID or blocks data"
 msgstr ""
 
-#: product-spot.php:194
+#: product-spot.php:188
 msgid "You do not have permission to edit this post."
 msgstr ""
 
-#: product-spot.php:200
+#: product-spot.php:194
 msgid "Blocks data is not valid JSON"
 msgstr ""
 
-#: product-spot.php:215
+#: product-spot.php:210
 msgid "Saved successfully!"
 msgstr ""
 
-#: product-spot.php:221
+#: product-spot.php:216
 msgid "Failed to save"
 msgstr ""
 
-#: shortcode.php:96
-msgid "Product Panorama viewer is not available."
-msgstr ""
-
-#: shortcode.php:111
+#: shortcode.php:117
 msgid "No image has been added yet."
 msgstr ""
 
-#: shortcode.php:112
+#: shortcode.php:118
 msgid "No 360° image has been added yet."
 msgstr ""
 
-#: shortcode.php:113
+#: shortcode.php:119
 msgid "No video has been added yet."
 msgstr ""
 
-#: shortcode.php:114
+#: shortcode.php:120
 msgid "No 360° video has been added yet."
 msgstr ""
 
-#: shortcode.php:115
-msgid "No gallery items have been added yet."
-msgstr ""
-
-#: shortcode.php:116
-msgid "No scenes have been added to this tour yet."
-msgstr ""
-
-#: shortcode.php:117
+#: shortcode.php:121
 msgid "No Street View Panorama ID has been added yet."
 msgstr ""
 
-#: shortcode.php:119
+#: shortcode.php:123
 msgid "No image or video has been added yet."
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/TypeSelectionButtons.js:19
+#: src/blocks/virtual/Components/Common/TypeSelectionButtons.js:11
 #: public/elementor/elementor-editor.js:964
 msgid "Info"
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/TypeSelectionButtons.js:33
+#: src/blocks/virtual/Components/Common/TypeSelectionButtons.js:25
 #: public/elementor/elementor-editor.js:978
 msgid "Link"
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/TypeSelectionButtons.js:54
-#: public/elementor/elementor-editor.js:999
-msgid "WooCommerce Product"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/TypeSelectionButtons.js:61
+#: src/blocks/virtual/Components/Common/TypeSelectionButtons.js:32
 #: public/elementor/elementor-editor.js:1006
 msgid "Set Default View"
 msgstr ""
@@ -2096,9 +2089,7 @@ msgid "Setup Link Hotspot"
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/ImageHotspotInput.js:11
 #: src/blocks/virtual/Components/Common/LinkHotspotInput.js:10
-#: src/blocks/virtual/Components/Common/VideoHotspotInput.js:13
 #: public/elementor/elementor-editor.js:104
 #: public/elementor/elementor-editor.js:172
 #: public/elementor/elementor-editor.js:1049
@@ -2106,9 +2097,7 @@ msgid "Label:"
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/ImageHotspotInput.js:16
 #: src/blocks/virtual/Components/Common/LinkHotspotInput.js:15
-#: src/blocks/virtual/Components/Common/VideoHotspotInput.js:18
 #: public/elementor/elementor-editor.js:109
 #: public/elementor/elementor-editor.js:177
 #: public/elementor/elementor-editor.js:1054
@@ -2116,9 +2105,7 @@ msgid "Input text label..."
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/ImageHotspotInput.js:21
 #: src/blocks/virtual/Components/Common/LinkHotspotInput.js:20
-#: src/blocks/virtual/Components/Common/VideoHotspotInput.js:23
 #: public/elementor/elementor-editor.js:114
 #: public/elementor/elementor-editor.js:182
 #: public/elementor/elementor-editor.js:1059
@@ -2168,163 +2155,31 @@ msgid "Choose how to open the link"
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
-#: src/elementor/shims/bpl-components.js:41
-#: public/elementor/elementor-editor.js:1858
-msgid "Enter URL"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/elementor/shims/bpl-components.js:48
-#: public/elementor/elementor-editor.js:1865
-msgid "Select from Media Library"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
 #: src/elementor/shims/bpl-components.js:59
 #: public/elementor/elementor-editor.js:1876
 msgid "Upload Media"
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
+#: src/blocks/product-spot/Components/Panels/MediaPlaceholder.js:18
 #: src/elementor/shims/bpl-components.js:61
 #: public/elementor/elementor-editor.js:1878
 msgid "Upload"
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
+#: src/blocks/gutenberg-block/Components/Backend/Edit.js:42
 #: src/elementor/shims/bpl-components.js:68
 #: public/elementor/elementor-editor.js:1885
 msgid "Paste or type an image URL"
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
+#: src/blocks/product-spot/Components/Panels/MediaPlaceholder.js:30
+#: src/blocks/product-spot/Components/Panels/MediaPlaceholder.js:34
 #: src/elementor/shims/bpl-components.js:78
 #: public/elementor/elementor-editor.js:1895
 msgid "Apply"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/VideoHotspotInput.js:10
-#: public/elementor/elementor-editor.js:1046
-msgid "Setup Video Hotspot"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/VideoHotspotInput.js:28
-#: public/elementor/elementor-editor.js:1064
-msgid "Source:"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/VideoHotspotInput.js:37
-#: public/elementor/elementor-editor.js:1073
-msgid "YouTube"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/VideoHotspotInput.js:38
-#: public/elementor/elementor-editor.js:1074
-msgid "Vimeo"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/VideoHotspotInput.js:39
-#: public/elementor/elementor-editor.js:1075
-msgid "Self Hosted"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/VideoHotspotInput.js:41
-#: public/elementor/elementor-editor.js:1077
-msgid "Select the video source type"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/VideoHotspotInput.js:46
-#: public/elementor/elementor-editor.js:1082
-msgid "Video:"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:340
-#: src/blocks/virtual/Components/Common/VideoHotspotInput.js:53
-#: public/elementor/elementor-editor.js:1089
-msgid "Select Video"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/video-360/Components/Backend/Settings/General/General.js:26
-#: src/blocks/video/Components/Backend/Settings/General/General.js:28
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:341
-#: src/blocks/virtual/Components/Common/VideoHotspotInput.js:54
-#: public/elementor/elementor-editor.js:1090
-msgid "Enter or upload video URL"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/VideoHotspotInput.js:61
-#: public/elementor/elementor-editor.js:1097
-msgid "YouTube Video URL or ID..."
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/VideoHotspotInput.js:61
-#: public/elementor/elementor-editor.js:1097
-msgid "Vimeo Video URL or ID..."
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/VideoHotspotInput.js:68
-#: public/elementor/elementor-editor.js:1104
-msgid "Enter YouTube URL or Video ID (e.g. dF7N5h6t9zY)"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/VideoHotspotInput.js:69
-#: public/elementor/elementor-editor.js:1105
-msgid "Enter Vimeo URL or Video ID (e.g. 76979871)"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/VideoHotspotInput.js:70
-#: public/elementor/elementor-editor.js:1106
-msgid "Upload video or enter URL"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/ImageHotspotInput.js:8
-#: public/elementor/elementor-editor.js:101
-msgid "Setup Image Hotspot"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/ImageHotspotInput.js:26
-#: public/elementor/elementor-editor.js:119
-msgid "Image:"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:359
-#: src/blocks/virtual/Components/Common/ImageHotspotInput.js:32
-#: public/elementor/elementor-editor.js:125
-msgid "Select Image"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:24
-#: src/blocks/image-360/Components/Backend/Settings/General/General.js:111
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:224
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:225
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:360
-#: src/blocks/virtual/Components/Common/ImageHotspotInput.js:33
-#: public/elementor/elementor-editor.js:126
-msgid "Enter or upload image URL"
-msgstr ""
-
-#: public/elementor/elementor-editor.js:1
-#: src/blocks/virtual/Components/Common/ImageHotspotInput.js:36
-#: public/elementor/elementor-editor.js:129
-msgid "Select or upload an image to display in the hotspot"
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
@@ -2335,72 +2190,49 @@ msgstr ""
 
 #: public/elementor/elementor-editor.js:1
 #: src/blocks/image-360/Components/Backend/Edit.js:69
-#: src/blocks/virtual/Components/Backend/Edit.js:63
-#: src/blocks/virtual/Components/Common/TourViewer.js:329
+#: src/blocks/virtual/Components/Backend/Edit.js:61
+#: src/blocks/virtual/Components/Common/TourViewer.js:310
 #: public/elementor/elementor-editor.js:799
 msgid "Cubemap (6 Cube Faces) Mode"
 msgstr ""
 
+#. translators: %d: number of cube faces uploaded so far.
+#: public/elementor/elementor-editor.js:1
+#: src/blocks/virtual/Components/Common/TourViewer.js:314
+#, js-format
+msgid "Uploaded %d of 6 cube faces. Please upload all 6 faces in the right sidebar settings."
+msgstr ""
+
 #: public/elementor/elementor-editor.js:1
 #: src/blocks/image-360/Components/Backend/Edit.js:74
-#: src/blocks/virtual/Components/Backend/Edit.js:68
-#: src/blocks/virtual/Components/Common/TourViewer.js:334
+#: src/blocks/virtual/Components/Backend/Edit.js:66
+#: src/blocks/virtual/Components/Common/TourViewer.js:315
 #: public/elementor/elementor-editor.js:804
 msgid "Please upload all 6 square cube faces (Front, Right, Back, Left, Up, Down) in the right sidebar settings."
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
-#: src/elementor/editor.js:161
+#: src/elementor/editor.js:157
 #: public/elementor/elementor-editor.js:1690
 msgid "Click anywhere on the scene to add a hotspot or set the scene's default view. Click a hotspot to edit or delete it, or drag it to move it."
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
-#: src/elementor/editor.js:195
+#: src/elementor/editor.js:189
 #: public/elementor/elementor-editor.js:1724
 msgid "Cancel"
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
-#: src/elementor/editor.js:196
+#: src/elementor/editor.js:190
 #: public/elementor/elementor-editor.js:1725
 msgid "Save Hotspots"
 msgstr ""
 
 #: public/elementor/elementor-editor.js:1
-#: src/elementor/editor.js:222
+#: src/elementor/editor.js:216
 #: public/elementor/elementor-editor.js:1751
 msgid "Add a 360° image to at least one scene first."
-msgstr ""
-
-#: src/blocks/gallery/Components/Backend/Settings/GalleryItemPanel.js:8
-msgid "Image and video upload, Initial View setup, and Initial Zoom Level controls are available in the Pro version."
-msgstr ""
-
-#: src/blocks/gallery/Components/Backend/Settings/General/General.js:12
-msgid "Galleries"
-msgstr ""
-
-#: src/blocks/gallery/Components/Backend/Settings/General/General.js:37
-msgid "Unlock advanced gallery layout controls including item limits, multi-column layouts, and customizable column spacing in the Premium version."
-msgstr ""
-
-#: src/blocks/gallery/Components/Backend/Settings/General/General.js:48
-#: src/blocks/gallery/Components/Backend/Settings/General/General.js:53
-#: src/blocks/gallery/Components/Backend/Settings/Style/Style.js:12
-msgid "Load More Button"
-msgstr ""
-
-#: src/blocks/gallery/Components/Backend/Settings/General/General.js:54
-msgid "Load more button with customization are available in the Premium version."
-msgstr ""
-
-#: src/blocks/gallery/Components/Backend/Settings/Style/Style.js:18
-msgid "Load more button styles with customization are available in the Premium version."
-msgstr ""
-
-#: src/blocks/gallery/Components/Common/GalleryViewer.js:169
-msgid "Set as Initial View"
 msgstr ""
 
 #: src/blocks/google-street/Components/Backend/Settings/General/General.js:15
@@ -2419,7 +2251,6 @@ msgstr ""
 #: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:92
 #: src/blocks/image-3d/Components/Backend/Settings/General/General.js:79
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:170
-#: src/blocks/tour/Components/Backend/Settings/General/General.js:141
 #: src/blocks/video-360/Components/Backend/Settings/General/General.js:93
 #: src/blocks/video/Components/Backend/Settings/General/General.js:40
 msgid "Set As Initial View Button"
@@ -2428,7 +2259,6 @@ msgstr ""
 #: src/blocks/google-street/Components/Backend/Settings/General/General.js:45
 #: src/blocks/image-3d/Components/Backend/Settings/General/General.js:80
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:171
-#: src/blocks/tour/Components/Backend/Settings/General/General.js:142
 #: src/blocks/video-360/Components/Backend/Settings/General/General.js:94
 #: src/blocks/video/Components/Backend/Settings/General/General.js:41
 msgid "Shows a button on the viewer that lets you save the current camera angle as the initial view."
@@ -2437,8 +2267,7 @@ msgstr ""
 #: src/blocks/google-street/Components/Backend/Settings/General/General.js:59
 #: src/blocks/image-3d/Components/Backend/Settings/General/General.js:68
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:159
-#: src/blocks/tour/Components/Backend/Settings/General/General.js:130
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:150
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:147
 msgid "Hide Default Control"
 msgstr ""
 
@@ -2446,14 +2275,21 @@ msgstr ""
 msgid "Auto Rotate Inactivity Delay is available in the Pro version."
 msgstr ""
 
+#: src/blocks/google-street/Components/Backend/Settings/Settings.js:50
+#: src/blocks/image-3d/Components/Backend/Settings/Settings.js:57
+#: src/blocks/image-360/Components/Backend/Settings/Settings.js:57
+#: src/blocks/video-360/Components/Backend/Settings/Settings.js:57
+#: src/blocks/video/Components/Backend/Settings/Settings.js:56
+msgid "Panorama Image Viewer Alignment"
+msgstr ""
+
 #: src/blocks/google-street/Components/Backend/Settings/Settings.js:53
 #: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:178
 #: src/blocks/image-3d/Components/Backend/Settings/Settings.js:60
 #: src/blocks/image-360/Components/Backend/Settings/Settings.js:60
-#: src/blocks/tour/Components/Backend/Settings/Settings.js:60
 #: src/blocks/video-360/Components/Backend/Settings/Settings.js:60
 #: src/blocks/video/Components/Backend/Settings/Settings.js:59
-#: src/blocks/virtual/Components/Backend/Settings/Settings.js:57
+#: src/blocks/virtual/Components/Backend/Settings/Settings.js:51
 msgid "Panorama in left"
 msgstr ""
 
@@ -2461,10 +2297,9 @@ msgstr ""
 #: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:183
 #: src/blocks/image-3d/Components/Backend/Settings/Settings.js:65
 #: src/blocks/image-360/Components/Backend/Settings/Settings.js:65
-#: src/blocks/tour/Components/Backend/Settings/Settings.js:65
 #: src/blocks/video-360/Components/Backend/Settings/Settings.js:65
 #: src/blocks/video/Components/Backend/Settings/Settings.js:64
-#: src/blocks/virtual/Components/Backend/Settings/Settings.js:62
+#: src/blocks/virtual/Components/Backend/Settings/Settings.js:56
 msgid "Panorama in center"
 msgstr ""
 
@@ -2472,15 +2307,42 @@ msgstr ""
 #: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:188
 #: src/blocks/image-3d/Components/Backend/Settings/Settings.js:70
 #: src/blocks/image-360/Components/Backend/Settings/Settings.js:70
-#: src/blocks/tour/Components/Backend/Settings/Settings.js:70
 #: src/blocks/video-360/Components/Backend/Settings/Settings.js:70
 #: src/blocks/video/Components/Backend/Settings/Settings.js:69
-#: src/blocks/virtual/Components/Backend/Settings/Settings.js:67
+#: src/blocks/virtual/Components/Backend/Settings/Settings.js:61
 msgid "Panorama in right"
 msgstr ""
 
 #: src/blocks/google-street/Components/Backend/Settings/Style/Style.js:20
 msgid "Google Street Viewer Style"
+msgstr ""
+
+#: src/blocks/google-street/utils/options.js:4
+#: src/blocks/gutenberg-block/utils/options.js:9
+#: src/blocks/image-3d/utils/options.js:4
+#: src/blocks/image-360/utils/options.js:4
+#: src/blocks/product-spot/utils/options.js:4
+#: src/blocks/video-360/utils/options.js:4
+#: src/blocks/video/utils/options.js:4
+#: src/blocks/virtual/utils/options.js:4
+msgid "General"
+msgstr ""
+
+#: src/blocks/google-street/utils/options.js:5
+#: src/blocks/gutenberg-block/utils/options.js:10
+#: src/blocks/image-3d/utils/options.js:5
+#: src/blocks/image-360/utils/options.js:5
+#: src/blocks/product-spot/utils/options.js:5
+#: src/blocks/video-360/utils/options.js:5
+#: src/blocks/video/utils/options.js:5
+#: src/blocks/virtual/utils/options.js:5
+msgid "Style"
+msgstr ""
+
+#: src/blocks/gutenberg-block/Components/Backend/Edit.js:52
+#: src/blocks/video-360/Components/Backend/Edit.js:37
+#: src/blocks/video/Components/Backend/Edit.js:37
+msgid "Paste or type a video URL"
 msgstr ""
 
 #: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:54
@@ -2517,14 +2379,28 @@ msgstr ""
 msgid "Device Motion Button & Inactivity Delay are available in the Pro version."
 msgstr ""
 
+#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:175
+msgid "Panorama Alignment"
+msgstr ""
+
 #: src/blocks/image-3d/Components/Backend/Edit.js:36
 #: src/blocks/image-360/Components/Backend/Edit.js:115
+#: src/blocks/product-spot/Components/Backend/Edit.js:48
+#: src/blocks/product-spot/Components/Panels/MediaPlaceholder.js:8
 msgid "Paste or type a image URL"
 msgstr ""
 
 #: src/blocks/image-3d/Components/Backend/Settings/General/General.js:23
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:110
 msgid "Image URL"
+msgstr ""
+
+#: src/blocks/image-3d/Components/Backend/Settings/General/General.js:24
+#: src/blocks/image-360/Components/Backend/Settings/General/General.js:111
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:216
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:217
+#: public/elementor/elementor-editor.js:126
+msgid "Enter or upload image URL"
 msgstr ""
 
 #: src/blocks/image-3d/Components/Backend/Settings/General/General.js:33
@@ -2538,7 +2414,6 @@ msgstr ""
 
 #: src/blocks/image-3d/Components/Backend/Settings/Style/Style.js:26
 #: src/blocks/image-360/Components/Backend/Settings/Style/Style.js:18
-#: src/blocks/tour/Components/Backend/Settings/Style/Style.js:22
 msgid "Image Viewer Style"
 msgstr ""
 
@@ -2554,43 +2429,50 @@ msgstr ""
 msgid "Device Motion Button Colors & Hover Colors are available in the Pro version."
 msgstr ""
 
+#. translators: %d: number of cube faces uploaded so far.
+#: src/blocks/image-360/Components/Backend/Edit.js:73
+#: src/blocks/virtual/Components/Backend/Edit.js:65
+#, js-format
+msgid "Uploaded %d of 6 cube faces. Please upload all 6 faces in the sidebar."
+msgstr ""
+
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:49
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:164
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:156
 msgid "Cubemap (6 Cube Faces)"
 msgstr ""
 
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:50
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:165
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:157
 msgid "Cylindrical (Smartphone Pano)"
 msgstr ""
 
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:52
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:167
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:159
 msgid "Choose 'Equirectangular' for standard 360° panoramic images, 'Cubemap' to upload 6 cube face images, or 'Cylindrical' for smartphone panoramas."
 msgstr ""
 
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:71
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:186
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:178
 msgid "Degree of horizontal coverage (default 360°)."
 msgstr ""
 
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:83
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:198
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:190
 msgid "Degree of vertical coverage (default 180°)."
 msgstr ""
 
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:95
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:210
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:202
 msgid "Vertical offset in degrees (default 0°)."
 msgstr ""
 
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:187
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:174
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:171
 msgid "Device Orientation (Gyroscope)"
 msgstr ""
 
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:205
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:192
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:189
 msgid "Allow mobile and tablet visitors to look around by tilting and rotating their physical device."
 msgstr ""
 
@@ -2598,72 +2480,101 @@ msgstr ""
 msgid "Auto Rotate Inactivity Delay, Custom Controls, Autoload, Preview Image, Load Button Text, Draggable, Compass, Title & Author, Mouse Zoom, Disable Keyboard Control & Double Click Zoom are available in the Pro version."
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/itemPanel/HotspotItemPanel.js:28
-msgid "Icon:"
+#: src/blocks/product-spot/Components/Backend/itemPanel/HotspotItemPanel.js:25
+msgid "X Position"
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:21
+#: src/blocks/product-spot/Components/Backend/itemPanel/HotspotItemPanel.js:30
+msgid "Y Position"
+msgstr ""
+
+#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:20
 msgid "Product Configuration"
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:25
+#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:24
 msgid "Select Theme"
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:27
+#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:26
 msgid "Some settings will be change when you will change the theme."
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:38
+#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:37
 msgid "Image URL:"
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:43
+#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:42
 msgid "Enter Product Image URL"
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:49
+#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:48
 msgid "Product Hotspots"
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:54
+#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:53
 msgid "Hotspot Icon Mode:"
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:61
+#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:60
 msgid "Single mode icon is available in the Pro version."
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:67
+#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:66
 msgid "Select Icon:"
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:98
-#: src/blocks/tour/Components/Backend/Settings/General/General.js:98
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:59
+#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:96
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:56
 msgid "Options"
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:103
+#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:101
 msgid "Pro Options"
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:103
+#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:101
 msgid "Show/Hide Title & Description are available in the Pro version."
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:109
-#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:114
+#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:107
+#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:112
 #: src/blocks/product-spot/Components/Backend/Settings/Style/Style.js:140
 msgid "Info Index Group"
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:114
+#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:112
 msgid "Custom Info Index Group (Column & Gap) are available in the Pro version."
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/General/General.js:120
-msgid "Maximum Spot Limit"
+#: src/blocks/product-spot/Components/Backend/Settings/panel/CustomItemPanel.js:109
+#: src/blocks/product-spot/Components/Backend/Settings/panel/CustomItemPanel.js:113
+#: src/blocks/virtual/Components/CustomItemsPanel/CustomItemsPanel.js:147
+#: src/blocks/virtual/Components/CustomItemsPanel/CustomItemsPanel.js:151
+msgid "Duplicate"
+msgstr ""
+
+#: src/blocks/product-spot/Components/Backend/Settings/panel/CustomItemPanel.js:119
+#: src/blocks/product-spot/Components/Backend/Settings/panel/CustomItemPanel.js:123
+#: src/blocks/virtual/Components/CustomItemsPanel/CustomItemsPanel.js:157
+#: src/blocks/virtual/Components/CustomItemsPanel/CustomItemsPanel.js:161
+msgid "Remove"
+msgstr ""
+
+#: src/blocks/product-spot/Components/Backend/Settings/Settings.js:37
+msgid "Product Spot Alignment"
+msgstr ""
+
+#: src/blocks/product-spot/Components/Backend/Settings/Settings.js:38
+msgid "left"
+msgstr ""
+
+#: src/blocks/product-spot/Components/Backend/Settings/Settings.js:39
+msgid "center"
+msgstr ""
+
+#: src/blocks/product-spot/Components/Backend/Settings/Settings.js:40
+msgid "right"
 msgstr ""
 
 #: src/blocks/product-spot/Components/Backend/Settings/Style/Style.js:16
@@ -2726,6 +2637,36 @@ msgstr ""
 msgid "Radius is available in the Pro version."
 msgstr ""
 
+#: src/blocks/product-spot/Components/Panels/InlineDetailMediaUpload.js:9
+#: src/elementor/shims/bpl-components.js:41
+#: public/elementor/elementor-editor.js:1858
+msgid "Enter URL"
+msgstr ""
+
+#. translators: %s: media type name, e.g. image.
+#: src/blocks/product-spot/Components/Panels/MediaPlaceholder.js:12
+#, js-format
+msgid "Upload %s"
+msgstr ""
+
+#. translators: %1$s: media type name, e.g. image.
+#: src/blocks/product-spot/Components/Panels/MediaPlaceholder.js:13
+#, js-format
+msgid "Upload a %1$s or paste/write %1$s url to get started."
+msgstr ""
+
+#: src/blocks/product-spot/Components/Panels/MediaPlaceholder.js:22
+msgid "Or"
+msgstr ""
+
+#: src/blocks/product-spot/Components/Panels/MediaPlaceholder.js:25
+msgid "URL"
+msgstr ""
+
+#: src/blocks/product-spot/utils/options.js:15
+msgid "Global"
+msgstr ""
+
 #: src/blocks/qr-code/index.js:23
 msgid "Panorama QR Code"
 msgstr ""
@@ -2734,48 +2675,15 @@ msgstr ""
 msgid "QR Code is available in the Pro version! Get a QR code for this page to print on brochures, signs and flyers, or to share, so visitors open your 360° tour on their phone."
 msgstr ""
 
-#: src/blocks/tour/Components/Backend/Settings/General/General.js:36
-msgid "Experience Our Modern Virtual Tour"
-msgstr ""
-
-#: src/blocks/tour/Components/Backend/Settings/General/General.js:51
-msgid "Create stunning virtual tours with modern scene index lists, responsive hamburger menus, custom multimedia hotspots, and get up to 6 scenes completely FREE!"
-msgstr ""
-
-#: src/blocks/tour/Components/Backend/Settings/General/General.js:71
-msgid "Try Modern Virtual Tour (Free)"
-msgstr ""
-
-#: src/blocks/tour/Components/Backend/Settings/General/General.js:76
-msgid "Preview Image & Load Button Text are available in the Pro version."
-msgstr ""
-
-#: src/blocks/tour/Components/Backend/Settings/General/General.js:154
-msgid "Auto Rotate Inactivity Delay, Autoload, Draggable, Compass, Mouse Zoom, Disable Keyboard Control & Double Click Zoom are available in the Pro version."
-msgstr ""
-
-#: src/blocks/tour/Components/Backend/Settings/General/General.js:158
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:210
-msgid "Scene Transitions"
-msgstr ""
-
-#: src/blocks/tour/Components/Backend/Settings/General/General.js:160
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:214
-msgid "Cinematic Scene Transitions are available in the Pro version! Switch between scenes with smooth Crossfade, Zoom & Walk-Through, Dip to Black, Blur-to-Clear effects, and custom transition duration control."
-msgstr ""
-
-#: src/blocks/tour/Components/Backend/Settings/Panel/Item.js:7
-msgid "Tour ID, Scene Image, Cubemap (6 Faces) Format (NEW), Title & Author, \"by\" Prefix, HotSpot Settings, and Starting Scene options are available in the Pro version."
-msgstr ""
-
-#: src/blocks/video-360/Components/Backend/Edit.js:37
-#: src/blocks/video/Components/Backend/Edit.js:37
-msgid "Paste or type a video URL"
-msgstr ""
-
 #: src/blocks/video-360/Components/Backend/Settings/General/General.js:25
 #: src/blocks/video/Components/Backend/Settings/General/General.js:27
 msgid "Video URL"
+msgstr ""
+
+#: src/blocks/video-360/Components/Backend/Settings/General/General.js:26
+#: src/blocks/video/Components/Backend/Settings/General/General.js:28
+#: public/elementor/elementor-editor.js:1090
+msgid "Enter or upload video URL"
 msgstr ""
 
 #: src/blocks/video-360/Components/Backend/Settings/General/General.js:38
@@ -2824,94 +2732,103 @@ msgstr ""
 msgid "Mute"
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:35
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:33
 msgid "Tours"
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:62
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:59
 msgid "Always Show Label"
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:71
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:68
 msgid "Show Scene and Hotspot Lists"
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:83
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:80
 msgid "Index"
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:84
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:81
 msgid "Hamberger Menu"
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:131
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:89
+msgid "Scene List Align:"
+msgstr ""
+
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:128
 msgid "Auto Rotate Inactivity Delay"
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:161
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:158
 msgid "Draggable"
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:204
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:201
 msgid "Compass, Mouse Zoom, Disable Keyboard Control & Double Click Zoom are available in the Pro version."
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:220
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:207
+#: src/bplugins-admin/utils/data.js:296
+msgid "Scene Transitions"
+msgstr ""
+
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:211
+msgid "Cinematic Scene Transitions are available in the Pro version! Switch between scenes with smooth Crossfade, Zoom & Walk-Through, Dip to Black, Blur-to-Clear effects, and custom transition duration control."
+msgstr ""
+
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:217
 msgid "Floor Plan"
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/General/General.js:224
+#: src/blocks/virtual/Components/Backend/Settings/General/General.js:221
 msgid "Floor Plan is available in the Pro version! Show a mini-map of the place over the tour, with a dot for each scene: visitors see where they are and which way they look, and click a dot to go there."
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:80
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:72
 msgid "Scene ID"
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:112
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:104
 msgid "Hfov : "
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:122
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:245
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:114
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:237
 msgid "Pitch : "
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:132
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:255
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:124
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:247
 msgid "Yaw : "
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:143
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:135
 msgid "Scene Format"
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:264
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:256
 msgid "Text"
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:271
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:263
 msgid "Type :"
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:293
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:276
 msgid "Target ID"
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:302
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:285
 msgid "Link URL"
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:308
+#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:291
 msgid "Target :"
 msgstr ""
 
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:324
-msgid "Video Source :"
-msgstr ""
-
-#: src/blocks/virtual/Components/Backend/Settings/Panel/Item.js:348
-msgid "Video URL / ID"
+#: src/blocks/virtual/Components/Backend/Settings/Settings.js:48
+msgid "Panorama Tour Viewer Alignment"
 msgstr ""
 
 #: src/blocks/virtual/Components/Backend/Settings/Style/Style.js:22
@@ -2966,106 +2883,108 @@ msgstr ""
 msgid "Data will be preserved on uninstall"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:261
+#: src/bplugins-admin/utils/data.js:285
 msgid "Black Friday · Cyber Monday"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:265
-msgid "You are on the free version. Upgrade at our lowest price of the year and unlock virtual tours with hotspots, Google Street View, 3D images and more."
+#: src/bplugins-admin/utils/data.js:289
+msgid "You are on the free version. Upgrade at our lowest price of the year and unlock floor plan mini-maps, cinematic scene transitions, image and video hotspots and more."
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:271
-msgid "Virtual Tours with Hotspots"
+#: src/bplugins-admin/utils/data.js:295
+msgid "A dot for each scene and the direction visitors look"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:271
-msgid "Link 360° scenes together with clickable hotspots"
+#: src/bplugins-admin/utils/data.js:296
+msgid "Crossfade, zoom, dip to black and blur between scenes"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:272
-msgid "Show a Street View location with its panorama ID"
+#: src/bplugins-admin/utils/data.js:297
+msgid "Image and Video Hotspots"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:273
-msgid "3D Images and 360° Video"
+#: src/bplugins-admin/utils/data.js:297
+msgid "Photo and video popups inside tour scenes"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:273
-msgid "Play 3D images, 360° photos and 360° videos"
+#: src/bplugins-admin/utils/data.js:298
+msgid "WooCommerce Product Hotspots"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:274
-msgid "Auto-Rotate and Initial View"
+#: src/bplugins-admin/utils/data.js:298
+msgid "Price badges and Add to Cart inside the tour"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:274
-msgid "Set the starting angle and rotate after inactivity"
-msgstr ""
-
-#: src/bplugins-admin/utils/data.js:275
+#: src/bplugins-admin/utils/data.js:299
 msgid "Picture-in-Picture and Speed"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:275
+#: src/bplugins-admin/utils/data.js:299
 msgid "Picture-in-picture and playback speed for panorama videos"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:276
+#: src/bplugins-admin/utils/data.js:300
 msgid "Gallery Controls"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:276
+#: src/bplugins-admin/utils/data.js:300
 msgid "Columns, spacing, item limits and a Load More button"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:280
+#: src/bplugins-admin/utils/data.js:304
 msgid "View Demos"
 msgstr ""
 
 #. translators: %s: Last day of the sale.
-#: src/bplugins-admin/utils/data.js:288
+#: src/bplugins-admin/utils/data.js:312
 #, js-format
 msgid "Sale ends %s. Prices are in USD."
 msgstr ""
 
-#: src/components/ClipBoard/ClipBoard.js:53
+#: src/components/ClipBoard/ShortcodeBox.js:53
 msgid "Copy shortcode or click Embed to share on other sites:"
 msgstr ""
 
-#: src/components/ClipBoard/ClipBoard.js:60
+#: src/components/ClipBoard/ShortcodeBox.js:60
 msgid "Click to copy shortcode"
 msgstr ""
 
-#: src/components/ClipBoard/ClipBoard.js:95
-#: src/components/ClipBoard/ClipBoard.js:100
+#. translators: %s: title of the item to embed.
+#: src/components/ClipBoard/ShortcodeBox.js:80
+#, js-format
+msgid "Embed %s"
+msgstr ""
+
+#: src/components/ClipBoard/ShortcodeBox.js:95
+#: src/components/ClipBoard/ShortcodeBox.js:100
 msgid "Note:"
 msgstr ""
 
-#: src/components/ClipBoard/ClipBoard.js:95
+#: src/components/ClipBoard/ShortcodeBox.js:95
 msgid "If the panorama appears misaligned on your page, wrap the iframe inside a "
 msgstr ""
 
-#: src/components/ClipBoard/ClipBoard.js:96
+#: src/components/ClipBoard/ShortcodeBox.js:96
 msgid " container. This usually fixes alignment issues in some editors."
 msgstr ""
 
-#: src/components/ClipBoard/ClipBoard.js:100
+#: src/components/ClipBoard/ShortcodeBox.js:100
 msgid "If you copy the embed code and the panorama does not display correctly, please go to your WordPress admin dashboard "
 msgstr ""
 
-#: src/components/ClipBoard/ClipBoard.js:102
+#: src/components/ClipBoard/ShortcodeBox.js:102
 msgid "Permalinks"
 msgstr ""
 
-#: src/components/ClipBoard/ClipBoard.js:104
+#: src/components/ClipBoard/ShortcodeBox.js:104
 msgid " and click "
 msgstr ""
 
-#: src/components/ClipBoard/ClipBoard.js:104
+#: src/components/ClipBoard/ShortcodeBox.js:104
 msgid "Save Changes"
 msgstr ""
 
-#: src/components/ClipBoard/ClipBoard.js:105
+#: src/components/ClipBoard/ShortcodeBox.js:105
 msgid " This refreshes the URLs and ensures the embed works properly."
 msgstr ""
 
@@ -3117,35 +3036,85 @@ msgstr ""
 msgid "Click our <a>demo image 3D</a> to see how it looks."
 msgstr ""
 
+#: src/elementor/shims/bpl-components.js:48
+#: public/elementor/elementor-editor.js:1865
+msgid "Select from Media Library"
+msgstr ""
+
 #: src/utils/elementorBridge.js:69
 msgid "Initial view set successfully."
 msgstr ""
 
-#: src/blocks/gallery/block.json
-msgctxt "block title"
-msgid "Gallery"
+#: public/elementor/elementor-editor.js:101
+msgid "Setup Image Hotspot"
 msgstr ""
 
-#: src/blocks/gallery/block.json
-msgctxt "block description"
-msgid "Interactive gallery Viewer for Panoramic Images."
+#: public/elementor/elementor-editor.js:119
+msgid "Image:"
 msgstr ""
 
-#: src/blocks/gallery/block.json
-#: src/blocks/image-3d/block.json
-#: src/blocks/tour/block.json
-msgctxt "block keyword"
-msgid "panorama image viewer"
+#: public/elementor/elementor-editor.js:125
+msgid "Select Image"
 msgstr ""
 
-#: src/blocks/gallery/block.json
-msgctxt "block keyword"
-msgid "gallery"
+#: public/elementor/elementor-editor.js:129
+msgid "Select or upload an image to display in the hotspot"
 msgstr ""
 
-#: src/blocks/gallery/block.json
-msgctxt "block keyword"
-msgid "gallery image"
+#: public/elementor/elementor-editor.js:999
+msgid "WooCommerce Product"
+msgstr ""
+
+#: public/elementor/elementor-editor.js:1046
+msgid "Setup Video Hotspot"
+msgstr ""
+
+#: public/elementor/elementor-editor.js:1064
+msgid "Source:"
+msgstr ""
+
+#: public/elementor/elementor-editor.js:1073
+msgid "YouTube"
+msgstr ""
+
+#: public/elementor/elementor-editor.js:1074
+msgid "Vimeo"
+msgstr ""
+
+#: public/elementor/elementor-editor.js:1075
+msgid "Self Hosted"
+msgstr ""
+
+#: public/elementor/elementor-editor.js:1077
+msgid "Select the video source type"
+msgstr ""
+
+#: public/elementor/elementor-editor.js:1082
+msgid "Video:"
+msgstr ""
+
+#: public/elementor/elementor-editor.js:1089
+msgid "Select Video"
+msgstr ""
+
+#: public/elementor/elementor-editor.js:1097
+msgid "YouTube Video URL or ID..."
+msgstr ""
+
+#: public/elementor/elementor-editor.js:1097
+msgid "Vimeo Video URL or ID..."
+msgstr ""
+
+#: public/elementor/elementor-editor.js:1104
+msgid "Enter YouTube URL or Video ID (e.g. dF7N5h6t9zY)"
+msgstr ""
+
+#: public/elementor/elementor-editor.js:1105
+msgid "Enter Vimeo URL or Video ID (e.g. 76979871)"
+msgstr ""
+
+#: public/elementor/elementor-editor.js:1106
+msgid "Upload video or enter URL"
 msgstr ""
 
 #: src/blocks/google-street/block.json
@@ -3203,6 +3172,11 @@ msgstr ""
 #: src/blocks/image-3d/block.json
 msgctxt "block description"
 msgid "Interactive 3D and 360° Viewer for Panoramic Images."
+msgstr ""
+
+#: src/blocks/image-3d/block.json
+msgctxt "block keyword"
+msgid "panorama image viewer"
 msgstr ""
 
 #: src/blocks/image-3d/block.json
@@ -3290,26 +3264,6 @@ msgstr ""
 #: src/blocks/product-spot/block.json
 msgctxt "block keyword"
 msgid "Product spot light"
-msgstr ""
-
-#: src/blocks/tour/block.json
-msgctxt "block title"
-msgid "Tour"
-msgstr ""
-
-#: src/blocks/tour/block.json
-msgctxt "block description"
-msgid "Interactive tour Viewer for Panoramic Images."
-msgstr ""
-
-#: src/blocks/tour/block.json
-msgctxt "block keyword"
-msgid "tour"
-msgstr ""
-
-#: src/blocks/tour/block.json
-msgctxt "block keyword"
-msgid "tour image"
 msgstr ""
 
 #: src/blocks/video-360/block.json

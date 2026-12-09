@@ -195,7 +195,6 @@ class LivePreview {
             return array( $title, 'video' === $type ? __( 'Add a video in Video Source to see it here.', 'panorama' ) : __( 'Add a 360° image in Image Source to see it here.', 'panorama' ) );
         }
 
-        $is_pro = function_exists( 'panorama_fs' ) && panorama_fs()->can_use_premium_code();
         $type   = isset( $meta['bppiv_type'] ) ? sanitize_key( $meta['bppiv_type'] ) : '';
         switch ( $type ) {
             case 'image':
@@ -209,29 +208,10 @@ class LivePreview {
             case 'gstreet':
                 $text = __( 'Enter a Google Street View Panorama ID to see it here.', 'panorama' );
                 break;
-            case 'gallery':
-                $text = $is_pro ? __( 'Add a gallery item with an image or video to see it here.', 'panorama' ) : __( 'Gallery is available in Panorama Pro.', 'panorama' );
-                break;
-            case 'tour360':
-                $text = $is_pro ? __( 'Add a scene with an image to the tour to see it here.', 'panorama' ) : __( 'Tour 360° is available in Panorama Pro.', 'panorama' );
-                break;
             default:
                 $text = __( 'Choose a panorama type and add an image or video to see the preview.', 'panorama' );
         }
         return array( $title, $text );
-    }
-
-    /**
-     * Whether a gallery / tour item list has at least one image or video.
-     *
-     * @param mixed $items Items.
-     * @return bool
-     */
-    private static function has_item_media( $items ) {
-        if ( ! is_array( $items ) || ! $items ) {
-            return false;
-        }
-        return (bool) preg_match( '#https?:\\\\?/\\\\?/#', (string) wp_json_encode( $items ) );
     }
 
     /**
@@ -252,12 +232,6 @@ class LivePreview {
 
         if ( '' === $type ) {
             return false;
-        }
-        if ( 'gallery' === $type ) {
-            return self::has_item_media( isset( $meta['bppiv_pan_gallery'] ) ? $meta['bppiv_pan_gallery'] : array() );
-        }
-        if ( 'tour360' === $type ) {
-            return self::has_item_media( isset( $meta['tour_360'] ) ? $meta['tour_360'] : array() );
         }
         if ( ! isset( $keys[ $type ] ) ) {
             return true;

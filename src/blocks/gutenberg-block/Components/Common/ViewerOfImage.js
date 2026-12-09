@@ -1,16 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import useGutenbergDragFix from "../../../../hooks/useGutenbergDragFix";
 
-const ViewerOfImage = ({ attributes, setAttributes, isButton = false, device = "desktop", isBackend = false, isSelected = false }) => {
+const ViewerOfImage = ({ attributes, setAttributes, isButton = false, isBackend = false, isSelected = false }) => {
 
-  const { panoImage, autoRotate, rotateSpeed, autoRotateInactivityDelay, isDeviceMotion, hideControl, initialView, initialPosition } = attributes;
+  const { panoImage, autoRotate, rotateSpeed, hideControl, initialView, initialPosition } = attributes;
 
   const { url } = panoImage || {};
 
   const imageContainerRef = useRef(null);
-  const [isDeviceMotionActive, setIsDeviceMotionActive] = useState(false);
   const viewerRef = useRef(null);
   const buttonRef = useRef(null);
 
@@ -23,30 +22,15 @@ const ViewerOfImage = ({ attributes, setAttributes, isButton = false, device = "
       autoRotate,
       autoRotateSpeed: rotateSpeed,
       controlButtons: hideControl ? ["setting", "fullscreen"] : [],
-      autoRotateActivationDuration: autoRotateInactivityDelay,
+      autoRotateActivationDuration: 3000,
     });
 
     viewerRef.current.add(panorama);
-    window.viewer = viewerRef.current;
-    window.panorama = panorama;
 
     if (initialPosition) {
       const { x, y, z } = initialPosition;
       viewerRef.current.camera.position.set(x, y, z);
     }
-
-    const onControlChange = () => {
-      setIsDeviceMotionActive(viewerRef.current.getControl().id !== "orbit");
-    };
-
-    viewerRef.current.addUpdateCallback(() => {
-      if (
-        viewerRef.current.getControl() !== viewerRef.current.previousControl
-      ) {
-        onControlChange();
-        viewerRef.current.previousControl = viewerRef.current.getControl();
-      }
-    });
 
     if (buttonRef.current && imageContainerRef.current) {
       imageContainerRef.current.appendChild(buttonRef.current);
@@ -59,50 +43,11 @@ const ViewerOfImage = ({ attributes, setAttributes, isButton = false, device = "
     url,
     autoRotate,
     rotateSpeed,
-    autoRotateInactivityDelay,
-    isDeviceMotion,
     hideControl,
     initialView
   ]);
 
   useGutenbergDragFix(imageContainerRef, imageContainerRef, isBackend, isSelected);
-
-  const handleDeviceMotionToggle = () => {
-    if (!window.isSecureContext) {
-      toast.warning("Device Motion requires a secure HTTPS connection!", { position: "top-right" });
-      return;
-    }
-
-    if (
-      typeof window.DeviceOrientationEvent?.requestPermission === "function"
-    ) {
-      window.DeviceOrientationEvent.requestPermission()
-        .then((response) => {
-          if (response === "granted") {
-            setIsDeviceMotionActive((prev) => !prev);
-          } else {
-            toast.error("Permission to access motion sensors was denied.", { position: "top-right" });
-          }
-        })
-        .catch((err) => {
-          console.error(err);
-          toast.error("Failed to request permission for motion sensors.", { position: "top-right" });
-        });
-    } else {
-      setIsDeviceMotionActive((prev) => !prev);
-    }
-  };
-
-  useEffect(() => {
-    if (isDeviceMotionActive) {
-      viewerRef.current?.enableControl(
-        window.PANOLENS.CONTROLS.DEVICEORIENTATION
-      );
-    } else {
-      viewerRef.current?.enableControl(window.PANOLENS.CONTROLS.ORBIT);
-    }
-    window.viewerRef = viewerRef;
-  }, [isDeviceMotionActive]);
 
   const handleSetInitialView = () => {
     try {
@@ -127,15 +72,10 @@ const ViewerOfImage = ({ attributes, setAttributes, isButton = false, device = "
     <>
       <ToastContainer />
 
-      {isDeviceMotion && device !== "desktop" && (
-        <button className="motionBtn" onClick={handleDeviceMotionToggle}>
-          {isDeviceMotionActive ? "Stop Device Motion" : "Start Device Motion"}
-        </button>
-      )}
       <div
         ref={imageContainerRef}
         className="bpgbPanorama"
-        key={`${url}-${autoRotate}-${rotateSpeed}-${autoRotateInactivityDelay}-${initialView}-${hideControl}-${isDeviceMotion}`}
+        key={`${url}-${autoRotate}-${rotateSpeed}-${initialView}-${hideControl}`}
       >
 
         {isButton && initialView && (

@@ -115,13 +115,13 @@
     "attributes": {}
   },
   "editorScript": [
-    "file:../index.js",
+    "bppiv-blocks-editor",
     "bppiv-pannellum-js",
     "wp-api"
   ],
   "editorStyle": [
-    "file:../index.css",
-    "file:../style-index.css",
+    "bppiv-blocks-editor",
+    "bppiv-blocks-style-index",
     "file:./style-view.css"
   ],
   "style": [

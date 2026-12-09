@@ -6,7 +6,7 @@ import TitleF from "../../frontend/TitleDes/TitleF";
 import DescriptionF from "../../frontend/TitleDes/DescriptionF";
 import HoverCardDraggble from "../../Backend/HoverCardDraggble/HoverCardDraggble";
 
-const HoverCard = ({ attributes, setAttributes, isBackend = true, isPremium, setIsSpotModalOpen }) => {
+const HoverCard = ({ attributes, setAttributes, isBackend = true }) => {
   const {
     containerRef,
     imageRef,
@@ -56,7 +56,7 @@ const HoverCard = ({ attributes, setAttributes, isBackend = true, isPremium, set
 
   return (
     <div className="hoverCard" ref={containerRef}>
-      <div onClick={isBackend ? (e) => addSpot(e, isPremium, setIsSpotModalOpen) : undefined}>
+      <div onClick={isBackend ? (e) => addSpot(e) : undefined}>
         <ProductImg {...{ imageRef, img }} />
       </div>
 

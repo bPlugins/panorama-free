@@ -172,7 +172,7 @@ const Settings = ({ attributes, setAttributes, siteUrl }) => {
         <AlignmentToolbar
           value={alignment}
           onChange={(val) => setAttributes({ alignment: val })}
-          describedBy={__("Panorama Alignment")}
+          describedBy={__("Panorama Alignment", "panorama")}
           alignmentControls={[
             {
               title: __("Panorama in left", "panorama"),

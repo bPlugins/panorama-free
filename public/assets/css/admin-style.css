@@ -549,3 +549,25 @@ body.bppiv-modal-open {
 .bppiv-type-badge strong {
   font-weight: 600;
 }
+
+/* "How to find it?" help of the Google Street View Panorama ID field */
+#pano-help-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 100000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#pano-help-modal .bppiv-pano-help-box {
+    background: #fff;
+    padding: 20px;
+    max-width: 500px;
+    width: 90%;
+    border-radius: 6px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}

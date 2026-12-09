@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     player.mediainfo = player.mediainfo || {};
     player.mediainfo.projection = "equirectangular";
-    window.player = player;
+    window.bppivVideoPlayer = player;
 
     const vr = player.vr({
       projection: "AUTO",

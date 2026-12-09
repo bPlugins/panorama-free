@@ -39,7 +39,7 @@ const Edit = (props) => {
             ) : (
               <MediaPlaceholder
                 type="image"
-                placeholder={__("Paste or type an image URL", "panorama-block")}
+                placeholder={__("Paste or type an image URL", "panorama")}
                 onChange={({ url }) => setAttributes({ panoImage: updateData(panoImage, url, 'url') })}
               />
             )
@@ -49,7 +49,7 @@ const Edit = (props) => {
             ) : (
               <MediaPlaceholder
                 type="video"
-                placeholder={__("Paste or type a video URL", "panorama-block")}
+                placeholder={__("Paste or type a video URL", "panorama")}
                 onChange={({ url }) => setAttributes({ panoVideo: updateData(panoVideo, url, 'url') })}
               />
             )

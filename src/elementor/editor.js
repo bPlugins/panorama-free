@@ -18,9 +18,7 @@ import '../blocks/virtual/style.scss';
 import '../blocks/virtual/editor.scss';
 import './editor.scss';
 
-const config = window.bppivElementor || {};
 const CUBE_FACES = ['front', 'right', 'back', 'left', 'up', 'down'];
-const FREE_SCENE_LIMIT = 6;
 const EDITOR_ID = 'bppiv-el-tour-editor';
 
 // Must match VirtualTour::scene_id() in PHP.
@@ -60,9 +58,7 @@ const getRepeaterItems = (settings) => {
  * Same scene list the PHP widget renders (VirtualTour::get_scenes()).
  */
 const buildScenes = (items, tourData) => {
-	const list = config.isPremium ? items : items.slice(0, FREE_SCENE_LIMIT);
-
-	const scenes = list.map((item, index) => {
+	const scenes = items.map((item, index) => {
 		const format = ['equirectangular', 'cubemap', 'cylindrical'].includes(item.panorama_format) ? item.panorama_format : 'equirectangular';
 		const cubeMap = {};
 		CUBE_FACES.forEach((face) => {
@@ -186,8 +182,6 @@ const HotspotEditor = ({ initialScenes, options, onSave, onClose }) => {
 					setCurrentScene={setCurrentScene}
 					selectBlock={() => { }}
 					clientId=""
-					isPremium={Boolean(config.isPremium)}
-					siteLocation={config.pricingUrl}
 				/>
 			</div>
 

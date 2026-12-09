@@ -2,17 +2,15 @@ import { useState } from "react";
 import { useBlockProps } from "@wordpress/block-editor";
 import { compose } from "@wordpress/compose";
 import { withDispatch, withSelect } from "@wordpress/data";
-import { __ } from "@wordpress/i18n";
+import { __, sprintf } from "@wordpress/i18n";
 import Style from "../Common/Style";
 import Settings from "./Settings/Settings";
 import TourViewer from "../Common/TourViewer";
-import ClipBoard from '../../../../components/ClipBoard/ClipBoard';
+import ClipBoard from '../../../../components/ClipBoard/ShortcodeBox';
 
 const Edit = (props) => {
   const { attributes, setAttributes, clientId, device, isSelected, currentPostId, selectBlock, CTPType, siteUrl } = props;
   const { scenes = [] } = attributes;
-
-  const isPremium = false;
 
   const siteLocation = `${siteUrl}/wp-admin/edit.php?post_type=bppiv-image-viewer&page=bppiv-support#/pricing`;
 
@@ -38,7 +36,7 @@ const Edit = (props) => {
 
   return (
     <>
-      <Settings {...{ attributes, setAttributes, device, isPremium, setCurrentScene, siteLocation }} />
+      <Settings {...{ attributes, setAttributes, device, setCurrentScene, siteLocation }} />
 
       {CTPType === "virtual_tour" && <ClipBoard {...{ shortcode, embedCode, title: 'Virtual Tour' }} />}
 
@@ -64,7 +62,7 @@ const Edit = (props) => {
             </p>
             <p style={{ margin: "0 0 14px 0", fontSize: "13px", color: "#3b82f6" }}>
               {uploadedFacesCount > 0
-                ? __(`Uploaded ${uploadedFacesCount} of 6 cube faces. Please upload all 6 faces in the sidebar.`, "panorama")
+                ? sprintf(/* translators: %d: number of cube faces uploaded so far. */ __("Uploaded %d of 6 cube faces. Please upload all 6 faces in the sidebar.", "panorama"), uploadedFacesCount)
                 : __("Please upload all 6 square cube faces (Front, Right, Back, Left, Up, Down) in the right sidebar settings.", "panorama")}
             </p>
             <div style={{ display: "inline-flex", flexWrap: "wrap", justifyContent: "center", gap: "6px", fontSize: "11px", fontWeight: "600" }}>
@@ -93,7 +91,7 @@ const Edit = (props) => {
             </div>
           </div>
         ) : (
-          <TourViewer {...{ attributes, setAttributes, isBackend: true, isSelected, currentScene: activeScene, setCurrentScene, selectBlock, clientId, isPremium, siteLocation }} />
+          <TourViewer {...{ attributes, setAttributes, isBackend: true, isSelected, currentScene: activeScene, setCurrentScene, selectBlock, clientId }} />
         )}
 
       </div>

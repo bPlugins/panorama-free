@@ -5,7 +5,7 @@ import TitleF from '../../frontend/TitleDes/TitleF';
 import DescriptionF from '../../frontend/TitleDes/DescriptionF';
 import ProductImg from '../ProductImg/ProductImg';
 
-const Simple = ({ attributes, setAttributes, isBackend = true, Hotspot, isPremium, setIsSpotModalOpen }) => {
+const Simple = ({ attributes, setAttributes, isBackend = true, Hotspot }) => {
   const {
     containerRef,
     imageRef,
@@ -29,7 +29,7 @@ const Simple = ({ attributes, setAttributes, isBackend = true, Hotspot, isPremiu
     <>
       <div className="simple" ref={containerRef} >
 
-        <div onClick={isBackend ? (e) => addSpot(e, isPremium, setIsSpotModalOpen) : undefined}>
+        <div onClick={isBackend ? (e) => addSpot(e) : undefined}>
           <ProductImg {...{ imageRef, img }} />
         </div>
 

@@ -10,8 +10,6 @@ class ProductMeta{
     public function register(){
         $prefix = '_bppiv_product_';
 
-        wp_enqueue_style('bppiv-readonly');
-        
         \CSF::createMetabox( $prefix, array(
             'title'        => esc_html__('Panorama Settings', 'panorama'),
             'post_type'    =>  'product',
@@ -188,7 +186,7 @@ class ProductMeta{
                       </li>
                     </ul>
                     <div class="bppiv-pro-notice-foot">
-                      <a class="bppiv-pro-notice-btn" href="' . esc_url( admin_url('admin.php?page=bppiv-support#/pricing') ) . '" target="_blank"><span class="dashicons dashicons-star-filled" aria-hidden="true"></span>' . esc_html__('Upgrade to Pro', 'panorama') . '</a>
+                      <a class="bppiv-pro-notice-btn" href="' . esc_url( admin_url('edit.php?post_type=bppiv-image-viewer&page=bppiv-support#/pricing') ) . '" target="_blank"><span class="dashicons dashicons-star-filled" aria-hidden="true"></span>' . esc_html__('Upgrade to Pro', 'panorama') . '</a>
                       <span class="bppiv-pro-notice-note">' . esc_html__('Your products and settings are kept.', 'panorama') . '</span>
                     </div>
                   </div>

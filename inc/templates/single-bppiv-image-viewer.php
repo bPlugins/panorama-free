@@ -9,6 +9,20 @@ add_action('wp_enqueue_scripts', function(){
     $wp_styles->queue  = [];
 
 }, 999);
+
+// The embed page's own style and height script (added after the queue above is emptied).
+add_action('wp_enqueue_scripts', function(){
+    wp_register_style( 'bppiv-embed', false, [], BPPIV_VERSION );
+    wp_enqueue_style( 'bppiv-embed' );
+    wp_add_inline_style( 'bppiv-embed', '#wpadminbar{display:none;}body{margin:0;padding:0;}' );
+
+    wp_register_script( 'bppiv-embed', false, [], BPPIV_VERSION, true );
+    wp_enqueue_script( 'bppiv-embed' );
+    wp_add_inline_script(
+        'bppiv-embed',
+        'function bppivSendHeight(){window.parent.postMessage({iframeHeight:document.body.scrollHeight,panoramaId:' . wp_json_encode( 'panorama_' . absint( get_the_ID() ) ) . '},"*");}window.addEventListener("load",bppivSendHeight);window.addEventListener("resize",bppivSendHeight);'
+    );
+}, 1000);
 ?>
 
 <!DOCTYPE html>
@@ -19,15 +33,6 @@ add_action('wp_enqueue_scripts', function(){
     <meta name="robots" content="noindex">
     <title>Panorama</title>
    <?php wp_head(); ?>
-   <style>
-    #wpadminbar {
-        display: none;
-    }
-    body {
-        margin: 0;
-        padding: 0;
-    }
-   </style>
 </head>
 <body>
 
@@ -45,15 +50,5 @@ add_action('wp_enqueue_scripts', function(){
     ?>
 
     <?php wp_footer(); ?>
-
-    <script>
-        function sendHeight() {
-            const height = document.body.scrollHeight;
-            window.parent.postMessage({ iframeHeight: height, panoramaId: "panorama_<?php echo absint( get_the_ID() ); ?>"}, "*");
-        }
-
-        window.onload = sendHeight;
-        window.onresize = sendHeight;
-    </script>
 </body>
 </html>

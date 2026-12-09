@@ -5,9 +5,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 $id = wp_unique_id( 'bBlocksVirtualTour-' );
 
 $bppiv_resolved_attributes = $attributes;
-if ( ! empty( $bppiv_resolved_attributes['previewImgUrl'] ) ) {
-	$bppiv_resolved_attributes['previewImgUrl'] = bppiv_resolve_media_url( $bppiv_resolved_attributes['previewImgUrl'] );
-}
 if ( ! empty( $bppiv_resolved_attributes['scenes'] ) && is_array( $bppiv_resolved_attributes['scenes'] ) ) {
 	foreach ( $bppiv_resolved_attributes['scenes'] as $bppiv_scene_key => $bppiv_scene ) {
 		if ( ! empty( $bppiv_scene['panorama'] ) ) {

@@ -1,12 +1,9 @@
-import { getSafeIconValue } from '../../../../../utils/sanitize';
 import { __ } from "@wordpress/i18n";
 import { produce } from "immer";
 import { RangeControl, TextControl } from "@wordpress/components";
-import { IconLibrary } from "../../../../../../../bpl-tools/Components";
 
 const HotspotItemPanel = ({ attributes = {}, setAttributes, arrKey, index, setActiveIndex = false }) => {
   const hotspots = attributes[arrKey];
-  const { iconMode } = attributes;
 
   const updateHotspot = (property, val, childProperty = null) => {
     const newItems = produce(attributes[arrKey], (draft) => {
@@ -23,33 +20,24 @@ const HotspotItemPanel = ({ attributes = {}, setAttributes, arrKey, index, setAc
 
   return (
     <>
-      {iconMode === "single" &&
-        <IconLibrary
-          label={__("Icon:", "panorama")}
-          labelPosition="left"
-          className="mt10"
-          value={getSafeIconValue(hotspots[index]?.icon)}
-          onChange={(val) => updateHotspot("icon", val)}
-        />
-      }
       <RangeControl
         className="mt10"
-        label={__("X Position", "hotspot")}
+        label={__("X Position", "panorama")}
         value={hotspots[index]?.x}
         onChange={(val) => updateHotspot("x", parseInt(val))}
       />
       <RangeControl
-        label={__("Y Position", "hotspot")}
+        label={__("Y Position", "panorama")}
         value={hotspots[index]?.y}
         onChange={(val) => updateHotspot("y", parseInt(val))}
       />
       <TextControl
-        label={__("Title", "hotspot")}
+        label={__("Title", "panorama")}
         value={hotspots[index]?.title}
         onChange={(val) => updateHotspot("title", val)}
       />
       <TextControl
-        label={__("Description", "hotspot")}
+        label={__("Description", "panorama")}
         value={hotspots[index]?.description}
         onChange={(val) => updateHotspot("description", val)}
       />

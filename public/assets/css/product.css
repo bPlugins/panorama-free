@@ -90,3 +90,8 @@
     float: none !important;
   }
 }
+/* Viewer above the product images: keep the zoom button on the product image. */
+.woocommerce div.product div.product-panorama-wrap.bppiv-viewer-top .woocommerce-product-gallery__trigger {
+    position: absolute;
+    top: 385px;
+}

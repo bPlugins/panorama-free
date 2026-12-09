@@ -1,8 +1,8 @@
 import { __ } from '@wordpress/i18n';
 
 export const generalStyleTabs = [
-	{ name: 'general', title: __('General', 'product-spot') },
-	{ name: 'style', title: __('Style', 'product-spot') }
+	{ name: 'general', title: __('General', 'panorama') },
+	{ name: 'style', title: __('Style', 'panorama') }
 ];
 
 
@@ -12,7 +12,7 @@ export const themeOptions = [
 	{ label: "Tippy", value: "tippy" }
 ];
 export const iconModeOptions = [
-	{ label: __("Global", "product-spot"), value: "global" }
+	{ label: __("Global", "panorama"), value: "global" }
 ]
 
 

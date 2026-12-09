@@ -64,22 +64,22 @@
     "attributes": {}
   },
   "editorScript": [
-    "file:../index.js",
-    "videojs",
-    "videojs-vr",
+    "bppiv-blocks-editor",
+    "bppiv-videojs",
+    "bppiv-videojs-vr",
     "wp-api"
   ],
-  "editorStyle": "file:../index.css",
+  "editorStyle": "bppiv-blocks-editor",
   "style": [
     "file:./style-view.css",
     "file:./view.css",
-    "videojs",
-    "videojs-vr"
+    "bppiv-videojs",
+    "bppiv-videojs-vr"
   ],
   "render": "file:./render.php",
   "viewScript": [
     "file:./view.js",
-    "videojs",
-    "videojs-vr"
+    "bppiv-videojs",
+    "bppiv-videojs-vr"
   ]
 }

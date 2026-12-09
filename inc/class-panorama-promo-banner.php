@@ -11,8 +11,7 @@ if ( ! class_exists( __NAMESPACE__ . '\Panorama_PromoBanner' ) ) {
 
         public function __construct() {
             add_action( 'admin_notices',                          [ $this, 'render' ] );
-            add_action( 'admin_head',                             [ $this, 'enqueue_styles' ] );
-            add_action( 'admin_footer',                           [ $this, 'enqueue_scripts' ] );
+            add_action( 'admin_enqueue_scripts',                  [ $this, 'enqueue_styles' ] );
             add_action( 'wp_ajax_panorama_dismiss_promo_banner',  [ $this, 'ajax_dismiss' ] );
 
             // Action links on plugins.php page
@@ -123,7 +122,7 @@ if ( ! class_exists( __NAMESPACE__ . '\Panorama_PromoBanner' ) ) {
             }
 
             $links['panorama_bfcm'] = sprintf(
-                '<a href="%s" style="color: #d63638; font-weight: 700;">%s</a>',
+                '<a href="%s">%s</a>',
                 esc_url( Deal::url() ),
                 sprintf(
                     /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
@@ -136,278 +135,19 @@ if ( ! class_exists( __NAMESPACE__ . '\Panorama_PromoBanner' ) ) {
         }
 
         /* ------------------------------------------------------------------ */
-        /*  Pro CSS Styles (Design 5 - Roboto Typo, Floating Card)            */
+        /*  Banner CSS and dismiss script (assets/css, assets/js)             */
         /* ------------------------------------------------------------------ */
 
         public function enqueue_styles(): void {
             if ( $this->should_skip() ) { return; }
-            ?>
-            <style id="panorama-promo-banner-css">
-            #panorama-promo-banner,
-            #panorama-promo-banner * {
-                font-family: "Roboto", sans-serif !important;
-                box-sizing: border-box !important;
-            }
-
-            #panorama-promo-banner {
-                --bpl-primary:        #0284c7;
-                --bpl-primary-hover:  #0369a1;
-                --bpl-secondary:      #ff7a00;
-                --bpl-dark:           #070127;
-                --bpl-text:           #1b2e4b;
-                --bpl-muted:          #475569;
-
-                background: #ffffff !important;
-                border: 1px solid #cbd5e1 !important;
-                border-left: 1px solid #cbd5e1 !important;
-                border-radius: 8px !important;
-                box-shadow: 0 4px 16px rgba(7, 1, 39, 0.06), 0 1px 3px rgba(7, 1, 39, 0.04) !important;
-                display: flex !important;
-                align-items: stretch !important;
-                min-height: 84px !important;
-                overflow: hidden !important;
-                position: relative !important;
-                top: auto !important;
-                left: auto !important;
-                width: auto !important;
-                max-width: 100% !important;
-                height: auto !important;
-                opacity: 1 !important;
-                visibility: visible !important;
-                margin: 16px 20px 20px 20px !important;
-                padding: 0 !important;
-                animation: panoramaBannerSlide .3s ease both !important;
-                z-index: 10;
-            }
-            @keyframes panoramaBannerSlide {
-                from { opacity: 0; transform: translateY(-6px); }
-                to   { opacity: 1; transform: translateY(0); }
-            }
-
-            /* Left Brand Ribbon Block */
-            #panorama-promo-banner .panorama-brand-ribbon {
-                width: 140px;
-                min-width: 140px;
-                background: linear-gradient(135deg, var(--bpl-primary) 0%, var(--bpl-dark) 100%);
-                color: #ffffff;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                padding: 12px 10px;
-                gap: 6px;
-                flex-shrink: 0;
-            }
-            #panorama-promo-banner .panorama-brand-ribbon img {
-                width: 38px;
-                height: 38px;
-                object-fit: contain;
-                border-radius: 6px;
-                filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
-            }
-            #panorama-promo-banner .panorama-brand-ribbon .panorama-ribbon-title {
-                font-size: 10.5px;
-                font-weight: 800;
-                letter-spacing: .7px;
-                text-transform: uppercase;
-                color: #ffffff;
-                text-align: center;
-                line-height: 1.2;
-            }
-
-            /* Main Content Zone */
-            #panorama-promo-banner .panorama-content-zone {
-                flex: 1;
-                padding: 16px 24px;
-                display: flex;
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
-                gap: 20px;
-                padding-right: 48px;
-            }
-
-            /* Left Text Stack */
-            #panorama-promo-banner .panorama-text-stack {
-                display: flex;
-                flex-direction: column;
-                gap: 6px;
-                flex: 1;
-            }
-            #panorama-promo-banner .panorama-headline {
-                font-size: 17.5px;
-                font-weight: 700;
-                color: var(--bpl-dark);
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                margin: 0;
-                line-height: 1.35;
-            }
-            #panorama-promo-banner .panorama-desc {
-                font-size: 13.5px;
-                color: var(--bpl-muted);
-                line-height: 1.55;
-                margin: 0;
-                max-width: 900px;
-            }
-            #panorama-promo-banner .panorama-discount-chip {
-                background: #ffedd5;
-                color: #c2410c;
-                border: 1px solid #fed7aa;
-                font-size: 11px;
-                font-weight: 700;
-                padding: 2px 8px;
-                border-radius: 12px;
-                letter-spacing: .2px;
-            }
-
-            /* Feature Checklist */
-            #panorama-promo-banner .panorama-feature-chips {
-                display: flex;
-                align-items: center;
-                gap: 16px;
-                font-size: 13px;
-                color: var(--bpl-muted);
-                flex-wrap: wrap;
-                margin-top: 2px;
-            }
-            #panorama-promo-banner .panorama-feature-chips span {
-                display: inline-flex;
-                align-items: center;
-                gap: 5px;
-            }
-            #panorama-promo-banner .panorama-feature-chips .check-icon {
-                color: #10b981;
-                font-weight: 800;
-                font-size: 13.5px;
-            }
-
-            /* CTA Action Button */
-            #panorama-promo-banner .panorama-btn-cta {
-                background: var(--bpl-primary) !important;
-                color: #ffffff !important;
-                padding: 12px 24px !important;
-                border-radius: 6px !important;
-                font-size: 14px !important;
-                font-weight: 600 !important;
-                text-decoration: none !important;
-                box-shadow: 0 2px 8px rgba(2, 132, 199, 0.32) !important;
-                transition: background-color .15s ease, transform .15s ease, box-shadow .15s ease !important;
-                white-space: nowrap !important;
-                display: inline-flex !important;
-                align-items: center !important;
-                justify-content: center !important;
-                gap: 6px !important;
-                line-height: 1.2 !important;
-                flex-shrink: 0 !important;
-            }
-            #panorama-promo-banner .panorama-btn-cta:hover {
-                background: var(--bpl-primary-hover) !important;
-                transform: translateY(-1px) !important;
-                box-shadow: 0 4px 12px rgba(2, 132, 199, 0.45) !important;
-            }
-
-            /* Dismiss Button (×) */
-            #panorama-promo-banner .panorama-banner-dismiss-btn {
-                position: absolute;
-                top: 8px;
-                right: 8px;
-                background: none;
-                border: none;
-                cursor: pointer;
-                color: #94a3b8;
-                font-size: 20px;
-                line-height: 1;
-                padding: 6px;
-                transition: color .15s ease;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                z-index: 10;
-            }
-            #panorama-promo-banner .panorama-banner-dismiss-btn:hover {
-                color: var(--bpl-dark);
-            }
-
-            /* Responsive */
-            @media (max-width: 960px) {
-                #panorama-promo-banner .panorama-brand-ribbon {
-                    width: 110px;
-                    min-width: 110px;
-                }
-                #panorama-promo-banner .panorama-content-zone {
-                    gap: 16px;
-                }
-            }
-            @media (max-width: 900px) {
-                #panorama-promo-banner .panorama-desc-break {
-                    display: none;
-                }
-            }
-            @media (max-width: 820px) {
-                #panorama-promo-banner .panorama-content-zone {
-                    flex-direction: column;
-                    align-items: flex-start;
-                    gap: 12px;
-                }
-            }
-            @media (max-width: 782px) {
-                #panorama-promo-banner {
-                    margin: 12px 10px 16px 10px !important;
-                    flex-direction: column;
-                    align-items: stretch;
-                }
-                #panorama-promo-banner .panorama-brand-ribbon {
-                    width: 100%;
-                    flex-direction: row;
-                    justify-content: flex-start;
-                    padding: 8px 16px;
-                }
-                #panorama-promo-banner .panorama-content-zone {
-                    flex-direction: column;
-                    align-items: flex-start;
-                    padding: 14px 16px;
-                }
-            }
-            </style>
-            <?php
-        }
-
-        /* ------------------------------------------------------------------ */
-        /*  Permanent Dismiss Script (AJAX + Animation)                       */
-        /* ------------------------------------------------------------------ */
-
-        public function enqueue_scripts(): void {
-            if ( $this->should_skip() ) { return; }
-            $dismiss_nonce = wp_create_nonce( 'panorama_dismiss_promo' );
-            $ajax_url      = admin_url( 'admin-ajax.php' );
-            ?>
-            <script id="panorama-promo-banner-js">
-            (function () {
-                var btn = document.getElementById('panorama-banner-close');
-                if (!btn) return;
-                btn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    var banner = document.getElementById('panorama-promo-banner');
-                    if (banner) {
-                        banner.style.transition = 'opacity .25s ease, transform .25s ease';
-                        banner.style.opacity    = '0';
-                        banner.style.transform  = 'translateY(-6px)';
-                        setTimeout(function() { banner.remove(); }, 260);
-                    }
-                    var fd = new FormData();
-                    fd.append('action', 'panorama_dismiss_promo_banner');
-                    fd.append('nonce',  '<?php echo esc_js( $dismiss_nonce ); ?>');
-                    fetch('<?php echo esc_url( $ajax_url ); ?>', {
-                        method: 'POST',
-                        credentials: 'same-origin',
-                        body: fd
-                    });
-                });
-            })();
-            </script>
-            <?php
+            $base = plugin_dir_url( dirname( __DIR__ ) . '/panorama.php' );
+            $ver  = defined( 'BPPIV_VERSION' ) ? BPPIV_VERSION : false;
+            wp_enqueue_style( 'bppiv-promo-banner', $base . 'assets/css/promo-banner.css', [], $ver );
+            wp_enqueue_script( 'bppiv-promo-banner', $base . 'assets/js/promo-banner.js', [], $ver, true );
+            wp_localize_script( 'bppiv-promo-banner', 'bppivPromoBanner', [
+                'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+                'nonce'   => wp_create_nonce( 'panorama_dismiss_promo' ),
+            ] );
         }
 
         /* ------------------------------------------------------------------ */
@@ -444,10 +184,10 @@ if ( ! class_exists( __NAMESPACE__ . '\Panorama_PromoBanner' ) ) {
                             </span>
                         </div>
                         <p class="panorama-desc">
-                            <?php esc_html_e( 'The biggest deal of the year is here! This is your once-a-year opportunity to upgrade to Panorama Viewer Pro at an exclusive price.', 'panorama' ); ?> <br class="panorama-desc-break" /><?php esc_html_e( 'Unlock unlimited scenes, floor plan mini-map, cinematic transitions, and everything you need for immersive virtual tours!', 'panorama' ); ?>
+                            <?php esc_html_e( 'The biggest deal of the year is here! This is your once-a-year opportunity to upgrade to Panorama Viewer Pro at an exclusive price.', 'panorama' ); ?> <br class="panorama-desc-break" /><?php esc_html_e( 'Unlock the floor plan mini-map, cinematic transitions, rich media hotspots, and everything you need for immersive virtual tours!', 'panorama' ); ?>
                         </p>
                         <div class="panorama-feature-chips">
-                            <span><strong class="check-icon">✓</strong> <?php esc_html_e( 'Unlimited Scenes & Hotspots', 'panorama' ); ?></span>
+                            <span><strong class="check-icon">✓</strong> <?php esc_html_e( 'Image & Video Hotspots', 'panorama' ); ?></span>
                             <span><strong class="check-icon">✓</strong> <?php esc_html_e( 'Floor Plan Mini-Map', 'panorama' ); ?></span>
                             <span><strong class="check-icon">✓</strong> <?php esc_html_e( 'Cinematic Scene Transitions', 'panorama' ); ?></span>
                             <span><strong class="check-icon">✓</strong> <?php esc_html_e( 'WooCommerce 360° Hotspots', 'panorama' ); ?></span>
@@ -478,6 +218,10 @@ if ( ! class_exists( __NAMESPACE__ . '\Panorama_PromoBanner' ) ) {
 
         public function ajax_dismiss(): void {
             check_ajax_referer( 'panorama_dismiss_promo', 'nonce' );
+            // The banner is shown only on the plugin's screens, which need edit_posts.
+            if ( ! current_user_can( 'edit_posts' ) ) {
+                wp_send_json_error( null, 403 );
+            }
             update_user_meta( get_current_user_id(), self::DISMISSED_KEY, 1 );
             wp_send_json_success();
         }

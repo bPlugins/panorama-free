@@ -8,7 +8,7 @@ import DescriptionF from '../../frontend/TitleDes/DescriptionF';
 import TippyDraggble from '../../Backend/TippyDraggble/TippyDraggble';
 import { getSpotIcon } from '../../../utils/functions';
 
-export function TippyHotspots({ attributes, setAttributes, isPremium, setIsSpotModalOpen, isBackend = true }) {
+export function TippyHotspots({ attributes, setAttributes, isBackend = true }) {
   const {
     containerRef,
     imageRef,
@@ -32,7 +32,7 @@ export function TippyHotspots({ attributes, setAttributes, isPremium, setIsSpotM
 
   return (
     <div className="tippy" ref={containerRef}>
-      <div onClick={isBackend ? (e) => addSpot(e, isPremium, setIsSpotModalOpen) : undefined}>
+      <div onClick={isBackend ? (e) => addSpot(e) : undefined}>
         <ProductImg {...{ imageRef, img }} />
       </div>
 

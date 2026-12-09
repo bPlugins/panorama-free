@@ -1,15 +1,10 @@
 import { sanitizeStyleAttributes } from '../../../../utils/sanitize';
-import {
-	getColorsCSS,
-  } from "../../../../../../bpl-tools/utils/getCSS";
-
 const Style = ({ attributes: rawAttributes, id }) => {
   const attributes = sanitizeStyleAttributes(rawAttributes);
-  const { panoType, alignment, width, height,buttonColors,buttonHoverColors } = attributes || {};
+  const { panoType, alignment, width, height } = attributes || {};
 
   const blockSl = `#${id} .bBlocksViewer`;
   const panoramaSl = `${blockSl} .bpgbPanorama`;
-  const buttonSl = `${blockSl} .motionBtn`;
   const initialBtnSl = `${panoramaSl} .setInitialViewButton`;
 
   return (
@@ -26,9 +21,6 @@ const Style = ({ attributes: rawAttributes, id }) => {
 			  height: ${height};
 			}
 
-			${buttonSl}{${getColorsCSS(buttonColors)}}
-    		${buttonSl}:hover{${getColorsCSS(buttonHoverColors)}}
-			  
 			${initialBtnSl}{
 			  ${panoType === "image" ? "bottom: 0;" : "top: 0;"}
 			}

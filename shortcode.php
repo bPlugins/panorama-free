@@ -92,8 +92,14 @@ function bppiv_render_panorama_meta( $bppiv_meta ) {
 
 
 // Shortcode for Product Spot Panorama viewer.
-function bppiv_panorama_product_viewer_callback( $attrs ) {
-    return '<div class="bppiv-empty-notice" style="padding: 16px 20px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; text-align: center; color: #64748b; font-size: 14px; margin: 15px 0;">' . esc_html__( 'Product Panorama viewer is not available.', 'panorama' ) . '</div>';
+/**
+ * [panorama_product_viewer] is a Pro shortcode. The free plugin only keeps the tag registered,
+ * so a page that has it does not show the raw shortcode text; it prints nothing.
+ *
+ * @return string
+ */
+function bppiv_panorama_product_viewer_callback() {
+    return '';
 }
 add_shortcode( 'panorama_product_viewer', 'bppiv_panorama_product_viewer_callback' );
 
@@ -112,8 +118,6 @@ if ( ! function_exists( 'bppiv_empty_panorama_notice' ) ) {
             'image360' => __( 'No 360° image has been added yet.', 'panorama' ),
             'video'    => __( 'No video has been added yet.', 'panorama' ),
             'video2'   => __( 'No 360° video has been added yet.', 'panorama' ),
-            'gallery'  => __( 'No gallery items have been added yet.', 'panorama' ),
-            'tour360'  => __( 'No scenes have been added to this tour yet.', 'panorama' ),
             'gstreet'  => __( 'No Street View Panorama ID has been added yet.', 'panorama' ),
         );
         $message  = isset( $messages[ $type ] ) ? $messages[ $type ] : __( 'No image or video has been added yet.', 'panorama' );

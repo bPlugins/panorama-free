@@ -86,11 +86,11 @@
     "attributes": {}
   },
   "editorScript": [
-    "file:../index.js",
+    "bppiv-blocks-editor",
     "bppiv-pannellum-js",
     "wp-api"
   ],
-  "editorStyle": "file:../index.css",
+  "editorStyle": "bppiv-blocks-editor",
   "style": [
     "file:./style-view.css",
     "file:./view.css",

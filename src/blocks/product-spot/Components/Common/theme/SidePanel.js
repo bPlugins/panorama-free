@@ -6,7 +6,7 @@ import Description from "../../Backend/TtitleDesBack/Description";
 import TitleF from "../../frontend/TitleDes/TitleF";
 import DescriptionF from "../../frontend/TitleDes/DescriptionF";
 
-const SidePanel = ({ attributes, setAttributes, isBackend = true, Hotspot, isPremium, setIsSpotModalOpen }) => {
+const SidePanel = ({ attributes, setAttributes, isBackend = true, Hotspot }) => {
   const {
     containerRef, 
     imageRef,
@@ -58,7 +58,7 @@ const SidePanel = ({ attributes, setAttributes, isBackend = true, Hotspot, isPre
   return (
     <div className="sidePanel" ref={containerRef}>
       <div className="imageAndHotspot" ref={imageAndHotspotRef}>
-        <div onClick={isBackend ? (e) => addSpot(e, isPremium, setIsSpotModalOpen) : undefined}>
+        <div onClick={isBackend ? (e) => addSpot(e) : undefined}>
           <ProductImg {...{ imageRef, img }} />
         </div>
 

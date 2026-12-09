@@ -142,13 +142,13 @@
     }
   },
   "editorScript": [
-    "file:../index.js",
+    "bppiv-blocks-editor",
     "bppiv-panolens",
     "bppiv-three",
     "wp-api"
   ],
   "editorStyle": [
-    "file:../index.css"
+    "bppiv-blocks-editor"
   ],
   "style": [
     "file:./style-view.css",

@@ -5,7 +5,7 @@ import useGutenbergDragFix from "../../../../hooks/useGutenbergDragFix";
 
 const GoogleStreetViewer = ({ attributes, setAttributes, isButton = true, isBackend = false, isSelected = false }) => {
   const { panoId, options } = attributes;
-  const { hideDefaultCtrl, autoRotate, autoRotateSpeed, autoRotateActivationDuration, initialView, initialPosition } = options || {};
+  const { hideDefaultCtrl, autoRotate, autoRotateSpeed, initialView, initialPosition } = options || {};
 
   const { x, y, z } = initialPosition || {};
 
@@ -28,16 +28,22 @@ const GoogleStreetViewer = ({ attributes, setAttributes, isButton = true, isBack
       }
     }
 
-    panoramaInstance.current = new PANOLENS.GoogleStreetviewPanorama(panoId);
+    // A viewer that fails must not stop the other viewers on the page from loading.
+    try {
+      panoramaInstance.current = new PANOLENS.GoogleStreetviewPanorama(panoId);
 
-    viewerInstance.current = new PANOLENS.Viewer({
-      container: viewerRef.current,
-      controlButtons: !hideDefaultCtrl ? ["setting", "fullscreen"] : [],
-      autoRotate,
-      autoRotateSpeed,
-      autoRotateActivationDuration,
-    });
-    viewerInstance.current.add(panoramaInstance.current);
+      viewerInstance.current = new PANOLENS.Viewer({
+        container: viewerRef.current,
+        controlButtons: !hideDefaultCtrl ? ["setting", "fullscreen"] : [],
+        autoRotate,
+        autoRotateSpeed,
+        autoRotateActivationDuration: 3000,
+      });
+      viewerInstance.current.add(panoramaInstance.current);
+    } catch (error) {
+      console.error(error);
+      return;
+    }
 
     if (initialPosition) {
       viewerInstance.current.camera.position.set(x, y, z);
@@ -57,7 +63,6 @@ const GoogleStreetViewer = ({ attributes, setAttributes, isButton = true, isBack
     hideDefaultCtrl,
     autoRotate,
     autoRotateSpeed,
-    autoRotateActivationDuration,
     initialView
   ]);
 

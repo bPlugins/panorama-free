@@ -48,81 +48,15 @@ if ( ! class_exists( 'BPPIV_MetaBox' ) ) {
             'type'     => 'button_set',
             'title'    => 'Panorama Type',
             'subtitle' => 'Choose your panorama type.',
-            'desc'     => 'Choose from 3D images, 360° photos/videos, galleries, virtual tours, or Google Street View.',
+            'desc'     => 'Choose from 3D images, 360° photos/videos, or Google Street View.',
             'options'  => array(
               'image'   => 'Image 3D',
               'image360'=> 'Image 360°',
               'video'   => 'Video',
               'video2'   => 'Video 360°',
-              'gallery'  => 'Gallery' . $this->get_pro_badge(),
-              'tour360'  => 'Tour 360°' . $this->get_pro_badge(),
               'gstreet'  => 'Google Street View',
             ),
             'default'  => 'image'
-          ),
-          // --- ROBUST JS TO HIDE/SHOW TABS ---
-          array(
-            'type'    => 'callback',
-            'function' => function() {
-              ?>
-              <script type="text/javascript">
-                jQuery(document).ready(function($) {
-                  function syncTabs() {
-                    var type = $('input[name="_bppivimages_[bppiv_type]"]:checked').val();
-                    if(!type) return;
-
-                    var $tabs = $('.csf-nav ul li');
-                    $tabs.show();
-                    
-                    // Finding tabs by their title text for 100% accuracy
-                    var $stylesTab = $tabs.filter(function() { return $(this).text().indexOf('Styles') !== -1; });
-                    var $controlsTab = $tabs.filter(function() { return $(this).text().indexOf('Rotation') !== -1; });
-                    var $dimensionsTab = $tabs.filter(function() { return $(this).text().indexOf('Dimensions') !== -1; });
-
-                    if (type === 'video' || type === 'video2') {
-                        $stylesTab.hide();
-                    } else if (type === 'gstreet') {
-                        $stylesTab.hide();
-                    } else if (type === 'image') {
-                    } else if (type === 'image360') {
-                        $stylesTab.hide();
-                    } else if (type === 'gallery') {
-                        $controlsTab.hide();
-                        $dimensionsTab.hide();
-                    } else if (type === 'tour360') {
-                        $stylesTab.hide();
-                    }
-                  }
-                  $(document).on('change', 'input[name="_bppivimages_[bppiv_type]"]', syncTabs);
-                  // Repeat check to ensure UI is ready
-                  setTimeout(syncTabs, 300);
-                  setTimeout(syncTabs, 1000);
-                });
-              </script>
-              <?php
-            }
-          ),
-          array(
-            'id'           => 'bppiv_content',
-            'type'         => 'content',
-            'content'      => '
-              <div style="background: linear-gradient(135deg, #f0f7ff 0%, #e6f0fa 100%); border: 1px solid #cce3f9; border-left: 4px solid #146ef5; border-radius: 0; padding: 20px 24px; margin: 15px 0 25px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
-                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-                  <span style="font-size: 20px;">🌟</span>
-                  <strong style="font-size: 16px; color: #0d3d84; font-weight: 700;">' . esc_html__( 'Experience Our Modern 360° Virtual Tour Builder', 'panorama' ) . '</strong>
-                  <span style="background: #146ef5; color: #fff; font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 0; text-transform: uppercase;">' . esc_html__( 'New & Recommended', 'panorama' ) . '</span>
-                </div>
-                <p style="font-size: 13px; line-height: 1.6; color: #334e68; margin: 0 0 16px 0;">
-                  ' . esc_html__( 'Create stunning, high-performance virtual tours with modern scene index lists, responsive hamburger menus, custom audio/video hotspots, and get up to 6 scenes completely FREE.', 'panorama' ) . '
-                </p>
-                <div>
-                  <a href="' . esc_url( admin_url( 'post-new.php?post_type=virtual_tour' ) ) . '" style="display: inline-flex; align-items: center; gap: 6px; background: #146ef5; color: #fff; text-decoration: none; padding: 8px 18px; border-radius: 0; font-size: 13px; font-weight: 600; box-shadow: 0 2px 4px rgba(20, 110, 245, 0.25);">
-                    ' . esc_html__( 'Create Modern Virtual Tour (Free)', 'panorama' ) . ' &rarr;
-                  </a>
-                </div>
-              </div>
-            ',
-            'dependency'   => array( 'bppiv_type', '==', 'tour360' ),
           ),
           // --- CONTENT SOURCE ---
           array(
@@ -270,22 +204,6 @@ if ( ! class_exists( 'BPPIV_MetaBox' ) ) {
             'placeholder'  => 'Paste panorama ID here',
             'dependency'   => array('bppiv_type', '==', 'gstreet'),
           ),
-          
-          $this->pro_feature_list( array(
-            'Multi-item Gallery'               => 'Display multiple panoramic scenes or videos in a single unified grid.',
-            'Item Titles & Descriptions (NEW)' => 'Add customizable title and description cards under each gallery thumbnail.',
-            'Custom Layout & Columns'          => 'Control gallery limits, grid columns, and column spacing layout.',
-            'AJAX Load More'                   => 'Enable smooth asynchronous loading for items in your gallery.',
-          ), array( 'bppiv_type', '==', 'gallery' ) ),
-
-          $this->pro_feature_list( array(
-            'Virtual Tour Creation'    => 'Create immersive virtual tours by connecting multiple 360° scenes.',
-            'Interactive Hotspots'     => 'Add clickable hotspots to navigate between different panoramic locations.',
-            'Scene Transitions (NEW)'  => 'Zoom & Walk-Through, Crossfade, Dip to Black, and Blur transitions, with an adjustable transition duration.',
-            'Custom Scene Management'  => 'Set custom titles, authors, and initial views for each scene in your tour.',
-            'Seamless Navigation'      => 'Provide a smooth transition experience as users move between scenes.',
-            'Advanced Controls'        => 'Enable compass, zoom, and orientation features for a better tour experience.',
-          ), array( 'bppiv_type', '==', 'tour360' ) )
         )
       ) );
     }
@@ -304,46 +222,6 @@ if ( ! class_exists( 'BPPIV_MetaBox' ) ) {
             'class'   => 'bppiv-styles-image3d',
           ),
 
-          array(
-            'type'    => 'content',
-            'content' => $this->pro_feature_html( array(
-              'Item Title & Description Styling (NEW)' => 'Full control over typography, font size, line-height, and font color for titles and descriptions.',
-              'Load More Button Text'  => 'Customize the typography and custom text on the action button.',
-              'Load More Text Color'   => 'Full control over text color settings matching your layout.',
-              'Button Background'      => 'Apply custom button background colors to fit your brand.',
-              'Hover Background Color' => 'Animate and change background colors on button hover states.',
-            ) ),
-            'class'   => 'bppiv-styles-gallery',
-          ),
-
-          array(
-            'type'     => 'callback',
-            'function' => function() {
-              ?>
-              <script type="text/javascript">
-                jQuery(document).ready(function($) {
-                  function syncStylesTab() {
-                    var type = $('input[name="_bppivimages_[bppiv_type]"]:checked').val();
-                    if(!type) return;
-
-                    $('.bppiv-styles-image3d, .bppiv-styles-gallery').hide();
-
-                    if (type === 'gallery') {
-                      $('.bppiv-styles-gallery').show();
-                    } else {
-                      $('.bppiv-styles-image3d').show();
-                    }
-                  }
-                  
-                  $(document).on('change', 'input[name="_bppivimages_[bppiv_type]"]', syncStylesTab);
-                  
-                  setTimeout(syncStylesTab, 300);
-                  setTimeout(syncStylesTab, 1000);
-                });
-              </script>
-              <?php
-            }
-          ),
         )
       ) );
     }
@@ -595,70 +473,6 @@ if ( ! class_exists( 'BPPIV_MetaBox' ) ) {
              ) ),
              'class'   => 'bppiv-pro-video2',
            ),
-           // JS to toggle fields and pro lists based on type
-           array(
-             'type'     => 'callback',
-             'function' => function() {
-               ?>
-               <script type="text/javascript">
-                  jQuery(document).ready(function($) {
-                    function isSwitcherOn(name) {
-                      var $input = $('input[name="_bppivimages_[' + name + ']"]');
-                      if (!$input.length) return false;
-                      return $input.val() == '1' || $input.closest('.csf--switcher').hasClass('csf--active');
-                    }
-
-                    function syncControlsTab() {
-                      var type = $('input[name="_bppivimages_[bppiv_type]"]:checked').val();
-                      if(!type) return;
-                      // Hide all groups first
-                      $('.bppiv-ctrl-image, .bppiv-ctrl-image360, .bppiv-ctrl-image-3d-val, .bppiv-ctrl-image-360-val, .bppiv-ctrl-video, .bppiv-ctrl-video-only, .bppiv-ctrl-video2, .bppiv-ctrl-video-val').hide();
-                      $('.bppiv-pro-image3d, .bppiv-pro-image360, .bppiv-pro-video, .bppiv-pro-video2').hide();
-
-                      var isInitialViewOn = isSwitcherOn('initial_view');
-                      var isVideoInitialViewOn = isSwitcherOn('initial_view_video');
-
-                      if (type === 'image') {
-                        $('.bppiv-ctrl-image').show();
-                        if (isInitialViewOn) { $('.bppiv-ctrl-image-3d-val').show(); }
-                        $('.bppiv-pro-image3d').show();
-                      } else if (type === 'image360') {
-                        $('.bppiv-ctrl-image').show();
-                        if (isInitialViewOn) { $('.bppiv-ctrl-image-360-val').show(); }
-                        $('.bppiv-ctrl-image360').show();
-                        $('.bppiv-pro-image360').show();
-                      } else if (type === 'tour360') {
-                        $('.bppiv-ctrl-image').show();
-                        if (isInitialViewOn) { $('.bppiv-ctrl-image-360-val').show(); }
-                        $('.bppiv-pro-image360').show();
-                      } else if (type === 'gstreet') {
-                        $('.bppiv-ctrl-image').show();
-                        if (isInitialViewOn) { $('.bppiv-ctrl-image-3d-val').show(); }
-                        // Street View's only Pro option is the auto-rotation delay.
-                        $('.bppiv-pro-image3d').show();
-                      } else if (type === 'video') {
-                        $('.bppiv-ctrl-video').show();
-                        $('.bppiv-ctrl-video-only').show();
-                        if (isVideoInitialViewOn) { $('.bppiv-ctrl-video-val').show(); }
-                        $('.bppiv-pro-video').show();
-                      } else if (type === 'video2') {
-                        $('.bppiv-ctrl-video').show();
-                        $('.bppiv-ctrl-video2').show();
-                        if (isVideoInitialViewOn) { $('.bppiv-ctrl-video-val').show(); }
-                        $('.bppiv-pro-video2').show();
-                      }
-                    }
-                    $(document).on('change', 'input[name="_bppivimages_[bppiv_type]"], input[name="_bppivimages_[initial_view]"], input[name="_bppivimages_[initial_view_video]"]', syncControlsTab);
-                    $(document).on('click', '.csf-field-switcher .csf--switcher', function() {
-                      setTimeout(syncControlsTab, 20);
-                    });
-                    setTimeout(syncControlsTab, 300);
-                    setTimeout(syncControlsTab, 1000);
-                  });
-                </script>
-               <?php
-             }
-           ),
         )
       ) );
     }
@@ -693,30 +507,6 @@ if ( ! class_exists( 'BPPIV_MetaBox' ) ) {
             'desc'     => 'Align the viewer container to the left, center, or right of the page.',
             'options'  => array( 'start' => 'Left', 'center' => 'Center', 'end' => 'Right' ),
             'default'  => 'center'
-          ),
-          // JS to hide height for video2
-          array(
-            'type'     => 'callback',
-            'function' => function() {
-              ?>
-              <script type="text/javascript">
-                jQuery(document).ready(function($) {
-                  function syncDimensions() {
-                    var type = $('input[name="_bppivimages_[bppiv_type]"]:checked').val();
-                    if(!type) return;
-                    if (type === 'video2') {
-                      $('.bppiv-dim-height').hide();
-                    } else {
-                      $('.bppiv-dim-height').show();
-                    }
-                  }
-                  $(document).on('change', 'input[name="_bppivimages_[bppiv_type]"]', syncDimensions);
-                  setTimeout(syncDimensions, 300);
-                  setTimeout(syncDimensions, 1000);
-                });
-              </script>
-              <?php
-            }
           ),
         )
       ) );
