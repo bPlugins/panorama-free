@@ -196,6 +196,7 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Security:</strong> Updated Pannellum to 2.5.7 (hotspot link security fix) and Video.js to 7.21.7.',
 				'<strong>Privacy:</strong> Analytics saves only what the free dashboard shows (no product or tour data), skips bots, limits how many counts one visitor can send and adds no script to every page.',
 				'<strong>Privacy:</strong> The dashboard images, settings icons and Product Spot previews load from the plugin, not from other servers. The 360° video player no longer asks a remote server for device data.',
+				'<strong>Privacy:</strong> The Pricing and Feature Compare pages show the plans saved in the plugin, and the Our Plugins page lists plugins saved in the plugin, so the dashboard makes no request to another server for them.',
 				'<strong>Improvement:</strong> Pro-only settings are no longer read by the free viewers, shortcodes, WooCommerce viewer and Elementor widgets. They use their default values.',
 				'<strong>Improvement:</strong> Removed the locked Video, Image and WooCommerce Product hotspots, the Gallery and Tour 360° blocks, the Pro analytics charts and the Activation tab from the free plugin.',
 				'<strong>Improvement:</strong> Virtual Tours and Product Spots have no limit on scenes or hotspots.',
@@ -263,55 +264,142 @@ export const welcomeInfo = (adminUrl) => ({
 	]
 })
 
-
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (BPPIV\Admin\Deal).
-export const dealPageInfo = (info) => {
-	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
-	const { media, freemius } = dashboardInfo({ version });
-	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-
-	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-	return {
-		name: 'Panorama Viewer',
-		version,
-		media,
-		freemius,
-		deal: {
-			endTime,
-			discount,
-			upTo,
-			coupon,
-			label: __('Black Friday · Cyber Monday', 'panorama'),
-			licenses: [1, 3, null],
-			featured: 3,
-			hero: {
-				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock floor plan mini-maps, cinematic scene transitions, image and video hotspots and more.', 'panorama')
-			},
-			spotlight: {
-				licenses: 1,
-				cycle: 'lifetime',
-				items: [
-					{ title: __('Floor Plan Mini-Map', 'panorama'), description: __('A dot for each scene and the direction visitors look', 'panorama') },
-					{ title: __('Scene Transitions', 'panorama'), description: __('Crossfade, zoom, dip to black and blur between scenes', 'panorama') },
-					{ title: __('Image and Video Hotspots', 'panorama'), description: __('Photo and video popups inside tour scenes', 'panorama') },
-					{ title: __('WooCommerce Product Hotspots', 'panorama'), description: __('Price badges and Add to Cart inside the tour', 'panorama') },
-					{ title: __('Picture-in-Picture and Speed', 'panorama'), description: __('Picture-in-picture and playback speed for panorama videos', 'panorama') },
-					{ title: __('Gallery Controls', 'panorama'), description: __('Columns, spacing, item limits and a Load More button', 'panorama') }
-				]
-			},
-			secondaryBtn: {
-				label: __('View Demos', 'panorama'),
-				link: `https://bplugins.com/products/${slug}/#demos`
-			},
-			pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
-			supportUrl: 'https://bplugins.com/support/',
-			dashboardUrl,
-			terms: sprintf(
-				/* translators: %s: Last day of the sale. */
-				__('Sale ends %s. Prices are in USD.', 'panorama'),
-				endDate
-			)
-		}
-	};
+/**
+ * Copy of https://api.bplugins.com/wp-json/bpl/v1/products/8824 with only what the Pricing and Feature Compare
+ * pages read. It is bundled so the pages need no request to another server. Refresh it when plans or prices change.
+ * The checkout always shows the real price.
+ */
+export const productInfo = {
+    "id": "8824",
+    "plans": [
+        {
+            "id": "14800",
+            "name": "free",
+            "title": "Free",
+            "description": null,
+            "features": [
+                {
+                    "title": "Embed 360 photos, videos, or Google Street locations easily."
+                },
+                {
+                    "title": "Create stunning galleries of your 360-degree photos."
+                },
+                {
+                    "title": "Lightweight plugin that keeps your website running fast."
+                },
+                {
+                    "title": "Supports external links or WordPress media library files."
+                },
+                {
+                    "title": "Works seamlessly with Elementor using simple shortcodes."
+                },
+                {
+                    "title": "Clean, easy-to-use interface for a great experience."
+                },
+                {
+                    "title": "Shortcode API lets you embed anywhere easily."
+                }
+            ]
+        },
+        {
+            "id": "14971",
+            "name": "pro",
+            "title": "Pro",
+            "description": "Get All Premium Feature From Panorama",
+            "pricing": [
+                {
+                    "licenses": 1,
+                    "monthly": 4.99,
+                    "annual": 49.99,
+                    "lifetime": 199
+                },
+                {
+                    "licenses": 3,
+                    "monthly": 8.99,
+                    "annual": 83.88,
+                    "lifetime": 259.99
+                },
+                {
+                    "licenses": 5,
+                    "monthly": 12.99,
+                    "annual": 119.88,
+                    "lifetime": 359.99
+                },
+                {
+                    "licenses": null,
+                    "monthly": 33.99,
+                    "annual": 323.88,
+                    "lifetime": 979.99
+                }
+            ],
+            "features": [
+                {
+                    "title": "Embed 360 photos, videos, or Google Street locations easily."
+                },
+                {
+                    "title": "Create stunning galleries of your 360-degree photos."
+                },
+                {
+                    "title": "Lightweight plugin that keeps your website running fast."
+                },
+                {
+                    "title": "Supports external links or WordPress media library files."
+                },
+                {
+                    "title": "Works seamlessly with Elementor using simple shortcodes."
+                },
+                {
+                    "title": "Clean, easy-to-use interface for a great experience."
+                },
+                {
+                    "title": "Shortcode API lets you embed anywhere easily."
+                },
+                {
+                    "title": "Supports 3D images, 360&deg; photos, videos, and virtual tours."
+                },
+                {
+                    "title": "Auto-rotate activates after inactivity for smooth viewing."
+                },
+                {
+                    "title": "Set the initial view to define starting angle."
+                },
+                {
+                    "title": "Add and customize navigation controls for panoramas easily."
+                },
+                {
+                    "title": "Enable or disable fullscreen for videos and panoramas."
+                },
+                {
+                    "title": "Includes picture-in-picture and playback speed options."
+                },
+                {
+                    "title": "Show or hide titles and authors with customization."
+                },
+                {
+                    "title": "Manage and organize galleries with image and video support."
+                },
+                {
+                    "title": "Customize columns, spacing, and gallery item display limits."
+                },
+                {
+                    "title": "Drag, zoom, and compass for better navigation."
+                },
+                {
+                    "title": "Disable keyboard and double-click zoom for refined control."
+                },
+                {
+                    "title": "Access Google Street View with panorama ID support."
+                },
+                {
+                    "title": "Create 360&deg; tours with hotspots and default navigation."
+                },
+                {
+                    "title": "Customize the Load More button for smoother galleries."
+                },
+                {
+                    "title": "Enjoy smooth, user-friendly controls for immersive experiences."
+                }
+            ]
+        }
+    ]
 };

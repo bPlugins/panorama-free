@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T09:53:53+00:00\n"
+"POT-Creation-Date: 2026-12-10T06:02:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: panorama\n"
@@ -919,7 +919,6 @@ msgid "Image & Video Hotspots"
 msgstr ""
 
 #: inc/class-panorama-promo-banner.php:191
-#: src/bplugins-admin/utils/data.js:295
 msgid "Floor Plan Mini-Map"
 msgstr ""
 
@@ -2769,7 +2768,6 @@ msgid "Compass, Mouse Zoom, Disable Keyboard Control & Double Click Zoom are ava
 msgstr ""
 
 #: src/blocks/virtual/Components/Backend/Settings/General/General.js:207
-#: src/bplugins-admin/utils/data.js:296
 msgid "Scene Transitions"
 msgstr ""
 
@@ -2881,64 +2879,6 @@ msgstr ""
 
 #: src/bplugins-admin/Components/Settings.js:68
 msgid "Data will be preserved on uninstall"
-msgstr ""
-
-#: src/bplugins-admin/utils/data.js:285
-msgid "Black Friday · Cyber Monday"
-msgstr ""
-
-#: src/bplugins-admin/utils/data.js:289
-msgid "You are on the free version. Upgrade at our lowest price of the year and unlock floor plan mini-maps, cinematic scene transitions, image and video hotspots and more."
-msgstr ""
-
-#: src/bplugins-admin/utils/data.js:295
-msgid "A dot for each scene and the direction visitors look"
-msgstr ""
-
-#: src/bplugins-admin/utils/data.js:296
-msgid "Crossfade, zoom, dip to black and blur between scenes"
-msgstr ""
-
-#: src/bplugins-admin/utils/data.js:297
-msgid "Image and Video Hotspots"
-msgstr ""
-
-#: src/bplugins-admin/utils/data.js:297
-msgid "Photo and video popups inside tour scenes"
-msgstr ""
-
-#: src/bplugins-admin/utils/data.js:298
-msgid "WooCommerce Product Hotspots"
-msgstr ""
-
-#: src/bplugins-admin/utils/data.js:298
-msgid "Price badges and Add to Cart inside the tour"
-msgstr ""
-
-#: src/bplugins-admin/utils/data.js:299
-msgid "Picture-in-Picture and Speed"
-msgstr ""
-
-#: src/bplugins-admin/utils/data.js:299
-msgid "Picture-in-picture and playback speed for panorama videos"
-msgstr ""
-
-#: src/bplugins-admin/utils/data.js:300
-msgid "Gallery Controls"
-msgstr ""
-
-#: src/bplugins-admin/utils/data.js:300
-msgid "Columns, spacing, item limits and a Load More button"
-msgstr ""
-
-#: src/bplugins-admin/utils/data.js:304
-msgid "View Demos"
-msgstr ""
-
-#. translators: %s: Last day of the sale.
-#: src/bplugins-admin/utils/data.js:312
-#, js-format
-msgid "Sale ends %s. Prices are in USD."
 msgstr ""
 
 #: src/components/ClipBoard/ShortcodeBox.js:53

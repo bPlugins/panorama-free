@@ -153,10 +153,8 @@ The plugin connects to the services below only in the situations described. Noth
 
 1. **Google Street View (Google Maps):** Only on a page that shows a Google Street View panorama, the visitor's browser loads the Google Maps JavaScript API from `maps.googleapis.com` and the Street View images of that Panorama ID from Google's servers. Google receives the visitor's IP address and browser details. Nothing is loaded if you do not use Street View. Terms: [Google Maps Terms](https://maps.google.com/help/terms_maps.html). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 2. **Freemius:** Freemius handles the optional usage-data opt-in and the checkout for the Pro version. Data is sent only if you opt in, or when you click a buy button on the Pricing or Feature Comparison tab of the Help & Demos page, which opens `checkout.freemius.com`. See [what the opt-in sends](https://freemius.com/help/documentation/wordpress-sdk/opt-in-message/). Terms: [Freemius Terms](https://freemius.com/terms/). Privacy: [Freemius Privacy Policy](https://freemius.com/privacy/).
-3. **bPlugins product API:** The Help & Demos page (admin only) loads the current Pro plans, prices and offers from `api.bplugins.com` (`wp-json/bpl/v1/products`) when you open its Pricing, Feature Comparison or deal page. The request contains only this plugin's product ID; no personal data or site data is sent. Terms: [bPlugins Terms of Service](https://bplugins.com/terms-of-service/). Privacy: [bPlugins Privacy Policy](https://bplugins.com/privacy-policy/).
-4. **Demo pages and videos on the Help & Demos page:** The admin-only Help & Demos page shows live demos from `bblockswp.com` in a frame and a tutorial video from YouTube. They load only when you open that page and view a demo or the video; the demo site and YouTube receive your IP address and browser details. bblockswp.com is run by bPlugins: [Terms](https://bplugins.com/terms-of-service/), [Privacy](https://bplugins.com/privacy-policy/). YouTube: [Terms](https://www.youtube.com/t/terms), [Privacy](https://policies.google.com/privacy).
-5. **WordPress.org:** The "Our Plugins" tab of the Help & Demos page (admin only) asks `api.wordpress.org/plugins/info/1.2/` for the list of bPlugins plugins (title, icon, short description, version, rating) when an administrator opens it, and the plugin icons in that list load from `ps.w.org`. The request contains only the author name "bplugins"; no data about your site or visitors is sent. WordPress.org receives the administrator's IP address and browser details. Privacy: [WordPress.org Privacy Policy](https://wordpress.org/about/privacy/).
-6. **Your own media hosts:** If you paste a direct image or video link from another server (a CDN, cloud storage and so on), visitors' browsers load that file from that server. The terms and privacy policy of that host apply.
+3. **Demo pages and videos on the Help & Demos page:** The admin-only Help & Demos page shows live demos from `bblockswp.com` in a frame and a tutorial video from YouTube. They load only when you open that page and view a demo or the video; the demo site and YouTube receive your IP address and browser details. bblockswp.com is run by bPlugins: [Terms](https://bplugins.com/terms-of-service/), [Privacy](https://bplugins.com/privacy-policy/). YouTube: [Terms](https://www.youtube.com/t/terms), [Privacy](https://policies.google.com/privacy).
+4. **Your own media hosts:** If you paste a direct image or video link from another server (a CDN, cloud storage and so on), visitors' browsers load that file from that server. The terms and privacy policy of that host apply.
 
 = Privacy =
 
@@ -168,7 +166,7 @@ The plugin connects to the services below only in the situations described. Noth
 
 The human-readable source of every compiled file in `build/` and `public/elementor/` (the `src/` folder, `package.json`, `webpack.config.js`, `i18n.js` and `bin/`) is on GitHub: [**Panorama on GitHub**](https://github.com/bPlugins/panorama-free). The code of this version is under the tag [v1.9.3](https://github.com/bPlugins/panorama-free/tree/v1.9.3). You can also report bugs and contribute there. The shared editor and dashboard components come from [bpl-tools](https://github.com/bPlugins/bpl-tools).
 
-To build: put `bpl-tools` version [2.0.2](https://github.com/bPlugins/bpl-tools/tree/v2.0.2) (git tag v2.0.2) next to the plugin folder (`wp-content/plugins/bpl-tools`), then run `npm install` and `npx wp-scripts build --webpack-copy-php` in the plugin folder.
+To build: put `bpl-tools` version [2.3.0](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) (git tag v2.3.0) next to the plugin folder (`wp-content/plugins/bpl-tools`), then run `npm install` and `npx wp-scripts build --webpack-copy-php` in the plugin folder.
 
 = Third-Party Libraries =
 
@@ -183,7 +181,7 @@ This plugin bundles the following open-source libraries. All are GPL-compatible.
 * **Font Awesome Free 5.15.4** — Icons in the settings boxes (inside the Codestar Framework folder). Source: https://github.com/FortAwesome/Font-Awesome. License: icons CC BY 4.0, fonts SIL OFL 1.1, code MIT.
 * **Freemius SDK 2.13.5** — Opt-in usage data, licenses and checkout for Pro. Source: https://github.com/Freemius/wordpress-sdk. License: GPLv3.
 * **DOMPurify, Tippy.js, react-toastify, immer, dnd kit, React Router and Lucide** — Bundled in `build/` from npm (see `package.json`). Licenses: Apache 2.0 / MPL 2.0 (DOMPurify), MIT (the others), ISC (Lucide).
-* **bpl-tools 2.0.2** — Shared editor and dashboard components. Source: https://github.com/bPlugins/bpl-tools. License: GPLv2 or later. When the plugin is built, the texts of these components get this plugin's text domain (`panorama`) so they can be translated (see `bin/add-text-domain-loader.js` on GitHub).
+* **bpl-tools 2.3.0** — Shared editor and dashboard components. Source: https://github.com/bPlugins/bpl-tools. License: GPLv2 or later. When the plugin is built, the texts of these components get this plugin's text domain (`panorama`) so they can be translated (see `bin/add-text-domain-loader.js` on GitHub).
 
 = Other Plugins by bPlugins =
 
@@ -293,6 +291,7 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 * **Security:** Updated Pannellum to 2.5.7 (hotspot link security fix) and Video.js to 7.21.7.
 * **Privacy:** Analytics saves only what the free dashboard shows (no product or tour data), skips bots, limits how many counts one visitor can send and adds no script to every page.
 * **Privacy:** The dashboard images, settings icons and Product Spot previews load from the plugin, not from other servers. The 360° video player no longer asks a remote server for device data.
+* **Privacy:** The Pricing and Feature Compare pages show the plans saved in the plugin, and the Our Plugins page lists plugins saved in the plugin, so the dashboard makes no request to another server for them.
 * **Improvement:** Pro-only settings are no longer read by the free viewers, shortcodes, WooCommerce viewer and Elementor widgets. They use their default values.
 * **Improvement:** Removed the locked Video, Image and WooCommerce Product hotspots, the Gallery and Tour 360° blocks, the Pro analytics charts and the Activation tab from the free plugin.
 * **Improvement:** Virtual Tours and Product Spots have no limit on scenes or hotspots.
