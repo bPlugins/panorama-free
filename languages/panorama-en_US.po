@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-12T07:36:50+00:00\n"
+"POT-Creation-Date: 2026-12-12T17:41:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: panorama\n"
@@ -2738,27 +2738,27 @@ msgstr ""
 msgid "Data will be preserved on uninstall"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:275
+#: src/bplugins-admin/utils/data.js:277
 msgid "Compare"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:276
+#: src/bplugins-admin/utils/data.js:278
 msgid "Free vs Pro at a glance"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:277
+#: src/bplugins-admin/utils/data.js:279
 msgid "Everything in the Free column works in this plugin. The Pro column shows what Panorama Pro adds."
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:281
+#: src/bplugins-admin/utils/data.js:283
 msgid "Need the Pro features?"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:282
+#: src/bplugins-admin/utils/data.js:284
 msgid "Panorama Pro adds galleries, scene transitions, a floor plan, more analytics and more options, with updates and priority support and a 14-day money-back guarantee."
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:283
+#: src/bplugins-admin/utils/data.js:285
 msgid "See Pro plans"
 msgstr ""
 

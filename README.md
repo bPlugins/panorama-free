@@ -129,7 +129,7 @@ Developers and administrators can specify the rendering position of the panorama
 This project uses modern high-performance libraries to deliver standard-setting fluid WebGL rendering on all browsers:
 
 - **Frontend JS/React:** React is used to drive the custom Gutenberg block interfaces, custom sidebars, and admin dashboard fields.
-- **Core 3D Engine:** [Three.js](https://threejs.org/) & [Panolens.js](https://github.com/pissang/panolens.js) power equirectangular mapping, virtual tours, and 360° video projections.
+- **Core 3D Engine:** [Three.js](https://threejs.org/) & [Panolens.js](https://github.com/pchen66/panolens.js) power equirectangular mapping, virtual tours, and 360° video projections.
 - **Image WebGL Engine:** [Pannellum](https://pannellum.org/) is used for lightweight, fast 360° equirectangular standard image displays.
 - **Accessible Video Engine:** [Video.js](https://videojs.com/) and `videojs-vr` handle standard format files and panoramic video playback.
 - **Build System:** Webpack via `@wordpress/scripts` handles block transpilation and code splitting.
