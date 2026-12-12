@@ -17,13 +17,12 @@ import {
   InlineDetailMediaUpload,
   Notice
 } from "../../../../../../../bpl-tools/Components";
-import { AdvertiseCard } from "../../../../../../../bpl-tools/ProControls";
 import { panoTypes } from "../../../utils/options";
 import { perUnit, pxUnit } from "../../../../../../../bpl-tools/utils/options";
 import { withSelect } from '@wordpress/data';
 import { compose } from '@wordpress/compose';
 
-const Settings = ({ attributes, setAttributes, siteUrl }) => {
+const Settings = ({ attributes, setAttributes }) => {
   const {
     panoType,
     panoImage,
@@ -40,7 +39,6 @@ const Settings = ({ attributes, setAttributes, siteUrl }) => {
     alignment,
   } = attributes;
 
-  const pricingURL = `${siteUrl}/wp-admin/edit.php?post_type=bppiv-image-viewer&page=bppiv-support#/pricing`;
 
   return (
     <>
@@ -152,10 +150,10 @@ const Settings = ({ attributes, setAttributes, siteUrl }) => {
             </>
           ) : null}
 
-          <Notice status='premium' isIcon={true}>
+          <Notice status='info' isIcon={true}>
             {"video" === panoType
               ? __(
-                "Setting Control, Range & Play/Pause Control, and Fullscreen Control are available in the Pro version.",
+                "Hiding the settings, seek bar, play/pause and fullscreen controls is available in the Pro version.",
                 "panorama"
               )
               : __(
@@ -164,7 +162,6 @@ const Settings = ({ attributes, setAttributes, siteUrl }) => {
               )}
           </Notice>
         </PanelBody>
-        <AdvertiseCard planLink={pricingURL || 'https://bplugins.com/products/panorama/pricing'} />
 
       </InspectorControls>
 

@@ -102,7 +102,7 @@ const General = ({ attributes, setAttributes }) => {
         }
       />
 
-      <Notice status='premium' isIcon={true}>
+      <Notice status='info' isIcon={true}>
         {__('Remaining Time, Picture in Picture, Fullscreen Control & Playback Speed Control are available in the Pro version.', 'panorama')}
       </Notice>
     </PanelBody>

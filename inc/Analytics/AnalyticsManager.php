@@ -57,13 +57,45 @@ class AnalyticsManager {
     }
 
     public function register_rest_routes() {
-        // Public by design: visitors send these counts and pages are often fully cached, so no nonce can be
-        // required. The handler accepts only the three known events, ignores bots and is rate limited.
+        // Visitors send these counts and pages are often fully cached, so no nonce can be required. Instead a
+        // count is accepted only for a published, publicly viewable post (see can_track()); the handler accepts
+        // only the three known events, ignores bots and is rate limited.
         register_rest_route('bppiv/v1', '/track-analytics', [
             'methods'             => 'POST',
             'callback'            => [$this, 'handle_track_analytics'],
-            'permission_callback' => '__return_true',
+            'permission_callback' => [$this, 'can_track'],
+            'args'                => [
+                'post_id' => [
+                    'type'              => 'integer',
+                    'sanitize_callback' => 'absint',
+                    'default'           => 0,
+                ],
+            ],
         ]);
+    }
+
+    /**
+     * A count is accepted only when it comes from a published post that anyone can view: the post ID the page
+     * sends, or else the page the request came from (for pages cached before this check existed).
+     *
+     * @param \WP_REST_Request $request Request.
+     * @return bool
+     */
+    public function can_track(\WP_REST_Request $request) {
+        $post_id = absint($request->get_param('post_id'));
+
+        if (!$post_id) {
+            $referer = wp_get_referer();
+            $post_id = $referer ? url_to_postid($referer) : 0;
+        }
+
+        if (!$post_id) {
+            return false;
+        }
+
+        $post = get_post($post_id);
+
+        return $post && 'publish' === $post->post_status && '' === $post->post_password && is_post_publicly_viewable($post);
     }
 
     public function handle_track_analytics(\WP_REST_Request $request) {
@@ -142,9 +174,9 @@ class AnalyticsManager {
     }
 
     /**
-     * Limits tracking requests per visitor (IP + browser) so the public endpoint
-     * can't be flooded. A real visitor sends a few events per page, far below this.
-     * The IP address is not stored: only a hash of it is used as a 10-minute counter key.
+     * Limits tracking requests per visitor IP address so the public endpoint can't be flooded. A real visitor
+     * sends a few events per page, far below this. The IP address is not stored: only a keyed hash of it is
+     * used as the name of two counters, one for 10 minutes and one for the day.
      */
     protected function is_rate_limited() {
         $limit = (int) apply_filters('bppiv_analytics_rate_limit', 300);
@@ -155,8 +187,8 @@ class AnalyticsManager {
         // Keyed by IP only, so changing the browser name does not reset the count. The IP is only hashed here.
         $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
         $window = (int) floor(time() / (10 * MINUTE_IN_SECONDS));
-        $key = 'bppiv_rl_' . md5($ip . '|' . $window);
-        $day_key = 'bppiv_rl_d_' . md5($ip . '|' . gmdate('Y-m-d'));
+        $key = 'bppiv_rl_' . wp_hash($ip . '|' . $window);
+        $day_key = 'bppiv_rl_d_' . wp_hash($ip . '|' . gmdate('Y-m-d'));
         $day_limit = (int) apply_filters('bppiv_analytics_daily_limit', 2000);
 
         $count = (int) get_transient($key);
@@ -171,13 +203,14 @@ class AnalyticsManager {
     }
 
     /**
-     * The free dashboard shows Today and the last 7 days, so older logs are not kept.
+     * Logs are kept for 90 days, as in earlier versions (the bppiv_analytics_log_retention_days filter changes it).
      */
     public function purge_old_logs() {
         global $wpdb;
         $logs_table = $wpdb->prefix . 'bppiv_analytics_logs';
+        $days = max(1, (int) apply_filters('bppiv_analytics_log_retention_days', 90));
         // Logs use the site's time zone (current_time('mysql')), so the cutoff does too.
-        $cutoff = gmdate('Y-m-d H:i:s', strtotime(current_time('mysql')) - 8 * DAY_IN_SECONDS);
+        $cutoff = gmdate('Y-m-d H:i:s', strtotime(current_time('mysql')) - $days * DAY_IN_SECONDS);
 
         // Small batches so a large table is never locked for long.
         // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter

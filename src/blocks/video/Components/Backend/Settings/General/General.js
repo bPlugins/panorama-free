@@ -115,8 +115,8 @@ const General = ({ attributes, setAttributes }) => {
         onChange={(v) => setAttributes({ options: updateData(options, v ?? 100, "defaultVolume") })}
       />
 
-      <Notice status='premium' isIcon={true}>
-        {__('Setting Control, Range & Play/Pause Control & Full-Screen Control are available in the Pro version.', 'panorama')}
+      <Notice status='info' isIcon={true}>
+        {__('Hiding the settings, seek bar, play/pause and fullscreen controls is available in the Pro version.', 'panorama')}
       </Notice>
     </PanelBody>
   );

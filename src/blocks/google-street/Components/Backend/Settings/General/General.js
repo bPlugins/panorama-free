@@ -94,7 +94,7 @@ const General = ({ attributes, setAttributes }) => {
         </>
       )}
 
-      <Notice status='premium' isIcon={true}>
+      <Notice status='info' isIcon={true}>
         {__('Auto Rotate Inactivity Delay is available in the Pro version.', 'panorama')}
       </Notice>
 

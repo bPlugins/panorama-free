@@ -7,30 +7,26 @@ import General from './General/General';
 import Style from './Style/Style';
 import { themeSwitch, toolTipPresets } from '../../../utils/functions';
 import BlockPreview from './panel/BlockPreview';
-import { AdvertiseCard } from "../../../../../../../bpl-tools/ProControls";
 import { withSelect } from '@wordpress/data';
 import { compose } from '@wordpress/compose';
 
 const Settings = (settingprops) => {
-	const { attributes, setAttributes, siteUrl } = settingprops;
+	const { attributes, setAttributes } = settingprops;
 	const { alignment, themeSl } = attributes;
 
-	const pricingURL = `${siteUrl}/wp-admin/edit.php?post_type=bppiv-image-viewer&page=bppiv-support#/pricing`;
-	const siteLocation = `${siteUrl}/wp-admin/edit.php?post_type=bppiv-image-viewer&page=bppiv-support#/pricing`;
 
 	return <>
 		<InspectorControls>
 			<TabPanel className='bPlTabPanel bppivInspector' activeClass='activeTab' tabs={generalStyleTabs} onSelect={tabController}>
 				{
 					tab => <>
-						{'general' === tab.name && <General {...settingprops} {...{ siteLocation }} />}
+						{'general' === tab.name && <General {...settingprops} />}
 
 						{'style' === tab.name && <Style {...settingprops} />}
 					</>
 				}
 			</TabPanel>
 
-			<AdvertiseCard planLink={pricingURL || 'https://bplugins.com/products/panorama/pricing'} />
 		</InspectorControls>
 
 		<BlockControls>

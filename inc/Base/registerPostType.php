@@ -17,7 +17,7 @@ class registerPostType{
         add_action( 'manage_virtual_tour_posts_custom_column', [$this, 'bppiv_columns_content_only_virtual_tour'], 10, 2);
         add_action( 'edit_form_after_title', [$this, 'bppiv_shortcode_area'] );
         add_filter( 'admin_footer_text', [$this, 'bppiv_admin_footer'] );
-        add_filter( 'gettext', [$this, 'bppiv_change_publish_button'], 10, 2 );
+        add_filter( 'gettext', [$this, 'bppiv_change_publish_button'], 10, 3 );
         add_filter( 'post_updated_messages', [$this, 'bppiv_updated_messages'] );
         add_action( 'admin_enqueue_scripts', [$this, 'bppiv_hide_publishing_actions'] );
         if ( is_admin() ) {
@@ -168,41 +168,6 @@ class registerPostType{
         }
     }
 
-    function bppiv_shortcode($atts){
-        $post_id = $atts['id'];
-        $post = get_post( $post_id );
-
-        if ( !$post ) {
-            return '';
-        }
-
-        if ( post_password_required( $post ) ) {
-            return get_the_password_form( $post );
-        }
-
-        switch ( $post->post_status ) {
-            case 'publish':
-                return $this->displayContent( $post );
-                
-            case 'private':
-                if ( current_user_can( 'read_post', $post->ID ) ) {
-                    return $this->displayContent( $post );
-                }
-                return '';
-                
-            case 'draft':
-            case 'pending':
-            case 'future':
-                if ( current_user_can( 'edit_post', $post_id ) ) {
-                    return $this->displayContent( $post );
-                }
-                return '';
-                
-            default:
-                return '';
-        }
-    }
-    
     // Renders only the Virtual Tour block of the post, and escapes the output.
     function displayContent( $post ){
         foreach ( parse_blocks( $post->post_content ) as $block ) {
@@ -223,8 +188,8 @@ class registerPostType{
     function bppiv_columns_content_only_panorama( $column_name, $post_ID ){
         if ($column_name == 'directors_name') {
             echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
-                    <input value="[panorama id=' . esc_attr($post_ID) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr($post_ID) . '\')" readonly>
-                    <span class="tooltip">Copy To Clipboard</span>
+                    <input value="[panorama id=' . esc_attr($post_ID) . ']" readonly>
+                    <span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'panorama' ) . '</span>
                   </div>';
         }
     }
@@ -239,8 +204,8 @@ class registerPostType{
     function bppiv_columns_content_only_virtual_tour( $column_name, $post_ID ){
         if ($column_name == 'shortcode') {
             echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
-                    <input value="[virtual-tour id=' . esc_attr($post_ID) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr($post_ID) . '\')" readonly>
-                    <span class="tooltip">Copy To Clipboard</span>
+                    <input value="[virtual-tour id=' . esc_attr($post_ID) . ']" readonly>
+                    <span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'panorama' ) . '</span>
                   </div>';
         }
     }
@@ -288,29 +253,6 @@ class registerPostType{
         }
 
 
-            define('BPPIV_META_FIELDS', [
-                'id' => '_bppivimages_',
-                'title' => 'Fieds',
-                'sections' => [
-                    [
-                        'name' => 'first',
-                        'title' => 'First Section',
-                        'fields' => [
-                            [
-                                'id' => 'bppiv_type',
-                                'title' => 'Text',
-                                'field' => 'text',
-                                'attributes' => [
-                                    'style' => ['width' => '50%']
-                                ]
-                            ],
-                        ]
-                    ]
-                ]
-            ]);
-
-            // wp_enqueue_style('bppiv-meta');
-            // wp_enqueue_script('bppiv-meta');
 
             ?>
 
@@ -381,11 +323,9 @@ class registerPostType{
     /*-------------------------------------------------------------------------------*/
     /* Change publish button to save.
     /*-------------------------------------------------------------------------------*/
-    function bppiv_change_publish_button( $translation, $text )    {
-        if ( 'bppiv-image-viewer' == get_post_type() ) {
-            if ( $text == 'Publish' ) {
-                return 'Save';
-            }
+    function bppiv_change_publish_button( $translation, $text, $domain = 'default' )    {
+        if ( 'default' === $domain && 'Publish' === $text && 'bppiv-image-viewer' === get_post_type() ) {
+            return __( 'Save', 'panorama' );
         }
         return $translation;
     }

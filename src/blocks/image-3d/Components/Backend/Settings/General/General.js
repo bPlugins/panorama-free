@@ -29,7 +29,7 @@ const General = ({ attributes, setAttributes }) => {
       />
       <DemoMedia type="image3d" onUse={(v) => setAttributes({ imageUrl: updateData(imageUrl, v) })} />
 
-      <Notice status='premium' isIcon={true} className="mt15">
+      <Notice status='info' isIcon={true} className="mt15">
         <strong>{__("Original Resolution", "panorama")}</strong><NewBadge />{" "}
         {__("With Pro, show your image at the size you uploaded it instead of the 2560px copy WordPress makes of big images, for a sharper panorama.", "panorama")}
       </Notice>
@@ -88,7 +88,7 @@ const General = ({ attributes, setAttributes }) => {
         }
       />
 
-      <Notice status='premium' isIcon={true}>
+      <Notice status='info' isIcon={true}>
         {__('Auto Rotate Inactivity Delay & Device Motion Button (with Colors, Hover Colors) are available in the Pro version.', 'panorama')}
       </Notice>
     </PanelBody>

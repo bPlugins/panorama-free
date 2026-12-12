@@ -119,7 +119,7 @@ const General = ({ attributes, setAttributes }) => {
       )}
 
       {panoramaFormat !== "cubemap" && (
-        <Notice status='premium' isIcon={true} className="mt15">
+        <Notice status='info' isIcon={true} className="mt15">
           <strong>{__("Original Resolution", "panorama")}</strong><NewBadge />{" "}
           {__("With Pro, show your image at the size you uploaded it instead of the 2560px copy WordPress makes of big images, for a sharper panorama.", "panorama")}
         </Notice>
@@ -213,8 +213,8 @@ const General = ({ attributes, setAttributes }) => {
         }
       />
 
-      <Notice status='premium' isIcon={true}>
-        {__('Auto Rotate Inactivity Delay, Custom Controls, Autoload, Preview Image, Load Button Text, Draggable, Compass, Title & Author, Mouse Zoom, Disable Keyboard Control & Double Click Zoom are available in the Pro version.', 'panorama')}
+      <Notice status='info' isIcon={true}>
+        {__('Auto Rotate Inactivity Delay, Custom Controls, Click to Load (with Preview Image and Load Button Text), Compass and Title & Author are available in the Pro version. Pro can also turn off dragging, mouse zoom, double-click zoom and the keyboard controls.', 'panorama')}
       </Notice>
     </PanelBody>
   );

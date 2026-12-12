@@ -1,47 +1,5 @@
 /* Panorama Viewer: shows the metabox tabs and fields that belong to the chosen panorama type. */
 jQuery(document).ready(function($) {
-  function syncTabs() {
-    var type = $('input[name="_bppivimages_[bppiv_type]"]:checked').val();
-    if(!type) return;
-
-    var $tabs = $('.csf-nav ul li');
-    $tabs.show();
-
-    // Finding tabs by their title text for 100% accuracy
-    var $stylesTab = $tabs.filter(function() { return $(this).text().indexOf('Styles') !== -1; });
-    var $controlsTab = $tabs.filter(function() { return $(this).text().indexOf('Rotation') !== -1; });
-    var $dimensionsTab = $tabs.filter(function() { return $(this).text().indexOf('Dimensions') !== -1; });
-
-    if (type === 'video' || type === 'video2') {
-        $stylesTab.hide();
-    } else if (type === 'gstreet') {
-        $stylesTab.hide();
-    } else if (type === 'image') {
-    } else if (type === 'image360') {
-        $stylesTab.hide();
-    }
-  }
-  $(document).on('change', 'input[name="_bppivimages_[bppiv_type]"]', syncTabs);
-  // Repeat check to ensure UI is ready
-  setTimeout(syncTabs, 300);
-  setTimeout(syncTabs, 1000);
-});
-
-jQuery(document).ready(function($) {
-  function syncStylesTab() {
-    var type = $('input[name="_bppivimages_[bppiv_type]"]:checked').val();
-    if(!type) return;
-
-    $('.bppiv-styles-image3d').show();
-  }
-
-  $(document).on('change', 'input[name="_bppivimages_[bppiv_type]"]', syncStylesTab);
-
-  setTimeout(syncStylesTab, 300);
-  setTimeout(syncStylesTab, 1000);
-});
-
-jQuery(document).ready(function($) {
   function isSwitcherOn(name) {
     var $input = $('input[name="_bppivimages_[' + name + ']"]');
     if (!$input.length) return false;
@@ -53,7 +11,7 @@ jQuery(document).ready(function($) {
     if(!type) return;
     // Hide all groups first
     $('.bppiv-ctrl-image, .bppiv-ctrl-image360, .bppiv-ctrl-image-3d-val, .bppiv-ctrl-image-360-val, .bppiv-ctrl-video, .bppiv-ctrl-video-only, .bppiv-ctrl-video2, .bppiv-ctrl-video-val').hide();
-    $('.bppiv-pro-image3d, .bppiv-pro-image360, .bppiv-pro-video, .bppiv-pro-video2').hide();
+    $('.bppiv-pro-image, .bppiv-pro-image3d, .bppiv-pro-image360, .bppiv-pro-video, .bppiv-pro-video2').hide();
 
     var isInitialViewOn = isSwitcherOn('initial_view');
     var isVideoInitialViewOn = isSwitcherOn('initial_view_video');
@@ -61,7 +19,7 @@ jQuery(document).ready(function($) {
     if (type === 'image') {
       $('.bppiv-ctrl-image').show();
       if (isInitialViewOn) { $('.bppiv-ctrl-image-3d-val').show(); }
-      $('.bppiv-pro-image3d').show();
+      $('.bppiv-pro-image').show();
     } else if (type === 'image360') {
       $('.bppiv-ctrl-image').show();
       if (isInitialViewOn) { $('.bppiv-ctrl-image-360-val').show(); }

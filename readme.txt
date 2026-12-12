@@ -68,7 +68,7 @@ Show products from every angle on the product page. WooCommerce is optional. Eve
 See which panoramas and hotspots visitors actually use. Tracking is private and light: no cookies, no external calls and no slowdown.
 
 * **Key numbers:** 360 viewer impressions, hotspot interactions, average dwell time and unique hotspots clicked.
-* **Today and 7-day views:** The key numbers for today or for the last 7 days. Only the last 7 days of data are kept.
+* **Today and 7-day views:** The key numbers for today or for the last 7 days. The counts are kept for 90 days and then deleted.
 
 = Works With Gutenberg, Elementor and Shortcodes =
 
@@ -153,13 +153,14 @@ The plugin connects to the services below only in the situations described. Noth
 
 1. **Google Street View (Google Maps):** Only on a page that shows a Google Street View panorama, the visitor's browser loads the Google Maps JavaScript API from `maps.googleapis.com` and the Street View images of that Panorama ID from Google's servers. Google receives the visitor's IP address and browser details. Nothing is loaded if you do not use Street View. Terms: [Google Maps Terms](https://maps.google.com/help/terms_maps.html). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 2. **Freemius:** Freemius handles the optional usage-data opt-in and the checkout for the Pro version. Data is sent only if you opt in, or when you click a buy button on the Pricing or Feature Comparison tab of the Help & Demos page, which opens `checkout.freemius.com`. See [what the opt-in sends](https://freemius.com/help/documentation/wordpress-sdk/opt-in-message/). Terms: [Freemius Terms](https://freemius.com/terms/). Privacy: [Freemius Privacy Policy](https://freemius.com/privacy/).
-3. **Demo pages and videos on the Help & Demos page:** The admin-only Help & Demos page shows live demos from `bblockswp.com` in a frame and a tutorial video from YouTube. They load only when you open that page and view a demo or the video; the demo site and YouTube receive your IP address and browser details. bblockswp.com is run by bPlugins: [Terms](https://bplugins.com/terms-of-service/), [Privacy](https://bplugins.com/privacy-policy/). YouTube: [Terms](https://www.youtube.com/t/terms), [Privacy](https://policies.google.com/privacy).
+3. **Demo pages and videos on the Help & Demos page:** The admin-only Help & Demos page has links to live demos on `bblockswp.com` and to a tutorial video on YouTube. They open in a new browser tab, and only when you click them; then the demo site or YouTube receives your IP address and browser details. Nothing from these sites is loaded inside your dashboard. bblockswp.com is run by bPlugins: [Terms](https://bplugins.com/terms-of-service/), [Privacy](https://bplugins.com/privacy-policy/). YouTube: [Terms](https://www.youtube.com/t/terms), [Privacy](https://policies.google.com/privacy).
 4. **Your own media hosts:** If you paste a direct image or video link from another server (a CDN, cloud storage and so on), visitors' browsers load that file from that server. The terms and privacy policy of that host apply.
 
 = Privacy =
 
 * The plugin sets no cookies.
-* The 360 analytics count viewer loads, hotspot clicks (with the hotspot's label) and view time in your own WordPress database, and keep only the last 7 days. No IP address, product, page or visitor data is stored. To stop the tracking endpoint from being flooded, a hash of the visitor's IP address and browser is used as a counter key for 10 minutes and is then deleted.
+* The 360 analytics count viewer loads, hotspot clicks (with the hotspot's label) and view time in your own WordPress database, and delete them after 90 days (developers can change this with the `bppiv_analytics_log_retention_days` filter). No IP address, product, page or visitor data is stored. Counts are accepted only for published posts that anyone can view.
+* To stop the tracking endpoint from being flooded, two request counters are kept per visitor: one for 10 minutes and one for the day. Their names use a keyed hash of the visitor's IP address (not the address itself), and they are deleted when they expire.
 * Outside connections happen only in the situations listed under "External Services" above.
 
 = Source Code =
@@ -172,15 +173,16 @@ To build: put `bpl-tools` version [2.3.0](https://github.com/bPlugins/bpl-tools/
 
 This plugin bundles the following open-source libraries. All are GPL-compatible.
 
-* **Pannellum 2.5.7** — Image 360 and Virtual Tour viewer. Source: https://github.com/mpetroff/pannellum. License: MIT. The minified file `public/assets/js/library/pannellum.js` has small bPlugins fixes: it skips an empty image, makes cubemap faces the same size and checks for device orientation support before using it.
+* **Pannellum 2.5.7** — Image 360 and Virtual Tour viewer. Source: https://github.com/mpetroff/pannellum. License: MIT. The minified file `public/assets/js/library/pannellum.js` has small bPlugins fixes: it skips an empty image, makes cubemap faces the same size and checks for device orientation support before using it. The viewer's About menu still shows 2.5.6, the text in the original file.
 * **Panolens.js 0.12.0** — Image 3D, Video and Google Street View viewer. Source: https://github.com/pchen66/panolens.js. License: MIT. Panolens is no longer developed. Its last release, 0.12.1, only adds a debug event and a check that uses Node's `process` object, which stops it from running in a browser, so 0.12.0 is kept. Change by bPlugins: several Google Street View viewers on one page share one Google Maps script.
 * **three.js r117** — WebGL rendering used by Panolens.js. Source: https://github.com/mrdoob/three.js. License: MIT. Panolens.js is built for three.js r105 to r117. Newer three.js versions removed features Panolens uses, so r117 is the newest version that works with it.
 * **Video.js 7.21.7** — 360 video player. Source: https://github.com/videojs/video.js. License: Apache 2.0. videojs-vr 2.0.0 (the latest version) supports Video.js 6 and 7 only, so 7.21.7 (the latest 7.x release) is used. The player stylesheet is the one from Video.js 8.16.1.
 * **videojs-vr 2.0.0** — 360 projection for Video.js. Source: https://github.com/videojs/videojs-vr. License: MIT. Change by bPlugins: the device-data request to a remote server (DPDB) is removed.
-* **Codestar Framework 2.3.1** — Panorama and WooCommerce product settings boxes. Source: https://codestarframework.com. License: GPLv2 or later. Only the Metabox part is used; changes by bPlugins: user-rights checks, Font Awesome bundled locally, no files loaded from CDNs or Google, and the plugin's own text domain.
+* **Codestar Framework 2.3.1 (Premium edition)** — Panorama and WooCommerce product settings boxes. Source: https://codestarframework.com. License: GPLv2 or later (the Premium edition is GPL too). Only the Metabox part is used; changes by bPlugins: user-rights checks, Font Awesome bundled locally, no files loaded from CDNs or Google, and the plugin's own text domain.
 * **Font Awesome Free 5.15.4** — Icons in the settings boxes (inside the Codestar Framework folder). Source: https://github.com/FortAwesome/Font-Awesome. License: icons CC BY 4.0, fonts SIL OFL 1.1, code MIT.
 * **Freemius SDK 2.13.5** — Opt-in usage data, licenses and checkout for Pro. Source: https://github.com/Freemius/wordpress-sdk. License: GPLv3.
 * **DOMPurify, Tippy.js, react-toastify, immer, dnd kit, React Router and Lucide** — Bundled in `build/` from npm (see `package.json`). Licenses: Apache 2.0 / MPL 2.0 (DOMPurify), MIT (the others), ISC (Lucide).
+* **Icon sets of the icon picker** (`build/bpl-icons-*.js`, from bpl-tools): Bootstrap Icons 1.x (https://icons.getbootstrap.com, License: MIT), Font Awesome Free 6 icons (https://fontawesome.com, License: CC BY 4.0) and Lucide icons (https://lucide.dev, License: ISC).
 * **bpl-tools 2.3.0** — Shared editor and dashboard components. Source: https://github.com/bPlugins/bpl-tools. License: GPLv2 or later. When the plugin is built, the texts of these components get this plugin's text domain (`panorama`) so they can be translated (see `bin/add-text-domain-loader.js` on GitHub).
 
 = Other Plugins by bPlugins =
@@ -256,7 +258,7 @@ For a sharp standard view, use 4096 × 2048 (4K). With the Pro Original Resoluti
 Yes. The viewer is fully responsive, supports touch swipe, and offers gyroscope-based Device Orientation so visitors can look around by tilting their phone.
 
 = What is the Analytics Dashboard? =
-It tracks total 360 viewer impressions, hotspot clicks, average dwell time and unique hotspots clicked. The free version shows these numbers for today and the last 7 days and keeps 7 days of data. Pro adds 15-day, 30-day and custom ranges, the trend chart, top clicked hotspots, WooCommerce sales and conversion tracking, and CSV export.
+It tracks total 360 viewer impressions, hotspot clicks, average dwell time and unique hotspots clicked. The free version shows these numbers for today and the last 7 days. The counts are kept for 90 days. Pro adds 15-day, 30-day and custom ranges, the trend chart, top clicked hotspots, WooCommerce sales and conversion tracking, and CSV export.
 
 = Can I embed a panorama on an external website? =
 Yes. Every saved panorama and virtual tour has a direct embed link that works inside an iframe on any site.
@@ -284,9 +286,9 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 
 == Changelog ==
 
-= 1.9.3 - 09 Dec, 2026 =
+= 1.9.3 - 12 Dec, 2026 =
 * **Security:** Product Spot icons are saved as safe SVG only, and Product Spots are saved on WooCommerce products only.
-* **Security:** Panorama settings are saved only by users who can edit the post. The settings framework and the promo banner check user rights on their AJAX actions.
+* **Security:** Panorama settings are saved only by users who can edit the post. The settings framework checks user rights on its AJAX actions and saves options only for users who can manage them.
 * **Security:** The [product_spot] and [virtual-tour] shortcodes show only their own block and escape the output.
 * **Security:** Updated Pannellum to 2.5.7 (hotspot link security fix) and Video.js to 7.21.7.
 * **Privacy:** Analytics saves only what the free dashboard shows (no product or tour data), skips bots, limits how many counts one visitor can send and adds no script to every page.
@@ -304,6 +306,19 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 * **Fix:** Two or more Google Street View viewers on one page all load, and the other viewers on the page keep working.
 * **Fix:** The block editor loads the Panorama blocks once instead of once per block.
 * **Fix:** Removed an invalid line from the Product Spot styles.
+* **Security:** The analytics endpoint accepts counts only for published posts that anyone can view. Views in the editors and the Elementor preview are not counted.
+* **Security:** The [panorama] shortcode loads only the templates of the free panorama types.
+* **Privacy:** Analytics counts are kept for 90 days again, as before 1.9.3 (filter `bppiv_analytics_log_retention_days`). The rate-limit counters use a keyed hash of the IP address.
+* **Fix:** The WooCommerce Product Spot editor loads its scripts and styles again.
+* **Fix:** The "Save" button text on the panorama screen can be translated.
+* **Tweak:** The copy-shortcode fields on the panoramas, virtual tours and product spots lists work from the admin script instead of inline onclick attributes.
+* **Tweak:** No lock icons, Pro badges or Pro-only panels in the settings, blocks and Elementor widgets. Short notes say what Panorama Pro adds, and name the options free already has as "turn off" options of Pro.
+* **Tweak:** The Feature Compare and Pricing lists show every free feature in the Free column. Gallery and Tour 360° demos are marked Pro.
+* **Tweak:** Product Spot editor handle, data object and AJAX action use the plugin prefix; the old names still work.
+* **Tweak:** Deleting the free plugin keeps the shared data while Panorama Pro is installed.
+* **Tweak:** A panorama of a type the free plugin does not include shows a short note to editors instead of an empty space.
+* **Removed:** The ended Black Friday sale page and banner, the QR Code upsell panel in the editor, unused scripts, styles and images, and the Google Fonts address in the built files.
+* **Tweak:** The readme lists the icon sets, the Codestar Premium edition and the Pannellum About text, and describes the demo links and analytics correctly.
 
 = 1.9.2 - 03 Dec, 2026 =
 * **New:** Demo 360° image and video: a "Click our demo image" link under the image and video fields (panorama settings, WooCommerce product settings, block editor and Elementor) that adds a demo with one click, to see how the viewer looks.

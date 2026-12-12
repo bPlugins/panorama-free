@@ -476,12 +476,11 @@ abstract class Base extends Widget_Base {
 			array(
 				'type' => Controls_Manager::RAW_HTML,
 				'raw'  => '<div class="bppiv-el-pro">'
-					. '<div class="bppiv-el-pro__head"><span class="bppiv-el-pro__badge"><i class="eicon-lock" aria-hidden="true"></i></span>'
-					. '<div><p class="bppiv-el-pro__title">' . esc_html__( 'Unlock with Panorama Pro', 'panorama' ) . '</p>'
-					. '<p class="bppiv-el-pro__subtitle">' . esc_html__( 'Get these extra features for this widget:', 'panorama' ) . '</p></div></div>'
+					. '<div class="bppiv-el-pro__head">'
+					. '<div><p class="bppiv-el-pro__title">' . esc_html__( 'Panorama Pro adds:', 'panorama' ) . '</p></div></div>'
 					. '<ul class="bppiv-el-pro__list">' . $items . '</ul>'
 					. '<a class="bppiv-el-pro__btn" href="' . esc_url( self::PRO_URL ) . '" target="_blank" rel="noopener noreferrer">'
-					. esc_html__( 'Upgrade to Pro', 'panorama' ) . ' <i class="eicon-arrow-right" aria-hidden="true"></i>'
+					. esc_html__( 'Learn more about Pro', 'panorama' ) . ' <i class="eicon-arrow-right" aria-hidden="true"></i>'
 					. '<span class="screen-reader-text">' . esc_html__( '(opens in a new tab)', 'panorama' ) . '</span></a>'
 					. '</div>',
 			)

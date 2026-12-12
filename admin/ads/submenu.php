@@ -46,8 +46,7 @@ function bppiv_dashboard_page(){ ?>
 
 function bppiv_adminEnqueueScripts( $screen ) {
 
-    // The dashboard and the Black Friday sale page share one script.
-    if ( in_array( $screen, [ 'bppiv-image-viewer_page_bppiv-support', 'bppiv-image-viewer_page_bppiv-deal' ], true ) ) {
+    if ( 'bppiv-image-viewer_page_bppiv-support' === $screen ) {
         wp_enqueue_style( 'bppiv-admin-dashboard-style', BPPIV_PLUGIN_DIR . 'build/style-admin-dashboard.css', [], BPPIV_VERSION );
         wp_enqueue_style( 'bppiv-admin-dashboard', BPPIV_PLUGIN_DIR . 'build/admin-dashboard.css', [], BPPIV_VERSION );
         $bppiv_asset = include BPPIV_PATH . 'build/admin-dashboard.asset.php';

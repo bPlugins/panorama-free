@@ -16,8 +16,20 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 wp_clear_scheduled_hook( 'bppiv_analytics_cleanup' );
 delete_option( 'bppiv_do_activation_redirect' );
 
+// Panorama Pro uses the same panoramas, settings and analytics tables, so they are kept while Pro is installed.
+if ( ! function_exists( 'get_plugins' ) ) {
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+}
+$bppiv_pro_installed = false;
+foreach ( get_plugins() as $bppiv_plugin_file => $bppiv_plugin_data ) {
+	if ( WP_UNINSTALL_PLUGIN !== $bppiv_plugin_file && isset( $bppiv_plugin_data['TextDomain'] ) && 'panorama' === $bppiv_plugin_data['TextDomain'] ) {
+		$bppiv_pro_installed = true;
+		break;
+	}
+}
+
 // Everything else is deleted only when the user chose "Delete data on uninstall".
-if ( (bool) get_option( 'bppiv_delete_data_on_uninstall', false ) ) {
+if ( ! $bppiv_pro_installed && (bool) get_option( 'bppiv_delete_data_on_uninstall', false ) ) {
 	global $wpdb;
 
 	// Panoramas, virtual tours and product spots (their settings are post meta and go with them).
@@ -41,7 +53,7 @@ if ( (bool) get_option( 'bppiv_delete_data_on_uninstall', false ) ) {
 		delete_post_meta_by_key( $bppiv_meta_key );
 	}
 
-	// The "don't show again" choice of the promo banner.
+	// The "don't show again" choice of the promo banner of earlier versions.
 	delete_metadata( 'user', 0, 'panorama_promo_banner_dismissed_permanent', '', true );
 
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery

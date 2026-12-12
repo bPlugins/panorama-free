@@ -12,10 +12,9 @@ import {
   pxUnit,
   perUnit,
 } from "../../../../../../../../bpl-tools/utils/options";
-import { PremiumBadge, PremiumPanel } from "../../../../../../../../bpl-tools/ProControls";
 import { updateData } from '../../../../../../../../bpl-tools/utils/functions';
 
-const Style = ({ attributes, setAttributes, device, pricingURL }) => {
+const Style = ({ attributes, setAttributes, device }) => {
   const { layout } = attributes;
   const { width, height } = layout;
 
@@ -54,20 +53,6 @@ const Style = ({ attributes, setAttributes, device, pricingURL }) => {
 
       </PanelBody>
 
-      <PanelBody
-        className="bPlPanelBody"
-        initialOpen={false}
-        title={<>
-          {__('Button Style', 'panorama')}
-          <PremiumBadge />
-        </>}
-      >
-        <PremiumPanel
-          title={__('Device Motion Button Style', 'panorama')}
-          description={__('Device Motion Button Colors & Hover Colors are available in the Pro version.', 'panorama')}
-          pricingUrl={pricingURL}
-        />
-      </PanelBody>
     </>
   );
 };

@@ -616,7 +616,7 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
     }
 
     // Add typography enqueue styles to front page.
-    // bPlugins: disabled. It loaded fonts from fonts.googleapis.com / ajax.googleapis.com without the visitor's consent,
+    // bPlugins: disabled. It loaded web fonts and a script from Google's servers without the visitor's consent,
     // and this plugin has no typography fields.
     public static function add_typography_enqueue_styles() {
       return;

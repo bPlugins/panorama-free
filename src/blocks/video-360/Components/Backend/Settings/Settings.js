@@ -9,15 +9,13 @@ import { tabController, updateData } from "../../../../../../../bpl-tools/utils/
 import { generalStyleTabs } from "../../../utils/options";
 import General from "./General/General";
 import Style from "./Style/Style";
-import { AdvertiseCard } from "../../../../../../../bpl-tools/ProControls";
 import { withSelect } from '@wordpress/data';
 import { compose } from '@wordpress/compose';
 
-const Settings = ({ attributes, setAttributes, device, siteUrl }) => {
+const Settings = ({ attributes, setAttributes, device }) => {
   const { videoUrl, layout } = attributes;
   const { alignSl } = layout;
 
-  const pricingURL = `${siteUrl}/wp-admin/edit.php?post_type=bppiv-image-viewer&page=bppiv-support#/pricing`;
 
   const props = { attributes, setAttributes, device };
 
@@ -42,7 +40,6 @@ const Settings = ({ attributes, setAttributes, device, siteUrl }) => {
           </TabPanel>
         )}
 
-        <AdvertiseCard planLink={pricingURL || 'https://bplugins.com/products/panorama/pricing'} />
       </InspectorControls>
 
       {videoUrl && (

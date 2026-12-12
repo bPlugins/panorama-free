@@ -11,14 +11,14 @@ class EnqueueAssets{
         add_action('enqueue_block_assets', [$this, 'bppiv_registerFrontEndAssets']);
         add_action('admin_enqueue_scripts', [$this, 'bppiv_registerBackendAssets']);
         add_action('admin_enqueue_scripts', [$this, 'bppiv_registerFrontEndAssets']);
-        add_action('admin_enqueue_scripts', [$this, 'printAnalyticsEditorData'], 1);
+        // Only the block editor gets the analytics object, switched off, so previews in the editor are not counted.
         add_action('enqueue_block_editor_assets', [$this, 'printAnalyticsEditorData'], 1);
     }
 
     public function printAnalyticsEditorData() {
         $analytics_data = [
             'endpoint'   => esc_url_raw(rest_url('bppiv/v1/track-analytics')),
-            'enabled'    => true,
+            'enabled'    => false,
         ];
         wp_register_script('bppiv-editor-analytics-data', '', [], BPPIV_VERSION, false);
         wp_enqueue_script('bppiv-editor-analytics-data');
@@ -32,29 +32,29 @@ class EnqueueAssets{
         //videojs
         wp_register_script( 'bppiv-videojs', BPPIV_PLUGIN_DIR . 'public/assets/js/lib/video.min.js', [], BPPIV_VERSION, true );
         wp_register_script( 'bppiv-videojs-vr', BPPIV_PLUGIN_DIR . 'public/assets/js/lib/videojs-vr.min.js', array( 'bppiv-videojs' ), BPPIV_VERSION, true );
-        wp_register_script( 'bppiv-videojs-init', BPPIV_PLUGIN_DIR . 'build/videojs-init.js', array( 'bppiv-videojs', 'bppiv-videojs-vr' ), BPPIV_VERSION, true );
         wp_register_style( 'bppiv-videojs', BPPIV_PLUGIN_DIR . 'public/assets/css/lib/video-js.min.css', [], BPPIV_VERSION, 'all' );
         wp_register_style( 'bppiv-videojs-vr', BPPIV_PLUGIN_DIR . 'public/assets/css/lib/videojs-vr.css', array( 'bppiv-videojs' ), BPPIV_VERSION, 'all' );
         
         
         //Pannellum
         wp_register_script( 'bppiv-pannellum-js', BPPIV_PLUGIN_DIR . 'public/assets/js/library/pannellum.js', [], file_exists(BPPIV_PATH . 'public/assets/js/library/pannellum.js') ? filemtime(BPPIV_PATH . 'public/assets/js/library/pannellum.js') : BPPIV_VERSION, true);
-        wp_register_script( 'bppiv-init', BPPIV_PLUGIN_DIR . 'build/scripts.js', array( 'jquery', 'bppiv-three', 'bppiv-panolens' ), BPPIV_VERSION, true );
 
         wp_register_script( 'bppiv-product', BPPIV_PLUGIN_DIR . 'public/assets/js/product.js', array(), BPPIV_VERSION, true );
         wp_register_style( 'bppiv-product', BPPIV_PLUGIN_DIR . 'public/assets/css/product.css', array(), BPPIV_VERSION, 'all' );
         
         //Pannellum CSS
         wp_register_style( 'bppiv-pannellum-css', BPPIV_PLUGIN_DIR . 'public/assets/css/library/pannellum.min.css', [], '2.5.7' );
-        
-        // style
-        wp_register_style( 'bppiv-main-style', BPPIV_PLUGIN_DIR . 'public/assets/css/style.css', [], BPPIV_VERSION );
 
+        // Views are counted only on the front end, not in the admin or the Elementor editor preview. The post ID
+        // lets the tracking endpoint accept counts for published posts only.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only checks whether this is the Elementor preview.
+        $is_preview = is_admin() || is_preview() || isset( $_GET['elementor-preview'] );
         $analytics_data = [
             'endpoint' => esc_url_raw(rest_url('bppiv/v1/track-analytics')),
-            'enabled'  => true,
+            'enabled'  => ! $is_preview,
+            'postId'   => is_singular() ? (int) get_queried_object_id() : 0,
         ];
-        $handles = ['bppiv-init', 'bppiv-product', 'panorama-virtual-tour-view-script', 'panorama-image-360-view-script', 'panorama-tour-view-script'];
+        $handles = ['bppiv-product', 'panorama-virtual-tour-view-script'];
         foreach ($handles as $h) {
             wp_localize_script($h, 'bppivAnalyticsData', $analytics_data);
         }
@@ -74,11 +74,6 @@ class EnqueueAssets{
             wp_register_script( 'bppiv-admin-script', BPPIV_PLUGIN_DIR . 'public/assets/js/admin-scripts.js', ['jquery'], LivePreview::asset_version( 'public/assets/js/admin-scripts.js' ), true );
             wp_enqueue_script( 'bppiv-admin-script' );
             
-            
-
-            // meta fields
-            wp_register_script( 'bppiv-meta', BPPIV_PLUGIN_DIR . 'build/custom-codestar.js', ['jquery', 'wp-compose', 'lodash'], BPPIV_VERSION, true );
-            wp_register_style( 'bppiv-meta', BPPIV_PLUGIN_DIR . 'build/custom-codestar.css', [], BPPIV_VERSION, 'all' );
 
             global $post;
             if ($screen === 'post.php' || $screen === 'post-new.php') {

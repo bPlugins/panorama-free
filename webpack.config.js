@@ -58,14 +58,21 @@ const bplToolsTextDomainRule = {
   use: [require.resolve("./bin/add-text-domain-loader.js")],
 };
 
+// Removes the Google Fonts address and "Unlock" wording from this plugin's copy of the bpl-tools code (see the loader).
+const bplToolsFreeTextRule = {
+  test: /\.jsx?$/,
+  include: path.resolve(__dirname, "../bpl-tools"),
+  exclude: /node_modules/,
+  enforce: "pre",
+  use: [require.resolve("./bin/free-text-loader.js")],
+};
+
 const blocksConfig = {
   ...defaultConfig,
   entry: {
     ...defaultConfig.entry(),
     // The shared editor bundle for every block; block.json files load it by the "bppiv-blocks-editor" handle.
     "blocks/index": "./src/blocks/index.js",
-    "scripts": "./src/view/scripts.js",
-    "videojs-init": "./src/view/videojs-init.js",
     "dashboardBlockEditor": "./src/woocommerce/dashboardBlockEditor.js",
     "admin-dashboard": "./src/bplugins-admin/dashboard.js",
     "admin-post": "./src/bplugins-admin/post.js",
@@ -99,6 +106,7 @@ const blocksConfig = {
         use: [require.resolve("./bin/json-as-object-literal-loader.js")],
       },
       bplToolsTextDomainRule,
+      bplToolsFreeTextRule,
       ...(defaultConfig.module ? defaultConfig.module.rules : []),
     ],
   },
@@ -131,7 +139,7 @@ const elementorConfig = {
   },
   module: {
     ...defaultConfig.module,
-    rules: [bplToolsTextDomainRule, ...(defaultConfig.module ? defaultConfig.module.rules : [])],
+    rules: [bplToolsTextDomainRule, bplToolsFreeTextRule, ...(defaultConfig.module ? defaultConfig.module.rules : [])],
   },
   plugins: [
     ...defaultConfig.plugins.filter((plugin) => plugin && !['PhpFilePathsPlugin', 'CopyPlugin', 'RtlCssPlugin', 'CleanWebpackPlugin'].includes(plugin.constructor.name)),

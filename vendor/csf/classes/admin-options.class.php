@@ -214,7 +214,7 @@ if ( ! class_exists( 'CSF_Options' ) ) {
       $options   = ( ! empty( $response[$this->unique] ) ) ? $response[$this->unique] : array();
       $transient = ( ! empty( $response['csf_transient'] ) ) ? $response['csf_transient'] : array();
 
-      if ( wp_verify_nonce( $nonce, 'csf_options_nonce' ) ) {
+      if ( current_user_can( $this->args['menu_capability'] ) && wp_verify_nonce( $nonce, 'csf_options_nonce' ) ) {
 
         $importing  = false;
         $section_id = ( ! empty( $transient['section'] ) ) ? $transient['section'] : '';

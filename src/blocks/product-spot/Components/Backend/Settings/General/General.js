@@ -5,12 +5,11 @@ import { IconLibrary, Label, Notice } from "../../../../../../../../bpl-tools/Co
 import { updateData } from "../../../../../../../../bpl-tools/utils/functions";
 import { getNextId, themeSwitch } from "../../../../utils/functions";
 import HotspotItemPanel from "../../itemPanel/HotspotItemPanel";
-import { iconModeOptions, themeOptions } from "../../../../utils/options";
+import { themeOptions } from "../../../../utils/options";
 import { InlineDetailMediaUpload } from "../../../Panels/InlineDetailMediaUpload";
-import { PremiumBadge, PremiumPanel } from "../../../../../../../../bpl-tools/ProControls";
 import CustomItemsPanel from "../panel/CustomItemPanel";
 
-const General = ({ attributes, setAttributes, siteLocation }) => {
+const General = ({ attributes, setAttributes }) => {
   const { globalIcon, themeSl, img = {}, hotspots = [], activeIndex = 0 } = attributes || {};
 
   return (
@@ -48,28 +47,13 @@ const General = ({ attributes, setAttributes, siteLocation }) => {
         title={__("Product Hotspots", "panorama")}
         initialOpen={false}
       >
-        {hotspots?.length > 0 && <>
-          <SelectControl
-            label={__("Hotspot Icon Mode:", "panorama")}
-            labelPosition="left"
-            value="global"
-            options={iconModeOptions}
-            onChange={(val) => setAttributes({ iconMode: val })}
-          />
-          <Notice status='premium' isIcon={true}>
-            {__('Single mode icon is available in the Pro version.', 'panorama')}
-          </Notice>
-
-          {
-            <IconLibrary
-              className="mt10"
-              label={__("Select Icon:", "panorama")}
-              labelPosition="left"
-              value={getSafeIconValue(globalIcon)}
-              onChange={(val) => setAttributes({ globalIcon: val })}
-            />
-          }
-        </>}
+        {hotspots?.length > 0 && <IconLibrary
+          className="mt10"
+          label={__("Select Icon:", "panorama")}
+          labelPosition="left"
+          value={getSafeIconValue(globalIcon)}
+          onChange={(val) => setAttributes({ globalIcon: val })}
+        />}
 
         <CustomItemsPanel
           className="mt15"
@@ -87,31 +71,10 @@ const General = ({ attributes, setAttributes, siteLocation }) => {
           itemLabel="Spot"
         />
 
+        {hotspots?.length > 0 && <Notice status='info' isIcon={true} className="mt10">
+          {__('A different icon for each spot, hiding the title or description, and the index buttons column and gap are available in the Pro version.', 'panorama')}
+        </Notice>}
       </PanelBody>
-
-      {hotspots?.length > 0 && <>
-        <PanelBody
-          className="bPlPanelBody"
-          title={<>
-            {__('Options', 'panorama')}
-            <PremiumBadge />
-          </>}
-          initialOpen={false}
-        >
-          <PremiumPanel title={__('Pro Options', 'panorama')} description={__('Show/Hide Title & Description are available in the Pro version.', 'panorama')} pricingUrl={siteLocation} />
-        </PanelBody>
-
-        {themeSl === "sidepanel" && <PanelBody
-          className="bPlPanelBody"
-          title={<>
-            {__('Info Index Group', 'panorama')}
-            <PremiumBadge />
-          </>}
-          initialOpen={false}
-        >
-          <PremiumPanel title={__('Info Index Group', 'panorama')} description={__('Custom Info Index Group (Column & Gap) are available in the Pro version.', 'panorama')} pricingUrl={siteLocation} />
-        </PanelBody>}
-      </>}
     </>
   );
 };

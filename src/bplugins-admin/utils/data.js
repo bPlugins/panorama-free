@@ -1,4 +1,4 @@
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 import { gutenbergTabIcon, shortcodeTabIcon, elementorTabIcon } from "./icons";
 
 const slug = 'panorama';
@@ -73,13 +73,13 @@ export const demoInfo = {
 		},
 		{
 			icon: ``,
-			title: 'Gallery',
+			title: 'Gallery (Pro)',
 			type: 'iframe',
 			url: 'https://bblockswp.com/demo/panorama-gallery/'
 		},
 		{
 			icon: ``,
-			title: 'Tour 360°',
+			title: 'Tour 360° (Pro)',
 			type: 'iframe',
 			url: 'https://bblockswp.com/demo/panorama-tour-360/'
 		},
@@ -122,13 +122,13 @@ export const welcomeInfo = (adminUrl) => ({
 					{
 						num: 1,
 						title: 'Add the Panorama Block',
-						body: 'Open the block editor on any page or post. Click the <strong>+</strong> icon in the top-left corner or search for <strong>Panorama</strong> blocks (like Image 360°, Video 360°, Tour 360°) to insert them.',
+						body: 'Open the block editor on any page or post. Click the <strong>+</strong> icon in the top-left corner or search for <strong>Panorama</strong> blocks (like Image 360°, Video 360° or 360° Virtual Tour) to insert them.',
 						link: { url: `${adminUrl}post-new.php?post_type=page`, label: 'Open Editor' }
 					},
 					{
 						num: 2,
 						title: 'Select Media Source',
-						body: 'Choose your panoramic image or video file from your Media Library or upload a new one. For Tour 360°, configure scenes and hotspots.'
+						body: 'Choose your panoramic image or video file from your Media Library or upload a new one. For a 360° Virtual Tour, add scenes and hotspots.'
 					},
 					{
 						num: 3,
@@ -188,10 +188,11 @@ export const welcomeInfo = (adminUrl) => ({
 	changelogs: [
 		{
 			type: 'new',
-			version: '1.9.3 - 9 Dec, 2026',
+			version: '1.9.3 - 12 Dec, 2026',
 			list: [
 				'<strong>Security:</strong> Product Spot icons are saved as safe SVG only, and Product Spots are saved on WooCommerce products only.',
-				'<strong>Security:</strong> Panorama settings are saved only by users who can edit the post. The settings framework and the promo banner check user rights on their AJAX actions.',
+				'<strong>Security:</strong> Panorama settings are saved only by users who can edit the post. The settings framework checks user rights on its AJAX actions and saves options only for users who can manage them.',
+				'<strong>Security:</strong> The analytics endpoint accepts counts only for published posts that anyone can view. Views in the editors are not counted.',
 				'<strong>Security:</strong> The [product_spot] and [virtual-tour] shortcodes show only their own block and escape the output.',
 				'<strong>Security:</strong> Updated Pannellum to 2.5.7 (hotspot link security fix) and Video.js to 7.21.7.',
 				'<strong>Privacy:</strong> Analytics saves only what the free dashboard shows (no product or tour data), skips bots, limits how many counts one visitor can send and adds no script to every page.',
@@ -209,6 +210,11 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Fix:</strong> Two or more Google Street View viewers on one page all load, and the other viewers on the page keep working.',
 				'<strong>Fix:</strong> The block editor loads the Panorama blocks once instead of once per block.',
 				'<strong>Fix:</strong> Removed an invalid line from the Product Spot styles.',
+				'<strong>Privacy:</strong> Analytics counts are kept for 90 days again, as before 1.9.3.',
+				'<strong>Fix:</strong> The WooCommerce Product Spot editor loads its scripts and styles again.',
+				'<strong>Tweak:</strong> No lock icons, Pro badges or Pro-only panels in the settings, blocks and Elementor widgets. The Feature Compare lists show every free feature in the Free column.',
+				'<strong>Tweak:</strong> The copy-shortcode fields work from the admin script instead of inline onclick attributes.',
+				'<strong>Removed:</strong> The ended Black Friday sale page and banner, the QR Code upsell panel, and unused scripts, styles and images.',
 			]
 		},
 		{
@@ -252,8 +258,8 @@ export const welcomeInfo = (adminUrl) => ({
 		'Scene Transitions — Crossfade, Zoom & Walk-Through, Dip to Black and Blur effects between tour scenes.',
 		'Floor Plan Mini-Map — a dot for each scene, the visitor\'s view direction and click-to-go navigation.',
 		'QR Code — a printable QR code for every page or panorama with a 360° view, to open the tour on a phone.',
-		'Full Elementor support — unlock every panorama type and all Pro options in Elementor widgets.',
-		'360° Interaction Analytics Dashboard with impression logs, click stats, and conversion metrics.',
+		'Pro options in the Elementor widgets, the same as in the blocks.',
+		'More analytics: engagement trend chart, top clicked hotspots, content performance table, longer date ranges and CSV export.',
 		'Interactive WooCommerce Product Hotspots with price badges and instant Add to Cart.',
 		'WooCommerce Single Product 360° Video & custom gallery placement options.',
 		'Rich Image, Video, and Product hotspots in Multi-Scene Virtual Tours.',
@@ -263,6 +269,19 @@ export const welcomeInfo = (adminUrl) => ({
 		'360° Video Picture-in-Picture mode and playback speed controls (0.5x to 2x).',
 	]
 })
+
+// Texts of the Feature Compare page: everything in the Free column works in the free plugin.
+export const compareHero = {
+	eyebrow: __('Compare', 'panorama'),
+	title: __('Free vs Pro at a glance', 'panorama'),
+	description: __('Everything in the Free column works in this plugin. The Pro column shows what Panorama Pro adds.', 'panorama'),
+};
+
+export const compareCta = {
+	title: __('Need the Pro features?', 'panorama'),
+	description: __('Panorama Pro adds galleries, scene transitions, a floor plan, more analytics and more options, with updates and priority support and a 14-day money-back guarantee.', 'panorama'),
+	ctaLabel: __('See Pro plans', 'panorama'),
+};
 
 /**
  * Copy of https://api.bplugins.com/wp-json/bpl/v1/products/8824 with only what the Pricing and Feature Compare
@@ -282,7 +301,28 @@ export const productInfo = {
                     "title": "Embed 360 photos, videos, or Google Street locations easily."
                 },
                 {
-                    "title": "Create stunning galleries of your 360-degree photos."
+                    "title": "Supports 3D images, 360&deg; photos, videos, and virtual tours."
+                },
+                {
+                    "title": "Create 360&deg; tours with hotspots and default navigation."
+                },
+                {
+                    "title": "Access Google Street View with panorama ID support."
+                },
+                {
+                    "title": "Product Spot: hotspots on product images, also on WooCommerce product pages."
+                },
+                {
+                    "title": "Set the initial view to define starting angle."
+                },
+                {
+                    "title": "Drag, zoom and keyboard navigation in every panorama."
+                },
+                {
+                    "title": "Interaction analytics: views, hotspot clicks and viewing time for today and the last 7 days."
+                },
+                {
+                    "title": "Elementor widgets for every panorama type."
                 },
                 {
                     "title": "Lightweight plugin that keeps your website running fast."
@@ -291,13 +331,13 @@ export const productInfo = {
                     "title": "Supports external links or WordPress media library files."
                 },
                 {
-                    "title": "Works seamlessly with Elementor using simple shortcodes."
-                },
-                {
                     "title": "Clean, easy-to-use interface for a great experience."
                 },
                 {
                     "title": "Shortcode API lets you embed anywhere easily."
+                },
+                {
+                    "title": "Enjoy smooth, user-friendly controls for immersive experiences."
                 }
             ]
         },
@@ -337,7 +377,28 @@ export const productInfo = {
                     "title": "Embed 360 photos, videos, or Google Street locations easily."
                 },
                 {
-                    "title": "Create stunning galleries of your 360-degree photos."
+                    "title": "Supports 3D images, 360&deg; photos, videos, and virtual tours."
+                },
+                {
+                    "title": "Create 360&deg; tours with hotspots and default navigation."
+                },
+                {
+                    "title": "Access Google Street View with panorama ID support."
+                },
+                {
+                    "title": "Product Spot: hotspots on product images, also on WooCommerce product pages."
+                },
+                {
+                    "title": "Set the initial view to define starting angle."
+                },
+                {
+                    "title": "Drag, zoom and keyboard navigation in every panorama."
+                },
+                {
+                    "title": "Interaction analytics: views, hotspot clicks and viewing time for today and the last 7 days."
+                },
+                {
+                    "title": "Elementor widgets for every panorama type."
                 },
                 {
                     "title": "Lightweight plugin that keeps your website running fast."
@@ -346,28 +407,25 @@ export const productInfo = {
                     "title": "Supports external links or WordPress media library files."
                 },
                 {
-                    "title": "Works seamlessly with Elementor using simple shortcodes."
-                },
-                {
                     "title": "Clean, easy-to-use interface for a great experience."
                 },
                 {
                     "title": "Shortcode API lets you embed anywhere easily."
                 },
                 {
-                    "title": "Supports 3D images, 360&deg; photos, videos, and virtual tours."
+                    "title": "Enjoy smooth, user-friendly controls for immersive experiences."
+                },
+                {
+                    "title": "Original resolution images for sharper large panoramas."
                 },
                 {
                     "title": "Auto-rotate activates after inactivity for smooth viewing."
                 },
                 {
-                    "title": "Set the initial view to define starting angle."
-                },
-                {
                     "title": "Add and customize navigation controls for panoramas easily."
                 },
                 {
-                    "title": "Enable or disable fullscreen for videos and panoramas."
+                    "title": "Show or hide the fullscreen, settings and seek bar controls of videos."
                 },
                 {
                     "title": "Includes picture-in-picture and playback speed options."
@@ -376,28 +434,25 @@ export const productInfo = {
                     "title": "Show or hide titles and authors with customization."
                 },
                 {
+                    "title": "Compass, and options to turn off dragging, zoom and keyboard controls."
+                },
+                {
+                    "title": "Scene transitions, floor plan and image, video and product hotspots in virtual tours."
+                },
+                {
+                    "title": "Create stunning galleries of your 360-degree photos."
+                },
+                {
                     "title": "Manage and organize galleries with image and video support."
                 },
                 {
                     "title": "Customize columns, spacing, and gallery item display limits."
                 },
                 {
-                    "title": "Drag, zoom, and compass for better navigation."
-                },
-                {
-                    "title": "Disable keyboard and double-click zoom for refined control."
-                },
-                {
-                    "title": "Access Google Street View with panorama ID support."
-                },
-                {
-                    "title": "Create 360&deg; tours with hotspots and default navigation."
-                },
-                {
                     "title": "Customize the Load More button for smoother galleries."
                 },
                 {
-                    "title": "Enjoy smooth, user-friendly controls for immersive experiences."
+                    "title": "WooCommerce product hotspots with price badges and Add to Cart."
                 }
             ]
         }

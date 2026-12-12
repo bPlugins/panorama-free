@@ -32,6 +32,7 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected =
 
         const formData = new FormData();
         formData.append('event_type', eventType);
+        if (analyticsData.postId) formData.append('post_id', analyticsData.postId);
         if (extraData.hotspotLabel) formData.append('hotspot_label', extraData.hotspotLabel);
         if (extraData.dwellTime) formData.append('dwell_time', extraData.dwellTime);
 

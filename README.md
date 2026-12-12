@@ -16,7 +16,7 @@
 ### 💎 Core Functionality (Free)
 Everything you need to build an immersive 360° experience on your site:
 - **360° Image & Video Viewers:** Embed stunning equirectangular panoramic photos and 360-degree videos with full player navigation and a volume control for visitors.
-- **Multi-Scene Virtual Tours:** Connect as many scenes as you need, with interactive hotspots (Info, Scene, Link) and smooth transitions.
+- **Multi-Scene Virtual Tours:** Connect as many scenes as you need, with interactive hotspots (Info, Scene, Link).
 - **Native Elementor Widgets:** Use every panorama type right inside Elementor with live preview — 360° Image, 3D Image, Video, 360° Video, Google Street View, Virtual Tour (with a visual hotspot editor), Product Spot and Saved Panorama.
 - **7 Dedicated Gutenberg Blocks:** Specialized blocks for Image 360°, Image 3D, Video, Video 360°, Google Street View, Virtual Tour, and Product Spot.
 - **WooCommerce Product Panorama Embed:** Display 360° images on your single product page (top, bottom, replace main image, or a dedicated "360° View" tab) with auto-rotate — no coding required.
@@ -27,11 +27,11 @@ Everything you need to build an immersive 360° experience on your site:
 - **Device Orientation (Gyroscope):** Enable mobile and tablet visitors to explore 360° panoramas and virtual tours naturally by tilting and moving their physical device.
 - **Initial View & FOV / Zoom Control:** Customize and lock the starting camera angle (Pitch, Yaw, HFOV) with a single click using the "Set as Initial View" button in block editor or admin metabox.
 - **Auto Rotate & Camera Controls:** Keep viewers engaged with automated panning and customizable rotation speeds.
-- **360° Interaction Analytics Dashboard (Today & 7-Day Overview):** Monitor viewer impressions, hotspot click counts, and active view duration for today or the last 7 days, directly from your WordPress dashboard. Only the last 7 days of data are kept.
+- **360° Interaction Analytics Dashboard (Today & 7-Day Overview):** Monitor viewer impressions, hotspot click counts, and active view duration for today or the last 7 days, directly from your WordPress dashboard. The counts are kept for 90 days.
 - **Developer Shortcode API & Embed URLs:** Universal shortcodes `[panorama id="123"]`, `[virtual-tour id="456"]`, `[product_spot id="789"]`, and shareable iframe embed URLs. Direct image and video links (CDN or other hosts) work too.
 
 ### 👑 Premium Power (Pro)
-Unlock advanced features for premium real estate tours, vehicle showcases, and interactive 3D portfolios:
+Panorama Pro adds advanced features for real estate tours, vehicle showcases, and interactive 3D portfolios:
 - **Scene Transitions:** Move between Virtual Tour and Tour 360° scenes with Crossfade, Zoom & Walk-Through, Dip to Black or Blur to Clear effects, with an adjustable transition duration.
 - **Floor Plan Mini-Map:** Show a floor plan over the Virtual Tour with a dot for each scene; visitors see where they are and which way they look, and click a dot to go there.
 - **QR Code Sharing:** Get a QR code for any page or panorama that shows a 360° view, to print on brochures and signs or share; visitors scan it to open the tour on their phone.
@@ -41,7 +41,7 @@ Unlock advanced features for premium real estate tours, vehicle showcases, and i
 - **Original Resolution Images:** Show large Image 360°, Image 3D and WooCommerce product images at the size you uploaded them, instead of the 2560px copy WordPress makes, for a noticeably sharper view.
 - **Panorama Gallery & Tour 360° (blocks and Elementor widgets):** Display multiple panoramas in beautiful responsive columns, grids, and Load More pagination.
 - **Panorama Gallery Title, Description & Read More:** Add custom titles and descriptions to gallery items with full typography controls, color customization, text truncation (Ellipsis toggle), and customizable "Read More / Read Less" buttons.
-- **Full Elementor Support:** Unlock every panorama type and all Pro options in the Elementor widgets.
+- **Pro options in Elementor:** The Pro options of every panorama type in the Elementor widgets too.
 - **Advanced 360° Interaction Analytics Dashboard:** Track extended lifetime analytics data, WooCommerce sales conversions, custom date range filters, an engagement trend chart, top clicked hotspots, live activity streams and CSV export.
 - **Preview Cover Image & Custom Load Button:** Display a lightweight preview cover image with a customizable load button (e.g., "Click to Explore 360°") to maximize page loading speed.
 - **Custom Player & Navigation Controllers:** Add custom UI buttons for Pan Up, Down, Left, Right, Zoom, Fullscreen, and Video Playback Speed (0.5x, 1x, 1.5x, 2x) with Picture-in-Picture mode.

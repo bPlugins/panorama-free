@@ -151,10 +151,8 @@ class ProductMeta{
                 'content' => '
                   <div class="bppiv-pro-notice-box">
                     <div class="bppiv-pro-notice-head">
-                      <span class="bppiv-pro-notice-icon dashicons dashicons-unlock" aria-hidden="true"></span>
-                      <h4 class="bppiv-pro-notice-title">' . esc_html__('Unlock More with Panorama Pro', 'panorama') . '</h4>
+                      <h4 class="bppiv-pro-notice-title">' . esc_html__('Panorama Pro adds:', 'panorama') . '</h4>
                     </div>
-                    <p class="bppiv-pro-notice-intro">' . esc_html__('Upgrade to use these features on your product pages:', 'panorama') . '</p>
                     <ul class="bppiv-pro-notice-list">
                       <li>
                         <span class="bppiv-pro-notice-check dashicons dashicons-yes" aria-hidden="true"></span>

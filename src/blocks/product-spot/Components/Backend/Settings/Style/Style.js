@@ -26,7 +26,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           units={[pxUnit(), perUnit()]}
         />
 
-        <Notice status='premium' isIcon={true}>
+        <Notice status='info' isIcon={true}>
           {__('Image Radius is available in the Pro version.', 'panorama')}
         </Notice>
 
@@ -55,7 +55,7 @@ const Style = ({ attributes, setAttributes, device }) => {
             units={[pxUnit()]}
           />
 
-          <Notice status='premium' isIcon={true}>
+          <Notice status='info' isIcon={true}>
             {__('Border & Padding are available in the Pro version.', 'panorama')}
           </Notice>
         </PanelBody>
@@ -102,7 +102,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           }}
         />
 
-        <Notice status='premium' isIcon={true}>
+        <Notice status='info' isIcon={true}>
           {__('Radius & Padding are available in the Pro version.', 'panorama')}
         </Notice>
       </PanelBody>}
@@ -116,7 +116,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           }}
         />
 
-        <Notice status='premium' isIcon={true}>
+        <Notice status='info' isIcon={true}>
           {__('Typography is available in the Pro version.', 'panorama')}
         </Notice>
       </PanelBody>} </>
@@ -131,7 +131,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           }}
         />
 
-        <Notice status='premium' isIcon={true}>
+        <Notice status='info' isIcon={true}>
           {__('Typography is available in the Pro version.', 'panorama')}
         </Notice>
       </PanelBody>} </>
@@ -164,7 +164,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           }}
         />
 
-        <Notice status='premium' isIcon={true}>
+        <Notice status='info' isIcon={true}>
           {__('Radius is available in the Pro version.', 'panorama')}
         </Notice>
 

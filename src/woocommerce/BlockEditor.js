@@ -10,7 +10,7 @@ function BlockEditor() {
     const editorRoot = document.getElementById('psb-block-editor-root');
     const savedBlocks = editorRoot?.dataset?.blocks;
     const spotPosition = editorRoot?.getAttribute("spot-position");
-    const { ajaxUrl, nonce, postId } = window?.psb_ajax || {};
+    const { ajaxUrl, nonce, postId } = window?.bppivProductSpot || window?.psb_ajax || {};
     const [loading, setLoading] = useState(false);
     const [selectedSpotPosition, setSelectedSpotPosition] = useState(spotPosition || "none");
 
@@ -56,7 +56,7 @@ function BlockEditor() {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                 body: new URLSearchParams({
-                    action: 'psb_save_product_spot',
+                    action: 'bppiv_save_product_spot',
                     nonce,
                     post_id: postId,
                     blocks: JSON.stringify(blocks[0].attributes),

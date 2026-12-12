@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (panoramas.length > 0 && window.bppivAnalyticsData && window.bppivAnalyticsData.enabled && window.bppivAnalyticsData.endpoint) {
     const formData = new FormData();
     formData.append('event_type', 'impression');
+    if (window.bppivAnalyticsData.postId) formData.append('post_id', window.bppivAnalyticsData.postId);
     fetch(window.bppivAnalyticsData.endpoint, { method: 'POST', body: formData, keepalive: true }).catch(() => {});
   }
 

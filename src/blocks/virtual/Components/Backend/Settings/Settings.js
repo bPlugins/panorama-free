@@ -5,9 +5,8 @@ import { tabController, updateData } from "../../../../../../../bpl-tools/utils/
 import { generalStyleTabs } from "../../../utils/options";
 import General from "./General/General";
 import Style from "./Style/Style";
-import { AdvertiseCard } from "../../../../../../../bpl-tools/ProControls";
 
-const Settings = ({ attributes, setAttributes, device, setCurrentScene, siteLocation }) => {
+const Settings = ({ attributes, setAttributes, device, setCurrentScene }) => {
 	const { scenes = [], layout } = attributes;
 	const { alignSl } = layout;
 
@@ -33,7 +32,6 @@ const Settings = ({ attributes, setAttributes, device, setCurrentScene, siteLoca
 					</TabPanel>
 				)}
 
-				<AdvertiseCard planLink={siteLocation || 'https://bplugins.com/products/panorama/pricing'} />
 			</InspectorControls>
 
 			{scenes?.length > 0 && (
