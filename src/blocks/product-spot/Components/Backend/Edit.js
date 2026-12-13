@@ -23,7 +23,7 @@ const Edit = (props) => {
     clientId
   }
 
-  const shortcode = `[product_spot id=${currentPostId}]`;
+  const shortcode = `[bppiv_product_spot id=${currentPostId}]`;
 
   const iframeUrl = `${siteUrl}/?p=${currentPostId}`;
 

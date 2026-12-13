@@ -4,7 +4,7 @@
  * Plugin Name: Panorama – 360 Panorama Viewer, Virtual Tour Builder & 360 Video Player
  * Description: A lite Weight Plugin that helps you, Easily display panoramic 360 degree images / videos into WordPress Website in Post, Page, Widget Area using shortCode. 
  * Plugin URI:  https://bplugins.com/products/panorama
- * Version: 1.9.3
+ * Version: 1.9.4
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv2 or later
@@ -19,7 +19,7 @@ if ( !defined( 'ABSPATH' ) ) {
 }
 
 if ( function_exists( 'panorama_fs' ) ) {
-    panorama_fs()->set_basename( true, __FILE__ );
+    panorama_fs()->set_basename( false, __FILE__ );
 } else {
     // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
     function panorama_fs() {
@@ -60,11 +60,15 @@ if ( function_exists( 'panorama_fs' ) ) {
     }
 
     panorama_fs();
+    // The opt-in screen uses the plugin's own icon, so Freemius does not download one from WordPress.org.
+    panorama_fs()->add_filter( 'plugin_icon', function () {
+        return dirname( __FILE__ ) . '/assets/images/dashboard/icon-128x128.png';
+    } );
     // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
     do_action( 'panorama_fs_loaded' );
 
     define( 'BPPIV_PLUGIN_DIR', plugin_dir_url( __FILE__ ) );
-    define( 'BPPIV_VERSION', '1.9.3' );
+    define( 'BPPIV_VERSION', '1.9.4' );
     defined( 'BPPIV_PATH' )     || define( 'BPPIV_PATH',     plugin_dir_path( __FILE__ ) );
     defined( 'BPPIV__FILE__' )  || define( 'BPPIV__FILE__',  __FILE__ );
     define( 'BPPIV_HAS_PRO', false );

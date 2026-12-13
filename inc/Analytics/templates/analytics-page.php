@@ -7,21 +7,29 @@ global $wpdb;
 $bppiv_upgrade_url = admin_url('edit.php?post_type=bppiv-image-viewer&page=bppiv-support#/pricing');
 $bppiv_logs_table = $wpdb->prefix . 'bppiv_analytics_logs';
 
-// The free dashboard shows Today and the last 7 days.
-// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-$bppiv_range = (isset($_GET['range']) && 'today' === sanitize_key($_GET['range'])) ? 'today' : '7days';
-
-// Logs are saved in the site's time zone (current_time('mysql')), so "today" is the site's day.
-$bppiv_today = current_time('Y-m-d');
-
-$bppiv_where_clause = "WHERE 1=1";
-
-if ($bppiv_range === 'today') {
-    $bppiv_where_clause .= $wpdb->prepare(" AND created_at >= %s", $bppiv_today . ' 00:00:00');
-} elseif ($bppiv_range === '7days') {
-    $bppiv_date_limit = gmdate('Y-m-d H:i:s', strtotime('-7 days'));
-    $bppiv_where_clause .= $wpdb->prepare(" AND created_at >= %s", $bppiv_date_limit);
+// Date ranges: today and the last 7, 30 or 90 days (90 days is how long logs are kept).
+$bppiv_retention_days = max(1, (int) apply_filters('bppiv_analytics_log_retention_days', 90));
+$bppiv_ranges = array(
+    'today'  => array('days' => 0, 'label' => __('Today', 'panorama')),
+    '7days'  => array('days' => 7, 'label' => __('7 Days', 'panorama')),
+    '30days' => array('days' => 30, 'label' => __('30 Days', 'panorama')),
+    '90days' => array('days' => 90, 'label' => __('90 Days', 'panorama')),
+);
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a read-only view filter, checked against the list above.
+$bppiv_range = isset($_GET['range']) ? sanitize_key(wp_unslash($_GET['range'])) : '7days';
+if (!isset($bppiv_ranges[$bppiv_range])) {
+    $bppiv_range = '7days';
 }
+
+// Logs are saved in the site's time zone (current_time('mysql')), so the cutoff uses it too.
+if ('today' === $bppiv_range) {
+    $bppiv_cutoff = current_time('Y-m-d') . ' 00:00:00';
+} else {
+    $bppiv_days = min($bppiv_ranges[$bppiv_range]['days'], max(7, $bppiv_retention_days));
+    $bppiv_cutoff = wp_date('Y-m-d H:i:s', time() - $bppiv_days * DAY_IN_SECONDS);
+}
+
+$bppiv_where_clause = "WHERE 1=1" . $wpdb->prepare(" AND created_at >= %s", $bppiv_cutoff);
 
 // Fetch KPI Summaries
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
@@ -51,15 +59,11 @@ $bppiv_avg_clicks_per_view = $bppiv_total_views > 0 ? round($bppiv_total_clicks 
                 <span class="bppiv-date-tabs-label"><?php esc_html_e('Date Range:', 'panorama'); ?></span>
                 <div class="bppiv-date-tabs">
                 
-                <!-- Today Tab -->
-                <a href="<?php echo esc_url(add_query_arg('range', 'today')); ?>" class="bppiv-tab-btn <?php echo $bppiv_range === 'today' ? 'bppiv-tab-active' : ''; ?>">
-                    <?php esc_html_e('Today', 'panorama'); ?>
+                <?php foreach ($bppiv_ranges as $bppiv_range_key => $bppiv_range_item) : ?>
+                <a href="<?php echo esc_url(add_query_arg('range', $bppiv_range_key)); ?>" class="bppiv-tab-btn <?php echo $bppiv_range === $bppiv_range_key ? 'bppiv-tab-active' : ''; ?>">
+                    <?php echo esc_html($bppiv_range_item['label']); ?>
                 </a>
-
-                <!-- 7 Days Tab -->
-                <a href="<?php echo esc_url(add_query_arg('range', '7days')); ?>" class="bppiv-tab-btn <?php echo $bppiv_range === '7days' ? 'bppiv-tab-active' : ''; ?>">
-                    <?php esc_html_e('7 Days', 'panorama'); ?>
-                </a>
+                <?php endforeach; ?>
 
             </div>
             </div>
@@ -115,7 +119,7 @@ $bppiv_avg_clicks_per_view = $bppiv_total_views > 0 ? round($bppiv_total_clicks 
     </div>
 
     <p class="bppiv-pro-note">
-        <?php esc_html_e('The engagement trend chart, top clicked hotspots, content performance table, live activity stream, longer date ranges, WooCommerce cart metrics and CSV export are available in Panorama Pro.', 'panorama'); ?>
+        <?php esc_html_e('The engagement trend chart, top clicked hotspots, content performance table, live activity stream, WooCommerce cart metrics and CSV export are available in Panorama Pro.', 'panorama'); ?>
         <a href="<?php echo esc_url($bppiv_upgrade_url); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Learn more', 'panorama'); ?></a>
     </p>
 </div>

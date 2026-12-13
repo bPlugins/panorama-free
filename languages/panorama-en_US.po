@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Panorama – 360 Panorama Viewer, Virtual Tour Builder & 360 Video Player 1.9.3\n"
+"Project-Id-Version: Panorama – 360 Panorama Viewer, Virtual Tour Builder & 360 Video Player 1.9.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/panorama\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-12T17:41:29+00:00\n"
+"POT-Creation-Date: 2026-12-13T03:56:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: panorama\n"
@@ -56,65 +56,73 @@ msgstr ""
 msgid "Analytics Template Not Found"
 msgstr ""
 
-#: inc/Analytics/templates/analytics-page.php:43
-msgid "360° Interaction Analytics Dashboard"
-msgstr ""
-
-#: inc/Analytics/templates/analytics-page.php:45
-msgid "Monitor customer engagement, hotspot interactions, and 360° tour view durations."
-msgstr ""
-
-#: inc/Analytics/templates/analytics-page.php:51
-msgid "Date Range:"
-msgstr ""
-
-#: inc/Analytics/templates/analytics-page.php:56
+#: inc/Analytics/templates/analytics-page.php:13
 msgid "Today"
 msgstr ""
 
-#: inc/Analytics/templates/analytics-page.php:61
+#: inc/Analytics/templates/analytics-page.php:14
 msgid "7 Days"
 msgstr ""
 
-#: inc/Analytics/templates/analytics-page.php:76
+#: inc/Analytics/templates/analytics-page.php:15
+msgid "30 Days"
+msgstr ""
+
+#: inc/Analytics/templates/analytics-page.php:16
+msgid "90 Days"
+msgstr ""
+
+#: inc/Analytics/templates/analytics-page.php:51
+msgid "360° Interaction Analytics Dashboard"
+msgstr ""
+
+#: inc/Analytics/templates/analytics-page.php:53
+msgid "Monitor customer engagement, hotspot interactions, and 360° tour view durations."
+msgstr ""
+
+#: inc/Analytics/templates/analytics-page.php:59
+msgid "Date Range:"
+msgstr ""
+
+#: inc/Analytics/templates/analytics-page.php:80
 msgid "360° VIEWER IMPRESSIONS"
 msgstr ""
 
-#: inc/Analytics/templates/analytics-page.php:79
+#: inc/Analytics/templates/analytics-page.php:83
 msgid "Total 360 viewer loads"
 msgstr ""
 
-#: inc/Analytics/templates/analytics-page.php:86
+#: inc/Analytics/templates/analytics-page.php:90
 msgid "HOTSPOT INTERACTIONS"
 msgstr ""
 
 #. translators: %s: average hotspot clicks per view.
-#: inc/Analytics/templates/analytics-page.php:91
+#: inc/Analytics/templates/analytics-page.php:95
 #, php-format
 msgid "%s Avg Clicks / View"
 msgstr ""
 
-#: inc/Analytics/templates/analytics-page.php:99
+#: inc/Analytics/templates/analytics-page.php:103
 msgid "UNIQUE HOTSPOTS CLICKED"
 msgstr ""
 
-#: inc/Analytics/templates/analytics-page.php:102
+#: inc/Analytics/templates/analytics-page.php:106
 msgid "Distinct hotspots engaged"
 msgstr ""
 
-#: inc/Analytics/templates/analytics-page.php:109
+#: inc/Analytics/templates/analytics-page.php:113
 msgid "AVG. ENGAGEMENT TIME"
 msgstr ""
 
-#: inc/Analytics/templates/analytics-page.php:112
+#: inc/Analytics/templates/analytics-page.php:116
 msgid "Active 360 view duration"
 msgstr ""
 
-#: inc/Analytics/templates/analytics-page.php:118
-msgid "The engagement trend chart, top clicked hotspots, content performance table, live activity stream, longer date ranges, WooCommerce cart metrics and CSV export are available in Panorama Pro."
+#: inc/Analytics/templates/analytics-page.php:122
+msgid "The engagement trend chart, top clicked hotspots, content performance table, live activity stream, WooCommerce cart metrics and CSV export are available in Panorama Pro."
 msgstr ""
 
-#: inc/Analytics/templates/analytics-page.php:119
+#: inc/Analytics/templates/analytics-page.php:123
 msgid "Learn more"
 msgstr ""
 
@@ -193,25 +201,25 @@ msgstr ""
 msgid "The demo file could not be copied."
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:84
+#: inc/Base/EnqueueAssets.php:86
 #: src/components/ClipBoard/ShortcodeBox.js:64
 #: src/components/ClipBoard/ShortcodeBox.js:114
 msgid "Copied!"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:85
+#: inc/Base/EnqueueAssets.php:87
 msgid "Press Ctrl+C to copy"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:86
+#: inc/Base/EnqueueAssets.php:88
 msgid "Type:"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:87
+#: inc/Base/EnqueueAssets.php:89
 msgid "Change the panorama type in Configuration"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:88
+#: inc/Base/EnqueueAssets.php:90
 #: inc/Elementor/Widgets/Image3D.php:49
 #: inc/Elementor/Widgets/Image360.php:65
 #: inc/Elementor/Widgets/ProductSpot.php:43
@@ -222,49 +230,49 @@ msgstr ""
 msgid "Image"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:89
+#: inc/Base/EnqueueAssets.php:91
 #: inc/Elementor/Widgets/Video360.php:46
 msgid "360° Video"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:97
+#: inc/Base/EnqueueAssets.php:99
 msgid "How to Find Google Street View Panorama ID"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:99
+#: inc/Base/EnqueueAssets.php:101
 msgid "Open Google Maps"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:100
+#: inc/Base/EnqueueAssets.php:102
 msgid "Search your location"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:101
+#: inc/Base/EnqueueAssets.php:103
 msgid "Drag the yellow Street View icon onto a road"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:102
+#: inc/Base/EnqueueAssets.php:104
 msgid "Copy the URL from your browser"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:103
+#: inc/Base/EnqueueAssets.php:105
 msgid "Find panoid= in the URL"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:104
+#: inc/Base/EnqueueAssets.php:106
 msgid "Copy the text after panoid="
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:106
+#: inc/Base/EnqueueAssets.php:108
 msgid "Example:"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:107
+#: inc/Base/EnqueueAssets.php:109
 msgid "Panorama ID:"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:108
-#: inc/Base/registerPostType.php:290
+#: inc/Base/EnqueueAssets.php:110
+#: inc/Base/registerPostType.php:292
 msgid "Close"
 msgstr ""
 
@@ -682,17 +690,17 @@ msgstr ""
 msgid "Title & Author"
 msgstr ""
 
-#: inc/Base/registerPostType.php:47
-#: inc/Base/registerPostType.php:48
 #: inc/Base/registerPostType.php:49
+#: inc/Base/registerPostType.php:50
+#: inc/Base/registerPostType.php:51
 #: inc/Elementor/Elementor.php:52
 msgid "Panorama Viewer"
 msgstr ""
 
-#: inc/Base/registerPostType.php:50
-#: inc/Base/registerPostType.php:51
-#: inc/Base/registerPostType.php:83
-#: inc/Base/registerPostType.php:107
+#: inc/Base/registerPostType.php:52
+#: inc/Base/registerPostType.php:53
+#: inc/Base/registerPostType.php:85
+#: inc/Base/registerPostType.php:109
 #: src/blocks/product-spot/Components/Backend/Settings/panel/CustomItemPanel.js:92
 #: src/blocks/product-spot/Components/Backend/Settings/panel/CustomItemPanel.js:96
 #: src/blocks/virtual/Components/CustomItemsPanel/CustomItemsPanel.js:130
@@ -700,173 +708,173 @@ msgstr ""
 msgid "Add New"
 msgstr ""
 
-#: inc/Base/registerPostType.php:52
+#: inc/Base/registerPostType.php:54
 msgid "New Panorama "
 msgstr ""
 
-#: inc/Base/registerPostType.php:53
+#: inc/Base/registerPostType.php:55
 msgid "Edit Panorama "
 msgstr ""
 
-#: inc/Base/registerPostType.php:54
+#: inc/Base/registerPostType.php:56
 msgid "View Panorama "
 msgstr ""
 
-#: inc/Base/registerPostType.php:55
+#: inc/Base/registerPostType.php:57
 msgid "All Panoramas"
 msgstr ""
 
-#: inc/Base/registerPostType.php:56
+#: inc/Base/registerPostType.php:58
 msgid "Sorry, we couldn't find the Panorama you are looking for."
 msgstr ""
 
-#: inc/Base/registerPostType.php:60
+#: inc/Base/registerPostType.php:62
 msgid "Panorama Options."
 msgstr ""
 
-#: inc/Base/registerPostType.php:81
+#: inc/Base/registerPostType.php:83
 #: inc/Elementor/Widgets/VirtualTour.php:28
 msgid "360° Virtual Tour"
 msgstr ""
 
-#: inc/Base/registerPostType.php:82
+#: inc/Base/registerPostType.php:84
 msgid "Virtual Tour"
 msgstr ""
 
-#: inc/Base/registerPostType.php:84
+#: inc/Base/registerPostType.php:86
 msgid "Add New Tour"
 msgstr ""
 
-#: inc/Base/registerPostType.php:85
+#: inc/Base/registerPostType.php:87
 msgid "Edit Tour"
 msgstr ""
 
-#: inc/Base/registerPostType.php:86
+#: inc/Base/registerPostType.php:88
 msgid "There was no tour please add one"
 msgstr ""
 
-#: inc/Base/registerPostType.php:87
+#: inc/Base/registerPostType.php:89
 msgid "Search Tour"
 msgstr ""
 
-#: inc/Base/registerPostType.php:88
+#: inc/Base/registerPostType.php:90
 msgid "View Tour"
 msgstr ""
 
-#: inc/Base/registerPostType.php:89
+#: inc/Base/registerPostType.php:91
 msgid "No Tour found in trash"
 msgstr ""
 
-#: inc/Base/registerPostType.php:90
+#: inc/Base/registerPostType.php:92
 msgid "Tour updated"
 msgstr ""
 
-#: inc/Base/registerPostType.php:105
-#: inc/Base/registerPostType.php:106
+#: inc/Base/registerPostType.php:107
+#: inc/Base/registerPostType.php:108
 #: inc/Elementor/Widgets/ProductSpot.php:21
-#: product-spot.php:224
+#: product-spot.php:226
 msgid "Product Spot"
 msgstr ""
 
-#: inc/Base/registerPostType.php:108
+#: inc/Base/registerPostType.php:110
 msgid "Add New Product Spot"
 msgstr ""
 
-#: inc/Base/registerPostType.php:109
+#: inc/Base/registerPostType.php:111
 msgid "Edit Product Spot"
 msgstr ""
 
-#: inc/Base/registerPostType.php:110
+#: inc/Base/registerPostType.php:112
 msgid "There was no product spot please add one"
 msgstr ""
 
-#: inc/Base/registerPostType.php:111
+#: inc/Base/registerPostType.php:113
 msgid "Search Product Spot"
 msgstr ""
 
-#: inc/Base/registerPostType.php:112
+#: inc/Base/registerPostType.php:114
 msgid "View Product Spot"
 msgstr ""
 
-#: inc/Base/registerPostType.php:113
+#: inc/Base/registerPostType.php:115
 msgid "No Product Spot found in trash"
 msgstr ""
 
-#: inc/Base/registerPostType.php:114
+#: inc/Base/registerPostType.php:116
 msgid "Product Spot updated"
 msgstr ""
 
-#: inc/Base/registerPostType.php:192
-#: inc/Base/registerPostType.php:208
-#: product-spot.php:356
+#: inc/Base/registerPostType.php:194
+#: inc/Base/registerPostType.php:210
+#: product-spot.php:362
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: inc/Base/registerPostType.php:267
+#: inc/Base/registerPostType.php:269
 msgid "Shortcode"
 msgstr ""
 
-#: inc/Base/registerPostType.php:268
+#: inc/Base/registerPostType.php:270
 msgid "Paste it in any post or page."
 msgstr ""
 
-#: inc/Base/registerPostType.php:270
+#: inc/Base/registerPostType.php:272
 msgid "Click to select"
 msgstr ""
 
-#: inc/Base/registerPostType.php:273
+#: inc/Base/registerPostType.php:275
 msgid "Copy"
 msgstr ""
 
-#: inc/Base/registerPostType.php:279
+#: inc/Base/registerPostType.php:281
 #: src/components/ClipBoard/ShortcodeBox.js:73
 msgid "Embed"
 msgstr ""
 
-#: inc/Base/registerPostType.php:280
+#: inc/Base/registerPostType.php:282
 msgid "Show this panorama on other websites."
 msgstr ""
 
-#: inc/Base/registerPostType.php:283
+#: inc/Base/registerPostType.php:285
 msgid "Get Embed Code"
 msgstr ""
 
-#: inc/Base/registerPostType.php:291
+#: inc/Base/registerPostType.php:293
 msgid "Embed Panorama"
 msgstr ""
 
-#: inc/Base/registerPostType.php:292
+#: inc/Base/registerPostType.php:294
 msgid "Copy this code and paste it into an HTML or Custom HTML block on any website."
 msgstr ""
 
-#: inc/Base/registerPostType.php:298
+#: inc/Base/registerPostType.php:300
 #: src/components/ClipBoard/ShortcodeBox.js:114
 msgid "Copy Embed Code"
 msgstr ""
 
-#: inc/Base/registerPostType.php:301
+#: inc/Base/registerPostType.php:303
 msgid "<strong>Note:</strong> For Video 360°, the iframe and the height-resizer script work together. If the video looks misaligned on your page, wrap both inside a <code>&lt;div&gt;</code> container."
 msgstr ""
 
-#: inc/Base/registerPostType.php:303
+#: inc/Base/registerPostType.php:305
 msgid "<strong>Note:</strong> If the panorama looks misaligned on your page, wrap the iframe inside a <code>&lt;div&gt;</code> container. This fixes alignment in some editors."
 msgstr ""
 
-#: inc/Base/registerPostType.php:305
+#: inc/Base/registerPostType.php:307
 msgid "<strong>Note:</strong> If the embedded panorama does not show, go to <em>Settings → Permalinks</em> in your WordPress dashboard and click <em>Save Changes</em> to refresh the URLs."
 msgstr ""
 
 #. translators: %s: Rating URL.
-#: inc/Base/registerPostType.php:317
+#: inc/Base/registerPostType.php:320
 #, php-format
 msgid "If you like <strong> Panorama Viewer </strong> please leave us a <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. "
 msgstr ""
 
-#: inc/Base/registerPostType.php:328
+#: inc/Base/registerPostType.php:336
 msgid "Save"
 msgstr ""
 
-#: inc/Base/registerPostType.php:337
+#: inc/Base/registerPostType.php:345
 msgid "Shortcode updated "
 msgstr ""
 
@@ -946,7 +954,7 @@ msgstr ""
 
 #: inc/Elementor/Widgets/Base.php:470
 #: inc/Elementor/Widgets/Video.php:95
-#: inc/metabox-options-free.php:529
+#: inc/metabox-options-free.php:530
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:42
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:201
 #: src/blocks/virtual/Components/Backend/Settings/General/General.js:184
@@ -956,13 +964,12 @@ msgid "NEW"
 msgstr ""
 
 #: inc/Elementor/Widgets/Base.php:480
-#: inc/metabox-options-free.php:518
-#: inc/Woocommerce/ProductMeta.php:154
+#: inc/metabox-options-free.php:515
 msgid "Panorama Pro adds:"
 msgstr ""
 
 #: inc/Elementor/Widgets/Base.php:483
-#: inc/metabox-options-free.php:537
+#: inc/metabox-options-free.php:538
 msgid "Learn more about Pro"
 msgstr ""
 
@@ -1803,7 +1810,27 @@ msgstr ""
 msgid "Show a volume button and slider in the control bar, so visitors can turn the sound up or down."
 msgstr ""
 
-#: inc/metabox-options-free.php:538
+#: inc/metabox-options-free.php:411
+msgid "Panorama Pro adds to Image 3D:"
+msgstr ""
+
+#: inc/metabox-options-free.php:419
+msgid "Panorama Pro adds to Google Street View:"
+msgstr ""
+
+#: inc/metabox-options-free.php:434
+msgid "Panorama Pro adds to Image 360:"
+msgstr ""
+
+#: inc/metabox-options-free.php:444
+msgid "Panorama Pro adds to Video:"
+msgstr ""
+
+#: inc/metabox-options-free.php:455
+msgid "Panorama Pro adds to Video 360:"
+msgstr ""
+
+#: inc/metabox-options-free.php:539
 msgid "Your panoramas and settings are kept."
 msgstr ""
 
@@ -1858,6 +1885,10 @@ msgstr ""
 
 #: inc/Woocommerce/ProductMeta.php:143
 msgid "Enable or Disable Auto Rotate"
+msgstr ""
+
+#: inc/Woocommerce/ProductMeta.php:154
+msgid "Panorama Pro adds to the WooCommerce product viewer:"
 msgstr ""
 
 #: inc/Woocommerce/ProductMeta.php:159
@@ -1929,24 +1960,24 @@ msgstr ""
 msgid "Awaiting product image"
 msgstr ""
 
-#: product-spot.php:179
-#: product-spot.php:184
+#: product-spot.php:181
+#: product-spot.php:186
 msgid "Invalid post ID or blocks data"
 msgstr ""
 
-#: product-spot.php:189
+#: product-spot.php:191
 msgid "You do not have permission to edit this post."
 msgstr ""
 
-#: product-spot.php:195
+#: product-spot.php:197
 msgid "Blocks data is not valid JSON"
 msgstr ""
 
-#: product-spot.php:211
+#: product-spot.php:213
 msgid "Saved successfully!"
 msgstr ""
 
-#: product-spot.php:217
+#: product-spot.php:219
 msgid "Failed to save"
 msgstr ""
 
@@ -2738,27 +2769,27 @@ msgstr ""
 msgid "Data will be preserved on uninstall"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:277
+#: src/bplugins-admin/utils/data.js:292
 msgid "Compare"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:278
+#: src/bplugins-admin/utils/data.js:293
 msgid "Free vs Pro at a glance"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:279
+#: src/bplugins-admin/utils/data.js:294
 msgid "Everything in the Free column works in this plugin. The Pro column shows what Panorama Pro adds."
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:283
+#: src/bplugins-admin/utils/data.js:298
 msgid "Need the Pro features?"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:284
+#: src/bplugins-admin/utils/data.js:299
 msgid "Panorama Pro adds galleries, scene transitions, a floor plan, more analytics and more options, with updates and priority support and a 14-day money-back guarantee."
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:285
+#: src/bplugins-admin/utils/data.js:300
 msgid "See Pro plans"
 msgstr ""
 

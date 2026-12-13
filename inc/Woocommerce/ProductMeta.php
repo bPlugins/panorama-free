@@ -151,7 +151,7 @@ class ProductMeta{
                 'content' => '
                   <div class="bppiv-pro-notice-box">
                     <div class="bppiv-pro-notice-head">
-                      <h4 class="bppiv-pro-notice-title">' . esc_html__('Panorama Pro adds:', 'panorama') . '</h4>
+                      <h4 class="bppiv-pro-notice-title">' . esc_html__('Panorama Pro adds to the WooCommerce product viewer:', 'panorama') . '</h4>
                     </div>
                     <ul class="bppiv-pro-notice-list">
                       <li>

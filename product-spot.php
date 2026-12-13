@@ -5,6 +5,8 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 class BPPIV_Product_Spot {
 	function __construct(){
 		add_action('init', [ $this, 'psb_init' ] );
+		add_shortcode('bppiv_product_spot', [$this, 'psb_product_spotshortcode']);
+		// Old shortcode name, kept so the shortcodes already in posts keep working.
 		add_shortcode('product_spot', [$this, 'psb_product_spotshortcode']);
 		add_filter('manage_product_spot_posts_columns', [$this, 'psb_ManageColumns'], 10);
 		add_action('manage_product_spot_posts_custom_column', [$this, 'psb_ManageCustomColumns'], 10, 2);
@@ -102,7 +104,7 @@ class BPPIV_Product_Spot {
 		if ( empty( $position ) || empty( $saved_blocks ) ) return;
 
 		$inline_styles = "
-			.sidePanel{
+			.psb-product-spot-on-woo .sidePanel{
 				grid-template-columns: 1fr !important;
 			}
 			
@@ -241,15 +243,17 @@ class BPPIV_Product_Spot {
 		<?php
 	}
 
-	function psb_admin_enqueue_script(){
+	function psb_admin_enqueue_script( $hook = '' ){
 		global $typenow;
 		
 		if ('product_spot' === $typenow) {
 			wp_enqueue_script( 'bppiv-admin-post', BPPIV_PLUGIN_DIR . 'build/admin-post.js', [], BPPIV_VERSION, true );
 			wp_enqueue_style( 'bppiv-admin-post', BPPIV_PLUGIN_DIR . 'build/admin-post.css', [], BPPIV_VERSION );
+			wp_style_add_data( 'bppiv-admin-post', 'rtl', 'replace' );
 		}
 
-		else if ($typenow === "product") {
+		// Only the product edit screens show the Product Spot editor, not the product list, categories or tags.
+		else if ( 'product' === $typenow && in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
 			// The Product Spot block comes from the shared editor bundle ("bppiv-blocks-editor", registered in
 			// inc/Base/Blocks.php). The old per-block handles stay registered as aliases of it.
 			if ( ! wp_script_is( 'psb-product-spot-editor-script', 'registered' ) ) {
@@ -291,6 +295,8 @@ class BPPIV_Product_Spot {
 				$product_spot_style_deps,
 				BPPIV_VERSION
 			);
+			// Right-to-left sites load the -rtl.css copy.
+			wp_style_add_data( 'bppiv-product-spot-dashboard-editor-style', 'rtl', 'replace' );
 
 		}
 
@@ -352,7 +358,7 @@ class BPPIV_Product_Spot {
 	function psb_ManageCustomColumns($column_name, $post_ID){
 		if ($column_name == 'shortcode') {
 			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
-					<input value="[product_spot id=' . esc_attr($post_ID) . ']" readonly>
+					<input value="[bppiv_product_spot id=' . esc_attr($post_ID) . ']" readonly>
 					<span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'panorama' ) . '</span>
 				  </div>';
 		}

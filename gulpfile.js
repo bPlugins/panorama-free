@@ -13,6 +13,7 @@ function bundle() {
       "!gulpfile.js",
       "!package-lock.json",
       "!.gitignore",
+      "!.gitattributes",
       "!.eslintrc.js",
       "!README.md",
       "!todo.txt",

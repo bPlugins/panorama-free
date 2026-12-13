@@ -10,6 +10,8 @@ class registerPostType{
     public function register(){
         add_action( 'init', [$this, 'init']);
         add_action( 'admin_menu', [$this, 'admin_menu']);
+        add_shortcode('bppiv_virtual_tour', [$this, 'bppiv_virtual_tour_shortcode']);
+        // Old shortcode name, kept so the shortcodes already in posts keep working.
         add_shortcode('virtual-tour', [$this, 'bppiv_virtual_tour_shortcode']);
         add_filter( 'manage_bppiv-image-viewer_posts_columns', [$this, 'bppiv_columns_head_only_panorama'], 10 );
         add_action( 'manage_bppiv-image-viewer_posts_custom_column', [$this, 'bppiv_columns_content_only_panorama'], 10, 2);
@@ -204,7 +206,7 @@ class registerPostType{
     function bppiv_columns_content_only_virtual_tour( $column_name, $post_ID ){
         if ($column_name == 'shortcode') {
             echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
-                    <input value="[virtual-tour id=' . esc_attr($post_ID) . ']" readonly>
+                    <input value="[bppiv_virtual_tour id=' . esc_attr($post_ID) . ']" readonly>
                     <span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'panorama' ) . '</span>
                   </div>';
         }
@@ -313,8 +315,14 @@ class registerPostType{
         
         if ( 'bppiv-image-viewer' == get_post_type() ) {
             $url = 'https://wordpress.org/support/plugin/panorama/reviews/#new-post';
-            /* translators: %s: Rating URL. */
-            $text = sprintf( __( 'If you like <strong> Panorama Viewer </strong> please leave us a <a href="%s" target="_blank" rel="noopener noreferrer">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'panorama' ), esc_url( $url ) );
+            $text = wp_kses(
+                /* translators: %s: Rating URL. */
+                sprintf( __( 'If you like <strong> Panorama Viewer </strong> please leave us a <a href="%s" target="_blank" rel="noopener noreferrer">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. ', 'panorama' ), esc_url( $url ) ),
+                array(
+                    'strong' => array(),
+                    'a'      => array( 'href' => array(), 'target' => array(), 'rel' => array() ),
+                )
+            );
         }
         
         return $text;

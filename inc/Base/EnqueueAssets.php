@@ -64,7 +64,9 @@ class EnqueueAssets{
         $current = function_exists('get_current_screen') ? get_current_screen() : null;
         $post_type = $current && isset($current->post_type) ? $current->post_type : '';
         $screen_id = $current && isset($current->id) ? $current->id : '';
-        $is_bppiv_screen = ($post_type === 'bppiv-image-viewer') || ($post_type === 'product') || ($screen_id === 'bppiv-image-viewer_page_bppiv-support');
+        $is_bppiv_screen = ($post_type === 'bppiv-image-viewer') || ($screen_id === 'bppiv-image-viewer_page_bppiv-support')
+            // On WooCommerce products only the edit screens use these files, not the product list, categories or tags.
+            || ('product' === $post_type && in_array($screen, array('post.php', 'post-new.php'), true));
 
         if ( $is_bppiv_screen ) {
             wp_register_style( 'bppiv-custom-style', BPPIV_PLUGIN_DIR . 'public/assets/css/admin-style.css',[], LivePreview::asset_version( 'public/assets/css/admin-style.css' ) );

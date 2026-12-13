@@ -49,6 +49,9 @@ function bppiv_adminEnqueueScripts( $screen ) {
     if ( 'bppiv-image-viewer_page_bppiv-support' === $screen ) {
         wp_enqueue_style( 'bppiv-admin-dashboard-style', BPPIV_PLUGIN_DIR . 'build/style-admin-dashboard.css', [], BPPIV_VERSION );
         wp_enqueue_style( 'bppiv-admin-dashboard', BPPIV_PLUGIN_DIR . 'build/admin-dashboard.css', [], BPPIV_VERSION );
+        // Right-to-left sites load the -rtl.css copy of each file.
+        wp_style_add_data( 'bppiv-admin-dashboard-style', 'rtl', 'replace' );
+        wp_style_add_data( 'bppiv-admin-dashboard', 'rtl', 'replace' );
         $bppiv_asset = include BPPIV_PATH . 'build/admin-dashboard.asset.php';
         wp_enqueue_script( 'bppiv-admin-dashboard', BPPIV_PLUGIN_DIR . 'build/admin-dashboard.js', array_merge( $bppiv_asset['dependencies'], [ 'wp-util' ] ), BPPIV_VERSION, true );
         wp_set_script_translations( 'bppiv-admin-dashboard', 'panorama', BPPIV_PATH . 'languages' );
@@ -57,9 +60,13 @@ function bppiv_adminEnqueueScripts( $screen ) {
     $current = function_exists('get_current_screen') ? get_current_screen() : null;
     $post_type = $current && isset($current->post_type) ? $current->post_type : '';
 
-    if ( in_array( $post_type, ['bppiv-image-viewer', 'virtual_tour', 'product_spot', 'product'], true ) ) {
+    // On WooCommerce products only the edit screens use these files, not the product list, categories or tags.
+    $is_product_edit = 'product' === $post_type && in_array( $screen, array( 'post.php', 'post-new.php' ), true );
+
+    if ( $is_product_edit || in_array( $post_type, ['bppiv-image-viewer', 'virtual_tour', 'product_spot'], true ) ) {
         wp_enqueue_script('bppiv-admin-post', BPPIV_PLUGIN_DIR . 'build/admin-post.js', [], BPPIV_VERSION, true);
         wp_enqueue_style('bppiv-admin-post', BPPIV_PLUGIN_DIR . 'build/admin-post.css', [], BPPIV_VERSION);
+        wp_style_add_data( 'bppiv-admin-post', 'rtl', 'replace' );
     }
 }
 

@@ -188,6 +188,21 @@ export const welcomeInfo = (adminUrl) => ({
 	changelogs: [
 		{
 			type: 'new',
+			version: '1.9.4 - 13 Dec, 2026',
+			list: [
+				'<strong>New:</strong> The free Analytics page has 30 Days and 90 Days views next to Today and 7 Days, so all the counts the plugin keeps can be seen. The ranges use the site\'s time zone.',
+				'<strong>New:</strong> Prefixed shortcodes [bppiv_virtual_tour] and [bppiv_product_spot]. The older [virtual-tour] and [product_spot] shortcodes keep working.',
+				'<strong>Security:</strong> The settings framework\'s search for select options accepts only its built-in option types, and the search text is matched as plain text.',
+				'<strong>Fix:</strong> Plugin files load on the WooCommerce product edit screens only, not on the product list, categories or tags.',
+				'<strong>Fix:</strong> The one-column style for a Product Spot side panel applies only to Product Spots on WooCommerce product pages.',
+				'<strong>Fix:</strong> Right-to-left sites load the right-to-left stylesheets of the dashboard, the editor and the blocks.',
+				'<strong>Tweak:</strong> The Pro lists say where Pro adds each feature. Virtual Tours already have the auto-rotate delay, drag on/off and scene title and author in the free plugin.',
+				'<strong>Tweak:</strong> The readme says that embed code is available for saved panoramas, and names the Google Street View image servers.',
+				'<strong>Tweak:</strong> The Freemius opt-in screen uses the plugin\'s own icon. Dashboard code that only the Pro version used is removed.',
+			]
+		},
+		{
+			type: 'new',
 			version: '1.9.3 - 12 Dec, 2026',
 			list: [
 				'<strong>Security:</strong> Product Spot icons are saved as safe SVG only, and Product Spots are saved on WooCommerce products only.',
@@ -261,12 +276,12 @@ export const welcomeInfo = (adminUrl) => ({
 		'Floor Plan Mini-Map — a dot for each scene, the visitor\'s view direction and click-to-go navigation.',
 		'QR Code — a printable QR code for every page or panorama with a 360° view, to open the tour on a phone.',
 		'Pro options in the Elementor widgets, the same as in the blocks.',
-		'More analytics: engagement trend chart, top clicked hotspots, content performance table, longer date ranges and CSV export.',
+		'More analytics: engagement trend chart, top clicked hotspots, content performance table and CSV export.',
 		'Interactive WooCommerce Product Hotspots with price badges and instant Add to Cart.',
 		'WooCommerce Single Product 360° Video & custom gallery placement options.',
 		'Rich Image, Video, and Product hotspots in Multi-Scene Virtual Tours.',
 		'Preview Cover Image with custom load button for faster page loading speed.',
-		'Auto-Rotate Inactivity Delay resume and customizable panning speeds.',
+		'Auto-rotate inactivity delay in Image 360, Image 3D, Street View and 360 video (Virtual Tours have it in the free plugin).',
 		'Responsive Panorama Gallery & Grid layouts with Load More pagination.',
 		'360° Video Picture-in-Picture mode and playback speed controls (0.5x to 2x).',
 	]
@@ -321,7 +336,10 @@ export const productInfo = {
                     "title": "Drag, zoom and keyboard navigation in every panorama."
                 },
                 {
-                    "title": "Interaction analytics: views, hotspot clicks and viewing time for today and the last 7 days."
+                    "title": "Virtual Tours: auto-rotate inactivity delay, drag on/off and a title and author for each scene."
+                },
+                {
+                    "title": "Interaction analytics: views, hotspot clicks and viewing time for today and the last 7, 30 or 90 days."
                 },
                 {
                     "title": "Elementor widgets for every panorama type."
@@ -397,7 +415,10 @@ export const productInfo = {
                     "title": "Drag, zoom and keyboard navigation in every panorama."
                 },
                 {
-                    "title": "Interaction analytics: views, hotspot clicks and viewing time for today and the last 7 days."
+                    "title": "Virtual Tours: auto-rotate inactivity delay, drag on/off and a title and author for each scene."
+                },
+                {
+                    "title": "Interaction analytics: views, hotspot clicks and viewing time for today and the last 7, 30 or 90 days."
                 },
                 {
                     "title": "Elementor widgets for every panorama type."
@@ -421,7 +442,7 @@ export const productInfo = {
                     "title": "Original resolution images for sharper large panoramas."
                 },
                 {
-                    "title": "Auto-rotate activates after inactivity for smooth viewing."
+                    "title": "Auto-rotate inactivity delay in Image 360, Image 3D, Street View and 360 video."
                 },
                 {
                     "title": "Add and customize navigation controls for panoramas easily."
@@ -433,10 +454,10 @@ export const productInfo = {
                     "title": "Includes picture-in-picture and playback speed options."
                 },
                 {
-                    "title": "Show or hide titles and authors with customization."
+                    "title": "Title and author overlay in Image 360 panoramas."
                 },
                 {
-                    "title": "Compass, and options to turn off dragging, zoom and keyboard controls."
+                    "title": "Compass, and options to turn off zoom and keyboard controls (and dragging in Image 360)."
                 },
                 {
                     "title": "Scene transitions, floor plan and image, video and product hotspots in virtual tours."

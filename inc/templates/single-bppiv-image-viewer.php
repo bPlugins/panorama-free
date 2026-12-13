@@ -39,10 +39,10 @@ add_action('wp_enqueue_scripts', function(){
     <?php 
         $post_type = get_post_type();
         if ($post_type === 'virtual_tour') {
-            echo wp_kses_post( do_shortcode('[virtual-tour id="' . absint( get_the_ID() ) . '"]') );
+            echo wp_kses_post( do_shortcode('[bppiv_virtual_tour id="' . absint( get_the_ID() ) . '"]') );
         }
         elseif ($post_type === 'product_spot') {
-            echo wp_kses_post( do_shortcode('[product_spot id="' . absint( get_the_ID() ) . '"]') );
+            echo wp_kses_post( do_shortcode('[bppiv_product_spot id="' . absint( get_the_ID() ) . '"]') );
         }
         else {
             echo wp_kses_post( do_shortcode('[panorama id="' . absint( get_the_ID() ) . '"]') ); 

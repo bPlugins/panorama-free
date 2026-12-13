@@ -5,7 +5,7 @@
 [![WordPress Support](https://img.shields.io/badge/WordPress-6.3+-blue.svg?style=flat-square&logo=wordpress)](https://wordpress.org/plugins/panorama/)
 [![PHP Support](https://img.shields.io/badge/PHP-7.1+-777bb4.svg?style=flat-square&logo=php)](readme.txt)
 [![GPLv2 License](https://img.shields.io/badge/License-GPLv2-green.svg?style=flat-square)](readme.txt)
-[![Stable Version](https://img.shields.io/badge/Version-1.9.3-blue.svg?style=flat-square)](readme.txt)
+[![Stable Version](https://img.shields.io/badge/Version-1.9.4-blue.svg?style=flat-square)](readme.txt)
 
 **Panorama** is a lightweight, high-performance, and fully responsive 360-degree virtual tour and panoramic media viewer plugin for WordPress. It lets you embed 360° photos, videos, and Google Street View locations into your posts, pages, widget areas, or templates using shortcodes or modern Gutenberg blocks—no coding required!
 
@@ -27,8 +27,8 @@ Everything you need to build an immersive 360° experience on your site:
 - **Device Orientation (Gyroscope):** Enable mobile and tablet visitors to explore 360° panoramas and virtual tours naturally by tilting and moving their physical device.
 - **Initial View & FOV / Zoom Control:** Customize and lock the starting camera angle (Pitch, Yaw, HFOV) with a single click using the "Set as Initial View" button in block editor or admin metabox.
 - **Auto Rotate & Camera Controls:** Keep viewers engaged with automated panning and customizable rotation speeds.
-- **360° Interaction Analytics Dashboard (Today & 7-Day Overview):** Monitor viewer impressions, hotspot click counts, and active view duration for today or the last 7 days, directly from your WordPress dashboard. The counts are kept for 90 days.
-- **Developer Shortcode API & Embed URLs:** Universal shortcodes `[panorama id="123"]`, `[virtual-tour id="456"]`, `[product_spot id="789"]`, and shareable iframe embed URLs. Direct image and video links (CDN or other hosts) work too.
+- **360° Interaction Analytics Dashboard (Today, 7, 30 and 90 days):** Monitor viewer impressions, hotspot click counts, and active view duration for today or the last 7, 30 or 90 days, directly from your WordPress dashboard. The counts are kept for 90 days.
+- **Developer Shortcode API & Embed URLs:** Universal shortcodes `[panorama id="123"]`, `[bppiv_virtual_tour id="456"]`, `[bppiv_product_spot id="789"]` (the older `[virtual-tour]` and `[product_spot]` names still work), and iframe embed code for every saved panorama. Direct image and video links (CDN or other hosts) work too.
 
 ### 👑 Premium Power (Pro)
 Panorama Pro adds advanced features for real estate tours, vehicle showcases, and interactive 3D portfolios:
@@ -46,7 +46,7 @@ Panorama Pro adds advanced features for real estate tours, vehicle showcases, an
 - **Preview Cover Image & Custom Load Button:** Display a lightweight preview cover image with a customizable load button (e.g., "Click to Explore 360°") to maximize page loading speed.
 - **Custom Player & Navigation Controllers:** Add custom UI buttons for Pan Up, Down, Left, Right, Zoom, Fullscreen, and Video Playback Speed (0.5x, 1x, 1.5x, 2x) with Picture-in-Picture mode.
 - **Interactive Compass Overlay:** Keep users oriented in 360° spaces by enabling a native directional compass guide.
-- **Inactivity Delay Auto-Rotate Resume:** Automatically pause rotation when a user drags, and resume auto-rotation after a customizable inactivity delay.
+- **Inactivity Delay Auto-Rotate Resume in every viewer:** Resume auto-rotation after a set delay in Image 360, Image 3D, Street View and 360 video. Virtual Tours have this in the free plugin.
 - **Kiosk & Exhibition Interaction Lock:** Option to disable keyboard navigation and double-click zoom for museum and showroom displays.
 
 ---
@@ -71,7 +71,7 @@ The plugin registers a series of modern block components for standard pages, pos
 
 ## 🗂 Custom Post Types (CPTs)
 
-To separate configurations cleanly, the plugin registers three custom post types under [registerPostType.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/panorama/inc/Base/registerPostType.php):
+To separate configurations cleanly, the plugin registers three custom post types under [registerPostType.php](inc/Base/registerPostType.php):
 
 1. **`bppiv-image-viewer` (Panorama Viewer):** Handles standard 360° images, flat videos, 360° videos, Google Street View, and galleries.
 2. **`virtual_tour` (360° Virtual Tour):** Handles scenes and hotspots for multi-point virtual walkthroughs.
@@ -88,21 +88,23 @@ Embed any saved panorama configuration from the `bppiv-image-viewer` post type:
 ```markdown
 [panorama id="123"]
 ```
-*Defined in:* [shortcode.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/panorama/shortcode.php#L7-L46) or [registerPostType.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/panorama/inc/Base/registerPostType.php#L170-L203).
+*Defined in:* [shortcode.php](shortcode.php) or [registerPostType.php](inc/Base/registerPostType.php).
 
 ### 2. 360° Virtual Tour
 Embed multi-scene virtual tours from the `virtual_tour` post type:
 ```markdown
-[virtual-tour id="456"]
+[bppiv_virtual_tour id="456"]
 ```
-*Defined in:* [registerPostType.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/panorama/inc/Base/registerPostType.php#L135-L168).
+The older `[virtual-tour id="456"]` still works.
+*Defined in:* [registerPostType.php](inc/Base/registerPostType.php).
 
 ### 3. Interactive Product Spot
 Embed customizable hotspot images and product guides from the `product_spot` post type:
 ```markdown
-[product_spot id="789"]
+[bppiv_product_spot id="789"]
 ```
-*Defined in:* [product-spot.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/panorama/product-spot.php#L268-L301).
+The older `[product_spot id="789"]` still works.
+*Defined in:* [product-spot.php](product-spot.php).
 
 ---
 
@@ -120,7 +122,7 @@ Developers and administrators can specify the rendering position of the panorama
 - `bottom`: Mounts the viewer directly **below** the main product gallery.
 - `replace`: Hides the standard product thumbnails and displays the interactive 360° viewer in place of the primary image.
 
-*Code Reference:* Managed dynamically within [ProductMeta.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/panorama/inc/Woocommerce/ProductMeta.php) and rendered through [ProductView.php](file:///c:/Users/Shamim%20bPlugins/Local%20Sites/free-plugins-dev/app/public/wp-content/plugins/panorama/inc/Woocommerce/ProductView.php).
+*Code Reference:* Managed dynamically within [ProductMeta.php](inc/Woocommerce/ProductMeta.php) and rendered through [ProductView.php](inc/Woocommerce/ProductView.php).
 
 ---
 

@@ -4,7 +4,7 @@ Tags: 360 panorama, virtual tour, panorama viewer, 360 video, 360 image
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.1
-Stable tag: 1.9.3
+Stable tag: 1.9.4
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -29,8 +29,8 @@ The free version is complete. You get seven Gutenberg blocks, eight Elementor wi
 * **Gyroscope navigation:** In Image 360 and Virtual Tour, phone and tablet visitors look around by moving their device.
 * **Custom starting view:** Set pitch, yaw and zoom with one click.
 * **WooCommerce 360 product viewer** and interactive Product Spot markers.
-* **360 analytics dashboard** with a Today view and a 7-day overview.
-* **Shareable embed links** to show any panorama or tour on another website.
+* **360 analytics dashboard** with Today, 7-day, 30-day and 90-day views.
+* **Embed code for every saved panorama** (Panorama Viewer, All Panoramas) to show it on another website.
 
 = 360 Panorama Viewer for Every Photo Type =
 
@@ -68,13 +68,13 @@ Show products from every angle on the product page. WooCommerce is optional. Eve
 See which panoramas and hotspots visitors actually use. Tracking is private and light: no cookies, no external calls and no slowdown.
 
 * **Key numbers:** 360 viewer impressions, hotspot interactions, average dwell time and unique hotspots clicked.
-* **Today and 7-day views:** The key numbers for today or for the last 7 days. The counts are kept for 90 days and then deleted.
+* **Today, 7, 30 and 90-day views:** The key numbers for today or for the last 7, 30 or 90 days. The counts are kept for 90 days and then deleted.
 
 = Works With Gutenberg, Elementor and Shortcodes =
 
 * **Gutenberg:** Seven dedicated blocks with settings in the sidebar.
 * **Elementor:** Eight drag-and-drop widgets with content and style controls.
-* **Shortcodes:** `[panorama id="123"]`, `[virtual-tour id="456"]` and `[product_spot id="789"]`.
+* **Shortcodes:** `[panorama id="123"]`, `[bppiv_virtual_tour id="456"]` and `[bppiv_product_spot id="789"]`. The older `[virtual-tour]` and `[product_spot]` names still work.
 
 = Who Uses a 360 Panorama and Virtual Tour Plugin? =
 
@@ -94,7 +94,7 @@ See which panoramas and hotspots visitors actually use. Tracking is private and 
 * **Instant QR code sharing** with PNG download and Copy Link.
 * **Original resolution images:** Serve 4K, 8K and 12K panoramas without WordPress downsizing.
 * **WooCommerce product hotspots** with price badges and Add to Cart buttons, plus sales and revenue tracking.
-* **Extended analytics:** 15-day, 30-day, all-time and custom ranges, an engagement trend chart, top clicked hotspots, a content performance table, a live activity stream and CSV export.
+* **Extended analytics:** custom date ranges, an engagement trend chart, top clicked hotspots, a content performance table, a live activity stream and CSV export.
 * **Gallery and Tour 360 blocks and widgets:** Several panoramas and videos in a grid with Load More, and a tour viewer with a thumbnail drawer.
 * **Rich media hotspots:** Photo galleries and YouTube or Vimeo video popups.
 * **Custom player controls:** Pan, zoom, fullscreen, video speed and picture-in-picture buttons.
@@ -128,7 +128,7 @@ See which panoramas and hotspots visitors actually use. Tracking is private and 
 
 1. Go to **Panorama Viewer → Add New Panorama**.
 2. Pick the panorama type, upload your media and adjust the settings.
-3. Copy the generated shortcode, such as `[panorama id="123"]` or `[virtual-tour id="456"]`.
+3. Copy the generated shortcode, such as `[panorama id="123"]` or `[bppiv_virtual_tour id="456"]`.
 4. Paste it into any page, post, widget or page builder template.
 
 = Resources =
@@ -151,7 +151,7 @@ https://youtu.be/bs-U13KtYEA
 
 The plugin connects to the services below only in the situations described. Nothing is sent from your visitors' browsers to bPlugins, and the analytics are stored in your own database only.
 
-1. **Google Street View (Google Maps):** Only on a page that shows a Google Street View panorama, the visitor's browser loads the Google Maps JavaScript API from `maps.googleapis.com` and the Street View images of that Panorama ID from Google's servers. Google receives the visitor's IP address and browser details. Nothing is loaded if you do not use Street View. Terms: [Google Maps Terms](https://maps.google.com/help/terms_maps.html). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
+1. **Google Street View (Google Maps):** Only on a page that shows a Google Street View panorama, the visitor's browser loads the Google Maps JavaScript API from `maps.googleapis.com` and the Street View images of that Panorama ID from Google's image servers (`geo0.ggpht.com` and other `ggpht.com` hosts). Google receives the visitor's IP address and browser details. Nothing is loaded if you do not use Street View. Terms: [Google Maps Terms](https://maps.google.com/help/terms_maps.html). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 2. **Freemius:** Freemius handles the optional usage-data opt-in and the checkout for the Pro version. Data is sent only if you opt in, or when you click a buy button on the Pricing or Feature Comparison tab of the Help & Demos page, which opens `checkout.freemius.com`. See [what the opt-in sends](https://freemius.com/help/documentation/wordpress-sdk/opt-in-message/). Terms: [Freemius Terms](https://freemius.com/terms/). Privacy: [Freemius Privacy Policy](https://freemius.com/privacy/).
 3. **Demo pages and videos on the Help & Demos page:** The admin-only Help & Demos page has links to live demos on `bblockswp.com` and to a tutorial video on YouTube. They open in a new browser tab, and only when you click them; then the demo site or YouTube receives your IP address and browser details. Nothing from these sites is loaded inside your dashboard. bblockswp.com is run by bPlugins: [Terms](https://bplugins.com/terms-of-service/), [Privacy](https://bplugins.com/privacy-policy/). YouTube: [Terms](https://www.youtube.com/t/terms), [Privacy](https://policies.google.com/privacy).
 4. **Your own media hosts:** If you paste a direct image or video link from another server (a CDN, cloud storage and so on), visitors' browsers load that file from that server. The terms and privacy policy of that host apply.
@@ -165,7 +165,7 @@ The plugin connects to the services below only in the situations described. Noth
 
 = Source Code =
 
-The human-readable source of every compiled file in `build/` and `public/elementor/` (the `src/` folder, `package.json`, `webpack.config.js`, `i18n.js` and `bin/`) is on GitHub: [**Panorama on GitHub**](https://github.com/bPlugins/panorama-free). The code of this version is under the tag [v1.9.3](https://github.com/bPlugins/panorama-free/tree/v1.9.3). You can also report bugs and contribute there. The shared editor and dashboard components come from [bpl-tools](https://github.com/bPlugins/bpl-tools).
+The human-readable source of every compiled file in `build/` and `public/elementor/` (the `src/` folder, `package.json`, `webpack.config.js`, `i18n.js` and `bin/`) is on GitHub: [**Panorama on GitHub**](https://github.com/bPlugins/panorama-free). The code of this version is under the tag [v1.9.4](https://github.com/bPlugins/panorama-free/tree/v1.9.4). You can also report bugs and contribute there. The shared editor and dashboard components come from [bpl-tools](https://github.com/bPlugins/bpl-tools).
 
 To build: put `bpl-tools` version [2.3.0](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) (git tag v2.3.0) next to the plugin folder (`wp-content/plugins/bpl-tools`), then run `npm install` and `npx wp-scripts build --webpack-copy-php` in the plugin folder.
 
@@ -178,7 +178,7 @@ This plugin bundles the following open-source libraries. All are GPL-compatible.
 * **three.js r117** — WebGL rendering used by Panolens.js. Source: https://github.com/mrdoob/three.js. License: MIT. The official `build/three.min.js` of three.js 0.117.1, unchanged. The Panolens.js build above is made for r117, and newer three.js versions removed features it uses.
 * **Video.js 7.21.7** — 360 video player. Source: https://github.com/videojs/video.js. License: Apache 2.0. videojs-vr 2.0.0 (the latest version) supports Video.js 6 and 7 only, so 7.21.7 (the latest 7.x release) is used. The player stylesheet is the one from Video.js 8.16.1.
 * **videojs-vr 2.0.0** — 360 projection for Video.js. Source: https://github.com/videojs/videojs-vr. License: MIT. The official `dist/videojs-vr.min.js` and `dist/videojs-vr.css` of 2.0.0. The only change by bPlugins: in the two settings objects of the bundled WebVR polyfill, `DPDB_URL` is `false` instead of `https://dpdb.webvr.rocks/dpdb.json`, so the player does not download device data from that server.
-* **Codestar Framework 2.3.1 (Premium edition)** — Panorama and WooCommerce product settings boxes. Source: https://codestarframework.com. License: GPLv2 or later (the Premium edition is GPL too). Only the Metabox part is used; changes by bPlugins: user-rights checks, Font Awesome bundled locally, no files loaded from CDNs or Google, and the plugin's own text domain.
+* **Codestar Framework 2.3.1 (Premium edition)** — Panorama and WooCommerce product settings boxes. Source: https://codestarframework.com. License: GPLv2 or later (the Premium edition is GPL too). Only the Metabox part is used; changes by bPlugins: user-rights checks, a select-option search that accepts only the built-in option types, Font Awesome bundled locally, no files loaded from CDNs or Google, and the plugin's own text domain.
 * **Font Awesome Free 5.15.4** — Icons in the settings boxes (inside the Codestar Framework folder). Source: https://github.com/FortAwesome/Font-Awesome. License: icons CC BY 4.0, fonts SIL OFL 1.1, code MIT.
 * **Freemius SDK 2.13.5** — Opt-in usage data, licenses and checkout for Pro. Source: https://github.com/Freemius/wordpress-sdk. License: GPLv3.
 * **DOMPurify, Tippy.js, react-toastify, immer, dnd kit, React Router and Lucide** — Bundled in `build/` from npm (see `package.json`). Licenses: Apache 2.0 / MPL 2.0 (DOMPurify), MIT (the others), ISC (Lucide).
@@ -214,7 +214,10 @@ This plugin bundles the following open-source libraries. All are GPL-compatible.
 
 Paste a shortcode into any post, page or widget:
 `[panorama id="123"]`
-`[virtual-tour id="456"]`
+`[bppiv_virtual_tour id="456"]`
+`[bppiv_product_spot id="789"]`
+
+Shortcodes saved with the older names `[virtual-tour]` and `[product_spot]` keep working.
 
 To embed it in a theme template, use:
 `<?php echo do_shortcode( '[panorama id="123"]' ); ?>`
@@ -258,16 +261,16 @@ For a sharp standard view, use 4096 × 2048 (4K). With the Pro Original Resoluti
 Yes. The viewer is fully responsive, supports touch swipe, and offers gyroscope-based Device Orientation so visitors can look around by tilting their phone.
 
 = What is the Analytics Dashboard? =
-It tracks total 360 viewer impressions, hotspot clicks, average dwell time and unique hotspots clicked. The free version shows these numbers for today and the last 7 days. The counts are kept for 90 days. Pro adds 15-day, 30-day and custom ranges, the trend chart, top clicked hotspots, WooCommerce sales and conversion tracking, and CSV export.
+It tracks total 360 viewer impressions, hotspot clicks, average dwell time and unique hotspots clicked. The free version shows these numbers for today and the last 7, 30 and 90 days; the counts are kept for 90 days. Pro adds custom ranges, the trend chart, top clicked hotspots, WooCommerce sales and conversion tracking, and CSV export.
 
 = Can I embed a panorama on an external website? =
-Yes. Every saved panorama and virtual tour has a direct embed link that works inside an iframe on any site.
+Yes. Every saved panorama (Panorama Viewer, All Panoramas) has embed code that works inside an iframe on any site.
 
 = Can I use external image or video links from a CDN? =
 Yes. Paste the direct link of the image or video into the media field instead of choosing a file from the Media Library. The visitor's browser then loads the file from that host.
 
 = What is the difference between the Free and Pro versions? =
-Free includes 7 Gutenberg blocks, 8 Elementor widgets, virtual tours with as many scenes and hotspots as you need, WooCommerce product page embeds, and Today and 7-day analytics. Pro adds floor plan mini-maps, cinematic transitions, original resolution images, QR code sharing, WooCommerce product hotspots and CSV export.
+Free includes 7 Gutenberg blocks, 8 Elementor widgets, virtual tours with as many scenes and hotspots as you need, WooCommerce product page embeds, and analytics for today and the last 7, 30 or 90 days. Pro adds floor plan mini-maps, cinematic transitions, original resolution images, QR code sharing, WooCommerce product hotspots and CSV export.
 
 = Where can I report security vulnerabilities? =
 Report them through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fb819-4b62-4820-a920-21dde4762ab6).
@@ -279,12 +282,23 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 3. Gutenberg block editor — Virtual Tour block with live 360° preview and visual hotspot placement.
 4. Gutenberg block editor — Panorama blocks in the block inserter.
 5. Panorama Settings metabox — panorama type selector, format options, and viewer configuration.
-6. Analytics Dashboard — viewer impressions, hotspot clicks and engagement time for today or the last 7 days.
+6. Analytics Dashboard — viewer impressions, hotspot clicks and engagement time for today or the last 7, 30 or 90 days.
 7. Elementor widget — Image 360° widget with live preview in the Elementor editor.
 8. WooCommerce product page — 360° panorama embedded in a product page with auto-rotate.
 9. WooCommerce Panorama Settings — 360° product viewer configuration metabox on the product edit screen.
 
 == Changelog ==
+
+= 1.9.4 - 13 Dec, 2026 =
+* **New:** The free Analytics page has 30 Days and 90 Days views next to Today and 7 Days, so all the counts the plugin keeps can be seen. The ranges use the site's time zone.
+* **New:** Prefixed shortcodes [bppiv_virtual_tour] and [bppiv_product_spot]. The older [virtual-tour] and [product_spot] shortcodes keep working.
+* **Security:** The settings framework's search for select options accepts only its built-in option types, and the search text is matched as plain text.
+* **Fix:** Plugin files load on the WooCommerce product edit screens only, not on the product list, categories or tags.
+* **Fix:** The one-column style for a Product Spot side panel applies only to Product Spots on WooCommerce product pages.
+* **Fix:** Right-to-left sites load the right-to-left stylesheets of the dashboard, the editor and the blocks.
+* **Tweak:** The Pro lists say where Pro adds each feature. Virtual Tours already have the auto-rotate delay, drag on/off and scene title and author in the free plugin.
+* **Tweak:** The readme says that embed code is available for saved panoramas, and names the Google Street View image servers.
+* **Tweak:** The Freemius opt-in screen uses the plugin's own icon. Dashboard code that only the Pro version used is removed.
 
 = 1.9.3 - 12 Dec, 2026 =
 * **Security:** Product Spot icons are saved as safe SVG only, and Product Spots are saved on WooCommerce products only.

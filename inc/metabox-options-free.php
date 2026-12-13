@@ -408,7 +408,7 @@ class BPPIV_MetaBox {
              'Smart Auto-Rotation'   => 'Fine-tune the delay before rotation resumes after user interaction.',
              'Device Motion'         => 'Look around the panorama by moving the phone (gyroscope).',
              'Custom UI Colors'      => 'Set your own button colors and hover effects.',
-           ) ),
+           ), __( 'Panorama Pro adds to Image 3D:', 'panorama' ) ),
            'class'   => 'bppiv-pro-image',
          ),
          // Pro features for Google Street View
@@ -416,7 +416,7 @@ class BPPIV_MetaBox {
            'type'    => 'content',
            'content' => $this->pro_feature_html( array(
              'Smart Auto-Rotation'   => 'Fine-tune the delay before rotation resumes after user interaction.',
-           ) ),
+           ), __( 'Panorama Pro adds to Google Street View:', 'panorama' ) ),
            'class'   => 'bppiv-pro-image3d',
          ),
          // Pro features for Image 360 
@@ -428,10 +428,10 @@ class BPPIV_MetaBox {
              'Click to Load'         => 'Turn auto-load off, so the panorama loads only when the visitor clicks it.',
              'Drag Setting'          => 'Turn off dragging with the mouse or touch.',
              'Navigation Compass'    => 'Display an interactive compass to help users orient themselves.',
-             'Title & Author Overlay' => 'Show a title and author credit over the panorama.',
+             'Title & Author Overlay' => 'Show a title and author credit over an Image 360 panorama. Virtual Tour scenes have it in the free plugin.',
              'Zoom Settings'         => 'Turn off scroll zoom or double-click zoom.',
              'Keyboard Setting'      => 'Turn off the keyboard arrow-key controls.',
-           ) ),
+           ), __( 'Panorama Pro adds to Image 360:', 'panorama' ) ),
            'class'   => 'bppiv-pro-image360',
          ),
          // Pro features for Video (normal)
@@ -441,7 +441,7 @@ class BPPIV_MetaBox {
              'Fullscreen Button'        => 'Hide the fullscreen button.',
              'Settings Button'          => 'Hide the playback settings button.',
              'Seek Bar & Play/Pause'    => 'Hide the seek bar and the play/pause button.',
-           ) ),
+           ), __( 'Panorama Pro adds to Video:', 'panorama' ) ),
            'class'   => 'bppiv-pro-video',
          ),
          // Pro features for Video 360 (only actual pro fields)
@@ -452,7 +452,7 @@ class BPPIV_MetaBox {
              'Remaining Time'        => 'Display the remaining playback time on the player.',
              'Picture in Picture'    => 'Enable floating mini-player for multitasking.',
              'Playback Speed'        => 'Let viewers adjust video playback speed.',
-           ) ),
+           ), __( 'Panorama Pro adds to Video 360:', 'panorama' ) ),
            'class'   => 'bppiv-pro-video2',
          ),
       )
@@ -511,11 +511,12 @@ class BPPIV_MetaBox {
   //   ) );
   // }
 
-  public function pro_feature_html( $features ) {
-    $html = '
+  public function pro_feature_html( $features, $title = '' ) {
+    $title = '' !== $title ? $title : __( 'Panorama Pro adds:', 'panorama' );
+    $html  = '
     <div class="bppiv-pro-notice-box">
         <div class="bppiv-pro-notice-head">
-            <h4 class="bppiv-pro-notice-title">' . esc_html__( 'Panorama Pro adds:', 'panorama' ) . '</h4>
+            <h4 class="bppiv-pro-notice-title">' . esc_html( $title ) . '</h4>
         </div>
         <ul class="bppiv-pro-notice-list">';
     foreach ( $features as $title => $desc ) {

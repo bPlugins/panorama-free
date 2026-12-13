@@ -22,6 +22,9 @@ class Blocks {
 		wp_set_script_translations( 'bppiv-blocks-editor', 'panorama', BPPIV_PATH . 'languages' );
 		wp_register_style( 'bppiv-blocks-editor', BPPIV_PLUGIN_DIR . 'build/blocks/index.css', [], $ver );
 		wp_register_style( 'bppiv-blocks-style-index', BPPIV_PLUGIN_DIR . 'build/blocks/style-index.css', [], $ver );
+		// Right-to-left sites load the -rtl.css copy of each file.
+		wp_style_add_data( 'bppiv-blocks-editor', 'rtl', 'replace' );
+		wp_style_add_data( 'bppiv-blocks-style-index', 'rtl', 'replace' );
 
 		register_block_type( BPPIV_PATH . 'build/blocks/parent' );
 		register_block_type( BPPIV_PATH . 'build/blocks/image-360' );
