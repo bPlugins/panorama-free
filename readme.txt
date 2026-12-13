@@ -293,6 +293,8 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 * **New:** The free Analytics page has 30 Days and 90 Days views next to Today and 7 Days, so all the counts the plugin keeps can be seen. The ranges use the site's time zone.
 * **New:** Prefixed shortcodes [bppiv_virtual_tour] and [bppiv_product_spot]. The older [virtual-tour] and [product_spot] shortcodes keep working.
 * **Security:** The settings framework's search for select options accepts only its built-in option types, and the search text is matched as plain text. Settings backup export, import and reset work only for the plugin's own settings panels.
+* **Fix:** Video viewer: with Video Mute on, the volume button now shows the video as muted. It showed the sound as on, and clicking it turned the sound on.
+* **Fix:** Video 360 viewer: with Play/Pause, Progress and Volume all turned off, no empty control bar shows at the bottom of the video.
 * **Fix:** Plugin files load on the WooCommerce product edit screens only, not on the product list, categories or tags.
 * **Fix:** The one-column style for a Product Spot side panel applies only to Product Spots on WooCommerce product pages.
 * **Fix:** Right-to-left sites load the right-to-left stylesheets of the dashboard, the editor and the blocks.

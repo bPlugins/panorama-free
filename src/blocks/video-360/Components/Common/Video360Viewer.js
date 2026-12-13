@@ -98,6 +98,12 @@ const Video360Viewer = ({ attributes, setAttributes, isButton = true, isBackend 
 
     const player = playerRef.current;
 
+    // With every control turned off the empty control bar still showed as a dark strip at the bottom.
+    // The bar must exist (videojs-vr listens on it), so it is hidden instead.
+    if (!controlBarOptions.length && player.controlBar) {
+      player.controlBar.hide();
+    }
+
     player.mediainfo = player.mediainfo || {};
     player.mediainfo.projection = "equirectangular";
 

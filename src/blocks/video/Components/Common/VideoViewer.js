@@ -45,6 +45,9 @@ const VideoViewer = ({ attributes, setAttributes, isButton = true, isBackend = f
 
     const videoElement = panorama.getVideoElement && panorama.getVideoElement();
     if (videoElement) {
+      // Panolens mutes the video only later, when it loads it, and the browser sends no "volumechange"
+      // then, so the volume button showed the sound as on. Set it here, before the button reads it.
+      videoElement.muted = !!muted;
       const level = Number(defaultVolume);
       videoElement.volume = (Number.isFinite(level) ? Math.min(100, Math.max(0, level)) : 100) / 100;
     }

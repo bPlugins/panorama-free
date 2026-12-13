@@ -65,13 +65,16 @@ export const addVolumeControl = (container, video) => {
     wrap.addEventListener(type, (event) => event.stopPropagation());
   });
 
-  video.addEventListener("volumechange", sync);
+  // "volumechange" is not sent for changes made before the video has a source, so read the state
+  // again when the video loads and starts playing.
+  const events = ["volumechange", "loadedmetadata", "play"];
+  events.forEach((type) => video.addEventListener(type, sync));
   wrap.append(button, slider);
   (group || bar).appendChild(wrap);
   sync();
 
   return () => {
-    video.removeEventListener("volumechange", sync);
+    events.forEach((type) => video.removeEventListener(type, sync));
     wrap.remove();
   };
 };
