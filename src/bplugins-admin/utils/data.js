@@ -188,7 +188,7 @@ export const welcomeInfo = (adminUrl) => ({
 	changelogs: [
 		{
 			type: 'new',
-			version: '1.9.4 - 13 Dec, 2026',
+			version: '1.9.3 - 13 Dec, 2026',
 			list: [
 				'<strong>New:</strong> The free Analytics page has 30 Days and 90 Days views next to Today and 7 Days, so all the counts the plugin keeps can be seen. The ranges use the site\'s time zone.',
 				'<strong>New:</strong> Prefixed shortcodes [bppiv_virtual_tour] and [bppiv_product_spot]. The older [virtual-tour] and [product_spot] shortcodes keep working.',
@@ -199,12 +199,6 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Tweak:</strong> The Pro lists say where Pro adds each feature. Virtual Tours already have the auto-rotate delay, drag on/off and scene title and author in the free plugin.',
 				'<strong>Tweak:</strong> The readme says that embed code is available for saved panoramas, and names the Google Street View image servers.',
 				'<strong>Tweak:</strong> The Freemius opt-in screen uses the plugin\'s own icon. Dashboard code that only the Pro version used is removed.',
-			]
-		},
-		{
-			type: 'new',
-			version: '1.9.3 - 12 Dec, 2026',
-			list: [
 				'<strong>Security:</strong> Product Spot icons are saved as safe SVG only, and Product Spots are saved on WooCommerce products only.',
 				'<strong>Security:</strong> Panorama settings are saved only by users who can edit the post. The settings framework checks user rights on its AJAX actions and saves options only for users who can manage them.',
 				'<strong>Security:</strong> The analytics endpoint accepts counts only for published posts that anyone can view. Views in the editors are not counted.',
@@ -227,7 +221,7 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Fix:</strong> Two or more Google Street View viewers on one page all load, and the other viewers on the page keep working.',
 				'<strong>Fix:</strong> The block editor loads the Panorama blocks once instead of once per block.',
 				'<strong>Fix:</strong> Removed an invalid line from the Product Spot styles.',
-				'<strong>Privacy:</strong> Analytics counts are kept for 90 days again, as before 1.9.3.',
+				'<strong>Privacy:</strong> Analytics counts are kept for 90 days.',
 				'<strong>Fix:</strong> The WooCommerce Product Spot editor loads its scripts and styles again.',
 				'<strong>Tweak:</strong> No lock icons, Pro badges or Pro-only panels in the settings, blocks and Elementor widgets. The Feature Compare lists show every free feature in the Free column.',
 				'<strong>Tweak:</strong> The copy-shortcode fields work from the admin script instead of inline onclick attributes.',

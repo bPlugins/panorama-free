@@ -4,7 +4,7 @@ Tags: 360 panorama, virtual tour, panorama viewer, 360 video, 360 image
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.1
-Stable tag: 1.9.4
+Stable tag: 1.9.3
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -165,7 +165,7 @@ The plugin connects to the services below only in the situations described. Noth
 
 = Source Code =
 
-The human-readable source of every compiled file in `build/` and `public/elementor/` (the `src/` folder, `package.json`, `webpack.config.js`, `i18n.js` and `bin/`) is on GitHub: [**Panorama on GitHub**](https://github.com/bPlugins/panorama-free). The code of this version is under the tag [v1.9.4](https://github.com/bPlugins/panorama-free/tree/v1.9.4). You can also report bugs and contribute there. The shared editor and dashboard components come from [bpl-tools](https://github.com/bPlugins/bpl-tools).
+The human-readable source of every compiled file in `build/` and `public/elementor/` (the `src/` folder, `package.json`, `webpack.config.js`, `i18n.js` and `bin/`) is on GitHub: [**Panorama on GitHub**](https://github.com/bPlugins/panorama-free). The code of this version is under the tag [v1.9.3](https://github.com/bPlugins/panorama-free/tree/v1.9.3). You can also report bugs and contribute there. The shared editor and dashboard components come from [bpl-tools](https://github.com/bPlugins/bpl-tools).
 
 To build: put `bpl-tools` version [2.3.0](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) (git tag v2.3.0) next to the plugin folder (`wp-content/plugins/bpl-tools`), then run `npm install` and `npx wp-scripts build --webpack-copy-php` in the plugin folder.
 
@@ -289,7 +289,7 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 
 == Changelog ==
 
-= 1.9.4 - 13 Dec, 2026 =
+= 1.9.3 - 13 Dec, 2026 =
 * **New:** The free Analytics page has 30 Days and 90 Days views next to Today and 7 Days, so all the counts the plugin keeps can be seen. The ranges use the site's time zone.
 * **New:** Prefixed shortcodes [bppiv_virtual_tour] and [bppiv_product_spot]. The older [virtual-tour] and [product_spot] shortcodes keep working.
 * **Security:** The settings framework's search for select options accepts only its built-in option types, and the search text is matched as plain text. Settings backup export, import and reset work only for the plugin's own settings panels.
@@ -299,8 +299,6 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 * **Tweak:** The Pro lists say where Pro adds each feature. Virtual Tours already have the auto-rotate delay, drag on/off and scene title and author in the free plugin.
 * **Tweak:** The readme says that embed code is available for saved panoramas, and names the Google Street View image servers.
 * **Tweak:** The Freemius opt-in screen uses the plugin's own icon. Dashboard code that only the Pro version used is removed.
-
-= 1.9.3 - 12 Dec, 2026 =
 * **Security:** Product Spot icons are saved as safe SVG only, and Product Spots are saved on WooCommerce products only.
 * **Security:** Panorama settings are saved only by users who can edit the post. The settings framework checks user rights on its AJAX actions and saves options only for users who can manage them.
 * **Security:** The [product_spot] and [virtual-tour] shortcodes show only their own block and escape the output.
@@ -324,7 +322,7 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 * **Fix:** Removed an invalid line from the Product Spot styles.
 * **Security:** The analytics endpoint accepts counts only for published posts that anyone can view. Views in the editors and the Elementor preview are not counted.
 * **Security:** The [panorama] shortcode loads only the templates of the free panorama types.
-* **Privacy:** Analytics counts are kept for 90 days again, as before 1.9.3 (filter `bppiv_analytics_log_retention_days`). The rate-limit counters use a keyed hash of the IP address.
+* **Privacy:** Analytics counts are kept for 90 days (filter `bppiv_analytics_log_retention_days`). The rate-limit counters use a keyed hash of the IP address.
 * **Fix:** The WooCommerce Product Spot editor loads its scripts and styles again.
 * **Fix:** The "Save" button text on the panorama screen can be translated.
 * **Tweak:** The copy-shortcode fields on the panoramas, virtual tours and product spots lists work from the admin script instead of inline onclick attributes.
