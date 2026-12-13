@@ -192,7 +192,7 @@ export const welcomeInfo = (adminUrl) => ({
 			list: [
 				'<strong>New:</strong> The free Analytics page has 30 Days and 90 Days views next to Today and 7 Days, so all the counts the plugin keeps can be seen. The ranges use the site\'s time zone.',
 				'<strong>New:</strong> Prefixed shortcodes [bppiv_virtual_tour] and [bppiv_product_spot]. The older [virtual-tour] and [product_spot] shortcodes keep working.',
-				'<strong>Security:</strong> The settings framework\'s search for select options accepts only its built-in option types, and the search text is matched as plain text.',
+				'<strong>Security:</strong> The settings framework\'s search for select options accepts only its built-in option types, and the search text is matched as plain text. Settings backup export, import and reset work only for the plugin\'s own settings panels.',
 				'<strong>Fix:</strong> Plugin files load on the WooCommerce product edit screens only, not on the product list, categories or tags.',
 				'<strong>Fix:</strong> The one-column style for a Product Spot side panel applies only to Product Spots on WooCommerce product pages.',
 				'<strong>Fix:</strong> Right-to-left sites load the right-to-left stylesheets of the dashboard, the editor and the blocks.',
