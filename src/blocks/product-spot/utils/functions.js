@@ -1,7 +1,7 @@
 // Theme preview images ship with the plugin (no remote files).
-import simpleImg from '../images/simple.png';
-import sidepanelImg from '../images/sidepanel.png';
-import tippyImg from '../images/tippy.png';
+import simpleImg from '../images/simple.jpg';
+import sidepanelImg from '../images/sidepanel.jpg';
+import tippyImg from '../images/tippy.jpg';
 import { produce } from 'immer';
 import { defaultHotspotIcon } from './icons';
 

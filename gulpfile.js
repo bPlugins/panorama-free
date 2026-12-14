@@ -22,6 +22,8 @@ function bundle() {
       "!languages/panorama-en_US*",
       "!vendor/freemius/README.md",
       "!vendor/freemius/composer.json",
+      // Font Awesome in the Codestar framework: browsers use the woff2/woff files; the eot, svg and ttf copies are only for very old browsers.
+      "!vendor/csf/assets/vendor/fontawesome/webfonts/*.{eot,svg,ttf}",
       // The source code is on GitHub (linked in readme.txt), so it is not shipped in the zip.
       "!src/**",
       "!bin/**",
