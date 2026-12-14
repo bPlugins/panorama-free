@@ -4,7 +4,7 @@ Tags: 360 panorama, virtual tour, panorama viewer, 360 video, 360 image
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.1
-Stable tag: 1.9.3
+Stable tag: 1.9.2
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -165,7 +165,7 @@ The plugin connects to the services below only in the situations described. Noth
 
 = Source Code =
 
-The human-readable source of every compiled file in `build/` and `public/elementor/` (the `src/` folder, `package.json`, `webpack.config.js`, `i18n.js` and `bin/`) is on GitHub: [**Panorama on GitHub**](https://github.com/bPlugins/panorama-free). The code of this version is under the tag [v1.9.3](https://github.com/bPlugins/panorama-free/tree/v1.9.3). You can also report bugs and contribute there. The shared editor and dashboard components come from [bpl-tools](https://github.com/bPlugins/bpl-tools).
+The human-readable source of every compiled file in `build/` and `public/elementor/` (the `src/` folder, `package.json`, `webpack.config.js`, `i18n.js` and `bin/`) is on GitHub: [**Panorama on GitHub**](https://github.com/bPlugins/panorama-free). The code of this version is under the tag [v1.9.2](https://github.com/bPlugins/panorama-free/tree/v1.9.2). You can also report bugs and contribute there. The shared editor and dashboard components come from [bpl-tools](https://github.com/bPlugins/bpl-tools).
 
 To build: put `bpl-tools` version [2.3.0](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) (git tag v2.3.0) next to the plugin folder (`wp-content/plugins/bpl-tools`), then run `npm install` and `npx wp-scripts build --webpack-copy-php` in the plugin folder.
 
@@ -289,62 +289,18 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 
 == Changelog ==
 
-= 1.9.3 - 14 Dec, 2026 =
-* **New:** The free Analytics page has 30 Days and 90 Days views next to Today and 7 Days, so all the counts the plugin keeps can be seen. The ranges use the site's time zone.
-* **New:** Prefixed shortcodes [bppiv_virtual_tour] and [bppiv_product_spot]. The older [virtual-tour] and [product_spot] shortcodes keep working.
-* **Security:** The settings framework's search for select options accepts only its built-in option types, and the search text is matched as plain text. Settings backup export, import and reset work only for the plugin's own settings panels.
-* **Fix:** Video viewer: with Video Mute on, the volume button now shows the video as muted. It showed the sound as on, and clicking it turned the sound on.
-* **Fix:** Video 360 viewer: with Play/Pause, Progress and Volume all turned off, no empty control bar shows at the bottom of the video.
-* **Fix:** Plugin files load on the WooCommerce product edit screens only, not on the product list, categories or tags.
-* **Fix:** The one-column style for a Product Spot side panel applies only to Product Spots on WooCommerce product pages.
-* **Fix:** Right-to-left sites load the right-to-left stylesheets of the dashboard, the editor and the blocks.
-* **Tweak:** The Pro lists say where Pro adds each feature. Virtual Tours already have the auto-rotate delay, drag on/off and scene title and author in the free plugin.
-* **Tweak:** The readme says that embed code is available for saved panoramas, and names the Google Street View image servers.
-* **Tweak:** The Freemius opt-in screen uses the plugin's own icon. Dashboard code that only the Pro version used is removed.
-* **Security:** Product Spot icons are saved as safe SVG only, and Product Spots are saved on WooCommerce products only.
-* **Security:** Panorama settings are saved only by users who can edit the post. The settings framework checks user rights on its AJAX actions and saves options only for users who can manage them.
-* **Security:** The [product_spot] and [virtual-tour] shortcodes show only their own block and escape the output.
-* **Security:** Updated Pannellum to 2.5.7 (hotspot link security fix) and Video.js to 7.21.7.
-* **Security:** Removed the PanoMoments code that came inside Panolens.js. It was obfuscated and could contact panomoments.com, and no Panorama viewer used it.
-* **Privacy:** Analytics saves only what the free dashboard shows (no product or tour data), skips bots, limits how many counts one visitor can send and adds no script to every page.
-* **Privacy:** The dashboard images, settings icons and Product Spot previews load from the plugin, not from other servers. The 360° video player no longer asks a remote server for device data.
-* **Privacy:** The Pricing and Feature Compare pages show the plans saved in the plugin, and the Our Plugins page lists plugins saved in the plugin, so the dashboard makes no request to another server for them.
-* **Improvement:** Pro-only settings are no longer read by the free viewers, shortcodes, WooCommerce viewer and Elementor widgets. They use their default values.
-* **Improvement:** Removed the locked Video, Image and WooCommerce Product hotspots, the Gallery and Tour 360° blocks, the Pro analytics charts and the Activation tab from the free plugin.
-* **Improvement:** Virtual Tours and Product Spots have no limit on scenes or hotspots.
-* **Improvement:** Virtual Tour and Product Spot posts can use other blocks too, and the admin menu no longer uses a core menu position.
-* **Improvement:** No Pro trial notice, plain menu and plugin links, and scripts and styles load as files instead of inline code.
-* **Improvement:** Deleting the plugin (with Delete Data on) removes all its data. Deactivating it stops its cleanup task.
-* **Improvement:** The readme links to the source code on GitHub and lists the external services and third-party libraries.
-* **Improvement:** Pannellum and Panolens.js are shipped as readable library code instead of minified files, and every bPlugins change is marked in the code.
-* **Fix:** Every text uses the panorama text domain, including the settings boxes and the shared editor and dashboard components, so all of them can be translated.
-* **Fix:** Product Spots on WooCommerce products are saved correctly when an icon or text has quotes.
-* **Fix:** Two or more Google Street View viewers on one page all load, and the other viewers on the page keep working.
-* **Fix:** The block editor loads the Panorama blocks once instead of once per block.
-* **Fix:** Removed an invalid line from the Product Spot styles.
-* **Security:** The analytics endpoint accepts counts only for published posts that anyone can view. Views in the editors and the Elementor preview are not counted.
-* **Security:** The [panorama] shortcode loads only the templates of the free panorama types.
-* **Privacy:** Analytics counts are kept for 90 days (filter `bppiv_analytics_log_retention_days`). The rate-limit counters use a keyed hash of the IP address.
-* **Fix:** The WooCommerce Product Spot editor loads its scripts and styles again.
-* **Fix:** The "Save" button text on the panorama screen can be translated.
-* **Tweak:** The copy-shortcode fields on the panoramas, virtual tours and product spots lists work from the admin script instead of inline onclick attributes.
-* **Tweak:** No lock icons, Pro badges or Pro-only panels in the settings, blocks and Elementor widgets. Short notes say what Panorama Pro adds, and name the options free already has as "turn off" options of Pro.
-* **Tweak:** The Feature Compare and Pricing lists show every free feature in the Free column. Gallery and Tour 360° demos are marked Pro.
-* **Tweak:** Product Spot classes, the editor box, its data object and its ids use the plugin prefix. The product page still prints the old classes as well, so custom theme CSS keeps working.
-* **Tweak:** Animation names, the virtual tour hotspot icon, the shortcode box and the theme fixes on product pages use the plugin prefix or apply only where the viewer is shown. The spacing helpers of the shared editor components apply only in the block settings.
-* **Fix:** The Virtual Tour and Product Spot editors no longer build admin or embed links by hand (no "undefined" link for Editors). They show the shortcode only.
-* **Fix:** The free and Pro lists in the readme, Welcome page, Feature Compare and the WooCommerce help text describe the controls and the "None" position correctly.
-* **Removed:** An old admin style sheet with styles of other plugins and Pro-only notices, and unused Pro-check code.
-* **Tweak:** Deleting the free plugin keeps the shared data while Panorama Pro is installed.
-* **Tweak:** A panorama of a type the free plugin does not include shows a short note to editors instead of an empty space.
-* **Removed:** The ended Black Friday sale page and banner, the QR Code upsell panel in the editor, unused scripts, styles and images, and the Google Fonts address in the built files.
-* **Tweak:** The readme lists the icon sets, the Codestar Premium edition and the Pannellum About text, and describes the demo links and analytics correctly.
-
-= 1.9.2 - 03 Dec, 2026 =
-* **New:** Demo 360° image and video: a "Click our demo image" link under the image and video fields (panorama settings, WooCommerce product settings, block editor and Elementor) that adds a demo with one click, to see how the viewer looks.
-* **Improved:** A short help text under every field in the panorama settings, instead of the "?" tooltip.
-* **Improved:** Redesigned Shortcode and Embed boxes on the panorama edit screen, with the buttons on the right.
-* **Fixed:** The control bar of the 360° Video block was cut off at the bottom for videos that are not 16:9.
+= 1.9.2 - 14 Dec, 2026 =
+* **New:** Analytics shows Today, 7, 30 and 90 days. New prefixed shortcodes [bppiv_virtual_tour] and [bppiv_product_spot]; the old names keep working.
+* **New:** A "Click our demo image" link adds a demo 360° image or video with one click, and every setting has a short help text.
+* **Security:** Shortcodes render only their own block and escape the output. Settings are saved only by users who can edit them, and Product Spot icons are saved as safe SVG.
+* **Security:** Updated Pannellum to 2.5.7 and Video.js to 7.21.7, and removed the obfuscated PanoMoments code from Panolens.js.
+* **Privacy:** Dashboard images, plans and plugin lists are bundled, so nothing loads from other servers. Analytics keeps only what the free page shows, for 90 days, and skips bots.
+* **Improvement:** No locked or Pro-only settings, lock icons or limits in the free plugin. Virtual Tours and Product Spots have unlimited scenes and hotspots.
+* **Improvement:** Scripts and styles load only where they are needed, libraries ship as readable code, and the readme links the source code and lists every external service and library.
+* **Fix:** Video mute button, the empty Video 360 control bar, the cut-off control bar on videos that are not 16:9, several Street View viewers on one page, and the WooCommerce Product Spot editor.
+* **Fix:** Every text uses the panorama text domain, right-to-left styles load, and the "Save" button text can be translated.
+* **Tweak:** CSS names and Product Spot classes and ids use the plugin prefix, and the free and Pro lists match what each version includes.
+* **Removed:** The Black Friday page, the QR Code upsell panel, an old admin style sheet and unused Pro-only code.
 
 = 1.9.0 - 18 Nov, 2026 =
 * **New:** Native Elementor widgets for all panorama types with live preview in the Elementor editor.
