@@ -181,7 +181,7 @@ class MetaboxLayout {
             'voffset_360'         => $panorama['voffset_360'],
             'video_src'           => __( 'The video of the product. Upload one or choose it from the Media Library.', 'panorama' ),
             'video360'            => __( 'Turn on for a 360° video, so visitors can drag to look around.', 'panorama' ),
-            'viewer_position'     => __( 'Where the viewer shows on the product page: above or below the product images, instead of the main image, or in a "360° View" tab. "None" shows it only where you add the shortcode.', 'panorama' ),
+            'viewer_position'     => __( 'Where the viewer shows on the product page: above or below the product images, instead of the main image, or in a "360° View" tab. "None" does not show the viewer on the product page.', 'panorama' ),
             'autoRotate'          => $panorama['bppiv_auto_rotate'],
             'speed'               => $panorama['bppiv_speed'],
             'showControls'        => __( 'Shows the zoom and fullscreen buttons on the viewer.', 'panorama' ),

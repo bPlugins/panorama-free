@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-13T08:29:08+00:00\n"
+"POT-Creation-Date: 2026-12-14T03:19:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: panorama\n"
@@ -39,8 +39,8 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: admin/ads/submenu.php:26
-#: admin/ads/submenu.php:27
+#: admin/ads/submenu.php:12
+#: admin/ads/submenu.php:13
 msgid "Help & Demos"
 msgstr ""
 
@@ -203,7 +203,7 @@ msgstr ""
 
 #: inc/Base/EnqueueAssets.php:86
 #: src/components/ClipBoard/ShortcodeBox.js:64
-#: src/components/ClipBoard/ShortcodeBox.js:114
+#: src/components/ClipBoard/ShortcodeBox.js:116
 msgid "Copied!"
 msgstr ""
 
@@ -648,7 +648,7 @@ msgid "Turn on for a 360° video, so visitors can drag to look around."
 msgstr ""
 
 #: inc/Base/MetaboxLayout.php:184
-msgid "Where the viewer shows on the product page: above or below the product images, instead of the main image, or in a \"360° View\" tab. \"None\" shows it only where you add the shortcode."
+msgid "Where the viewer shows on the product page: above or below the product images, instead of the main image, or in a \"360° View\" tab. \"None\" does not show the viewer on the product page."
 msgstr ""
 
 #: inc/Base/MetaboxLayout.php:187
@@ -806,7 +806,7 @@ msgstr ""
 
 #: inc/Base/registerPostType.php:194
 #: inc/Base/registerPostType.php:210
-#: product-spot.php:362
+#: product-spot.php:353
 msgid "Copy To Clipboard"
 msgstr ""
 
@@ -827,7 +827,7 @@ msgid "Copy"
 msgstr ""
 
 #: inc/Base/registerPostType.php:281
-#: src/components/ClipBoard/ShortcodeBox.js:73
+#: src/components/ClipBoard/ShortcodeBox.js:74
 msgid "Embed"
 msgstr ""
 
@@ -848,7 +848,7 @@ msgid "Copy this code and paste it into an HTML or Custom HTML block on any webs
 msgstr ""
 
 #: inc/Base/registerPostType.php:300
-#: src/components/ClipBoard/ShortcodeBox.js:114
+#: src/components/ClipBoard/ShortcodeBox.js:116
 msgid "Copy Embed Code"
 msgstr ""
 
@@ -1230,7 +1230,7 @@ msgid "Hotspot Description 2"
 msgstr ""
 
 #: inc/Elementor/Widgets/ProductSpot.php:95
-#: src/components/ClipBoard/ShortcodeBox.js:102
+#: src/components/ClipBoard/ShortcodeBox.js:104
 msgid "Settings"
 msgstr ""
 
@@ -1835,7 +1835,7 @@ msgid "Your panoramas and settings are kept."
 msgstr ""
 
 #: inc/Woocommerce/ProductMeta.php:14
-#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:49
+#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:47
 msgid "Panorama Settings"
 msgstr ""
 
@@ -1909,7 +1909,7 @@ msgstr ""
 
 #: inc/Woocommerce/ProductMeta.php:167
 #: src/blocks/google-street/Components/Backend/Settings/General/General.js:81
-#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:138
+#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:136
 #: src/blocks/image-3d/Components/Backend/Settings/General/General.js:51
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:142
 #: src/blocks/virtual/Components/Backend/Settings/General/General.js:112
@@ -1952,11 +1952,11 @@ msgstr ""
 msgid "Your products and settings are kept."
 msgstr ""
 
-#: inc/Woocommerce/ProductView.php:98
+#: inc/Woocommerce/ProductView.php:103
 msgid "360° View"
 msgstr ""
 
-#: inc/Woocommerce/ProductView.php:183
+#: inc/Woocommerce/ProductView.php:188
 msgid "Awaiting product image"
 msgstr ""
 
@@ -2135,7 +2135,7 @@ msgstr ""
 
 #: public/elementor/elementor-editor.js:1
 #: src/blocks/image-360/Components/Backend/Edit.js:69
-#: src/blocks/virtual/Components/Backend/Edit.js:61
+#: src/blocks/virtual/Components/Backend/Edit.js:57
 #: src/blocks/virtual/Components/Common/TourViewer.js:311
 #: public/elementor/elementor-editor.js:799
 msgid "Cubemap (6 Cube Faces) Mode"
@@ -2150,7 +2150,7 @@ msgstr ""
 
 #: public/elementor/elementor-editor.js:1
 #: src/blocks/image-360/Components/Backend/Edit.js:74
-#: src/blocks/virtual/Components/Backend/Edit.js:66
+#: src/blocks/virtual/Components/Backend/Edit.js:62
 #: src/blocks/virtual/Components/Common/TourViewer.js:316
 #: public/elementor/elementor-editor.js:804
 msgid "Please upload all 6 square cube faces (Front, Right, Back, Left, Up, Down) in the right sidebar settings."
@@ -2193,7 +2193,7 @@ msgid "Enter Panorama ID"
 msgstr ""
 
 #: src/blocks/google-street/Components/Backend/Settings/General/General.js:44
-#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:90
+#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:88
 #: src/blocks/image-3d/Components/Backend/Settings/General/General.js:79
 #: src/blocks/image-360/Components/Backend/Settings/General/General.js:170
 #: src/blocks/video-360/Components/Backend/Settings/General/General.js:93
@@ -2220,40 +2220,40 @@ msgstr ""
 msgid "Auto Rotate Inactivity Delay is available in the Pro version."
 msgstr ""
 
-#: src/blocks/google-street/Components/Backend/Settings/Settings.js:47
-#: src/blocks/image-3d/Components/Backend/Settings/Settings.js:54
-#: src/blocks/image-360/Components/Backend/Settings/Settings.js:55
-#: src/blocks/video-360/Components/Backend/Settings/Settings.js:54
-#: src/blocks/video/Components/Backend/Settings/Settings.js:53
+#: src/blocks/google-street/Components/Backend/Settings/Settings.js:45
+#: src/blocks/image-3d/Components/Backend/Settings/Settings.js:52
+#: src/blocks/image-360/Components/Backend/Settings/Settings.js:52
+#: src/blocks/video-360/Components/Backend/Settings/Settings.js:52
+#: src/blocks/video/Components/Backend/Settings/Settings.js:51
 msgid "Panorama Image Viewer Alignment"
 msgstr ""
 
-#: src/blocks/google-street/Components/Backend/Settings/Settings.js:50
-#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:175
-#: src/blocks/image-3d/Components/Backend/Settings/Settings.js:57
-#: src/blocks/image-360/Components/Backend/Settings/Settings.js:58
-#: src/blocks/video-360/Components/Backend/Settings/Settings.js:57
-#: src/blocks/video/Components/Backend/Settings/Settings.js:56
+#: src/blocks/google-street/Components/Backend/Settings/Settings.js:48
+#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:173
+#: src/blocks/image-3d/Components/Backend/Settings/Settings.js:55
+#: src/blocks/image-360/Components/Backend/Settings/Settings.js:55
+#: src/blocks/video-360/Components/Backend/Settings/Settings.js:55
+#: src/blocks/video/Components/Backend/Settings/Settings.js:54
 #: src/blocks/virtual/Components/Backend/Settings/Settings.js:49
 msgid "Panorama in left"
 msgstr ""
 
-#: src/blocks/google-street/Components/Backend/Settings/Settings.js:55
-#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:180
-#: src/blocks/image-3d/Components/Backend/Settings/Settings.js:62
-#: src/blocks/image-360/Components/Backend/Settings/Settings.js:63
-#: src/blocks/video-360/Components/Backend/Settings/Settings.js:62
-#: src/blocks/video/Components/Backend/Settings/Settings.js:61
+#: src/blocks/google-street/Components/Backend/Settings/Settings.js:53
+#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:178
+#: src/blocks/image-3d/Components/Backend/Settings/Settings.js:60
+#: src/blocks/image-360/Components/Backend/Settings/Settings.js:60
+#: src/blocks/video-360/Components/Backend/Settings/Settings.js:60
+#: src/blocks/video/Components/Backend/Settings/Settings.js:59
 #: src/blocks/virtual/Components/Backend/Settings/Settings.js:54
 msgid "Panorama in center"
 msgstr ""
 
-#: src/blocks/google-street/Components/Backend/Settings/Settings.js:60
-#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:185
-#: src/blocks/image-3d/Components/Backend/Settings/Settings.js:67
-#: src/blocks/image-360/Components/Backend/Settings/Settings.js:68
-#: src/blocks/video-360/Components/Backend/Settings/Settings.js:67
-#: src/blocks/video/Components/Backend/Settings/Settings.js:66
+#: src/blocks/google-street/Components/Backend/Settings/Settings.js:58
+#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:183
+#: src/blocks/image-3d/Components/Backend/Settings/Settings.js:65
+#: src/blocks/image-360/Components/Backend/Settings/Settings.js:65
+#: src/blocks/video-360/Components/Backend/Settings/Settings.js:65
+#: src/blocks/video/Components/Backend/Settings/Settings.js:64
 #: src/blocks/virtual/Components/Backend/Settings/Settings.js:59
 msgid "Panorama in right"
 msgstr ""
@@ -2290,48 +2290,48 @@ msgstr ""
 msgid "Paste or type a video URL"
 msgstr ""
 
-#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:52
+#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:50
 msgid "Panorama Type:"
 msgstr ""
 
-#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:61
+#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:59
 msgid "Panorama Source:"
 msgstr ""
 
-#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:63
+#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:61
 msgid "Enter Image URL"
 msgstr ""
 
-#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:65
+#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:63
 msgid "Enter Video URL"
 msgstr ""
 
-#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:72
+#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:70
 #: src/blocks/product-spot/Components/Backend/Settings/Style/Style.js:39
 #: src/blocks/product-spot/Components/Backend/Settings/Style/Style.js:66
 msgid "Width:"
 msgstr ""
 
-#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:81
+#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:79
 msgid "height:"
 msgstr ""
 
-#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:155
+#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:153
 #: src/blocks/video/Components/Backend/Settings/General/General.js:119
 msgid "Hiding the settings, seek bar, play/pause and fullscreen controls is available in the Pro version."
 msgstr ""
 
-#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:159
+#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:157
 msgid "Device Motion Button & Inactivity Delay are available in the Pro version."
 msgstr ""
 
-#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:172
+#: src/blocks/gutenberg-block/Components/Backend/Settings/Settings.js:170
 msgid "Panorama Alignment"
 msgstr ""
 
 #: src/blocks/image-3d/Components/Backend/Edit.js:36
 #: src/blocks/image-360/Components/Backend/Edit.js:115
-#: src/blocks/product-spot/Components/Backend/Edit.js:48
+#: src/blocks/product-spot/Components/Backend/Edit.js:44
 #: src/blocks/product-spot/Components/Panels/MediaPlaceholder.js:8
 msgid "Paste or type a image URL"
 msgstr ""
@@ -2365,7 +2365,7 @@ msgstr ""
 
 #. translators: %d: number of cube faces uploaded so far.
 #: src/blocks/image-360/Components/Backend/Edit.js:73
-#: src/blocks/virtual/Components/Backend/Edit.js:65
+#: src/blocks/virtual/Components/Backend/Edit.js:61
 #, js-format
 msgid "Uploaded %d of 6 cube faces. Please upload all 6 faces in the sidebar."
 msgstr ""
@@ -2468,19 +2468,19 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/Settings.js:33
+#: src/blocks/product-spot/Components/Backend/Settings/Settings.js:31
 msgid "Product Spot Alignment"
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/Settings.js:34
+#: src/blocks/product-spot/Components/Backend/Settings/Settings.js:32
 msgid "left"
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/Settings.js:35
+#: src/blocks/product-spot/Components/Backend/Settings/Settings.js:33
 msgid "center"
 msgstr ""
 
-#: src/blocks/product-spot/Components/Backend/Settings/Settings.js:36
+#: src/blocks/product-spot/Components/Backend/Settings/Settings.js:34
 msgid "right"
 msgstr ""
 
@@ -2769,27 +2769,27 @@ msgstr ""
 msgid "Data will be preserved on uninstall"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:288
+#: src/bplugins-admin/utils/data.js:293
 msgid "Compare"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:289
+#: src/bplugins-admin/utils/data.js:294
 msgid "Free vs Pro at a glance"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:290
+#: src/bplugins-admin/utils/data.js:295
 msgid "Everything in the Free column works in this plugin. The Pro column shows what Panorama Pro adds."
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:294
+#: src/bplugins-admin/utils/data.js:299
 msgid "Need the Pro features?"
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:295
+#: src/bplugins-admin/utils/data.js:300
 msgid "Panorama Pro adds galleries, scene transitions, a floor plan, more analytics and more options, with updates and priority support and a 14-day money-back guarantee."
 msgstr ""
 
-#: src/bplugins-admin/utils/data.js:296
+#: src/bplugins-admin/utils/data.js:301
 msgid "See Pro plans"
 msgstr ""
 
@@ -2797,46 +2797,50 @@ msgstr ""
 msgid "Copy shortcode or click Embed to share on other sites:"
 msgstr ""
 
+#: src/components/ClipBoard/ShortcodeBox.js:53
+msgid "Copy the shortcode:"
+msgstr ""
+
 #: src/components/ClipBoard/ShortcodeBox.js:60
 msgid "Click to copy shortcode"
 msgstr ""
 
 #. translators: %s: title of the item to embed.
-#: src/components/ClipBoard/ShortcodeBox.js:80
+#: src/components/ClipBoard/ShortcodeBox.js:82
 #, js-format
 msgid "Embed %s"
 msgstr ""
 
-#: src/components/ClipBoard/ShortcodeBox.js:95
-#: src/components/ClipBoard/ShortcodeBox.js:100
+#: src/components/ClipBoard/ShortcodeBox.js:97
+#: src/components/ClipBoard/ShortcodeBox.js:102
 msgid "Note:"
 msgstr ""
 
-#: src/components/ClipBoard/ShortcodeBox.js:95
+#: src/components/ClipBoard/ShortcodeBox.js:97
 msgid "If the panorama appears misaligned on your page, wrap the iframe inside a "
 msgstr ""
 
-#: src/components/ClipBoard/ShortcodeBox.js:96
+#: src/components/ClipBoard/ShortcodeBox.js:98
 msgid " container. This usually fixes alignment issues in some editors."
 msgstr ""
 
-#: src/components/ClipBoard/ShortcodeBox.js:100
+#: src/components/ClipBoard/ShortcodeBox.js:102
 msgid "If you copy the embed code and the panorama does not display correctly, please go to your WordPress admin dashboard "
 msgstr ""
 
-#: src/components/ClipBoard/ShortcodeBox.js:102
+#: src/components/ClipBoard/ShortcodeBox.js:104
 msgid "Permalinks"
 msgstr ""
 
-#: src/components/ClipBoard/ShortcodeBox.js:104
+#: src/components/ClipBoard/ShortcodeBox.js:106
 msgid " and click "
 msgstr ""
 
-#: src/components/ClipBoard/ShortcodeBox.js:104
+#: src/components/ClipBoard/ShortcodeBox.js:106
 msgid "Save Changes"
 msgstr ""
 
-#: src/components/ClipBoard/ShortcodeBox.js:105
+#: src/components/ClipBoard/ShortcodeBox.js:107
 msgid " This refreshes the URLs and ensures the embed works properly."
 msgstr ""
 

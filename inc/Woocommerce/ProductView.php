@@ -32,6 +32,11 @@ class ProductView{
         }
 
         add_action('wp_enqueue_scripts', [$this, 'enqueue_assets']);
+        // The theme layout fixes in product.css apply only on product pages that show the viewer.
+        add_filter('body_class', function ($classes) {
+            $classes[] = 'bppiv-has-product-viewer';
+            return $classes;
+        });
 
         if ( $viewer_position === 'tab' ) {
             return;

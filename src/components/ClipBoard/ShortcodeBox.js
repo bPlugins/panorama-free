@@ -48,9 +48,9 @@ const ClipBoard = ({ shortcode, embedCode, title }) => {
   const closeModal = () => setIsModalOpen(false);
 
   return (
-    <section className="clipBoard" onClick={(e) => e.stopPropagation()}>
-      <div className="clipBtnWrapper">
-        <p className="clipBoard_title">{__("Copy shortcode or click Embed to share on other sites:", "panorama")}</p>
+    <section className="bppivClipBoard" onClick={(e) => e.stopPropagation()}>
+      <div className="bppivClipBtnWrapper">
+        <p className="bppivClipBoardTitle">{embedCode ? __("Copy shortcode or click Embed to share on other sites:", "panorama") : __("Copy the shortcode:", "panorama")}</p>
 
         <div className="clipActionGroup">
           <button
@@ -65,17 +65,19 @@ const ClipBoard = ({ shortcode, embedCode, title }) => {
             </span>
           </button>
 
-          <button
-            type="button"
-            className="bppiv-embed-trigger-btn"
-            onClick={openModal}
-          >
-            <ShareIcon /> {__("Embed", "panorama")}
-          </button>
+          {embedCode && (
+            <button
+              type="button"
+              className="bppiv-embed-trigger-btn"
+              onClick={openModal}
+            >
+              <ShareIcon /> {__("Embed", "panorama")}
+            </button>
+          )}
         </div>
       </div>
 
-      {isModalOpen && (
+      {embedCode && isModalOpen && (
         <Modal
           title={sprintf(/* translators: %s: title of the item to embed. */ __("Embed %s", "panorama"), title)}
           onRequestClose={closeModal}

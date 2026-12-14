@@ -32,12 +32,12 @@
   color: #fff;
 }
 
-.qodef-woo-single-page .qodef-single-product-summary {
+.bppiv-has-product-viewer.qodef-woo-single-page .qodef-single-product-summary {
   width: 100%;
 }
 
 @media screen and (min-width: 768px) {
-  .qodef-woo-single-page .summary {
+  .bppiv-has-product-viewer.qodef-woo-single-page .summary {
     width: 48%;
     float: right;
   }
@@ -45,8 +45,8 @@
 
 
 /* Twenty Twenty-Three Theme Compatibility */
-.twentytwentythree .product,
-.theme-twentytwentythree .product {
+.bppiv-has-product-viewer.twentytwentythree .product,
+.bppiv-has-product-viewer.theme-twentytwentythree .product {
   max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
@@ -54,22 +54,22 @@
   padding-right: 20px;
 }
 
-.twentytwentythree .product::after,
-.theme-twentytwentythree .product::after {
+.bppiv-has-product-viewer.twentytwentythree .product::after,
+.bppiv-has-product-viewer.theme-twentytwentythree .product::after {
   content: "";
   display: table;
   clear: both;
 }
 
-.twentytwentythree .product .images,
-.theme-twentytwentythree .product .images {
+.bppiv-has-product-viewer.twentytwentythree .product .images,
+.bppiv-has-product-viewer.theme-twentytwentythree .product .images {
   width: 48% !important;
   float: left !important;
   margin-right: 4% !important;
 }
 
-.twentytwentythree .product .summary,
-.theme-twentytwentythree .product .summary {
+.bppiv-has-product-viewer.twentytwentythree .product .summary,
+.bppiv-has-product-viewer.theme-twentytwentythree .product .summary {
   width: 48% !important;
   float: right !important;
 
@@ -77,15 +77,15 @@
 
 @media only screen and (max-width: 768px) {
 
-  .twentytwentythree .product .images,
-  .theme-twentytwentythree .product .images {
+  .bppiv-has-product-viewer.twentytwentythree .product .images,
+  .bppiv-has-product-viewer.theme-twentytwentythree .product .images {
     width: 100% !important;
     float: none !important;
     margin-bottom: 20px;
   }
 
-  .twentytwentythree .product .summary,
-  .theme-twentytwentythree .product .summary {
+  .bppiv-has-product-viewer.twentytwentythree .product .summary,
+  .bppiv-has-product-viewer.theme-twentytwentythree .product .summary {
     width: 100% !important;
     float: none !important;
   }

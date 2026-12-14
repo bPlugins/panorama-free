@@ -67,6 +67,44 @@ const bplToolsFreeTextRule = {
   use: [require.resolve("./bin/free-text-loader.js")],
 };
 
+// The bpl-tools editor styles bundled into this plugin use generic names (spacing helpers such as .mt10 and .gap5,
+// the "open" animation) and a few rules for WordPress's own editor. In this plugin's copy they are limited to the
+// block settings sidebar, popovers and dialogs, and the editor rules to Panorama blocks.
+const PANORAMA_BLOCK_TYPES = '[data-type^="panorama/"],[data-type="bpgb/panorama"],[data-type="psb/product-spot"]';
+const EDITOR_PANELS = ".block-editor-block-inspector,.components-popover,.components-modal__frame,.bPlPanelBody,.bPlDropdownPopover";
+const scopeSharedSelector = (selector) => {
+  const s = selector.trim();
+  if (/^\.(gap|m[tblr])\d+$/.test(s) || s === ".components-button.has-icon .dashicon") {
+    return `:where(${EDITOR_PANELS}) ${s}`;
+  }
+  if (s === ".edit-post-visual-editor .editor-styles-wrapper") {
+    return `${s}:has(${PANORAMA_BLOCK_TYPES})`;
+  }
+  if (s === ".block-editor-block-list__block[data-align=full]" || s === ".wp-block[data-align=full]") {
+    return `${s}:is(${PANORAMA_BLOCK_TYPES})`;
+  }
+  return selector;
+};
+class ScopeSharedEditorCss {
+  apply(compiler) {
+    compiler.hooks.thisCompilation.tap("ScopeSharedEditorCss", (compilation) => {
+      const { Compilation, sources } = compiler.webpack;
+      compilation.hooks.processAssets.tap({ name: "ScopeSharedEditorCss", stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 2 }, (assets) => {
+        Object.keys(assets).filter((name) => name.endsWith(".css")).forEach((name) => {
+          const css = assets[name].source().toString();
+          const scoped = css
+            .replace(/@keyframes\s+open(?![\w-])/g, "@keyframes bppiv-open")
+            .replace(/animation(-name)?:\s*open(?![\w-])/g, "animation$1:bppiv-open")
+            .replace(/(^|[{};])([^{};@]+)\{/g, (match, before, selectors) => before + selectors.split(",").map(scopeSharedSelector).join(",") + "{");
+          if (scoped !== css) {
+            compilation.updateAsset(name, new sources.RawSource(scoped));
+          }
+        });
+      });
+    });
+  }
+}
+
 const blocksConfig = {
   ...defaultConfig,
   entry: {
@@ -81,6 +119,7 @@ const blocksConfig = {
     ...plugins,
     new ESLintPlugin(),
     new StripRemoteFontImports(),
+    new ScopeSharedEditorCss(),
     new AssetPhpAbspathGuard()
   ],
   resolve: {

@@ -14,6 +14,6 @@ import "./blockEditor.scss";
 registerCoreBlocks();
 
 document.addEventListener("DOMContentLoaded", function () {
-    var el = document.querySelector("#psb-block-editor-root");
+    var el = document.querySelector("#bppiv-product-spot-editor-root");
     createRoot(el).render( <BlockEditor /> )
 })

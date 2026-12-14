@@ -19,8 +19,6 @@ import {
 } from "../../../../../../../bpl-tools/Components";
 import { panoTypes } from "../../../utils/options";
 import { perUnit, pxUnit } from "../../../../../../../bpl-tools/utils/options";
-import { withSelect } from '@wordpress/data';
-import { compose } from '@wordpress/compose';
 
 const Settings = ({ attributes, setAttributes }) => {
   const {
@@ -193,10 +191,4 @@ const Settings = ({ attributes, setAttributes }) => {
   );
 };
 
-export default compose(
-  withSelect((select) => {
-    return {
-      siteUrl: select('core').getSite()?.url,
-    };
-  })
-)(Settings);
+export default Settings;

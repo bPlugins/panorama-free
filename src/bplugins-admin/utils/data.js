@@ -188,7 +188,7 @@ export const welcomeInfo = (adminUrl) => ({
 	changelogs: [
 		{
 			type: 'new',
-			version: '1.9.3 - 13 Dec, 2026',
+			version: '1.9.3 - 14 Dec, 2026',
 			list: [
 				'<strong>New:</strong> The free Analytics page has 30 Days and 90 Days views next to Today and 7 Days, so all the counts the plugin keeps can be seen. The ranges use the site\'s time zone.',
 				'<strong>New:</strong> Prefixed shortcodes [bppiv_virtual_tour] and [bppiv_product_spot]. The older [virtual-tour] and [product_spot] shortcodes keep working.',
@@ -228,6 +228,11 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Tweak:</strong> No lock icons, Pro badges or Pro-only panels in the settings, blocks and Elementor widgets. The Feature Compare lists show every free feature in the Free column.',
 				'<strong>Tweak:</strong> The copy-shortcode fields work from the admin script instead of inline onclick attributes.',
 				'<strong>Removed:</strong> The ended Black Friday sale page and banner, the QR Code upsell panel, and unused scripts, styles and images.',
+				'<strong>Tweak:</strong> Product Spot classes, the editor box, its data object and its ids use the plugin prefix. The product page still prints the old classes as well, so custom theme CSS keeps working.',
+				'<strong>Tweak:</strong> Animation names, the virtual tour hotspot icon, the shortcode box and the theme fixes on product pages use the plugin prefix or apply only where the viewer is shown. The spacing helpers of the shared editor components apply only in the block settings.',
+				'<strong>Fix:</strong> The Virtual Tour and Product Spot editors no longer build admin or embed links by hand (no "undefined" link for Editors). They show the shortcode only.',
+				'<strong>Fix:</strong> The free and Pro lists in the readme, Welcome page, Feature Compare and the WooCommerce help text describe the controls and the "None" position correctly.',
+				'<strong>Removed:</strong> An old admin style sheet with styles of other plugins and Pro-only notices, and unused Pro-check code.',
 			]
 		},
 		{
@@ -274,7 +279,7 @@ export const welcomeInfo = (adminUrl) => ({
 		'Pro options in the Elementor widgets, the same as in the blocks.',
 		'More analytics: engagement trend chart, top clicked hotspots, content performance table and CSV export.',
 		'Interactive WooCommerce Product Hotspots with price badges and instant Add to Cart.',
-		'WooCommerce Single Product 360° Video & custom gallery placement options.',
+		'WooCommerce product 360° video.',
 		'Rich Image, Video, and Product hotspots in Multi-Scene Virtual Tours.',
 		'Preview Cover Image with custom load button for faster page loading speed.',
 		'Auto-rotate inactivity delay in Image 360, Image 3D, Street View and 360 video (Virtual Tours have it in the free plugin).',
@@ -354,6 +359,9 @@ export const productInfo = {
                 },
                 {
                     "title": "Enjoy smooth, user-friendly controls for immersive experiences."
+                },
+                {
+                    "title": "Video control bar on/off, and Progress Bar and Play/Pause switches in Video 360."
                 }
             ]
         },
@@ -444,7 +452,7 @@ export const productInfo = {
                     "title": "Add and customize navigation controls for panoramas easily."
                 },
                 {
-                    "title": "Show or hide the fullscreen, settings and seek bar controls of videos."
+                    "title": "Separate on/off switches for the fullscreen, settings and seek-bar buttons of the Video player."
                 },
                 {
                     "title": "Includes picture-in-picture and playback speed options."

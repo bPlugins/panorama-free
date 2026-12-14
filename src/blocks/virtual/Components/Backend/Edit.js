@@ -9,10 +9,8 @@ import TourViewer from "../Common/TourViewer";
 import ClipBoard from '../../../../components/ClipBoard/ShortcodeBox';
 
 const Edit = (props) => {
-  const { attributes, setAttributes, clientId, device, isSelected, currentPostId, selectBlock, CTPType, siteUrl } = props;
+  const { attributes, setAttributes, clientId, device, isSelected, currentPostId, selectBlock, CTPType } = props;
   const { scenes = [] } = attributes;
-
-  const siteLocation = `${siteUrl}/wp-admin/edit.php?post_type=bppiv-image-viewer&page=bppiv-support#/pricing`;
 
   const [currentScene, setCurrentScene] = useState(scenes[0] || null);
 
@@ -31,14 +29,12 @@ const Edit = (props) => {
     : 0;
 
   const shortcode = `[bppiv_virtual_tour id=${currentPostId}]`;
-  const iframeUrl = `${siteUrl}/?p=${currentPostId}`;
-  const embedCode = `<iframe src="${iframeUrl}" width="100%" height="600" frameborder="0" loading="lazy" allow="accelerometer; gyroscope; magnetometer; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>`;
 
   return (
     <>
-      <Settings {...{ attributes, setAttributes, device, setCurrentScene, siteLocation }} />
+      <Settings {...{ attributes, setAttributes, device, setCurrentScene }} />
 
-      {CTPType === "virtual_tour" && <ClipBoard {...{ shortcode, embedCode, title: 'Virtual Tour' }} />}
+      {CTPType === "virtual_tour" && <ClipBoard {...{ shortcode, title: 'Virtual Tour' }} />}
 
       <div {...useBlockProps({ draggable: false })}>
 
@@ -105,13 +101,11 @@ export default compose(
     const { getDeviceType } = select('core/editor');
     const currentPostId = select('core/editor').getCurrentPostId();
     const CTPType = select('core/editor').getCurrentPostType?.();
-    const siteUrl = select('core').getSite()?.url;
 
     return {
       device: getDeviceType()?.toLowerCase() || 'desktop',
       currentPostId,
-      CTPType,
-      siteUrl
+      CTPType
     };
   }),
   withDispatch((dispatch, ownProps) => {

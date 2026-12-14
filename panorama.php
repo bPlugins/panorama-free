@@ -71,7 +71,6 @@ if ( function_exists( 'panorama_fs' ) ) {
     define( 'BPPIV_VERSION', '1.9.3' );
     defined( 'BPPIV_PATH' )     || define( 'BPPIV_PATH',     plugin_dir_path( __FILE__ ) );
     defined( 'BPPIV__FILE__' )  || define( 'BPPIV__FILE__',  __FILE__ );
-    define( 'BPPIV_HAS_PRO', false );
 
     require_once BPPIV_PATH . 'vendor/csf/codestar-framework.php';
     require_once BPPIV_PATH . 'admin/ads/submenu.php';

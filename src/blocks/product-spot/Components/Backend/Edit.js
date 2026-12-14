@@ -12,7 +12,7 @@ import { freeAttributes } from '../../utils/functions';
 
 
 const Edit = (props) => {
-  const { attributes, setAttributes, clientId, device, currentPostId, CPTType, siteUrl } = props;
+  const { attributes, setAttributes, clientId, device, currentPostId, CPTType } = props;
   const { img = {} } = attributes || {};
   const viewAttributes = freeAttributes(attributes);
 
@@ -25,17 +25,13 @@ const Edit = (props) => {
 
   const shortcode = `[bppiv_product_spot id=${currentPostId}]`;
 
-  const iframeUrl = `${siteUrl}/?p=${currentPostId}`;
-
-  const embedCode = `<iframe src="${iframeUrl}" width="100%" height="600" frameborder="0" loading="lazy" allow="accelerometer; gyroscope; magnetometer; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>`;
-
 
 
   return (
     <>
       {img?.url && <Settings {...settingprops} />}
 
-      {CPTType === "product_spot" && <ClipBoard {...{ shortcode, embedCode, title: 'Product Spot' }} />}
+      {CPTType === "product_spot" && <ClipBoard {...{ shortcode, title: 'Product Spot' }} />}
 
       <div {...useBlockProps({ draggable: false })}>
         <Style {...{ attributes: viewAttributes, id: `block-${clientId}`, device }} />
@@ -63,11 +59,9 @@ export default withSelect((select) => {
   const { getDeviceType } = coreEditor || { getDeviceType: () => { return 'desktop'; } };
   const currentPostId = coreEditor ? coreEditor.getCurrentPostId() : null;
   const CPTType = coreEditor && coreEditor.getCurrentPostType ? coreEditor.getCurrentPostType() : null;
-  const siteUrl = select('core').getSite()?.url;
   return {
     device: getDeviceType()?.toLowerCase() || 'desktop',
     currentPostId,
-    CPTType,
-    siteUrl
+    CPTType
   };
 })(Edit);

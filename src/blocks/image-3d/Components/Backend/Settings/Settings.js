@@ -9,8 +9,6 @@ import { tabController, updateData } from "../../../../../../../bpl-tools/utils/
 import { generalStyleTabs } from "../../../utils/options";
 import General from "./General/General";
 import Style from "./Style/Style";
-import { withSelect } from '@wordpress/data';
-import { compose } from '@wordpress/compose';
 
 const Settings = ({ attributes, setAttributes, device }) => {
   const { imageUrl, layout } = attributes;
@@ -76,10 +74,4 @@ const Settings = ({ attributes, setAttributes, device }) => {
   );
 };
 
-export default compose(
-  withSelect((select) => {
-    return {
-      siteUrl: select('core').getSite()?.url,
-    };
-  })
-)(Settings);
+export default Settings;

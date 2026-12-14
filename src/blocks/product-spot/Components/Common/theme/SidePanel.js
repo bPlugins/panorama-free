@@ -33,7 +33,7 @@ const SidePanel = ({ attributes, setAttributes, isBackend = true, Hotspot }) => 
     if (imageRef.current) {
       const handleLoad = () => {
         if (infoBoxRef.current && imageAndHotspotRef.current) {
-          const isWooProductPage = document.querySelector('.psb-product-spot-on-woo') !== null;
+          const isWooProductPage = document.querySelector('.bppiv-product-spot-on-woo') !== null;
           if (window.innerWidth > 674 && !isWooProductPage) {
             const height = imageAndHotspotRef.current.clientHeight;
             infoBoxRef.current.style.maxHeight = `${height}px`;

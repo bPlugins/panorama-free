@@ -37,11 +37,11 @@ add_action('wp_enqueue_scripts', function(){
 <body>
 
     <?php 
-        $post_type = get_post_type();
-        if ($post_type === 'virtual_tour') {
+        $bppiv_post_type = get_post_type();
+        if ($bppiv_post_type === 'virtual_tour') {
             echo wp_kses_post( do_shortcode('[bppiv_virtual_tour id="' . absint( get_the_ID() ) . '"]') );
         }
-        elseif ($post_type === 'product_spot') {
+        elseif ($bppiv_post_type === 'product_spot') {
             echo wp_kses_post( do_shortcode('[bppiv_product_spot id="' . absint( get_the_ID() ) . '"]') );
         }
         else {

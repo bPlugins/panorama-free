@@ -7,10 +7,10 @@ import 'react-toastify/dist/ReactToastify.css';
 
 function BlockEditor() {
     const [blocks, updateBlocks] = useState(parse('<!-- wp:psb/product-spot /-->'));
-    const editorRoot = document.getElementById('psb-block-editor-root');
+    const editorRoot = document.getElementById('bppiv-product-spot-editor-root');
     const savedBlocks = editorRoot?.dataset?.blocks;
     const spotPosition = editorRoot?.getAttribute("spot-position");
-    const { ajaxUrl, nonce, postId } = window?.bppivProductSpot || window?.psb_ajax || {};
+    const { ajaxUrl, nonce, postId } = window?.bppivProductSpot || {};
     const [loading, setLoading] = useState(false);
     const [selectedSpotPosition, setSelectedSpotPosition] = useState(spotPosition || "none");
 
@@ -88,7 +88,7 @@ function BlockEditor() {
 
     return (
         <>
-            <div className="psb-block-editor-wrapper">
+            <div className="bppiv-product-spot-editor-wrapper">
                 <ToastContainer
                     position="bottom-right"
                     autoClose={3000}

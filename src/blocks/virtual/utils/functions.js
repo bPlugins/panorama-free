@@ -28,7 +28,7 @@ export const createModifiedHotspots = (scenes, currentScene, spot, isBackend, in
     createTooltipFunc: (hotSpotDiv) => {
         if (spot.type === 'link') {
             const innerIcon = document.createElement('div');
-            innerIcon.className = 'hotspot-inner-icon';
+            innerIcon.className = 'bppiv-hotspot-inner-icon';
             hotSpotDiv.appendChild(innerIcon);
         }
 

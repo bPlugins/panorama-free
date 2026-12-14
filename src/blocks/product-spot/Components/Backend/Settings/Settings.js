@@ -7,8 +7,6 @@ import General from './General/General';
 import Style from './Style/Style';
 import { themeSwitch, toolTipPresets } from '../../../utils/functions';
 import BlockPreview from './panel/BlockPreview';
-import { withSelect } from '@wordpress/data';
-import { compose } from '@wordpress/compose';
 
 const Settings = (settingprops) => {
 	const { attributes, setAttributes } = settingprops;
@@ -44,10 +42,4 @@ const Settings = (settingprops) => {
 		</BlockControls>
 	</>;
 };
-export default compose(
-	withSelect((select) => {
-		return {
-			siteUrl: select('core').getSite()?.url,
-		};
-	})
-)(Settings);
+export default Settings;

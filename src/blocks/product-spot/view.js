@@ -36,12 +36,12 @@ document.addEventListener('DOMContentLoaded', () => {
 	mountViewers();
 
 	// WooCommerce Product Page
-	const productSpotOnWooEl = document.querySelector('.psb-product-spot-on-woo');
+	const productSpotOnWooEl = document.querySelector('.bppiv-product-spot-on-woo');
 
 	if (productSpotOnWooEl) {
-		const isOnTop = productSpotOnWooEl.classList.contains('psb-top-image');
-		const isOnBottom = productSpotOnWooEl.classList.contains('psb-bottom-image');
-		const isReplaced = productSpotOnWooEl.classList.contains('psb-replace-image');
+		const isOnTop = productSpotOnWooEl.classList.contains('bppiv-product-spot-top');
+		const isOnBottom = productSpotOnWooEl.classList.contains('bppiv-product-spot-bottom');
+		const isReplaced = productSpotOnWooEl.classList.contains('bppiv-product-spot-replace');
 
 		const innerSpotEl = productSpotOnWooEl.querySelector('.wp-block-psb-product-spot');
 

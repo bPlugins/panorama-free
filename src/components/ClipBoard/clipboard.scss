@@ -1,11 +1,11 @@
 $primaryColor: #146EF5;
 
-.clipBoard {
+.bppivClipBoard {
     margin-bottom: 20px;
     position: relative;
     z-index: 20;
 
-    .clipBtnWrapper {
+    .bppivClipBtnWrapper {
         text-align: center;
         padding: 20px;
         background: linear-gradient(135deg, #ffffff 0%, #f1f4f9 100%);
@@ -19,7 +19,7 @@ $primaryColor: #146EF5;
             transform: translateY(-2px);
         }
 
-        .clipBoard_title {
+        .bppivClipBoardTitle {
             font-size: 15px;
             font-weight: 600;
             color: #4a5568;

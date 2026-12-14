@@ -541,12 +541,6 @@ class BPPIV_MetaBox {
     </div>';
     return $html;
   }
-
-  public function pro_feature_list( $features, $dependency = array() ) {
-    $field = array( 'type' => 'content', 'content' => $this->pro_feature_html( $features ) );
-    if ( ! empty( $dependency ) ) { $field['dependency'] = $dependency; }
-    return $field;
-  }
 }
 
 $bppiv_metabox = new BPPIV_MetaBox();

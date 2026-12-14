@@ -97,7 +97,7 @@ See which panoramas and hotspots visitors actually use. Tracking is private and 
 * **Extended analytics:** custom date ranges, an engagement trend chart, top clicked hotspots, a content performance table, a live activity stream and CSV export.
 * **Gallery and Tour 360 blocks and widgets:** Several panoramas and videos in a grid with Load More, and a tour viewer with a thumbnail drawer.
 * **Rich media hotspots:** Photo galleries and YouTube or Vimeo video popups.
-* **Custom player controls:** Pan, zoom, fullscreen, video speed and picture-in-picture buttons.
+* **Custom control bar:** A styled Image 360 bar with pan buttons that replaces the default zoom and fullscreen buttons, a fullscreen button for Video 360, and speed and picture-in-picture buttons for 360 video.
 * **Preview cover image** and load button for faster pages.
 * **WooCommerce 360 product video**, initial view and title overlay.
 * **Compass guide and Kiosk mode** for showrooms and exhibitions.
@@ -289,7 +289,7 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 
 == Changelog ==
 
-= 1.9.3 - 13 Dec, 2026 =
+= 1.9.3 - 14 Dec, 2026 =
 * **New:** The free Analytics page has 30 Days and 90 Days views next to Today and 7 Days, so all the counts the plugin keeps can be seen. The ranges use the site's time zone.
 * **New:** Prefixed shortcodes [bppiv_virtual_tour] and [bppiv_product_spot]. The older [virtual-tour] and [product_spot] shortcodes keep working.
 * **Security:** The settings framework's search for select options accepts only its built-in option types, and the search text is matched as plain text. Settings backup export, import and reset work only for the plugin's own settings panels.
@@ -330,7 +330,11 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 * **Tweak:** The copy-shortcode fields on the panoramas, virtual tours and product spots lists work from the admin script instead of inline onclick attributes.
 * **Tweak:** No lock icons, Pro badges or Pro-only panels in the settings, blocks and Elementor widgets. Short notes say what Panorama Pro adds, and name the options free already has as "turn off" options of Pro.
 * **Tweak:** The Feature Compare and Pricing lists show every free feature in the Free column. Gallery and Tour 360° demos are marked Pro.
-* **Tweak:** Product Spot editor handle, data object and AJAX action use the plugin prefix; the old names still work.
+* **Tweak:** Product Spot classes, the editor box, its data object and its ids use the plugin prefix. The product page still prints the old classes as well, so custom theme CSS keeps working.
+* **Tweak:** Animation names, the virtual tour hotspot icon, the shortcode box and the theme fixes on product pages use the plugin prefix or apply only where the viewer is shown. The spacing helpers of the shared editor components apply only in the block settings.
+* **Fix:** The Virtual Tour and Product Spot editors no longer build admin or embed links by hand (no "undefined" link for Editors). They show the shortcode only.
+* **Fix:** The free and Pro lists in the readme, Welcome page, Feature Compare and the WooCommerce help text describe the controls and the "None" position correctly.
+* **Removed:** An old admin style sheet with styles of other plugins and Pro-only notices, and unused Pro-check code.
 * **Tweak:** Deleting the free plugin keeps the shared data while Panorama Pro is installed.
 * **Tweak:** A panorama of a type the free plugin does not include shows a short note to editors instead of an empty space.
 * **Removed:** The ended Black Friday sale page and banner, the QR Code upsell panel in the editor, unused scripts, styles and images, and the Google Fonts address in the built files.
