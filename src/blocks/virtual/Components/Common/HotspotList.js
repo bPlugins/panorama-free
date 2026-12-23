@@ -39,9 +39,9 @@ const HotspotList = ({ scenes, viewerRef, setIsHamMenuOpen, tabSl, currentScene 
 
                             {isSelected && (
                                 <div className="hotspot-list">
-                                    {scene.hotSpots?.some((spot) => !PRO_HOTSPOT_TYPES.includes(spot.type)) ? (
+                                    {Array.isArray(scene.hotSpots) && scene.hotSpots.some((spot) => spot && !PRO_HOTSPOT_TYPES.includes(spot.type)) ? (
                                         scene.hotSpots.map((spot, i) => {
-                                            if (PRO_HOTSPOT_TYPES.includes(spot.type)) return null;
+                                            if (!spot || PRO_HOTSPOT_TYPES.includes(spot.type)) return null;
                                             const key = `${scene.tour_id}-${i}`;
                                             return (
                                                 <div

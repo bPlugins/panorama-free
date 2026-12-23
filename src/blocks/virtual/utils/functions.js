@@ -22,7 +22,8 @@ export const updateData = (attr, value, ...props) => {
 // Video, Image and WooCommerce Product hotspots are Pro features: the free tour does not show them.
 export const PRO_HOTSPOT_TYPES = ['video', 'image', 'product'];
 
-export const createModifiedHotspots = (scenes, currentScene, spot, isBackend, index, setPopupData, setAttributes, isLabel) => ({
+// viewerRef: this tour's own Pannellum viewer, so several tours on one page do not share one.
+export const createModifiedHotspots = (scenes, currentScene, spot, isBackend, index, setPopupData, setAttributes, isLabel, viewerRef = null, track = null) => ({
     ...spot,
     cssClass: spot.type === 'link' ? 'pnlm-hotspot pnlm-link' : undefined,
     createTooltipFunc: (hotSpotDiv) => {
@@ -55,14 +56,14 @@ export const createModifiedHotspots = (scenes, currentScene, spot, isBackend, in
             return;
         }
 
-        if (window.bppivTrackAnalytics) {
-            window.bppivTrackAnalytics('hotspot_click', {
+        if (track) {
+            track('hotspot_click', {
                 hotspotLabel: spot.text || spot.type,
             });
         }
 
         if (spot.type === 'scene' && spot.lookAt) {
-            window.bppivTourViewer?.lookAt(spot.lookAt.pitch, spot.lookAt.yaw);
+            viewerRef?.current?.lookAt(spot.lookAt.pitch, spot.lookAt.yaw);
         } else if (spot.type === 'link') {
             if (safeUrl(spot.linkUrl)) {
                 if (spot.linkTarget === '_self') {
@@ -72,7 +73,7 @@ export const createModifiedHotspots = (scenes, currentScene, spot, isBackend, in
                 }
             }
         } else {
-            window.bppivTourViewer?.lookAt(spot.pitch, spot.yaw);
+            viewerRef?.current?.lookAt(spot.pitch, spot.yaw);
         }
     },
 });
@@ -103,16 +104,18 @@ export const initializePannellumViewer = (panoRef, modifiedScenes, options = {},
     return viewer;
 };
 
-export const saveHotspot = (popupData, scenes, currentScene, setAttributes, setPopupData, setTempHotspot) => {
+export const saveHotspot = (popupData, scenes, currentScene, setAttributes, setPopupData, setTempHotspot, viewerRef = null) => {
     if (!popupData.type) return;
 
     if (popupData.type === 'default-view') {
+        const viewer = viewerRef?.current;
+        if (!viewer) return;
         const newScenes = produce(scenes, (draft) => {
             draft.map((scene) => {
                 if (scene.tour_id === currentScene.tour_id) {
-                    scene.pitch = window.bppivTourViewer.getPitch();
-                    scene.yaw = window.bppivTourViewer.getYaw();
-                    scene.hfov = window.bppivTourViewer.getHfov();
+                    scene.pitch = viewer.getPitch();
+                    scene.yaw = viewer.getYaw();
+                    scene.hfov = viewer.getHfov();
                 }
             })
         })
@@ -157,8 +160,9 @@ export const saveHotspot = (popupData, scenes, currentScene, setAttributes, setP
     setTempHotspot(null);
 
     setTimeout(() => {
-        if (window.bppivTourViewer) {
-            window.bppivTourViewer.lookAt(newHotspot.pitch, newHotspot.yaw, window.bppivTourViewer.getHfov());
+        const viewer = viewerRef?.current;
+        if (viewer) {
+            viewer.lookAt(newHotspot.pitch, newHotspot.yaw, viewer.getHfov());
         }
     }, 100);
 };

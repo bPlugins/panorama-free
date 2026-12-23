@@ -13,10 +13,20 @@ export const getSafeIconValue = (html) => {
 	return DOMPurify.removed.length ? clean : html;
 };
 
-// Rich text (RichText output such as title, description, button text).
-export const sanitizeHTML = (html) => DOMPurify.sanitize(typeof html === 'string' ? html : '', {
-	ADD_ATTR: ['target']
-});
+// Rich text (RichText output such as title, description, button text). A <style> element would style the whole page,
+// so it is never kept, and a style attribute is dropped when it is not safe (see isSafeCss below); colours
+// and other inline formatting stay.
+export const sanitizeHTML = (html) => {
+	DOMPurify.addHook('uponSanitizeAttribute', dropStyleThatLoadsFiles);
+	try {
+		return DOMPurify.sanitize(typeof html === 'string' ? html : '', {
+			ADD_ATTR: ['target'],
+			FORBID_TAGS: ['style'],
+		});
+	} finally {
+		DOMPurify.removeHook('uponSanitizeAttribute', dropStyleThatLoadsFiles);
+	}
+};
 
 // Allows http(s), mailto, tel and relative URLs; anything else (javascript:, data:, …) becomes ''.
 export const safeUrl = (url) => {
@@ -78,13 +88,35 @@ export const guardPannellum = () => {
 	return lib;
 };
 
-// Characters that let a value escape its CSS declaration/rule or the <style> element.
+// Characters that let a value escape its CSS declaration/rule or the <style> element (a backslash would also start a
+// CSS escape, which could spell a function name in other letters).
 const CSS_BREAKOUT_CHARS = /[<>{};\\]/g;
 
-// Deep-cleans attribute values before they are interpolated into a generated style sheet.
+// The only CSS functions a style value may use: colours, variables, maths, gradients and transforms. Anything else
+// (url(), image-set(), src(), element(), expression() ...) could make the browser load a file, so a value that uses
+// another function is not used at all (an empty value falls back to the default).
+const ALLOWED_CSS_FUNCTIONS = new Set(['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'color-mix', 'var', 'calc', 'min', 'max', 'clamp', 'linear-gradient', 'radial-gradient', 'conic-gradient', 'repeating-linear-gradient', 'repeating-radial-gradient', 'repeating-conic-gradient', 'cubic-bezier', 'steps', 'translate', 'translatex', 'translatey', 'rotate', 'scale']);
+
+// True when a CSS value (a colour, size, inline style ...) uses only the allowed functions and no @import or javascript:.
+export const isSafeCss = (value) => {
+	const css = String(value).replace(/\\/g, '');
+	if (/@import|javascript:|expression/i.test(css)) return false;
+	const functions = css.match(/[a-z_-][a-z0-9_-]*(?=\s*\()/gi) || [];
+	return functions.every((name) => ALLOWED_CSS_FUNCTIONS.has(name.toLowerCase()));
+};
+
+// One style value as it may be written into CSS: the breakout characters removed, and '' for a value that is not safe.
+export const sanitizeCssValue = (value) => {
+	if (typeof value !== 'string') return value;
+	const clean = value.replace(CSS_BREAKOUT_CHARS, '');
+	return isSafeCss(clean) ? clean : '';
+};
+
+// Deep-cleans attribute values before they are interpolated into a generated style sheet, and before the colour
+// controls of the block settings show them (their colour swatches are styled with the value too).
 export const sanitizeStyleAttributes = (value) => {
 	if (typeof value === 'string') {
-		return value.replace(CSS_BREAKOUT_CHARS, '');
+		return sanitizeCssValue(value);
 	}
 	if (Array.isArray(value)) {
 		return value.map(sanitizeStyleAttributes);
@@ -94,3 +126,10 @@ export const sanitizeStyleAttributes = (value) => {
 	}
 	return value;
 };
+
+// DOMPurify hook of sanitizeHTML: an inline style that is not safe (see isSafeCss) is removed.
+function dropStyleThatLoadsFiles(node, data) {
+	if (data.attrName === 'style' && !isSafeCss(data.attrValue || '')) {
+		data.keepAttr = false;
+	}
+}

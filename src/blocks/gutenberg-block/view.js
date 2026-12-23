@@ -1,3 +1,4 @@
+import { readAttributes } from "../../utils/viewerRoots";
 import { createRoot } from "react-dom/client";
 import ViewerOfImage from "./Components/Common/ViewerOfImage";
 import ViewerOfVideo from "./Components/Common/ViewerOfVideo";
@@ -8,13 +9,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const panoramaEls = document.querySelectorAll(".wp-block-bpgb-panorama");
 
   panoramaEls.forEach((panoramaEl) => {
-    const attributes = JSON.parse(panoramaEl.dataset.attributes);
+    const attributes = readAttributes(panoramaEl);
+    if (!attributes) return;
 
     createRoot(panoramaEl).render(
       <>
         <Style attributes={attributes} id={panoramaEl.id} />
 
-        <div className="bBlocksViewer">
+        <div className="bppiv-gutenberg-viewer bBlocksViewer">
           {attributes.panoType === "image" ? (
             <ViewerOfImage attributes={attributes} />
           ) : (

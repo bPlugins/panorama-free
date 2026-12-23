@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { InspectorControls, BlockControls, AlignmentToolbar } from '@wordpress/block-editor';
-import { TabPanel } from '@wordpress/components';
+import { TabPanel, ToolbarGroup, ToolbarItem } from '@wordpress/components';
 import { tabController } from '../../../../../../../bpl-tools/utils/functions';
 import { generalStyleTabs } from '../../../utils/options';
 import General from './General/General';
@@ -34,11 +34,16 @@ const Settings = (settingprops) => {
 				{ title: __('right', 'panorama'), align: 'right', icon: 'align-right' }
 			]} />
 
-			<BlockPreview
-				options={toolTipPresets}
-				value={themeSl}
-				onChange={(val) => setAttributes(themeSwitch(val, attributes))}
-			/>
+			{/* A toolbar item, as the block toolbar expects (no "custom components as toolbar controls" warning). */}
+			<ToolbarGroup>
+				<ToolbarItem>
+					{() => <BlockPreview
+						options={toolTipPresets}
+						value={themeSl}
+						onChange={(val) => setAttributes(themeSwitch(val, attributes))}
+					/>}
+				</ToolbarItem>
+			</ToolbarGroup>
 		</BlockControls>
 	</>;
 };

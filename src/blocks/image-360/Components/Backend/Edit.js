@@ -7,6 +7,7 @@ import ImageViewer from "../Common/ImageViewer";
 import Style from "../Common/Style";
 import Settings from "./Settings/Settings";
 import { updateData } from "../../../../../../bpl-tools/utils/functions";
+import { getEditorDevice } from "../../../../utils/editorDevice";
 
 const Edit = (props) => {
   const { attributes, setAttributes, clientId, device, isSelected } = props;
@@ -46,7 +47,7 @@ const Edit = (props) => {
 
         {isCubemap ? (
           isAllFacesUploaded ? (
-            <div className="bBlocksImageViewer">
+            <div className="bppiv-image-360-viewer bBlocksImageViewer">
               <ImageViewer
                 attributes={attributes}
                 setAttributes={setAttributes}
@@ -100,7 +101,7 @@ const Edit = (props) => {
             </div>
           )
         ) : imageUrl ? (
-          <div className="bBlocksImageViewer">
+          <div className="bppiv-image-360-viewer bBlocksImageViewer">
             <ImageViewer
               attributes={attributes}
               setAttributes={setAttributes}
@@ -126,8 +127,6 @@ const Edit = (props) => {
 };
 export default withSelect((select) => {
   return {
-    device: select("core/edit-post")
-      .__experimentalGetPreviewDeviceType()
-      ?.toLowerCase(),
+    device: getEditorDevice(select),
   };
 })(Edit);

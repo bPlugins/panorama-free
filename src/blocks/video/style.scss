@@ -7,16 +7,13 @@ $primaryColor: #4527a4;
     box-sizing: border-box;
   }
   
-  .bBlocksVideoViewer {
+  .bppiv-video-viewer {
     display: flex;
     flex-direction: column;
     
     .panoramaVideoViewer {
+      position: relative;
       overflow: hidden;
-      .panolens-canvas {
-        width: 100% !important;
-        height: 100% !important;
-      }
     }
   }
 

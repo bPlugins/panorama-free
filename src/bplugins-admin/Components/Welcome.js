@@ -7,7 +7,9 @@ import Info from '../../../../bpl-tools/Admin/Welcome/Info';
 
 // The shared Welcome page for the free plugin: the Free Plan overview, getting started, the changelog,
 // what Pro adds and the help cards. It has no Pro plan code.
-const Welcome = (props) => {
+const Welcome = (welcomeProps) => {
+	// "View Demos" (pages.landing) opens the Demos tab of this dashboard.
+	const props = { ...welcomeProps, pages: { ...welcomeProps.pages, landing: '#/demos' } };
 	const { gettingStarted, pages, changelogsLimit, changelogsReadMoreLabel } = props;
 	const hasTabs = gettingStarted?.tabs?.length > 0;
 

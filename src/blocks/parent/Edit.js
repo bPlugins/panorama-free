@@ -12,7 +12,8 @@ const Edit = (props) => {
 
   useEffect(() => {
     if (isSelected) {
-      wp.data.dispatch("core/edit-post").openGeneralSidebar("edit-post/block");
+      // The Widgets editor has no core/edit-post store.
+      wp.data.dispatch("core/edit-post")?.openGeneralSidebar?.("edit-post/block");
     }
   }, [isSelected]);
 

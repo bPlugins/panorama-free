@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { trackRoot, unmountDetachedRoots } from "../../utils/viewerRoots";
+import { trackRoot, unmountDetachedRoots, readAttributes } from "../../utils/viewerRoots";
 import { getElementorSetAttributes } from "../../utils/elementorBridge";
 import Video360Viewer from "./Components/Common/Video360Viewer";
 import Style from "./Components/Common/Style";
@@ -11,14 +11,15 @@ const mountViewers = () => {
 
   const PanoramicImageViewerEls = document.querySelectorAll(".wp-block-panorama-video-360[data-attributes]");
   PanoramicImageViewerEls.forEach((PanoramicImageViewerEl) => {
-    const attributes = JSON.parse(PanoramicImageViewerEl.dataset.attributes);
+    const attributes = readAttributes(PanoramicImageViewerEl);
+    if (!attributes) return;
     const editorSetAttributes = getElementorSetAttributes(PanoramicImageViewerEl);
 
     trackRoot(PanoramicImageViewerEl, createRoot(PanoramicImageViewerEl)).render(
       <>
         <Style attributes={attributes} id={PanoramicImageViewerEl.id} />
 
-        <div className="bBlocksVideo360Viewer">
+        <div className="bppiv-video-360-viewer bBlocksVideo360Viewer">
             <Video360Viewer attributes={attributes} isButton={Boolean(editorSetAttributes)} setAttributes={editorSetAttributes || undefined} />
         </div>
       </>

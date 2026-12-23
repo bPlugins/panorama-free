@@ -213,13 +213,13 @@ class AnalyticsManager {
         $cutoff = gmdate('Y-m-d H:i:s', strtotime(current_time('mysql')) - $days * DAY_IN_SECONDS);
 
         // Small batches so a large table is never locked for long.
-        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         for ($i = 0; $i < 20; $i++) {
-            $deleted = $wpdb->query($wpdb->prepare("DELETE FROM {$logs_table} WHERE created_at < %s LIMIT 5000", $cutoff));
+            $deleted = $wpdb->query($wpdb->prepare('DELETE FROM %i WHERE created_at < %s LIMIT 5000', $logs_table, $cutoff));
             if (!$deleted) {
                 break;
             }
         }
-        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     }
 }

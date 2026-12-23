@@ -167,7 +167,7 @@ class LivePreview {
 </div>
             <?php
         } else {
-            echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- viewer markup, escaped where it is built (render_block / product view).
+            echo wp_kses( (string) $html, bppiv_output_allowed_html() );
         }
 
         wp_print_footer_scripts();
@@ -242,7 +242,7 @@ class LivePreview {
             if ( is_array( $value ) ) {
                 $value = isset( $value['url'] ) ? $value['url'] : '';
             }
-            if ( '' !== trim( (string) $value ) ) {
+            if ( is_scalar( $value ) && '' !== trim( (string) $value ) ) {
                 return true;
             }
         }

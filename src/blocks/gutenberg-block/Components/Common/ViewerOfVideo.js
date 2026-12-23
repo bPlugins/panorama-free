@@ -1,9 +1,10 @@
 import { useEffect, useRef } from "react";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import useGutenbergDragFix from "../../../../hooks/useGutenbergDragFix";
+import { createPhotoSphere } from "../../../../utils/photoSphere";
+import InitialViewButton from "../../../../components/InitialViewButton";
 
 const ViewerOfVideo = ({ attributes, setAttributes, isButton = false, isBackend = false, isSelected = false }) => {
+  // "hideControl" is on when the control bar is shown (the attribute name of earlier versions is kept).
   const { panoVideo, hideControl, initialView, initialPosition = {}, autoPlay, videoMute, videoLoop } = attributes;
 
   const { url } = panoVideo || {};
@@ -13,47 +14,30 @@ const ViewerOfVideo = ({ attributes, setAttributes, isButton = false, isBackend 
   const buttonRef = useRef(null);
 
   useEffect(() => {
-    const { PANOLENS, THREE } = window;
-
-    if (!PANOLENS || !THREE) return;
-
-    const controlButtons = ["fullscreen", "setting", "video"];
-
-    const panorama = new PANOLENS.VideoPanorama(url,
-      {
-        autoplay: autoPlay,
-        loop: videoLoop,
-        muted: videoMute,
-      }
-    );
-
-    viewerRef.current = new PANOLENS.Viewer({
+    viewerRef.current = createPhotoSphere({
       container: videoRef.current,
-      controlBar: hideControl,
-      controlButtons,
+      video: url,
+      initialPosition,
+      controls: !!hideControl,
+      videoOptions: {
+        autoplay: autoPlay,
+        muted: videoMute,
+        loop: videoLoop,
+      },
     });
-
-    viewerRef.current.add(panorama);
-
-    if (initialPosition) {
-      const { x, y, z } = initialPosition;
-      viewerRef.current.camera.position.set(x, y, z);
-    }
 
     if (buttonRef.current && videoRef.current) {
       videoRef.current.appendChild(buttonRef.current);
     }
 
     return () => {
-      if (viewerRef.current) {
-        viewerRef.current.dispose();
-      }
+      viewerRef.current?.destroy();
+      viewerRef.current = null;
     };
   }, [
     url,
     hideControl,
     initialView,
-    initialPosition,
     autoPlay,
     videoMute,
     videoLoop,
@@ -62,40 +46,22 @@ const ViewerOfVideo = ({ attributes, setAttributes, isButton = false, isBackend 
   useGutenbergDragFix(videoRef, videoRef, isBackend, isSelected);
 
   const handleSetInitialView = () => {
-    try {
-      if (viewerRef.current && viewerRef.current.camera) {
-        const camera = viewerRef.current.camera;
-        const { x, y, z } = camera.position;
-
-        setAttributes({
-          initialPosition: { x, y, z }
-        });
-        toast.success("Initial view set successfully", { position: "bottom-center" });
-      } else {
-        toast.error("VR view not initialized!", { position: "top-right" });
-      }
-    } catch (error) {
-      console.error(error);
-      toast.error("Failed to set initial view ⚠️", { position: "top-right" });
+    const position = viewerRef.current?.getPosition();
+    if (!position) {
+      return false;
     }
+    setAttributes({ initialPosition: position });
+    return true;
   };
 
   return (
     <div
       ref={videoRef}
       className="bpgbPanorama"
-      key={`${url}-${autoPlay}-${videoLoop}-${initialView}-${initialPosition}-${videoMute}-${hideControl}`}
+      key={`${url}-${autoPlay}-${videoLoop}-${initialView}-${videoMute}-${hideControl}`}
     >
-      <ToastContainer />
-
       {isButton && initialView && (
-        <button
-          ref={buttonRef}
-          onClick={handleSetInitialView}
-          className="setInitialViewButton"
-        >
-          Set as Initial View
-        </button>
+        <InitialViewButton ref={buttonRef} onSet={handleSetInitialView} />
       )}
     </div>
   );

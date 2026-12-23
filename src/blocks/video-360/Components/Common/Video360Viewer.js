@@ -1,175 +1,80 @@
-import { useEffect, useRef, useState } from "react";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { useEffect, useRef } from "react";
 import useGutenbergDragFix from "../../../../hooks/useGutenbergDragFix";
 import { isEmbedFrame } from '../../../../utils/embed';
+import { createPhotoSphere } from "../../../../utils/photoSphere";
+import InitialViewButton from "../../../../components/InitialViewButton";
 
-const isCrossOrigin = (url) => {
-  if (!url) return false;
-  try {
-    const urlObj = new URL(url, window.location.href);
-    return urlObj.origin !== window.location.origin;
-  } catch (e) {
-    return false;
-  }
-};
+// The block default {0, 0, 120}: no initial view was set.
+const isDefaultPosition = (position) =>
+  !position || (0 === Number(position.x || 0) && 0 === Number(position.y || 0) && 120 === Number(position.z ?? 120));
 
 const Video360Viewer = ({ attributes, setAttributes, isButton = true, isBackend = false, isSelected = false }) => {
   const { videoUrl, options } = attributes;
   const { autoplay = true, loop, initialView, initialPosition, play, progress, volume } = options || {};
 
-  const videoRef = useRef(null);
-  const playerRef = useRef(null);
+  const containerRef = useRef(null);
+  const viewerRef = useRef(null);
+  const buttonRef = useRef(null);
 
-  const [videojsLoaded, setVideojsLoaded] = useState(!!window.videojs);
-
+  // In an embed frame the viewer fills the frame's height.
   useEffect(() => {
-    if (window.videojs) {
-      setVideojsLoaded(true);
+    if (!isEmbedFrame()) {
       return;
     }
-
-    const interval = setInterval(() => {
-      if (window.videojs) {
-        setVideojsLoaded(true);
-        clearInterval(interval);
+    const setFrameHeight = () => {
+      if (containerRef.current) {
+        containerRef.current.style.aspectRatio = "auto";
+        containerRef.current.style.height = window.innerHeight + "px";
       }
-    }, 100);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  // iframe detect
-  useEffect(() => {
-    if (isEmbedFrame()) {
-      const setIframeHeight = () => {
-        const el = document.querySelector(".panoramaVideo360Viewer");
-        if (el) {
-          el.style.height = window.innerHeight + "px";
-        }
-      };
-
-      setIframeHeight();
-      window.addEventListener("resize", setIframeHeight);
-
-      return () => {
-        window.removeEventListener("resize", setIframeHeight);
-      };
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!videoRef.current || !window.videojs) {
-      return;
-    }
-
-    // Create the video element dynamically to prevent Video.js from permanently removing it on dispose()
-    const videoElement = document.createElement("video");
-    videoElement.className = "video-js vjs-default-skin";
-    if (isCrossOrigin(videoUrl)) {
-      videoElement.setAttribute("crossorigin", "anonymous");
-    }
-    videoElement.setAttribute("playsinline", "true");
-    videoElement.style.width = "100%";
-    videoElement.style.height = "100%";
-
-    videoRef.current.appendChild(videoElement);
-
-    const controlBarOptions = [
-      ...(play ? ["playToggle"] : []),
-      ...(progress ? ["progressControl"] : []),
-      ...(volume ? ["volumePanel"] : []),
-    ];
-
-    playerRef.current = window.videojs(videoElement, {
-      autoplay,
-      loop,
-      muted: autoplay ? true : false,
-      controls: true,
-      controlBar: { children: controlBarOptions },
-      fluid: true,
-      aspectRatio: "16:9",
-      responsive: true,
-      sources: [{
-        src: videoUrl,
-        type: "video/mp4"
-      }]
-    });
-
-    const player = playerRef.current;
-
-    // With every control turned off the empty control bar still showed as a dark strip at the bottom.
-    // The bar must exist (videojs-vr listens on it), so it is hidden instead.
-    if (!controlBarOptions.length && player.controlBar) {
-      player.controlBar.hide();
-    }
-
-    player.mediainfo = player.mediainfo || {};
-    player.mediainfo.projection = "equirectangular";
-
-    if (typeof player.vr === "function") {
-      player.vr({
-        projection: "AUTO",
-        forceCardboard: false,
-        antialias: false,
-      });
-    }
-
-    // With autoplay and the 360° view, Video.js never starts watching for mouse activity, so the
-    // control bar stayed hidden. Show it on activity and hide it after 2.5 s while playing, as Video.js does.
-    let hideControlsTimer;
-    const showControls = () => {
-      player.userActive(true);
-      clearTimeout(hideControlsTimer);
-      hideControlsTimer = setTimeout(() => {
-        if (!player.paused()) {
-          player.userActive(false);
-        }
-      }, 2500);
     };
-    player.on("dispose", () => clearTimeout(hideControlsTimer));
-    ["mousemove", "mousedown", "touchstart", "keydown"].forEach((type) => {
-      player.el().addEventListener(type, showControls, true);
+    setFrameHeight();
+    window.addEventListener("resize", setFrameHeight);
+    return () => window.removeEventListener("resize", setFrameHeight);
+  }, []);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    const showControls = play || progress || volume;
+
+    viewerRef.current = createPhotoSphere({
+      container,
+      video: videoUrl,
+      initialPosition,
+      // Earlier versions (Video.js VR) always opened at the centre of the video, so keep that unless the
+      // Initial View option is on and a view was set.
+      startView: initialView && !isDefaultPosition(initialPosition) ? null : { yaw: 0, pitch: 0 },
+      // Video.js VR showed a wide view.
+      zoom: 0,
+      controls: showControls,
+      fullscreen: false,
+      videoOptions: {
+        autoplay,
+        // Browsers start a video on their own only when it is muted.
+        muted: !!autoplay,
+        loop,
+        play,
+        progress,
+        volumeButton: volume,
+      },
     });
 
-    player.on("loadedmetadata", function () {
-      const videoEl = player.el().querySelector("video");
-
-      if (videoEl) {
-        const videoHeight = videoEl.videoHeight;
-        const videoWidth = videoEl.videoWidth;
-
-        if (videoHeight && videoWidth) {
-          const ratio = videoHeight / videoWidth;
-
-          // The player keeps 16:9 unless told otherwise, so a video of another shape (2:1 360° video)
-          // ended up taller than its box and the control bar was cut off. Follow the video's shape.
-          player.aspectRatio(videoWidth + ":" + videoHeight);
-
-          const container = player.el().closest(".panoramaVideo360Viewer");
-
-          if (container && container.offsetWidth) {
-            const containerWidth = container.offsetWidth;
-            container.style.height = containerWidth * ratio + "px";
-          }
-        }
-      }
-      if (player.vr && typeof player.vr === "function" && player.vr() && player.vr().camera && initialPosition) {
-        const { x, y, z } = initialPosition;
-        player.vr().camera.position.set(x, y, z);
+    // The viewer takes the shape of the video (2:1 for most 360° videos), as in earlier versions.
+    viewerRef.current.viewer?.addEventListener("panorama-loaded", ({ data }) => {
+      const media = data?.texture?.image;
+      if (container && !isEmbedFrame() && media?.videoWidth && media?.videoHeight) {
+        container.style.aspectRatio = `${media.videoWidth} / ${media.videoHeight}`;
       }
     });
+
+    if (buttonRef.current && container) {
+      container.appendChild(buttonRef.current);
+    }
 
     return () => {
-      if (playerRef.current) {
-        playerRef.current.dispose();
-      }
-      if (videoRef.current) {
-        videoRef.current.innerHTML = "";
-      }
+      viewerRef.current?.destroy();
+      viewerRef.current = null;
     };
   }, [
-    videojsLoaded,
     autoplay,
     videoUrl,
     initialView,
@@ -179,45 +84,31 @@ const Video360Viewer = ({ attributes, setAttributes, isButton = true, isBackend 
     volume,
   ]);
 
-  useGutenbergDragFix(videoRef, videoRef, isBackend, isSelected);
+  useGutenbergDragFix(containerRef, containerRef, isBackend, isSelected);
 
   const handleSetInitialView = () => {
-    try {
-      if (playerRef.current && typeof playerRef.current.vr === "function" && playerRef.current.vr() && playerRef.current.vr().camera) {
-        const { x, y, z } = playerRef.current.vr().camera.position;
-        setAttributes({
-          options: {
-            ...options,
-            initialPosition: { x, y, z },
-          },
-        });
-        toast.success("Initial view set successfully", { position: "bottom-center" });
-      } else {
-        toast.error("VR view not initialized!", { position: "top-right" });
-      }
-    } catch (error) {
-      console.error(error);
-      toast.error("Failed to set initial view ⚠️", { position: "top-right" });
+    const position = viewerRef.current?.getPosition();
+    if (!position) {
+      return false;
     }
+    setAttributes({
+      options: {
+        ...options,
+        initialPosition: position,
+      },
+    });
+    return true;
   };
 
   return (
     <div
+      ref={containerRef}
       key={`${autoplay}-${videoUrl}-${initialView}-${loop}-${play}-${progress}-${volume}`}
       className="panoramaVideo360Viewer"
     >
-      <ToastContainer />
-
       {isButton && initialView && (
-        <button onClick={handleSetInitialView} className="setInitialViewButton">
-          Set as Initial View
-        </button>
+        <InitialViewButton ref={buttonRef} onSet={handleSetInitialView} />
       )}
-      <div
-        ref={videoRef}
-        className="video-container-wrapper"
-        style={{ width: "100%", height: "100%" }}
-      />
     </div>
   );
 };

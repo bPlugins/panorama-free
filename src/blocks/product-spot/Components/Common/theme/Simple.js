@@ -1,11 +1,12 @@
 import useHotspotManager from '../../../hooks/useHotspotManager';
-import Title from '../../Backend/TtitleDesBack/Title';
-import Description from '../../Backend/TtitleDesBack/Description';
 import TitleF from '../../frontend/TitleDes/TitleF';
 import DescriptionF from '../../frontend/TitleDes/DescriptionF';
 import ProductImg from '../ProductImg/ProductImg';
 
-const Simple = ({ attributes, setAttributes, isBackend = true, Hotspot }) => {
+// Editor-only parts (RichText title/description, draggable hotspot) come from Edit.js as editorParts, so the
+// front-end bundle does not load the block editor.
+const Simple = ({ attributes, setAttributes, isBackend = true, Hotspot, editorParts = {} }) => {
+  const { Title, Description } = editorParts;
   const {
     containerRef,
     imageRef,
@@ -42,8 +43,8 @@ const Simple = ({ attributes, setAttributes, isBackend = true, Hotspot }) => {
           {
             isBackend ? (
               <>
-                {isTitle && <Title {...{ selectedHotspot, setAttributes, hotspots }} />}
-                {isDesc && <Description {...{ selectedHotspot, setAttributes, hotspots }} />}
+                {isTitle && Title && <Title {...{ selectedHotspot, setAttributes, hotspots }} />}
+                {isDesc && Description && <Description {...{ selectedHotspot, setAttributes, hotspots }} />}
               </>
 
             ) : (

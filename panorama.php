@@ -4,13 +4,13 @@
  * Plugin Name: Panorama – 360 Panorama Viewer, Virtual Tour Builder & 360 Video Player
  * Description: A lite Weight Plugin that helps you, Easily display panoramic 360 degree images / videos into WordPress Website in Post, Page, Widget Area using shortCode. 
  * Plugin URI:  https://bplugins.com/products/panorama
- * Version: 1.9.2
+ * Version: 1.9.3
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * License: GPLv2 or later
  * Text Domain: panorama
  * Domain Path: /languages
- * Requires at least: 6.5
+ * Requires at least: 6.6
  * Requires PHP: 7.1
  */
 
@@ -45,8 +45,10 @@ if ( function_exists( 'panorama_fs' ) ) {
                 'has_paid_plans'      => true,
                 'has_affiliation'     => false,
                 'menu'                => array(
-                    'slug'        => 'edit.php?post_type=bppiv-image-viewer',
-                    'first-path'  => 'edit.php?post_type=bppiv-image-viewer&page=bppiv-support#welcome',
+                    'slug'           => 'edit.php?post_type=bppiv-image-viewer',
+                    'first-path'     => 'edit.php?post_type=bppiv-image-viewer&page=bppiv-support#welcome',
+                    // The opt-in replaces only the Panorama list; Help & Demos and Analytics stay reachable before it is answered.
+                    'override_exact' => true,
                     'support'     => false,
                     'contact'     => false,
                     'affiliation' => false,
@@ -68,7 +70,7 @@ if ( function_exists( 'panorama_fs' ) ) {
     do_action( 'panorama_fs_loaded' );
 
     define( 'BPPIV_PLUGIN_DIR', plugin_dir_url( __FILE__ ) );
-    define( 'BPPIV_VERSION', '1.9.2' );
+    define( 'BPPIV_VERSION', '1.9.3' );
     defined( 'BPPIV_PATH' )     || define( 'BPPIV_PATH',     plugin_dir_path( __FILE__ ) );
     defined( 'BPPIV__FILE__' )  || define( 'BPPIV__FILE__',  __FILE__ );
 
@@ -86,37 +88,56 @@ if ( function_exists( 'panorama_fs' ) ) {
         \BPPIV\Init::instance();
     }
     
-    // Register activation redirect option
-    register_activation_hook( __FILE__, 'bppiv_plugin_activate' );
-    function bppiv_plugin_activate() {
-        add_option( 'bppiv_do_activation_redirect', true );
-    }
-
     // Deactivating the plugin stops its analytics cleanup task.
     register_deactivation_hook( __FILE__, 'bppiv_plugin_deactivate' );
     function bppiv_plugin_deactivate() {
         wp_clear_scheduled_hook( 'bppiv_analytics_cleanup' );
     }
 
-    // Handle redirect on admin initialization
-    add_action( 'admin_init', 'bppiv_plugin_redirect' );
-    function bppiv_plugin_redirect() {
-        if ( get_option( 'bppiv_do_activation_redirect', false ) ) {
-            delete_option( 'bppiv_do_activation_redirect' );
-
-            // Prevent redirect on bulk activation, ajax, cron, or REST API request
-            // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-            if ( isset( $_GET['activate-multi'] ) || 
-                 ( defined( 'DOING_AJAX' ) && DOING_AJAX ) || 
-                 ( defined( 'DOING_CRON' ) && DOING_CRON ) || 
-                 ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
-                return;
-            }
-
-            wp_safe_redirect( admin_url( 'edit.php?post_type=bppiv-image-viewer&page=bppiv-support' ) );
-            exit;
+    // Freemius's notices (the opt-in reminder and account messages) show only on this plugin's own screens and on the
+    // Plugins screen, not on every admin page.
+    panorama_fs()->add_filter( 'show_admin_notice', function ( $show, $msg ) {
+        if ( ! $show || ! function_exists( 'get_current_screen' ) ) {
+            return $show;
         }
-    }
+        $screen = get_current_screen();
+        if ( ! $screen ) {
+            return $show;
+        }
+        return in_array( $screen->id, array( 'plugins', 'plugins-network' ), true )
+            || in_array( $screen->post_type, array( 'bppiv-image-viewer', 'virtual_tour', 'product_spot' ), true );
+    }, 10, 2 );
+
+    // Freemius forgets a "Skip" when the same version is activated again and shows the opt-in once more. The choice is
+    // read before Freemius's own activation code (priority 10) and given back after it.
+    $bppiv_activate_hook = 'activate_' . plugin_basename( __FILE__ );
+    add_action( $bppiv_activate_hook, function () {
+        $GLOBALS['bppiv_fs_skipped'] = panorama_fs()->is_anonymous();
+    }, 5 );
+    add_action( $bppiv_activate_hook, function () {
+        if ( ! empty( $GLOBALS['bppiv_fs_skipped'] ) && ! panorama_fs()->is_registered() && ! panorama_fs()->is_anonymous() ) {
+            panorama_fs()->skip_connection();
+        }
+        // Activated with WP-CLI: no one is waiting in the browser, so the next admin page is not sent anywhere.
+        if ( defined( 'WP_CLI' ) && WP_CLI ) {
+            delete_transient( 'fs_plugin_panorama_activated' );
+        }
+    }, 20 );
+
+    // Only the first activation on a site opens a page (the opt-in, then Help & Demos); later activations stay on the
+    // Plugins screen. 1.9.1 and older had a redirect of their own; its leftover option is removed.
+    panorama_fs()->add_filter( 'redirect_on_activation', function ( $redirect ) {
+        if ( get_option( 'bppiv_fs_redirected' ) ) {
+            return false;
+        }
+        update_option( 'bppiv_fs_redirected', 1, false );
+        return $redirect;
+    } );
+    add_action( 'admin_init', function () {
+        if ( false !== get_option( 'bppiv_do_activation_redirect', false ) ) {
+            delete_option( 'bppiv_do_activation_redirect' );
+        }
+    } );
 
     require_once BPPIV_PATH . 'shortcode.php';
 }

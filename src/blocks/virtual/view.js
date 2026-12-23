@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { trackRoot, unmountDetachedRoots } from "../../utils/viewerRoots";
+import { trackRoot, unmountDetachedRoots, readAttributes } from "../../utils/viewerRoots";
 import { useState } from "react";
 import "./style.scss";
 import Style from "./Components/Common/Style";
@@ -11,16 +11,17 @@ const mountViewers = () => {
 
   const blockNameEls = document.querySelectorAll(".wp-block-panorama-virtual-tour[data-attributes]");
   blockNameEls.forEach((blockNameEl) => {
-    const attributes = JSON.parse(blockNameEl.dataset.attributes);
+    const attributes = readAttributes(blockNameEl);
+    if (!attributes) return;
 
     const VirtualView = () => {
-      const [currentScene, setCurrentScene] = useState(attributes.scenes[0] || null);
+      const [currentScene, setCurrentScene] = useState((Array.isArray(attributes.scenes) && attributes.scenes[0]) || null);
 
       return (
         <>
           <Style {...{ attributes, id: blockNameEl.id }} />
 
-          <TourViewer {...{ attributes, currentScene, setCurrentScene }} />
+          <TourViewer {...{ attributes, currentScene, setCurrentScene, postId: blockNameEl.dataset.postId }} />
 
         </>
       );

@@ -1,14 +1,14 @@
 import { sanitizeIcon } from '../../../../../utils/sanitize';
-import Tippy from '@tippyjs/react';
-import 'tippy.js/dist/tippy.css';
+import HotspotTooltip from '../HotspotTooltip/HotspotTooltip';
 import useHotspotManager from '../../../hooks/useHotspotManager';
 import ProductImg from '../ProductImg/ProductImg';
 import TitleF from '../../frontend/TitleDes/TitleF';
 import DescriptionF from '../../frontend/TitleDes/DescriptionF';
-import TippyDraggble from '../../Backend/TippyDraggble/TippyDraggble';
 import { getSpotIcon } from '../../../utils/functions';
 
-export function TippyHotspots({ attributes, setAttributes, isBackend = true }) {
+// TippyDraggble (editor only) comes from Edit.js as editorParts.
+export function TippyHotspots({ attributes, setAttributes, isBackend = true, editorParts = {} }) {
+  const { TippyDraggble } = editorParts;
   const {
     containerRef,
     imageRef,
@@ -37,7 +37,7 @@ export function TippyHotspots({ attributes, setAttributes, isBackend = true }) {
       </div>
 
       {containerSize.width > 0 && hotspots?.map(hotspot => (
-        isBackend ?
+        isBackend && TippyDraggble ?
           <TippyDraggble
             key={hotspot.id}
             {...{
@@ -58,16 +58,13 @@ export function TippyHotspots({ attributes, setAttributes, isBackend = true }) {
             className={`hotspot ${activeHotspot === hotspot.id ? 'activeHotspot' : ''}`}
             style={{ left: `${hotspot.x}%`, top: `${hotspot.y}%` }}
           >
-            <Tippy
+            <HotspotTooltip
               content={
                 <>
                   {isTitle && <TitleF {...{ selectedHotspot }} />}
                   {isDesc && <DescriptionF {...{ selectedHotspot }} />}
                 </>
               }
-              theme="hotspot"
-              arrow={true}
-              interactive={true}
               onShow={() => setActiveHotspot(hotspot.id)}
               onHide={() => setActiveHotspot(null)}
             >
@@ -77,7 +74,7 @@ export function TippyHotspots({ attributes, setAttributes, isBackend = true }) {
                 dangerouslySetInnerHTML={{ __html: sanitizeIcon(getSpotIcon(iconMode, globalIcon, hotspot?.icon)) }}
               />
 
-            </Tippy>
+            </HotspotTooltip>
           </div>
       ))
       }

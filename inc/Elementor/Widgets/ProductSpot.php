@@ -358,7 +358,8 @@ class ProductSpot extends Base {
 	protected function register_extra_button_style_controls() {}
 
 	protected static function color( $settings, $key, $default ) {
-		$value = isset( $settings[ $key ] ) ? sanitize_text_field( $settings[ $key ] ) : '';
+		// A colour that is not safe CSS (url(), image-set() ...) falls back to the default.
+		$value = isset( $settings[ $key ] ) ? bppiv_sanitize_css_value( $settings[ $key ] ) : '';
 
 		return '' !== $value ? $value : $default;
 	}

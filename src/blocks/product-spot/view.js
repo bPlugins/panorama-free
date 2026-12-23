@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import { trackRoot, unmountDetachedRoots } from '../../utils/viewerRoots';
+import { trackRoot, unmountDetachedRoots, readAttributes } from '../../utils/viewerRoots';
 import './style.scss';
 import Style from './Components/Common/Style';
 import Theme from './Components/Common/theme';
@@ -13,7 +13,9 @@ const mountViewers = () => {
 	const productSpotEls = document.querySelectorAll('.wp-block-psb-product-spot[data-attributes]');
 
 	productSpotEls.forEach(productSpotEl => {
-		const attributes = freeAttributes(JSON.parse(productSpotEl.dataset.attributes));
+		const rawAttributes = readAttributes(productSpotEl);
+		if (!rawAttributes) return;
+		const attributes = freeAttributes(rawAttributes);
 
 		trackRoot(productSpotEl, createRoot(productSpotEl)).render(<>
 			<Style attributes={attributes} id={productSpotEl.id} />

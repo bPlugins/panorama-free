@@ -1,12 +1,14 @@
+import { __ } from '@wordpress/i18n';
 import { useRef, useLayoutEffect } from 'react';
 import useHotspotManager from "../../../hooks/useHotspotManager";
 import ProductImg from "../ProductImg/ProductImg";
-import Title from "../../Backend/TtitleDesBack/Title";
-import Description from "../../Backend/TtitleDesBack/Description";
 import TitleF from "../../frontend/TitleDes/TitleF";
 import DescriptionF from "../../frontend/TitleDes/DescriptionF";
 
-const SidePanel = ({ attributes, setAttributes, isBackend = true, Hotspot }) => {
+// Editor-only parts (RichText title/description, draggable hotspot) come from Edit.js as editorParts, so the
+// front-end bundle does not load the block editor.
+const SidePanel = ({ attributes, setAttributes, isBackend = true, Hotspot, editorParts = {} }) => {
+  const { Title, Description } = editorParts;
   const {
     containerRef, 
     imageRef,
@@ -73,8 +75,8 @@ const SidePanel = ({ attributes, setAttributes, isBackend = true, Hotspot }) => 
               {
                 isBackend ? (
                   <>
-                    {isTitle && <Title {...{ selectedHotspot, setAttributes, hotspots }} />}
-                    {isDesc && <Description {...{ selectedHotspot, setAttributes, hotspots }} />}
+                    {isTitle && Title && <Title {...{ selectedHotspot, setAttributes, hotspots }} />}
+                    {isDesc && Description && <Description {...{ selectedHotspot, setAttributes, hotspots }} />}
                   </>
 
                 ) : (
@@ -84,7 +86,7 @@ const SidePanel = ({ attributes, setAttributes, isBackend = true, Hotspot }) => 
                   </>
                 )
               }
-            </> : isBackend ? <h4 className="noHotspot">Please add hotspot !</h4> : <h4 className="noHotspot">Spot not  found !</h4>
+            </> : isBackend ? <h4 className="noHotspot">{__("Please add a hotspot.", "panorama")}</h4> : <h4 className="noHotspot">{__("No hotspot found.", "panorama")}</h4>
           }
 
 

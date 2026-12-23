@@ -72,7 +72,7 @@ jQuery(document).ready(function ($) {
 
   $(document).on('click', '.pano-help-link', function (e) {
     e.preventDefault();
-    var $modal = $('#pano-help-modal');
+    var $modal = $('#bppiv-pano-help-modal');
     if (!$modal.length) {
       var $box = $('<div class="bppiv-pano-help-box"/>');
       $box.append($('<h3/>').text(help.title));
@@ -82,9 +82,9 @@ jQuery(document).ready(function ($) {
       $box.append($('<p/>').text(help.example + ' ').append($('<code/>').text('https://www.google.com/maps/...panoid=JmSoPsBPhqWvaBmOqfFzgA')));
       $box.append($('<p/>').text(help.idLabel + ' ').append($('<code/>').text('JmSoPsBPhqWvaBmOqfFzgA')));
       $box.append($('<button type="button" id="pano-help-close" class="button"/>').text(help.close));
-      $modal = $('<div id="pano-help-modal"/>').append($box).appendTo('body');
+      $modal = $('<div id="bppiv-pano-help-modal"/>').append($box).appendTo('body');
       $modal.on('click', function (ev) {
-        if (ev.target.id === 'pano-help-modal' || ev.target.id === 'pano-help-close') { $modal.fadeOut(); }
+        if (ev.target.id === 'bppiv-pano-help-modal' || ev.target.id === 'pano-help-close') { $modal.fadeOut(); }
       });
     }
     $modal.css('display', 'flex').hide().fadeIn();

@@ -399,8 +399,7 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         'color',
         'color_group',
         'content',
-        'date',
-        'datetime',
+        // bPlugins change: the date and datetime fields are removed (their flatpickr date picker is not bundled).
         'dimensions',
         'fieldset',
         'gallery',
@@ -560,12 +559,12 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       wp_enqueue_script( 'wp-color-picker' );
 
       // Font awesome 4 and 5 loader
-      // bPlugins: Font Awesome 5.15.4 (Free, CSS MIT / fonts OFL) is bundled locally instead of loaded from a CDN.
+      // bPlugins change: Font Awesome Free 7.3.1 (CSS MIT / fonts OFL) is bundled locally instead of loaded from a CDN.
       // The v4 shims keep Font Awesome 4 class names working, so the csf_fa4 filter needs no remote file either.
       // The URL is built from this file, not self::$url: another plugin's copy of the framework can call
       // CSF_Setup::init() again and point self::$url at a folder that has no bundled Font Awesome.
-      wp_enqueue_style( 'csf-fa5', plugins_url( 'assets/vendor/fontawesome/css/all.min.css', __DIR__ ), array(), '5.15.4', 'all' );
-      wp_enqueue_style( 'csf-fa5-v4-shims', plugins_url( 'assets/vendor/fontawesome/css/v4-shims.min.css', __DIR__ ), array(), '5.15.4', 'all' );
+      wp_enqueue_style( 'csf-fa5', plugins_url( 'assets/vendor/fontawesome/css/all.min.css', __DIR__ ), array(), '7.3.1', 'all' );
+      wp_enqueue_style( 'csf-fa5-v4-shims', plugins_url( 'assets/vendor/fontawesome/css/v4-shims.min.css', __DIR__ ), array(), '7.3.1', 'all' );
 
       // Check for developer mode
       $min = ( self::$premium && SCRIPT_DEBUG ) ? '' : '.min';
@@ -703,8 +702,8 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
         if ( ! empty( $field['title'] ) ) {
           echo '<div class="csf-title">';
-          echo '<h4>'. $field['title'] .'</h4>';
-          echo ( ! empty( $field['subtitle'] ) ) ? '<div class="csf-subtitle-text">'. $field['subtitle'] .'</div>' : '';
+          echo '<h4>'. wp_kses_post( $field['title'] ) .'</h4>';
+          echo ( ! empty( $field['subtitle'] ) ) ? '<div class="csf-subtitle-text">'. wp_kses_post( $field['subtitle'] ) .'</div>' : '';
           echo '</div>';
         }
 

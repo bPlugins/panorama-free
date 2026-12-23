@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "panorama/google-street",
-  "version": "1.7.2",
+  "version": "1.9.3",
   "title": "Google Street Viewer",
   "category": "widgets",
   "description": "Interactive Google Street Viewer for Panorama.",
@@ -63,17 +63,14 @@
     "attributes": {}
   },
   "editorScript": [
-    "bppiv-blocks-editor",
-    "bppiv-panolens",
-    "bppiv-three",
-    "wp-api"
+    "bppiv-blocks-editor"
   ],
   "editorStyle": "bppiv-blocks-editor",
-  "style": "file:./view.css",
+  "style": [
+    "file:./style-view.css"
+  ],
   "render": "file:./render.php",
   "viewScript": [
-    "file:./view.js",
-    "bppiv-panolens",
-    "bppiv-three"
+    "file:./view.js"
   ]
 }

@@ -124,7 +124,8 @@ if ( ! function_exists( 'csf_import_ajax' ) ) {
 
     $nonce  = ( ! empty( $_POST[ 'nonce' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'nonce' ] ) ) : '';
     $unique = ( ! empty( $_POST[ 'unique' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'unique' ] ) ) : '';
-    $data   = ( ! empty( $_POST[ 'data' ] ) ) ? wp_kses_post_deep( json_decode( wp_unslash( trim( $_POST[ 'data' ] ) ), true ) ) : array();
+    // bPlugins change: only a string is decoded (an array would be a PHP 8 TypeError).
+    $data   = ( ! empty( $_POST[ 'data' ] ) && is_string( $_POST[ 'data' ] ) ) ? wp_kses_post_deep( json_decode( trim( wp_unslash( $_POST[ 'data' ] ) ), true ) ) : array();
 
     if ( ! wp_verify_nonce( $nonce, 'csf_backup_nonce' ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'panorama' ) ) );
@@ -190,49 +191,5 @@ if ( ! function_exists( 'csf_reset_ajax' ) ) {
   add_action( 'wp_ajax_csf-reset', 'csf_reset_ajax' );
 }
 
-/**
- *
- * Chosen Ajax
- *
- * @since 1.0.0
- * @version 1.0.0
- *
- */
-if ( ! function_exists( 'csf_chosen_ajax' ) ) {
-  function csf_chosen_ajax() {
-
-    $nonce = ( ! empty( $_POST[ 'nonce' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'nonce' ] ) ) : '';
-    $type  = ( ! empty( $_POST[ 'type' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'type' ] ) ) : '';
-    $term  = ( ! empty( $_POST[ 'term' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'term' ] ) ) : '';
-    $query = ( ! empty( $_POST[ 'query_args' ] ) ) ? wp_kses_post_deep( $_POST[ 'query_args' ] ) : array();
-
-    if ( ! wp_verify_nonce( $nonce, 'csf_chosen_ajax_nonce' ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'panorama' ) ) );
-    }
-
-    if ( empty( $type ) || empty( $term ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid term ID.', 'panorama' ) ) );
-    }
-
-    $capability = apply_filters( 'csf_chosen_ajax_capability', 'manage_options' );
-
-    if ( ! current_user_can( $capability ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'panorama' ) ) );
-    }
-
-    // bPlugins change: only the built-in option types are looked up here. Any other value of "type" would be
-    // called as a PHP function by CSF_Fields::field_data(), so it is refused.
-    $allowed_types = array( 'page', 'pages', 'post', 'posts', 'category', 'categories', 'tag', 'tags', 'menu', 'menus', 'user', 'users', 'sidebar', 'sidebars', 'role', 'roles', 'post_type', 'post_types', 'location', 'locations' );
-
-    if ( ! in_array( $type, $allowed_types, true ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid term ID.', 'panorama' ) ) );
-    }
-
-    // Success
-    $options = CSF_Fields::field_data( $type, $term, $query );
-
-    wp_send_json_success( $options );
-
-  }
-  add_action( 'wp_ajax_csf-chosen', 'csf_chosen_ajax' );
-}
+// bPlugins change: the Chosen select (and its csf-chosen AJAX search) is removed; Chosen is no longer maintained and
+// no field of this plugin uses it.

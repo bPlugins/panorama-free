@@ -14,8 +14,9 @@ class BPPIV_Product_Spot {
 		add_action('add_meta_boxes', [$this, 'psb_register_meta_boxes' ]);
 		add_action('save_post_product', [$this, 'save_product_spot_meta'], 10, 2);
 		add_action('wp_ajax_bppiv_save_product_spot', [$this, 'ajax_save_product_spot']);
-		// Old action name, kept so an editor page opened before the update can still save.
-		add_action('wp_ajax_psb_save_product_spot', [$this, 'ajax_save_product_spot']);
+		// Old action and nonce names (1.9.2 and older), kept for one release so a product editor opened before the
+		// update can still save. Deprecated: remove in the release after this one.
+		add_action('wp_ajax_psb_save_product_spot', [$this, 'ajax_save_product_spot_legacy']);
 		add_action( 'wp_enqueue_scripts', [$this, 'psb_frontend_enqueue_styles']);
 	}
 
@@ -43,12 +44,12 @@ class BPPIV_Product_Spot {
 		$position = get_post_meta($post->ID, '_product_spot_position', true);
 	
 		$saved_blocks = get_post_meta( $post->ID, '_product_spot_blocks', true );
-		if (empty($saved_blocks)) return;
+		if ( empty( $saved_blocks ) || ! is_string( $saved_blocks ) ) return;
 	
 		$blocks = [
 			[
 				'blockName'  => 'psb/product-spot',
-				'attrs'      => json_decode( $saved_blocks, true ),
+				'attrs'      => (array) json_decode( $saved_blocks, true ),
 				'innerBlocks'=> [],
 				'innerHTML'  => '',
 			]
@@ -75,12 +76,12 @@ class BPPIV_Product_Spot {
 		if ($position !== 'bottom') return;
 	
 		$saved_blocks = get_post_meta( $post->ID, '_product_spot_blocks', true );
-		if (empty($saved_blocks)) return;
+		if ( empty( $saved_blocks ) || ! is_string( $saved_blocks ) ) return;
 	
 		$blocks = [
 			[
 				'blockName'  => 'psb/product-spot',
-				'attrs'      => json_decode( $saved_blocks, true ),
+				'attrs'      => (array) json_decode( $saved_blocks, true ),
 				'innerBlocks'=> [],
 				'innerHTML'  => '',	
 			]								
@@ -115,10 +116,10 @@ class BPPIV_Product_Spot {
 		wp_add_inline_style( 'bppiv-product-spot-inline-style', $inline_styles );
 	}
 
-	function psb_sanitize_blocks_meta_recursive( $value, $key = '' ) {
+	function psb_sanitize_blocks_meta_recursive( $value, $key = '', $in_styles = false ) {
 		if ( is_array( $value ) ) {
 			foreach ( $value as $sub_key => $sub_value ) {
-				$value[ $sub_key ] = $this->psb_sanitize_blocks_meta_recursive( $sub_value, $sub_key );
+				$value[ $sub_key ] = $this->psb_sanitize_blocks_meta_recursive( $sub_value, $sub_key, $in_styles || 'styles' === $sub_key );
 			}
 			return $value;
 		}
@@ -128,33 +129,59 @@ class BPPIV_Product_Spot {
 				return bppiv_kses_svg( $value ); // Icons are SVG code: only safe SVG markup is kept.
 			} elseif ( $key === 'description' ) {
 				return wp_kses_post( $value );
+			} elseif ( $in_styles ) {
+				return bppiv_sanitize_css_value( $value ); // Colours and sizes: no value that loads a file.
 			} else {
 				return sanitize_text_field( $value );
 			}
 		}
 
-		return $value;
+		if ( is_bool( $value ) || is_int( $value ) || is_float( $value ) || null === $value ) {
+			return $value;
+		}
+
+		return '';
+	}
+
+	/**
+	 * Decodes the Product Spot settings sent by the editor and sanitizes every value (safe SVG for icons, kses for the
+	 * description, CSS-safe values for styles, plain text for the rest).
+	 *
+	 * @param mixed $json Unslashed request value.
+	 * @return array|null The sanitized settings, or null when the value is not a JSON object.
+	 */
+	function sanitize_blocks_json( $json ) {
+		if ( ! is_string( $json ) || '' === $json ) {
+			return null;
+		}
+		$blocks = json_decode( $json, true );
+		if ( JSON_ERROR_NONE !== json_last_error() || ! is_array( $blocks ) ) {
+			return null;
+		}
+		return $this->psb_sanitize_blocks_meta_recursive( $blocks );
 	}
 
 	function save_product_spot_meta( $post_id, $post ) {
         if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
 
-        // Nonce verification.
-        if ( ! isset( $_POST['psb_meta_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['psb_meta_nonce'] ) ), 'psb_save_meta_' . $post_id ) ) {
+        // Nonce verification (the old psb_ nonce is accepted for one release, see the constructor).
+        $nonce_ok = isset( $_POST['bppiv_product_spot_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['bppiv_product_spot_nonce'] ) ), 'bppiv_save_product_spot_' . $post_id );
+        if ( ! $nonce_ok ) {
+            $nonce_ok = isset( $_POST['psb_meta_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['psb_meta_nonce'] ) ), 'psb_save_meta_' . $post_id );
+        }
+        if ( ! $nonce_ok ) {
             return;
         }
 
         if ( ! current_user_can( 'edit_post', $post_id ) ) return;
 
         if ( isset( $_POST['product_spot_blocks'] ) ) {
-			$blocks_json = wp_unslash( $_POST['product_spot_blocks'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON decoded and each value sanitized below.
-
-			$blocks = json_decode($blocks_json, true);
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitize_blocks_json() decodes the JSON and sanitizes every value.
+			$blocks = $this->sanitize_blocks_json( wp_unslash( $_POST['product_spot_blocks'] ) );
 			// Only valid data is saved; invalid JSON keeps the previous value.
-			if (is_array($blocks)) {
-				$blocks = $this->psb_sanitize_blocks_meta_recursive($blocks);
+			if ( is_array( $blocks ) ) {
 				// update_post_meta() unslashes the value, so the JSON is slashed first to keep its escaped quotes.
-				update_post_meta( $post_id, '_product_spot_blocks', wp_slash( wp_json_encode($blocks) ) );
+				update_post_meta( $post_id, '_product_spot_blocks', wp_slash( wp_json_encode( $blocks ) ) );
 			}
         }
 
@@ -167,17 +194,28 @@ class BPPIV_Product_Spot {
     }
 
 	public function ajax_save_product_spot() {
-        check_ajax_referer( 'psb_nonce', 'nonce' );
+        check_ajax_referer( 'bppiv_product_spot', 'nonce' );
+        $this->save_product_spot_request();
+	}
 
-        $post_id     = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
-        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-        $blocks_json = isset( $_POST['blocks'] )   ? wp_unslash( $_POST['blocks'] ) : '';
-        $position    = isset( $_POST['position'] )  ? sanitize_key( wp_unslash( $_POST['position'] ) ) : '';
+	// The 1.9.2 action name with its own nonce (deprecated, see the constructor).
+	public function ajax_save_product_spot_legacy() {
+        check_ajax_referer( 'psb_nonce', 'nonce' );
+        $this->save_product_spot_request();
+	}
+
+	private function save_product_spot_request() {
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked by the two AJAX callbacks above.
+        $post_id  = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitize_blocks_json() decodes the JSON and sanitizes every value.
+        $blocks   = isset( $_POST['blocks'] ) ? $this->sanitize_blocks_json( wp_unslash( $_POST['blocks'] ) ) : null;
+        $position = isset( $_POST['position'] ) ? sanitize_key( wp_unslash( $_POST['position'] ) ) : '';
+        // phpcs:enable WordPress.Security.NonceVerification.Missing
         if ( '' !== $position && ! in_array( $position, array( 'top', 'bottom', 'replace', 'none' ), true ) ) {
             $position = '';
         }
 
-        if ( ! $post_id || ! $blocks_json ) {
+        if ( ! $post_id || ! isset( $_POST['blocks'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked by the AJAX callbacks.
             wp_send_json_error( array( 'message' => __( 'Invalid post ID or blocks data', 'panorama' ) ) );
         }
 
@@ -191,13 +229,9 @@ class BPPIV_Product_Spot {
             wp_send_json_error( array( 'message' => __( 'You do not have permission to edit this post.', 'panorama' ) ), 403 );
         }
 
-        $blocks = json_decode( $blocks_json, true );
-
-        if ( JSON_ERROR_NONE !== json_last_error() || ! is_array( $blocks ) ) {
+        if ( ! is_array( $blocks ) ) {
             wp_send_json_error( array( 'message' => __( 'Blocks data is not valid JSON', 'panorama' ) ) );
         }
-
-        $blocks = $this->psb_sanitize_blocks_meta_recursive($blocks);
 
         $blocks_json = wp_json_encode( $blocks );
         // update_post_meta() unslashes the value, so the JSON is slashed first to keep its escaped quotes.
@@ -232,7 +266,7 @@ class BPPIV_Product_Spot {
 	function psb_block_editor_display($post) {
 		$saved_blocks = get_post_meta($post->ID, '_product_spot_blocks', true);
 		$spotPosition = get_post_meta($post->ID, '_product_spot_position', true);
-		wp_nonce_field( 'psb_save_meta_' . $post->ID, 'psb_meta_nonce' );
+		wp_nonce_field( 'bppiv_save_product_spot_' . $post->ID, 'bppiv_product_spot_nonce' );
 
 		?>
 		<div 
@@ -247,29 +281,33 @@ class BPPIV_Product_Spot {
 		global $typenow;
 		
 		if ('product_spot' === $typenow) {
-			wp_enqueue_script( 'bppiv-admin-post', BPPIV_PLUGIN_DIR . 'build/admin-post.js', [], BPPIV_VERSION, true );
-			wp_enqueue_style( 'bppiv-admin-post', BPPIV_PLUGIN_DIR . 'build/admin-post.css', [], BPPIV_VERSION );
-			wp_style_add_data( 'bppiv-admin-post', 'rtl', 'replace' );
+			bppiv_enqueue_admin_post_assets();
 		}
 
 		// Only the product edit screens show the Product Spot editor, not the product list, categories or tags.
 		else if ( 'product' === $typenow && in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
 			// The Product Spot block comes from the shared editor bundle ("bppiv-blocks-editor", registered in
 			// inc/Base/Blocks.php).
+			// The bundle's own dependencies come from its .asset.php file (only script handles: the entries with a "/" are
+			// style files that wp-scripts lists too). The block, its controls and the media library come with
+			// "bppiv-blocks-editor".
+			$asset = include BPPIV_PATH . 'build/dashboardBlockEditor.asset.php';
+			$deps  = array_values( array_filter( (array) ( $asset['dependencies'] ?? array() ), function ( $handle ) {
+				return is_string( $handle ) && false === strpos( $handle, '/' );
+			} ) );
+			$deps[] = 'bppiv-blocks-editor';
+			wp_enqueue_media();
 			wp_enqueue_script(
 				'bppiv-product-spot-dashboard-editor',
 				BPPIV_PLUGIN_DIR . 'build/dashboardBlockEditor.js',
-				[ 'react', 'react-dom', 'wp-block-library', 'wp-editor','wp-components',
-				  'wp-block-editor', 'wp-i18n', 'wp-api', 'wp-util', 'media-upload',
-				  'lodash', 'wp-media-utils' ,'wp-data','wp-core-data','wp-api-request',
-				  'bppiv-blocks-editor', 'wp-tinymce' ],
-				BPPIV_VERSION,
+				$deps,
+				$asset['version'] ?? BPPIV_VERSION,
 				true
 			);
 
 			$product_spot_data = [
 				'ajaxUrl' => admin_url('admin-ajax.php'),
-				'nonce'   => wp_create_nonce('psb_nonce'),
+				'nonce'   => wp_create_nonce('bppiv_product_spot'),
 				'postId'  => get_the_ID(),
 				'blocks'  => get_post_meta(get_the_ID(), '_product_spot_blocks', true),
 			];
@@ -341,16 +379,16 @@ class BPPIV_Product_Spot {
 
 	function psb_ManageColumns($defaults){
 		unset($defaults['date']);
-		$defaults['shortcode'] = 'ShortCode';
-		$defaults['date'] = 'Date';
+		$defaults['shortcode'] = __( 'Shortcode', 'panorama' );
+		$defaults['date'] = __( 'Date', 'panorama' );
 		return $defaults;
 	}
 
 	function psb_ManageCustomColumns($column_name, $post_ID){
 		if ($column_name == 'shortcode') {
-			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
+			echo '<div class="bppiv-admin-shortcode">
 					<input value="[bppiv_product_spot id=' . esc_attr($post_ID) . ']" readonly>
-					<span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'panorama' ) . '</span>
+					<span class="bppiv-admin-shortcode__tooltip">' . esc_html__( 'Copy To Clipboard', 'panorama' ) . '</span>
 				  </div>';
 		}
 	}

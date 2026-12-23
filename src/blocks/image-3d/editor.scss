@@ -1,14 +1,5 @@
 $primaryColor: #4527a4;
 
-.bBlocksInspectorInfo {
-  padding: 6px;
-
-  a {
-    text-decoration: none;
-    font-weight: 700;
-  }
-}
-
 .wp-block-panorama-image-3d {
   position: relative;
 
@@ -23,7 +14,7 @@ $primaryColor: #4527a4;
     z-index: 10;
   }
 
-  .bBlocksImg3dViewer{
+  .bppiv-image-3d-viewer{
     .panoramaImg3dViewer {
       position: relative; 
       .setInitialViewButton {

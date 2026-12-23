@@ -312,9 +312,10 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
         return $post_id;
       }
 
-      // XSS ok.
-      // No worries, This "POST" requests is sanitizing in the below foreach.
-      $request = ( ! empty( $_POST[ $this->unique ] ) ) ? $_POST[ $this->unique ] : array();
+      // bPlugins change: the request is unslashed and sanitized as it is read, with the same wp_kses_post() that every
+      // field of this plugin gets below (no field has its own sanitize callback). It is slashed again before
+      // update_post_meta(), which unslashes, so a backslash in a value is kept.
+      $request = ( ! empty( $_POST[ $this->unique ] ) && is_array( $_POST[ $this->unique ] ) ) ? wp_kses_post_deep( wp_unslash( $_POST[ $this->unique ] ) ) : array();
 
       if ( ! empty( $request ) ) {
 
@@ -395,10 +396,10 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
 
         if ( $this->args['data_type'] !== 'serialize' ) {
           foreach ( $data as $key => $value ) {
-            update_post_meta( $post_id, $key, $value );
+            update_post_meta( $post_id, $key, wp_slash( $value ) );
           }
         } else {
-          update_post_meta( $post_id, $this->unique, $data );
+          update_post_meta( $post_id, $this->unique, wp_slash( $data ) );
         }
 
         if ( ! empty( $errors ) ) {

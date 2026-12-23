@@ -7,6 +7,7 @@ import Style from "../Common/Style";
 import Settings from "./Settings/Settings";
 import { updateData } from "../../../../../../bpl-tools/utils/functions";
 import Video360Viewer from "../Common/Video360Viewer";
+import { getEditorDevice } from "../../../../utils/editorDevice";
 
 const Edit = (props) => {
   const { attributes, setAttributes, clientId, device, isSelected } = props;
@@ -26,7 +27,7 @@ const Edit = (props) => {
         {!isSelected && <div className="bPlBlockBeforeSelect"></div>}
 
         {videoUrl ? (
-          <div className="bBlocksVideo360Viewer">
+          <div className="bppiv-video-360-viewer bBlocksVideo360Viewer">
             <Video360Viewer {...{ attributes, setAttributes, isButton: true, isBackend: true, isSelected }} />
           </div>
         ) : (
@@ -48,8 +49,6 @@ const Edit = (props) => {
 };
 export default withSelect((select) => {
   return {
-    device: select("core/edit-post")
-      .__experimentalGetPreviewDeviceType()
-      ?.toLowerCase(),
+    device: getEditorDevice(select),
   };
 })(Edit);

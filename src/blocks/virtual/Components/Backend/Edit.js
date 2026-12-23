@@ -6,7 +6,12 @@ import { __, sprintf } from "@wordpress/i18n";
 import Style from "../Common/Style";
 import Settings from "./Settings/Settings";
 import TourViewer from "../Common/TourViewer";
+import PopupWrapper from "../Common/PopupWrapper";
+import UploadImage from "../Common/UploadImage";
+
+const editorParts = { PopupWrapper, UploadImage };
 import ClipBoard from '../../../../components/ClipBoard/ShortcodeBox';
+import { getEditorDevice } from '../../../../utils/editorDevice';
 
 const Edit = (props) => {
   const { attributes, setAttributes, clientId, device, isSelected, currentPostId, selectBlock, CTPType } = props;
@@ -87,7 +92,7 @@ const Edit = (props) => {
             </div>
           </div>
         ) : (
-          <TourViewer {...{ attributes, setAttributes, isBackend: true, isSelected, currentScene: activeScene, setCurrentScene, selectBlock, clientId }} />
+          <TourViewer {...{ attributes, setAttributes, isBackend: true, editorParts, isSelected, currentScene: activeScene, setCurrentScene, selectBlock, clientId }} />
         )}
 
       </div>
@@ -98,12 +103,13 @@ const Edit = (props) => {
 
 export default compose(
   withSelect((select) => {
-    const { getDeviceType } = select('core/editor');
-    const currentPostId = select('core/editor').getCurrentPostId();
-    const CTPType = select('core/editor').getCurrentPostType?.();
+    // The Widgets and Customizer editors have no core/editor store.
+    const editor = select('core/editor');
+    const currentPostId = editor?.getCurrentPostId?.() || null;
+    const CTPType = editor?.getCurrentPostType?.() || null;
 
     return {
-      device: getDeviceType()?.toLowerCase() || 'desktop',
+      device: getEditorDevice(select),
       currentPostId,
       CTPType
     };

@@ -5,7 +5,7 @@ const Style = ({ attributes: rawAttributes, id, device = "desktop" }) => {
   const { width, alignSl} = attributes.layout;
 
   const mainSl = `#${id}`;
-  const blockSl = `${mainSl} .bBlocksVideo360Viewer`;
+  const blockSl = `${mainSl} .bppiv-video-360-viewer`;
   const videoConSl = `${blockSl} .panoramaVideo360Viewer`;
 
   return (

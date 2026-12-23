@@ -112,7 +112,7 @@ abstract class Base extends Widget_Base {
 			'innerContent' => array(),
 		);
 
-		echo render_block( $block ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Output is escaped in the block's render.php.
+		echo wp_kses( render_block( $block ), bppiv_output_allowed_html() );
 	}
 
 	/* ---------------------------------------------------------------------

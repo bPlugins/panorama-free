@@ -141,8 +141,8 @@ class ProductMeta{
                 'type'     => 'switcher',
                 'title'    => __('Auto Rotate ?', 'panorama'),
                 'desc'     => __('Enable or Disable Auto Rotate', 'panorama'),
-                'text_on'  => 'Yes',
-                'text_off' => 'No',
+                'text_on'  => __( 'Yes', 'panorama' ),
+                'text_off' => __( 'No', 'panorama' ),
                 'default'  => false
               ),
               // Pro Feature Notice

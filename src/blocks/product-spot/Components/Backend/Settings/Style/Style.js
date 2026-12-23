@@ -3,10 +3,13 @@ import { PanelBody, __experimentalUnitControl as UnitControl, PanelRow } from "@
 import { pxUnit, perUnit } from "../../../../../../../../bpl-tools/utils/options";
 import { ColorControl, ColorsControl, Device, Label, Notice } from "../../../../../../../../bpl-tools/Components";
 import { updateData } from "../../../../../../../../bpl-tools/utils/functions";
+import { sanitizeStyleAttributes } from "../../../../../../utils/sanitize";
 
 const Style = ({ attributes, setAttributes, device }) => {
   const { themeSl, hotspots = [], styles, options } = attributes;
-  const { width, hotspot, info = {}, title = {}, desc = {}, btnGroup } = styles || {};
+  // The colour controls show their value as a swatch, so they get the cleaned copy (a saved value that would load a
+  // file shows as empty); changes are still written into the saved styles.
+  const { width, hotspot, info = {}, title = {}, desc = {}, btnGroup } = sanitizeStyleAttributes(styles || {});
   const { colors = {}, iconWidth, iconHeight } = hotspot || {};
   const { isTitle, isDesc } = options || {};
   const { index = {}, activeIndex = {} } = btnGroup || {};
@@ -158,7 +161,7 @@ const Style = ({ attributes, setAttributes, device }) => {
 
         <ColorsControl
           label={__("Active Colors:", "panorama")}
-          value={activeIndex.hoverColors}
+          value={activeIndex.colors}
           onChange={(v) => {
             setAttributes({ styles: updateData(styles, v, "btnGroup", "activeIndex", "colors") })
           }}

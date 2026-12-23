@@ -32,7 +32,8 @@ class registerPostType{
 
     public function bppiv_load_custom_template($template) {
 
-        if (is_singular(['bppiv-image-viewer', 'virtual_tour', 'product_spot'])) {
+        // Virtual Tour and Product Spot posts are not publicly queryable, so only panoramas have a single page.
+        if (is_singular('bppiv-image-viewer')) {
 
             $plugin_template = BPPIV_PATH . 'inc/templates/single-bppiv-image-viewer.php';
 
@@ -182,32 +183,32 @@ class registerPostType{
 
     function bppiv_columns_head_only_panorama( $defaults ){
         unset($defaults['date']);
-        $defaults['directors_name'] = 'ShortCode';
-        $defaults['date'] = 'Date';
+        $defaults['directors_name'] = __( 'Shortcode', 'panorama' );
+        $defaults['date'] = __( 'Date', 'panorama' );
         return $defaults;
     }
 
     function bppiv_columns_content_only_panorama( $column_name, $post_ID ){
         if ($column_name == 'directors_name') {
-            echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
+            echo '<div class="bppiv-admin-shortcode">
                     <input value="[panorama id=' . esc_attr($post_ID) . ']" readonly>
-                    <span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'panorama' ) . '</span>
+                    <span class="bppiv-admin-shortcode__tooltip">' . esc_html__( 'Copy To Clipboard', 'panorama' ) . '</span>
                   </div>';
         }
     }
 
     function bppiv_columns_head_only_virtual_tour( $defaults ){
         unset($defaults['date']);
-        $defaults['shortcode'] = 'ShortCode';
-        $defaults['date'] = 'Date';
+        $defaults['shortcode'] = __( 'Shortcode', 'panorama' );
+        $defaults['date'] = __( 'Date', 'panorama' );
         return $defaults;
     }
 
     function bppiv_columns_content_only_virtual_tour( $column_name, $post_ID ){
         if ($column_name == 'shortcode') {
-            echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
+            echo '<div class="bppiv-admin-shortcode">
                     <input value="[bppiv_virtual_tour id=' . esc_attr($post_ID) . ']" readonly>
-                    <span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'panorama' ) . '</span>
+                    <span class="bppiv-admin-shortcode__tooltip">' . esc_html__( 'Copy To Clipboard', 'panorama' ) . '</span>
                   </div>';
         }
     }

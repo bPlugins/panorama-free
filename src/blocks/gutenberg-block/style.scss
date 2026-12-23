@@ -7,19 +7,16 @@
 	  box-sizing: border-box;
 	}
 
-	.bBlocksViewer{
+	.bppiv-gutenberg-viewer{
 		display: flex;
 		flex-direction: column;
 		max-width: 100%;
 		width: 100%;
 
 		.bpgbPanorama {
+			position: relative;
 			overflow: hidden;
 			max-width: 100%;
-			.panolens-canvas {
-			  width: 100% !important;
-			  height: 100% !important;
-			}
 		}
 	}
 

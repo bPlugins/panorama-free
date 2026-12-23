@@ -1,6 +1,6 @@
 import { sanitizeIcon } from '../../../../../utils/sanitize';
 import SpotDraggable from "../SpotDraggable/SpotDraggable";
-import Tippy from '@tippyjs/react';
+import HotspotTooltip from '../../Common/HotspotTooltip/HotspotTooltip';
 import Title from '../../Backend/TtitleDesBack/Title';
 import Description from '../../Backend/TtitleDesBack/Description';
 import { getSpotIcon } from '../../../utils/functions';
@@ -30,17 +30,13 @@ const TippyDraggble = ({
             onStop={(e, data) => handleStop(e, data, hotspot.id)}
         >
             <div className={`hotspot ${activeHotspot === hotspot.id ? 'activeHotspot' : ''}`}>
-                <Tippy
+                <HotspotTooltip
                     content={
                         <>
                             {isTitle && <Title {...{ selectedHotspot, setAttributes, hotspots }} />}
                             {isDesc && <Description {...{ selectedHotspot, setAttributes, hotspots }} />}
                         </>
                     }
-                    placement="top"
-                    theme="hotspot"
-                    arrow
-                    interactive
                     onShow={() => setActiveHotspot(hotspot.id)}
                     onHide={() => setActiveHotspot(null)}
                 >
@@ -59,7 +55,7 @@ const TippyDraggble = ({
                             x
                         </span>
                     </div>
-                </Tippy>
+                </HotspotTooltip>
             </div>
         </SpotDraggable>
     );

@@ -3,7 +3,7 @@ const Style = ({ attributes: rawAttributes, id }) => {
   const attributes = sanitizeStyleAttributes(rawAttributes);
   const { panoType, alignment, width, height } = attributes || {};
 
-  const blockSl = `#${id} .bBlocksViewer`;
+  const blockSl = `#${id} .bppiv-gutenberg-viewer`;
   const panoramaSl = `${blockSl} .bpgbPanorama`;
   const initialBtnSl = `${panoramaSl} .setInitialViewButton`;
 

@@ -14,7 +14,7 @@ const Style = ({ attributes: rawAttributes, id, device = "desktop" }) => {
    }
 
   const mainSl = `#${id}`;
-  const blockSl = `${mainSl} .bBlocksImg3dViewer`;
+  const blockSl = `${mainSl} .bppiv-image-3d-viewer`;
   const imageSl = `${blockSl} .panoramaImg3dViewer`;
 
   return (

@@ -6,17 +6,13 @@ $primaryColor: #4527a4;
   * {
     box-sizing: border-box;
   }
-  .bBlocksImageViewer {
+  .bppiv-image-360-viewer {
     display: flex;
     flex-direction: column;
     position: relative;
 
     .panoramaImgViewer {
       overflow: hidden;
-      .panolens-canvas {
-        width: 100% !important;
-        height: 100% !important;
-      }
     }
 
 

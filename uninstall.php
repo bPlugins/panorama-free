@@ -15,6 +15,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 // The analytics cleanup task always stops with the plugin.
 wp_clear_scheduled_hook( 'bppiv_analytics_cleanup' );
 delete_option( 'bppiv_do_activation_redirect' );
+delete_option( 'bppiv_fs_redirected' );
 
 // Panorama Pro uses the same panoramas, settings and analytics tables, so they are kept while Pro is installed.
 if ( ! function_exists( 'get_plugins' ) ) {
@@ -38,7 +39,8 @@ if ( ! $bppiv_pro_installed && (bool) get_option( 'bppiv_delete_data_on_uninstal
 			array(
 				'post_type'   => $bppiv_post_type,
 				'numberposts' => -1,
-				'post_status' => 'any',
+				// 'any' leaves out trashed posts and auto-drafts, so every registered status is listed.
+				'post_status' => array_values( get_post_stati() ),
 				'fields'      => 'ids',
 			)
 		);
@@ -72,8 +74,9 @@ if ( ! $bppiv_pro_installed && (bool) get_option( 'bppiv_delete_data_on_uninstal
 	);
 	// phpcs:enable WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery
 
-	// Options.
+	// Options. ("panoramaUtils" was registered by versions before 1.7 and may still be in the database.)
 	delete_option( 'panoramaUtils' );
 	delete_option( 'bppiv_analytics_db_version' );
 	delete_option( 'bppiv_delete_data_on_uninstall' );
+	delete_option( 'bppiv_google_maps_api_key' );
 }

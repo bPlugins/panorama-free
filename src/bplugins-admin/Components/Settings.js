@@ -47,9 +47,12 @@ const Settings = ({ deleteDataOnUninstall, uninstallNonce }) => {
             <li>{__('All Panorama posts (bppiv-image-viewer post type)', 'panorama')}</li>
             <li>{__('All Product Spot posts (product_spot post type)', 'panorama')}</li>
             <li>{__('All Virtual Tour posts (virtual_tour post type)', 'panorama')}</li>
-            <li>{__('All panorama and hotspot configurations and metadata', 'panorama')}</li>
-            <li>{__('All plugin settings and options', 'panorama')}</li>
+            <li>{__('All panorama and hotspot configurations and metadata, including the panorama settings and Product Spots of WooCommerce products', 'panorama')}</li>
+            <li>{__('The analytics data', 'panorama')}</li>
+            <li>{__('All plugin settings and options, including the Google Maps API key', 'panorama')}</li>
         </ul>
+
+        <p>{__('While Panorama Pro is installed, the data is kept, because Pro uses it too.', 'panorama')}</p>
 
         <p className='settingsWarning'>
             {__('⚠️ This action cannot be undone. Your data will be safe if you only deactivate the plugin.', 'panorama')}

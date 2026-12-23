@@ -1,9 +1,9 @@
 {
   "name": "panorama",
-  "version": "1.9.2",
+  "version": "1.9.3",
   "scripts": {
     "start": "wp-scripts start",
-    "i18n-pot": "wp i18n make-pot . languages/panorama.pot --exclude=\"build,bin,node_modules,vendor,tests\" && node -e \"require('fs').copyFileSync('languages/panorama.pot', 'languages/panorama-en_US.po')\"",
+    "i18n-pot": "wp i18n make-pot . languages/panorama.pot --exclude=\"src,bin,node_modules,vendor/freemius,tests,bundled,zip\" && node -e \"require('fs').copyFileSync('languages/panorama.pot', 'languages/panorama-en_US.po')\"",
     "i18n-json": "wp i18n make-json languages/ --no-purge",
     "i18n-mo": "wp i18n make-mo languages/",
     "i18n": "node i18n.js",
@@ -29,15 +29,20 @@
     "@dnd-kit/modifiers": "^9.0.0",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
-    "@tippyjs/react": "^4.2.6",
+    "@floating-ui/react": "0.27.20",
+    "@photo-sphere-viewer/autorotate-plugin": "5.15.1",
+    "@photo-sphere-viewer/core": "5.15.1",
+    "@photo-sphere-viewer/equirectangular-video-adapter": "5.15.1",
+    "@photo-sphere-viewer/video-plugin": "5.15.1",
     "@wordpress/scripts": "^30.9.0",
-    "dompurify": "^3.4.17",
+    "ace-builds": "1.45.2",
+    "dompurify": "3.5.2",
     "eslint": "^8.57.1",
-    "immer": "^10.1.1",
-    "lucide-react": "^0.541.0",
-    "react-router-dom": "^7.8.2",
-    "react-toastify": "^11.0.5",
-    "tippy.js": "^6.3.7",
-    "videojs-vr": "^2.0.0"
+    "immer": "11.2.26",
+    "react-ace": "15.0.0",
+    "react-router-dom": "7.18.8",
+    "react-toastify": "11.2.0",
+    "select-pure": "0.6.3",
+    "three": "0.185.1"
   }
 }

@@ -29,15 +29,13 @@ if ('today' === $bppiv_range) {
     $bppiv_cutoff = wp_date('Y-m-d H:i:s', time() - $bppiv_days * DAY_IN_SECONDS);
 }
 
-$bppiv_where_clause = "WHERE 1=1" . $wpdb->prepare(" AND created_at >= %s", $bppiv_cutoff);
-
 // Fetch KPI Summaries
-// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
-$bppiv_total_views = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$bppiv_logs_table} {$bppiv_where_clause} AND event_type = 'impression'");
-$bppiv_total_clicks = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$bppiv_logs_table} {$bppiv_where_clause} AND event_type = 'hotspot_click'");
-$bppiv_avg_dwell = (float) $wpdb->get_var("SELECT AVG(dwell_time) FROM {$bppiv_logs_table} {$bppiv_where_clause} AND event_type = 'dwell_time' AND dwell_time > 0");
-$bppiv_unique_hotspots = (int) $wpdb->get_var("SELECT COUNT(DISTINCT hotspot_label) FROM {$bppiv_logs_table} {$bppiv_where_clause} AND event_type = 'hotspot_click' AND hotspot_label != ''");
-// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+$bppiv_total_views = (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i WHERE created_at >= %s AND event_type = %s', $bppiv_logs_table, $bppiv_cutoff, 'impression'));
+$bppiv_total_clicks = (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i WHERE created_at >= %s AND event_type = %s', $bppiv_logs_table, $bppiv_cutoff, 'hotspot_click'));
+$bppiv_avg_dwell = (float) $wpdb->get_var($wpdb->prepare('SELECT AVG(dwell_time) FROM %i WHERE created_at >= %s AND event_type = %s AND dwell_time > 0', $bppiv_logs_table, $bppiv_cutoff, 'dwell_time'));
+$bppiv_unique_hotspots = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(DISTINCT hotspot_label) FROM %i WHERE created_at >= %s AND event_type = %s AND hotspot_label != ''", $bppiv_logs_table, $bppiv_cutoff, 'hotspot_click'));
+// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 $bppiv_avg_clicks_per_view = $bppiv_total_views > 0 ? round($bppiv_total_clicks / $bppiv_total_views, 1) : ($bppiv_total_clicks > 0 ? $bppiv_total_clicks : 0);
 

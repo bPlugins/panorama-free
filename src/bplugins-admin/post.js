@@ -1,31 +1,42 @@
+import { __ } from '@wordpress/i18n';
 import './post.scss';
 
-const __ = (text) => (window.wp && window.wp.i18n ? window.wp.i18n.__(text, 'panorama') : text);
-
-window.copyBPlAdminShortcode = id => {
-	const input = document.querySelector('#bPlAdminShortcode-' + id + ' input');
-	const tooltip = document.querySelector('#bPlAdminShortcode-' + id + ' .tooltip');
-	if (!input || !tooltip) {
-		return;
-	}
-	input.select();
-	input.setSelectionRange(0, 30);
-	document.execCommand('copy');
-	tooltip.textContent = __('Copied Successfully!');
+// Shows a message in the field's tooltip for a moment.
+const showTooltip = (tooltip, text) => {
+	tooltip.textContent = text;
 	setTimeout(() => {
-		tooltip.textContent = __('Copy To Clipboard');
+		tooltip.textContent = __('Copy To Clipboard', 'panorama');
 	}, 1500);
 };
 
-// The shortcode fields in the players lists copy their shortcode on click (no inline onclick attribute).
-document.addEventListener('click', (e) => {
-	const input = e.target.closest && e.target.closest('.bPlAdminShortcode input');
-	if (!input) {
+// Copies the shortcode of a field in the panoramas, virtual tours and product spots lists.
+const copyShortcode = (wrapper) => {
+	const input = wrapper.querySelector('input');
+	const tooltip = wrapper.querySelector('.bppiv-admin-shortcode__tooltip');
+	if (!input || !tooltip) {
 		return;
 	}
-	const wrapper = input.closest('.bPlAdminShortcode');
-	const id = wrapper && wrapper.id ? wrapper.id.replace('bPlAdminShortcode-', '') : '';
-	if (id) {
-		window.copyBPlAdminShortcode(id);
+	const done = () => showTooltip(tooltip, __('Copied Successfully!', 'panorama'));
+	const failed = () => showTooltip(tooltip, __('Press Ctrl+C to copy', 'panorama'));
+
+	input.select();
+	if (window.navigator.clipboard && window.isSecureContext) {
+		window.navigator.clipboard.writeText(input.value).then(done, failed);
+		return;
+	}
+	let copied = false;
+	try {
+		copied = document.execCommand('copy');
+	} catch (e) {
+		copied = false;
+	}
+	(copied ? done : failed)();
+};
+
+// The shortcode fields copy their shortcode on click (no inline onclick attribute).
+document.addEventListener('click', (e) => {
+	const wrapper = e.target.closest && e.target.closest('.bppiv-admin-shortcode');
+	if (wrapper && e.target.closest('input')) {
+		copyShortcode(wrapper);
 	}
 });

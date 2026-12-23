@@ -50,6 +50,21 @@
 	}
 }
 
+// The Settings tab shows two cards (Delete Data on Uninstall, Google Maps API Key) with the same width.
+.bppiv-settings-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	width: fit-content;
+	max-width: 100%;
+	margin: 0 auto;
+
+	.bPlDashboardSettings {
+		margin: 0 !important;
+		max-width: none;
+	}
+}
+
 .bPlDashboardSettings {
 	max-width: 1200px;
 	padding: 32px !important;

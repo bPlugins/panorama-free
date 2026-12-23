@@ -10,7 +10,7 @@ class BPPIV_MetaBox {
   public function register_metabox() {
     if ( class_exists( 'CSF' ) ) {
       CSF::createMetabox( $this->prefix, array(
-        'title'        => 'Panorama Settings',
+        'title'        => __( 'Panorama Settings', 'panorama' ),
         'post_type'    => 'bppiv-image-viewer',
         'show_restore' => true,
         'theme'        => 'light',
@@ -33,21 +33,21 @@ class BPPIV_MetaBox {
 
   public function configure() {
     CSF::createSection( $this->prefix, array(
-      'title'  => 'Configuration',
+      'title'  => __( 'Configuration', 'panorama' ),
       'icon'   => 'fa fa-cog',
       'fields' => array(
         array(
           'id'       => 'bppiv_type',
           'type'     => 'button_set',
-          'title'    => 'Panorama Type',
-          'subtitle' => 'Choose your panorama type.',
-          'desc'     => 'Choose from 3D images, 360° photos/videos, or Google Street View.',
+          'title'    => __( 'Panorama Type', 'panorama' ),
+          'subtitle' => __( 'Choose your panorama type.', 'panorama' ),
+          'desc'     => __( 'Choose from 3D images, 360° photos/videos, or Google Street View.', 'panorama' ),
           'options'  => array(
-            'image'   => 'Image 3D',
-            'image360'=> 'Image 360°',
-            'video'   => 'Video',
-            'video2'   => 'Video 360°',
-            'gstreet'  => 'Google Street View',
+            'image'   => __( 'Image 3D', 'panorama' ),
+            'image360'=> __( 'Image 360°', 'panorama' ),
+            'video'   => __( 'Video', 'panorama' ),
+            'video2'   => __( 'Video 360°', 'panorama' ),
+            'gstreet'  => __( 'Google Street View', 'panorama' ),
           ),
           'default'  => 'image'
         ),
@@ -56,8 +56,8 @@ class BPPIV_MetaBox {
           'id'           => 'bppiv_image_src',
           'type'         => 'upload',
           'library'      => 'image',
-          'title'        => 'Image Source',
-          'desc'         => 'Upload your 360° panoramic image here.',
+          'title'        => __( 'Image Source', 'panorama' ),
+          'desc'         => __( 'Upload your 360° panoramic image here.', 'panorama' ),
           'dependency'   => array( 'bppiv_type', '==', 'image' ),
         ),
         array(
@@ -182,8 +182,8 @@ class BPPIV_MetaBox {
           'id'           => 'bppiv_video_src',
           'type'         => 'media',
           'library'      => 'video',
-          'title'        => 'Video Source',
-          'desc'         => 'Upload your 360° panoramic video here.',
+          'title'        => __( 'Video Source', 'panorama' ),
+          'desc'         => __( 'Upload your 360° panoramic video here.', 'panorama' ),
           'dependency'   => array( 'bppiv_type', 'any', 'video,video2' ),
         ),
 
@@ -192,7 +192,7 @@ class BPPIV_MetaBox {
           'type'         => 'text',
           'title'        => __('Panorama ID', 'panorama'),
           'desc' => __('Input here Google Street View Panorama Id. <a href="#" class="pano-help-link">How to find it?</a>', 'panorama'),
-          'placeholder'  => 'Paste panorama ID here',
+          'placeholder'  => __( 'Paste panorama ID here', 'panorama' ),
           'dependency'   => array('bppiv_type', '==', 'gstreet'),
         ),
       )
@@ -201,23 +201,23 @@ class BPPIV_MetaBox {
 
   public function controls() {
     CSF::createSection( $this->prefix, array(
-      'title'  => 'Rotation & Controls',
+      'title'  => __( 'Rotation & Controls', 'panorama' ),
       'icon'   => 'fa fa-sliders',
       'fields' => array(
         // --- Image/360 fields (hidden for video via CSS class) ---
         array(
           'id'       => 'bppiv_auto_rotate',
           'type'     => 'switcher',
-          'title'    => 'Auto Rotate',
-          'desc'     => 'Enable this to make the panorama rotate automatically when loaded.',
+          'title'    => __( 'Auto Rotate', 'panorama' ),
+          'desc'     => __( 'Enable this to make the panorama rotate automatically when loaded.', 'panorama' ),
           'default'  => true,
           'class'    => 'bppiv-ctrl-image',
         ),
         array(
           'id'       => 'bppiv_speed',
           'type'     => 'spinner',
-          'title'    => 'Auto Rotate Speed',
-          'desc'     => 'Set the speed of rotation. Higher values mean faster rotation.',
+          'title'    => __( 'Auto Rotate Speed', 'panorama' ),
+          'desc'     => __( 'Set the speed of rotation. Higher values mean faster rotation.', 'panorama' ),
           'default'  => 2.0,
           'dependency' => array( 'bppiv_auto_rotate', '==', 'true' ),
           'class'    => 'bppiv-ctrl-image',
@@ -225,8 +225,8 @@ class BPPIV_MetaBox {
         array(
           'id'       => 'control_show_hide',
           'type'     => 'switcher',
-          'title'    => 'Hide Default Control',
-          'desc'     => 'Turn this on to hide the built-in navigation and zoom buttons.',
+          'title'    => __( 'Hide Default Control', 'panorama' ),
+          'desc'     => __( 'Turn this on to hide the built-in navigation and zoom buttons.', 'panorama' ),
           'default'  => false,
           'class'    => 'bppiv-ctrl-image',
         ),
@@ -234,27 +234,27 @@ class BPPIV_MetaBox {
           'id'       => 'orientation_360',
           'type'     => 'switcher',
           'title'    => __('Device Orientation', 'panorama') . ' <span style="white-space:nowrap;">' . __('(Gyroscope)', 'panorama') . $this->get_new_badge() . '</span>',
-          'desc'     => 'Allow mobile and tablet visitors to look around by tilting and rotating their physical device.',
+          'desc'     => __( 'Allow mobile and tablet visitors to look around by tilting and rotating their physical device.', 'panorama' ),
           'default'  => false,
           'class'    => 'bppiv-ctrl-image360',
         ),
         array(
           'id'       => 'initial_view',
           'type'     => 'switcher',
-          'title'    => 'Initial View',
-          'subtitle' => 'Choose Custom Angle of View for Initial Viewing ',
-          'desc'     => 'Enable or Disable Initial View. Default "OFF"',
-          'text_on'  => 'Yes',
-          'text_off' => 'No',
+          'title'    => __( 'Initial View', 'panorama' ),
+          'subtitle' => __( 'Choose Custom Angle of View for Initial Viewing ', 'panorama' ),
+          'desc'     => __( 'Enable or Disable Initial View. Default "OFF"', 'panorama' ),
+          'text_on'  => __( 'Yes', 'panorama' ),
+          'text_off' => __( 'No', 'panorama' ),
           'default'  => false,
           'class'    => 'bppiv-ctrl-image',
         ),
         array(
           'id'       => 'initial_view_property',
           'type'     => 'spacing',
-          'title'    => 'Initial Values',
-          'subtitle' => 'Set The Custom values for Initial View. Default Initial Values are ("Pitch=0 Yaw=0 HFOV=120")',
-          'desc'     => 'Set Your Desire Values. (Pitch= Vertical Angle, Yaw= Horizontal Angle, HFOV= Zoom Level)',
+          'title'    => __( 'Initial Values', 'panorama' ),
+          'subtitle' => __( 'Set The Custom values for Initial View. Default Initial Values are ("Pitch=0 Yaw=0 HFOV=120")', 'panorama' ),
+          'desc'     => __( 'Set Your Desire Values. (Pitch= Vertical Angle, Yaw= Horizontal Angle, HFOV= Zoom Level)', 'panorama' ),
           'default'  => array(
             'top'    => 0,
             'right'  => 0,
@@ -270,9 +270,9 @@ class BPPIV_MetaBox {
         array(
           'id'       => 'initial_view_image_property',
           'type'     => 'spacing',
-          'title'    => 'Initial Values',
-          'subtitle' => 'Set The Custom values for Initial View. Default Initial Values are ("X=-61.42 Y=-8.95 Z=120")',
-          'desc'     => 'Set Your Desire Values. (X= Horizontal Position, Y= Vertical Position, Z= Zoom Level/Position)',
+          'title'    => __( 'Initial Values', 'panorama' ),
+          'subtitle' => __( 'Set The Custom values for Initial View. Default Initial Values are ("X=-61.42 Y=-8.95 Z=120")', 'panorama' ),
+          'desc'     => __( 'Set Your Desire Values. (X= Horizontal Position, Y= Vertical Position, Z= Zoom Level/Position)', 'panorama' ),
           'default'  => array(
             'top'    => -61.42,
             'right'  => -8.95,
@@ -289,32 +289,32 @@ class BPPIV_MetaBox {
         array(
           'id'       => 'bppiv_auto_play',
           'type'     => 'switcher',
-          'title'    => 'Auto Play',
-          'desc'     => 'Automatically start playing the video. Note: Most browsers require "Muted" for this to work.',
+          'title'    => __( 'Auto Play', 'panorama' ),
+          'desc'     => __( 'Automatically start playing the video. Note: Most browsers require "Muted" for this to work.', 'panorama' ),
           'default'  => false,
           'class'    => 'bppiv-ctrl-video-only',
         ),
         array(
           'id'       => 'bppiv_video_mute',
           'type'     => 'switcher',
-          'title'    => 'Video Mute',
-          'desc'     => 'Mute the video audio by default. Recommended for autoplay compatibility.',
+          'title'    => __( 'Video Mute', 'panorama' ),
+          'desc'     => __( 'Mute the video audio by default. Recommended for autoplay compatibility.', 'panorama' ),
           'class'    => 'bppiv-ctrl-video-only',
         ),
         // --- Shared field (video & video2) ---
         array(
           'id'       => 'bppiv_video_loop',
           'type'     => 'switcher',
-          'title'    => 'Video Loop',
-          'desc'     => 'Restart the video automatically once it reaches the end.',
+          'title'    => __( 'Video Loop', 'panorama' ),
+          'desc'     => __( 'Restart the video automatically once it reaches the end.', 'panorama' ),
           'default'  => true,
           'class'    => 'bppiv-ctrl-video',
         ),
         array(
           'id'       => 'control_show_hide_video',
           'type'     => 'switcher',
-          'title'    => 'Control Bar',
-          'desc'     => 'Toggle the visibility of the video playback control bar.',
+          'title'    => __( 'Control Bar', 'panorama' ),
+          'desc'     => __( 'Toggle the visibility of the video playback control bar.', 'panorama' ),
           'default'  => true,
           'class'    => 'bppiv-ctrl-video-only',
         ),
@@ -341,20 +341,20 @@ class BPPIV_MetaBox {
         array(
           'id'       => 'initial_view_video',
           'type'     => 'switcher',
-          'title'    => 'Initial View',
-          'subtitle' => 'Choose Custom Angle of View for Initial Viewing ',
-          'desc'     => 'Enable or Disable Initial View. Default "OFF"',
-          'text_on'  => 'Yes',
-          'text_off' => 'No',
+          'title'    => __( 'Initial View', 'panorama' ),
+          'subtitle' => __( 'Choose Custom Angle of View for Initial Viewing ', 'panorama' ),
+          'desc'     => __( 'Enable or Disable Initial View. Default "OFF"', 'panorama' ),
+          'text_on'  => __( 'Yes', 'panorama' ),
+          'text_off' => __( 'No', 'panorama' ),
           'default'  => false,
           'class'    => 'bppiv-ctrl-video',
         ),
         array(
           'id'       => 'initial_view_video_property',
           'type'     => 'spacing',
-          'title'    => 'Initial Values',
-          'subtitle' => 'Set The Custom values for Initial View. Default Initial Values are ("X=0 Y=0 Z=120")',
-          'desc'     => 'Set Your Desire Values. (X= Horizontal Position, Y= Vertical Position, Z= Zoom Level/Position)',
+          'title'    => __( 'Initial Values', 'panorama' ),
+          'subtitle' => __( 'Set The Custom values for Initial View. Default Initial Values are ("X=0 Y=0 Z=120")', 'panorama' ),
+          'desc'     => __( 'Set Your Desire Values. (X= Horizontal Position, Y= Vertical Position, Z= Zoom Level/Position)', 'panorama' ),
           'default'  => array(
             'top'    => 0,
             'right'  => 0,
@@ -371,32 +371,32 @@ class BPPIV_MetaBox {
         array(
           'id'       => 'bppiv_video_autoplay',
           'type'     => 'switcher',
-          'title'    => 'Auto Play',
-          'desc'     => 'Enable or disable video auto play. Muting the video is often required for this.',
+          'title'    => __( 'Auto Play', 'panorama' ),
+          'desc'     => __( 'Enable or disable video auto play. Muting the video is often required for this.', 'panorama' ),
           'default'  => true,
           'class'    => 'bppiv-ctrl-video2',
         ),
         array(
           'id'       => 'video_play_pause_ctrl',
           'type'     => 'switcher',
-          'title'    => 'Play/Pause Control',
-          'desc'     => 'Toggle the visibility of the play and pause buttons on the player.',
+          'title'    => __( 'Play/Pause Control', 'panorama' ),
+          'desc'     => __( 'Toggle the visibility of the play and pause buttons on the player.', 'panorama' ),
           'default'  => true,
           'class'    => 'bppiv-ctrl-video2',
         ),
         array(
           'id'       => 'video_progress_ctrl',
           'type'     => 'switcher',
-          'title'    => 'Progress Control',
-          'desc'     => 'Show or hide the video seek/progress bar.',
+          'title'    => __( 'Progress Control', 'panorama' ),
+          'desc'     => __( 'Show or hide the video seek/progress bar.', 'panorama' ),
           'default'  => true,
           'class'    => 'bppiv-ctrl-video2',
         ),
         array(
           'id'       => 'video_volume_ctrl',
           'type'     => 'switcher',
-          'title'    => 'Volume Control',
-          'desc'     => 'Show or hide the volume adjustment slider.',
+          'title'    => __( 'Volume Control', 'panorama' ),
+          'desc'     => __( 'Show or hide the volume adjustment slider.', 'panorama' ),
           'default'  => true,
           'class'    => 'bppiv-ctrl-video2',
         ),
@@ -461,23 +461,23 @@ class BPPIV_MetaBox {
 
   public function dymensions() {
     CSF::createSection( $this->prefix, array(
-      'title'  => 'Dimensions',
+      'title'  => __( 'Dimensions', 'panorama' ),
       'icon'   => 'fa fa-expand',
       'fields' => array(
          // --- DIMENSIONS ---
         array(
           'id'       => 'bppiv_image_width',
           'type'         => 'dimensions',
-          'title'        => 'Width',
-          'desc'         => 'Set the width of the viewer (e.g., 100% or 800px).',
+          'title'        => __( 'Width', 'panorama' ),
+          'desc'         => __( 'Set the width of the viewer (e.g., 100% or 800px).', 'panorama' ),
           'default'      => array( 'width'  => '100', 'unit'   => '%' ),
           'height'       => false
         ),
         array(
           'id'           => 'bppiv_image_height',
           'type'         => 'dimensions',
-          'title'        => 'Height',
-          'desc'         => 'Set the fixed height of the viewer in pixels.',
+          'title'        => __( 'Height', 'panorama' ),
+          'desc'         => __( 'Set the fixed height of the viewer in pixels.', 'panorama' ),
           'default'      => array( 'height' => '320', 'unit'   => 'px' ),
           'width'        => false,
           'class'        => 'bppiv-dim-height',
@@ -485,8 +485,8 @@ class BPPIV_MetaBox {
         array(
           'id'       => 'bppiv_alignment',
           'type'     => 'select',
-          'title'    => 'Viewer Alignment',
-          'desc'     => 'Align the viewer container to the left, center, or right of the page.',
+          'title'    => __( 'Viewer Alignment', 'panorama' ),
+          'desc'     => __( 'Align the viewer container to the left, center, or right of the page.', 'panorama' ),
           'options'  => array( 'start' => 'Left', 'center' => 'Center', 'end' => 'Right' ),
           'default'  => 'center'
         ),

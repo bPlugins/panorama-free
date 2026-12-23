@@ -6,12 +6,37 @@ $primaryColor: #4527a4;
   * {
     box-sizing: border-box;
   }
-  .bBlocksGoogleStreetViewer {
+  .bppiv-google-street-viewer {
     display: flex;
     flex-direction: column;
     
     .panoramaGoogleStreetViewer {
+      position: relative;
       overflow: hidden;
+
+      .bppiv-street-view-canvas {
+        position: absolute;
+        inset: 0;
+      }
+    }
+
+    // Shown instead of the viewer when no Google Maps API key is set, or when Google cannot load the panorama.
+    .bppiv-street-view-notice,
+    .bppiv-street-view-error {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: #f0f0f1;
+      color: #1e1e1e;
+      text-align: center;
+    }
+
+    .bppiv-street-view-error {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      margin: 0;
     }
   }
 

@@ -159,7 +159,7 @@ class ProductView{
         
         ?>
         
-        <div class="product-panorama-wrap images<?php echo 'top' === $viewer_position ? ' bppiv-viewer-top' : ''; ?>">
+        <div class="bppiv-product-panorama-wrap images<?php echo 'top' === $viewer_position ? ' bppiv-viewer-top' : ''; ?>">
             <div class="<?php echo esc_attr( implode( ' ', array_map( 'sanitize_html_class', $wrapper_classes ) ) ); ?>" data-columns="<?php echo esc_attr( $columns ); ?>">
                 <!-- Panorama viewer above / instead of the product images -->
                 <?php  
@@ -226,7 +226,7 @@ class ProductView{
         }
 
        ?>
-       <div id="bppiv_product_panorama" data-settings="<?php echo esc_attr(wp_json_encode($resolved_meta)) ?>"></div>
+       <div id="bppiv_product_panorama" data-post-id="<?php echo esc_attr( (int) get_the_ID() ); ?>" data-settings="<?php echo esc_attr(wp_json_encode($resolved_meta)) ?>"></div>
 
        <?php
     }

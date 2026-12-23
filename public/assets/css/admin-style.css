@@ -169,7 +169,7 @@
 }
 
 /* Help text under every settings field, with the "demo" link. */
-.csf-field .csf-desc-text,
+:is(#_bppivimages_, #_bppiv_product_) .csf-field .csf-desc-text,
 .bppiv-demo-wrap .csf-desc-text {
   margin-top: 6px;
   color: #64748b;
@@ -360,7 +360,7 @@ body.bppiv-modal-open {
   }
 }
 
-/* "Unlock Pro" notice */
+/* "Pro features" notice in the settings boxes */
 .bppiv-pro-notice-box {
   margin-top: 10px;
   padding: 24px 26px;
@@ -375,29 +375,11 @@ body.bppiv-modal-open {
   gap: 12px;
 }
 
-.bppiv-pro-notice-icon.dashicons {
-  width: 30px;
-  height: 30px;
-  background: #eef5ff;
-  color: #146ef5;
-  font-size: 18px;
-  line-height: 30px;
-  text-align: center;
-}
-
 .csf .bppiv-pro-notice-box .bppiv-pro-notice-title {
   margin: 0;
   color: #070127;
   font-size: 16px;
   font-weight: 600;
-}
-
-.bppiv-pro-notice-intro {
-  margin: 12px 0 0;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #eceef3;
-  color: #64748b;
-  font-size: 13px;
 }
 
 .bppiv-pro-notice-list {
@@ -486,12 +468,12 @@ body.bppiv-modal-open {
 }
 
 /* Fix radio button layout and left clipping in CSF metaboxes */
-.csf-field-radio ul,
+:is(#_bppivimages_, #_bppiv_product_) .csf-field-radio ul,
 .bppiv-viewer-position-field ul {
   padding-left: 6px !important;
   overflow: visible !important;
 }
-.csf-field-radio li,
+:is(#_bppivimages_, #_bppiv_product_) .csf-field-radio li,
 .bppiv-viewer-position-field li {
   margin-bottom: 8px !important;
   display: flex !important;
@@ -499,14 +481,14 @@ body.bppiv-modal-open {
   overflow: visible !important;
   padding-left: 2px !important;
 }
-.csf-field-radio label,
+:is(#_bppivimages_, #_bppiv_product_) .csf-field-radio label,
 .bppiv-viewer-position-field label {
   display: inline-flex !important;
   align-items: center !important;
   line-height: 1.4 !important;
   cursor: pointer !important;
 }
-.csf-field-radio input[type="radio"],
+:is(#_bppivimages_, #_bppiv_product_) .csf-field-radio input[type="radio"],
 .bppiv-viewer-position-field input[type="radio"] {
   width: 16px !important;
   height: 16px !important;
@@ -551,7 +533,7 @@ body.bppiv-modal-open {
 }
 
 /* "How to find it?" help of the Google Street View Panorama ID field */
-#pano-help-modal {
+#bppiv-pano-help-modal {
     position: fixed;
     top: 0;
     left: 0;
@@ -563,7 +545,7 @@ body.bppiv-modal-open {
     justify-content: center;
     align-items: center;
 }
-#pano-help-modal .bppiv-pano-help-box {
+#bppiv-pano-help-modal .bppiv-pano-help-box {
     background: #fff;
     padding: 20px;
     max-width: 500px;
@@ -573,7 +555,7 @@ body.bppiv-modal-open {
 }
 
 /* Codestar number spinner buttons (Image 360 settings). */
-.csf-field-spinner .ui-spinner-button {
+:is(#_bppivimages_, #_bppiv_product_) .csf-field-spinner .ui-spinner-button {
   display: flex;
   flex-direction: column;
   justify-content: center;

@@ -8,6 +8,7 @@ import ViewerOfImage from "../Common/ViewerOfImage";
 import Style from "../Common/Style";
 import { MediaPlaceholder } from "../../../../../../bpl-tools/Components";
 import { updateData } from "../../../../../../bpl-tools/utils/functions";
+import { getEditorDevice } from "../../../../utils/editorDevice";
 
 const Edit = (props) => {
   const { attributes, setAttributes, clientId, isSelected, device } = props;
@@ -32,7 +33,7 @@ const Edit = (props) => {
 
         <Style attributes={attributes} id={`block-${clientId}`} />
 
-        <div className="bBlocksViewer">
+        <div className="bppiv-gutenberg-viewer bBlocksViewer">
           {panoType === "image" ? (
             panoImage?.url ? (
               <ViewerOfImage {...{ attributes, setAttributes, isButton, device, isBackend: true, isSelected }} />
@@ -61,8 +62,6 @@ const Edit = (props) => {
 };
 export default withSelect((select) => {
   return {
-    device: select("core/edit-post")
-      .__experimentalGetPreviewDeviceType()
-      ?.toLowerCase(),
+    device: getEditorDevice(select),
   };
 })(Edit);

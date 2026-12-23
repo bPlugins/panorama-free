@@ -14,7 +14,7 @@ const Style = ({ attributes: rawAttributes, id, device = "desktop" }) => {
    }
 
   const mainSl = `#${id}`;
-  const blockSl = `${mainSl} .bBlocksGoogleStreetViewer`;
+  const blockSl = `${mainSl} .bppiv-google-street-viewer`;
   const googleStreetSl = `${blockSl} .panoramaGoogleStreetViewer`;
 
   return (

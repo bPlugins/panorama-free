@@ -1,8 +1,7 @@
 import { guardPannellum } from '../../../../utils/sanitize';
 import { useEffect, useRef } from "react";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import useGutenbergDragFix from "../../../../hooks/useGutenbergDragFix";
+import InitialViewButton from "../../../../components/InitialViewButton";
 
 const ImageViewer = ({ attributes, setAttributes, isButton = true, isBackend = false, isSelected = false }) => {
   const { imageUrl, panoramaFormat = "equirectangular", haov = 360, vaov = 180, vOffset = 0, cubeMap = {}, options } = attributes || {};
@@ -132,45 +131,31 @@ const ImageViewer = ({ attributes, setAttributes, isButton = true, isBackend = f
 
 
   const handleSetInitialView = () => {
-    try {
-      if (viewerInstance.current) {
-        setAttributes({
-          options: {
-            ...options,
-            initialViewPosition: {
-              pitch: viewerInstance.current.getPitch(),
-              yaw: viewerInstance.current.getYaw(),
-              hfov: viewerInstance.current.getHfov(),
-            },
-          },
-        });
-        toast.success("Initial view set successfully", { position: "bottom-center" });
-      } else {
-        toast.error("VR view not initialized!", { position: "top-right" });
-      }
-    } catch (error) {
-      console.error(error);
-      toast.error("Failed to set initial view ⚠️", { position: "top-right" });
+    if (!viewerInstance.current) {
+      return false;
     }
+    setAttributes({
+      options: {
+        ...options,
+        initialViewPosition: {
+          pitch: viewerInstance.current.getPitch(),
+          yaw: viewerInstance.current.getYaw(),
+          hfov: viewerInstance.current.getHfov(),
+        },
+      },
+    });
+    return true;
   };
 
   return (
     <>
-      <ToastContainer />
-
       <div
         key={`${panoramaFormat}-${JSON.stringify(cubeMap)}-${hideDefaultCtrl}`}
         ref={panoramaRef}
         className="panoramaImgViewer"
       >
         {isButton && initialView && (
-          <button
-            ref={buttonRef}
-            onClick={handleSetInitialView}
-            className="setInitialViewButton"
-          >
-            Set as Initial View
-          </button>
+          <InitialViewButton ref={buttonRef} onSet={handleSetInitialView} />
         )}
       </div>
 

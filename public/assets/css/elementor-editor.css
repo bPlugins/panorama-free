@@ -21,30 +21,11 @@
 	border-bottom: 1px solid var(--e-a-border-color, #e6e8ea);
 }
 
-.bppiv-el-pro__badge {
-	display: inline-flex;
-	flex: none;
-	align-items: center;
-	justify-content: center;
-	width: 32px;
-	height: 32px;
-	border-radius: 50%;
-	background: rgba(20, 110, 245, 0.12);
-	color: var(--bppiv-el-accent);
-	font-size: 15px;
-}
-
 .bppiv-el-pro__title {
 	margin: 0;
 	color: var(--e-a-color-txt-accent, #0c0d0e);
 	font-size: 13px;
 	font-weight: 600;
-}
-
-.bppiv-el-pro__subtitle {
-	margin: 2px 0 0;
-	color: var(--e-a-color-txt-muted, #818a96);
-	font-size: 11px;
 }
 
 .bppiv-el-pro__list {

@@ -683,6 +683,10 @@
   // Field: datetime
   //
   $.fn.csf_field_datetime = function() {
+    // bPlugins change: flatpickr is not bundled (no field of this plugin uses it).
+    if ( ! $.fn.flatpickr ) {
+      return this;
+    }
     return this.each( function() {
 
       var $this    = $(this),
@@ -1829,8 +1833,8 @@
 
         //
         //
-        // Chosen init
-        if ( $this.find('.csf--chosen').length ) {
+        // Chosen init (bPlugins change: only when Chosen is loaded; this plugin does not bundle it)
+        if ( $.fn.chosen && $this.find('.csf--chosen').length ) {
 
           var $chosen_selects = $this.find('select');
 
@@ -2987,6 +2991,10 @@
   // ChosenJS
   //
   $.fn.csf_chosen = function() {
+    // bPlugins change: Chosen is not bundled (no field of this plugin uses it); the select stays a normal select.
+    if ( ! $.fn.chosen ) {
+      return this;
+    }
     return this.each( function() {
 
       var $this       = $(this),

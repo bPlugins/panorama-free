@@ -30,6 +30,25 @@ class StripRemoteFontImports {
   }
 }
 
+// Immer's minified error message points to a bit.ly short link. The built files point to the same page on GitHub
+// instead, so no URL shortener is shipped.
+class ReplaceShortLinks {
+  apply(compiler) {
+    compiler.hooks.thisCompilation.tap("ReplaceShortLinks", (compilation) => {
+      const { Compilation, sources } = compiler.webpack;
+      compilation.hooks.processAssets.tap({ name: "ReplaceShortLinks", stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 1 }, (assets) => {
+        Object.keys(assets).filter((name) => name.endsWith(".js")).forEach((name) => {
+          const js = assets[name].source().toString();
+          const cleaned = js.replace(/https:\/\/bit\.ly\/3cXEKWf/g, "https://github.com/immerjs/immer/blob/main/src/utils/errors.ts");
+          if (cleaned !== js) {
+            compilation.updateAsset(name, new sources.RawSource(cleaned));
+          }
+        });
+      });
+    });
+  }
+}
+
 // wp-scripts writes the *.asset.php files without a direct-access check. WordPress.org asks for one in every
 // PHP file, so it is added to each of them (WordPress includes these files, where ABSPATH is always set).
 class AssetPhpAbspathGuard {
@@ -93,6 +112,10 @@ class ScopeSharedEditorCss {
         Object.keys(assets).filter((name) => name.endsWith(".css")).forEach((name) => {
           const css = assets[name].source().toString();
           const scoped = css
+            // bpl-tools colours every bPlugins block icon (svg.bPlBlockIcon) in the inserter; this plugin's icons set their own colour.
+            .replace(/(?<=^|[{};])[^{};@]*bPlBlockIcon[^{};]*\{[^{}]*\}/g, "")
+            // Sale and premium notice styles from bpl-tools that the free plugin never shows.
+            .replace(/(?<=^|[{};])[^{};@]*(?:\.onSale|\.bPlNotice\.premium)[^{};]*\{[^{}]*\}/g, "")
             .replace(/@keyframes\s+open(?![\w-])/g, "@keyframes bppiv-open")
             .replace(/animation(-name)?:\s*open(?![\w-])/g, "animation$1:bppiv-open")
             .replace(/(^|[{};])([^{};@]+)\{/g, (match, before, selectors) => before + selectors.split(",").map(scopeSharedSelector).join(",") + "{");
@@ -105,6 +128,18 @@ class ScopeSharedEditorCss {
   }
 }
 
+// bpl-tools sits next to this plugin and has no node_modules of its own in a clean checkout (readme.txt build steps).
+// Its imports (immer, react-ace, select-pure, @dnd-kit ...) resolve from this plugin's packages, one copy each.
+const sharedResolve = {
+  ...defaultConfig.resolve,
+  modules: [path.resolve(__dirname, "node_modules"), "node_modules"],
+  alias: {
+    ...(defaultConfig.resolve ? defaultConfig.resolve.alias : {}),
+    "@dnd-kit": path.resolve(__dirname, "node_modules/@dnd-kit"),
+    immer: path.resolve(__dirname, "node_modules/immer"),
+  },
+};
+
 const blocksConfig = {
   ...defaultConfig,
   entry: {
@@ -114,22 +149,18 @@ const blocksConfig = {
     "dashboardBlockEditor": "./src/woocommerce/dashboardBlockEditor.js",
     "admin-dashboard": "./src/bplugins-admin/dashboard.js",
     "admin-post": "./src/bplugins-admin/post.js",
+    // Photo Sphere Viewer and three.js, shared by the panorama viewers (script and style handle "bppiv-photo-sphere-viewer").
+    "photo-sphere-viewer": "./src/vendor/photo-sphere-viewer.js",
   },
   plugins: [
     ...plugins,
     new ESLintPlugin(),
     new StripRemoteFontImports(),
     new ScopeSharedEditorCss(),
+    new ReplaceShortLinks(),
     new AssetPhpAbspathGuard()
   ],
-  resolve: {
-    ...defaultConfig.resolve,
-    alias: {
-      ...(defaultConfig.resolve ? defaultConfig.resolve.alias : {}),
-      // One copy of dnd-kit for our sortable lists and the bpl-tools ones.
-      "@dnd-kit": path.resolve(__dirname, "node_modules/@dnd-kit"),
-    },
-  },
+  resolve: sharedResolve,
   module: {
     ...defaultConfig.module,
     rules: [
@@ -156,6 +187,8 @@ const blocksConfig = {
         terserOptions: {
           format: {
             max_line_len: 1000,
+            // Keep the "translators:" comments, so the .pot file explains the placeholders to translators.
+            comments: /translators:/i,
           },
         },
       }),
@@ -186,8 +219,15 @@ const elementorConfig = {
       /bpl-tools[\\/]Components([\\/]MediaControl[\\/]MediaControl)?$/,
       path.resolve(__dirname, 'src/elementor/shims/bpl-components.js')
     ),
+    new ReplaceShortLinks(),
     new AssetPhpAbspathGuard(),
   ],
+  resolve: sharedResolve,
+  optimization: {
+    ...defaultConfig.optimization,
+    // Webpack's default minifier, but keep the "translators:" comments.
+    minimizer: [new TerserPlugin({ terserOptions: { format: { comments: /translators:/i } } })],
+  },
 };
 
 module.exports = [blocksConfig, elementorConfig];

@@ -23,18 +23,18 @@ class EnqueueAssets{
         wp_register_script('bppiv-editor-analytics-data', '', [], BPPIV_VERSION, false);
         wp_enqueue_script('bppiv-editor-analytics-data');
         wp_add_inline_script('bppiv-editor-analytics-data', 'window.bppivAnalyticsData = ' . wp_json_encode( $analytics_data, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before');
+        // The site owner's Google Maps API key, for the Street View block in the editor (empty: Street View shows a notice).
+        wp_add_inline_script('bppiv-editor-analytics-data', 'window.bppivMaps = ' . wp_json_encode( [ 'apiKey' => bppiv_get_google_maps_api_key() ], JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before');
     }
 
     public function bppiv_registerFrontEndAssets(){
-        wp_register_script( 'bppiv-three', BPPIV_PLUGIN_DIR . 'public/assets/js/three.min.js',[], BPPIV_VERSION, true);
-        wp_register_script( 'bppiv-panolens', BPPIV_PLUGIN_DIR . 'public/assets/js/panolens.js', array( 'bppiv-three' ), BPPIV_VERSION, true );
+        // Photo Sphere Viewer with three.js (built from src/vendor/photo-sphere-viewer.js): the viewer of the Image 3D,
+        // Video, Video 360 and "Panorama – Gutenberg Block" blocks. The blocks load it by these handles (block.json).
+        $psv_asset = include BPPIV_PATH . 'build/photo-sphere-viewer.asset.php';
+        wp_register_script( 'bppiv-photo-sphere-viewer', BPPIV_PLUGIN_DIR . 'build/photo-sphere-viewer.js', $psv_asset['dependencies'], $psv_asset['version'], true );
+        wp_register_style( 'bppiv-photo-sphere-viewer', BPPIV_PLUGIN_DIR . 'build/photo-sphere-viewer.css', array(), $psv_asset['version'] );
+        wp_style_add_data( 'bppiv-photo-sphere-viewer', 'rtl', 'replace' );
 
-        //videojs
-        wp_register_script( 'bppiv-videojs', BPPIV_PLUGIN_DIR . 'public/assets/js/lib/video.min.js', [], BPPIV_VERSION, true );
-        wp_register_script( 'bppiv-videojs-vr', BPPIV_PLUGIN_DIR . 'public/assets/js/lib/videojs-vr.min.js', array( 'bppiv-videojs' ), BPPIV_VERSION, true );
-        wp_register_style( 'bppiv-videojs', BPPIV_PLUGIN_DIR . 'public/assets/css/lib/video-js.min.css', [], BPPIV_VERSION, 'all' );
-        wp_register_style( 'bppiv-videojs-vr', BPPIV_PLUGIN_DIR . 'public/assets/css/lib/videojs-vr.css', array( 'bppiv-videojs' ), BPPIV_VERSION, 'all' );
-        
         
         //Pannellum
         wp_register_script( 'bppiv-pannellum-js', BPPIV_PLUGIN_DIR . 'public/assets/js/library/pannellum.js', [], file_exists(BPPIV_PATH . 'public/assets/js/library/pannellum.js') ? filemtime(BPPIV_PATH . 'public/assets/js/library/pannellum.js') : BPPIV_VERSION, true);

@@ -203,9 +203,19 @@ if ( ! class_exists( 'CSF_Options' ) ) {
     // set options
     public function set_options( $ajax = false ) {
 
-      // XSS ok.
-      // No worries, This "POST" requests is sanitizing in the below foreach. see #L337 - #L341
-      $response  = ( $ajax && ! empty( $_POST['data'] ) ) ? json_decode( wp_unslash( trim( $_POST['data'] ) ), true ) : $_POST;
+      // bPlugins change: only the form's own keys are read, each unslashed and sanitized as it is read (the AJAX form
+      // sends them as one JSON string). Each field's own sanitize callback still runs below.
+      if ( $ajax && ! empty( $_POST['data'] ) && is_string( $_POST['data'] ) ) {
+        $response = json_decode( sanitize_textarea_field( wp_unslash( $_POST['data'] ) ), true );
+        $response = is_array( $response ) ? map_deep( $response, 'wp_kses_post' ) : array();
+      } else {
+        $response = array();
+        foreach ( array( 'csf_options_nonce'. $this->unique, $this->unique, 'csf_transient', 'csf_import_data' ) as $request_key ) {
+          if ( isset( $_POST[ $request_key ] ) ) {
+            $response[ $request_key ] = map_deep( wp_unslash( $_POST[ $request_key ] ), 'wp_kses_post' );
+          }
+        }
+      }
 
       // Set variables.
       $data      = array();

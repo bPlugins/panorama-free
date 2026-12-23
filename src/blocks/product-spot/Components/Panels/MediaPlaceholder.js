@@ -9,8 +9,8 @@ export const MediaPlaceholder = props => {
 
 	const [mediaSource, setMediaSource] = useState();
 
-	return <Placeholder className={`bPlMediaPlaceholder ${className}`} label={sprintf(/* translators: %s: media type name, e.g. image. */ __('Upload %s', 'panorama'), typeName || type)}
-		instructions={sprintf(/* translators: %1$s: media type name, e.g. image. */ __('Upload a %1$s or paste/write %1$s url to get started.', 'panorama'), typeName || type)}
+	return <Placeholder className={`bPlMediaPlaceholder ${className}`} label={sprintf(/* translators: %s: Media type name, e.g. image. */ __('Upload %s', 'panorama'), typeName || type)}
+		instructions={sprintf(/* translators: 1: Media type name, e.g. image. */ __('Upload a %1$s or paste/write %1$s url to get started.', 'panorama'), typeName || type)}
 		icon={icon}>
 			<MediaUpload
 				allowedTypes={[type]}

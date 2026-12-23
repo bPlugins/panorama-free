@@ -68,6 +68,25 @@ function bppiv_panorama_types() {
 }
 
 /**
+ * A width or height from the settings box ({ width|height, unit }) as a CSS size, or $fallback when it is not one.
+ *
+ * @param mixed  $field    Saved field value.
+ * @param string $key      'width' or 'height'.
+ * @param string $fallback Default size.
+ * @return string
+ */
+function bppiv_meta_size( $field, $key, $fallback ) {
+    if ( ! is_array( $field ) || ! isset( $field[ $key ] ) || ! is_numeric( $field[ $key ] ) ) {
+        return $fallback;
+    }
+    $unit = isset( $field['unit'] ) && is_string( $field['unit'] ) ? $field['unit'] : 'px';
+    if ( ! in_array( $unit, array( 'px', '%', 'em', 'rem', 'vh', 'vw' ), true ) ) {
+        $unit = 'px';
+    }
+    return ( 0 + $field[ $key ] ) . $unit;
+}
+
+/**
  * Renders a panorama from its settings (the `_bppivimages_` meta array).
  * Used by the [panorama] shortcode and the settings live preview.
  *
@@ -84,12 +103,8 @@ function bppiv_render_panorama_meta( $bppiv_meta ) {
     $bppiv_width  = '100%';
     $bppiv_height = '320px';
 
-    if ( isset( $bppiv_meta['bppiv_image_width']['width'] ) ) {
-        $bppiv_width = $bppiv_meta['bppiv_image_width']['width'] . ( isset( $bppiv_meta['bppiv_image_width']['unit'] ) ? $bppiv_meta['bppiv_image_width']['unit'] : '' );
-    }
-    if ( isset( $bppiv_meta['bppiv_image_height']['height'] ) ) {
-        $bppiv_height = $bppiv_meta['bppiv_image_height']['height'] . ( isset( $bppiv_meta['bppiv_image_height']['unit'] ) ? $bppiv_meta['bppiv_image_height']['unit'] : '' );
-    }
+    $bppiv_width  = bppiv_meta_size( isset( $bppiv_meta['bppiv_image_width'] ) ? $bppiv_meta['bppiv_image_width'] : null, 'width', $bppiv_width );
+    $bppiv_height = bppiv_meta_size( isset( $bppiv_meta['bppiv_image_height'] ) ? $bppiv_meta['bppiv_image_height'] : null, 'height', $bppiv_height );
 
     $pan_type  = isset( $bppiv_meta['bppiv_type'] ) ? sanitize_key( $bppiv_meta['bppiv_type'] ) : '';
     $get_value = bppiv_isset( $bppiv_meta );
@@ -140,14 +155,12 @@ function bppiv_empty_panorama_notice( $bppiv_meta, $id ) {
         'gstreet'  => __( 'No Street View Panorama ID has been added yet.', 'panorama' ),
     );
     $message  = isset( $messages[ $type ] ) ? $messages[ $type ] : __( 'No image or video has been added yet.', 'panorama' );
-    $icon     = in_array( $type, array( 'video', 'video2' ), true )
-        ? '<rect x="2" y="5" width="15" height="14"/><path d="M17 10l5-3v10l-5-3z"/>'
-        : '<rect x="3" y="4" width="18" height="16"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>';
+    $is_video = in_array( $type, array( 'video', 'video2' ), true );
 
     ob_start();
     ?>
     <div class="bppiv-empty-panorama" data-panorama-id="<?php echo esc_attr( $id ); ?>" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;min-height:200px;margin:0 0 20px;padding:28px 20px;border:1px dashed #b7c8e4;background:#f6f9ff;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#146ef5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php echo $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed SVG markup. ?></svg>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#146ef5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php if ( $is_video ) : ?><rect x="2" y="5" width="15" height="14"/><path d="M17 10l5-3v10l-5-3z"/><?php else : ?><rect x="3" y="4" width="18" height="16"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/><?php endif; ?></svg>
         <p style="margin:0;color:#334155;font-size:15px;font-weight:500;line-height:1.5;"><?php echo esc_html( $message ); ?></p>
     </div>
     <?php

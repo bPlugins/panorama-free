@@ -4,6 +4,11 @@ import { withSelect } from "@wordpress/data";
 import Settings from "./Settings/Settings";
 import Style from "../Common/Style";
 import Theme from "../Common/theme";
+import Title from "./TtitleDesBack/Title";
+import Description from "./TtitleDesBack/Description";
+import TippyDraggble from "./TippyDraggble/TippyDraggble";
+
+const editorParts = { Title, Description, TippyDraggble };
 import DraggableHotspot from "./DraggableHotspot/DraggableHotspot";
 import { updateData } from '../../../../../../bpl-tools/utils/functions';
 import { MediaPlaceholder } from '../Panels/MediaPlaceholder';
@@ -39,7 +44,7 @@ const Edit = (props) => {
         <div className="productSpotWrapper">
           {
             img?.url ? <div className="productSpot">
-              <Theme {...{ attributes: viewAttributes, setAttributes, Hotspot: DraggableHotspot }} />
+              <Theme {...{ attributes: viewAttributes, setAttributes, Hotspot: DraggableHotspot, editorParts }} />
             </div> : <MediaPlaceholder
               placeholder={__("Paste or type a image URL", "panorama")}
               onChange={(v) =>

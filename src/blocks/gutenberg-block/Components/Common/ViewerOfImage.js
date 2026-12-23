@@ -1,10 +1,11 @@
 import { useEffect, useRef } from "react";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import useGutenbergDragFix from "../../../../hooks/useGutenbergDragFix";
+import { createPhotoSphere } from "../../../../utils/photoSphere";
+import InitialViewButton from "../../../../components/InitialViewButton";
 
 const ViewerOfImage = ({ attributes, setAttributes, isButton = false, isBackend = false, isSelected = false }) => {
 
+  // "hideControl" is on when the control buttons are shown (the attribute name of earlier versions is kept).
   const { panoImage, autoRotate, rotateSpeed, hideControl, initialView, initialPosition } = attributes;
 
   const { url } = panoImage || {};
@@ -14,30 +15,22 @@ const ViewerOfImage = ({ attributes, setAttributes, isButton = false, isBackend 
   const buttonRef = useRef(null);
 
   useEffect(() => {
-    const { PANOLENS } = window;
-    const panorama = new PANOLENS.ImagePanorama(url);
-
-    viewerRef.current = new PANOLENS.Viewer({
+    viewerRef.current = createPhotoSphere({
       container: imageContainerRef.current,
+      image: url,
+      initialPosition,
+      controls: !!hideControl,
       autoRotate,
       autoRotateSpeed: rotateSpeed,
-      controlButtons: hideControl ? ["setting", "fullscreen"] : [],
-      autoRotateActivationDuration: 3000,
     });
-
-    viewerRef.current.add(panorama);
-
-    if (initialPosition) {
-      const { x, y, z } = initialPosition;
-      viewerRef.current.camera.position.set(x, y, z);
-    }
 
     if (buttonRef.current && imageContainerRef.current) {
       imageContainerRef.current.appendChild(buttonRef.current);
     }
 
     return () => {
-      viewerRef.current.dispose();
+      viewerRef.current?.destroy();
+      viewerRef.current = null;
     };
   }, [
     url,
@@ -50,45 +43,24 @@ const ViewerOfImage = ({ attributes, setAttributes, isButton = false, isBackend 
   useGutenbergDragFix(imageContainerRef, imageContainerRef, isBackend, isSelected);
 
   const handleSetInitialView = () => {
-    try {
-      if (viewerRef.current && viewerRef.current.camera) {
-        const camera = viewerRef.current.camera;
-        const { x, y, z } = camera.position;
-        setAttributes({
-          initialPosition: { x, y, z }
-        },
-        );
-        toast.success("Initial view set successfully", { position: "bottom-center" });
-      } else {
-        toast.error("VR view not initialized!", { position: "top-right" });
-      }
-    } catch (error) {
-      console.error(error);
-      toast.error("Failed to set initial view ⚠️", { position: "top-right" });
+    const position = viewerRef.current?.getPosition();
+    if (!position) {
+      return false;
     }
+    setAttributes({ initialPosition: position });
+    return true;
   };
 
   return (
-    <>
-      <ToastContainer />
-
-      <div
-        ref={imageContainerRef}
-        className="bpgbPanorama"
-        key={`${url}-${autoRotate}-${rotateSpeed}-${initialView}-${hideControl}`}
-      >
-
-        {isButton && initialView && (
-          <button
-            ref={buttonRef}
-            onClick={handleSetInitialView}
-            className="setInitialViewButton"
-          >
-            Set as Initial View
-          </button>
-        )}
-      </div>
-    </>
+    <div
+      ref={imageContainerRef}
+      className="bpgbPanorama"
+      key={`${url}-${autoRotate}-${rotateSpeed}-${initialView}-${hideControl}`}
+    >
+      {isButton && initialView && (
+        <InitialViewButton ref={buttonRef} onSet={handleSetInitialView} />
+      )}
+    </div>
   );
 };
 

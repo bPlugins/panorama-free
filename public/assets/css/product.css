@@ -1,10 +1,10 @@
 /* CSS for Woocommerce */
-.product-panorama-wrap.images {
+.bppiv-product-panorama-wrap.images {
   display: flex;
   flex-direction: column;
 }
 
-.product-panorama-wrap.images .woocommerce-product-gallery {
+.bppiv-product-panorama-wrap.images .woocommerce-product-gallery {
   width: 100% !important;
   float: none !important;
   margin-right: 0 !important;
@@ -17,19 +17,6 @@
   background-color: #f7f7f7;
   position: relative;
   margin-bottom: 15px;
-}
-
-.bp_model_parent .progress {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #64646440;
-  font-weight: bold;
-  font-size: 2em;
-  position: absolute;
-  color: #fff;
 }
 
 .bppiv-has-product-viewer.qodef-woo-single-page .qodef-single-product-summary {
@@ -91,7 +78,7 @@
   }
 }
 /* Viewer above the product images: keep the zoom button on the product image. */
-.woocommerce div.product div.product-panorama-wrap.bppiv-viewer-top .woocommerce-product-gallery__trigger {
+.woocommerce div.product div.bppiv-product-panorama-wrap.bppiv-viewer-top .woocommerce-product-gallery__trigger {
     position: absolute;
     top: 385px;
 }

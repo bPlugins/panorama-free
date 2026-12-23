@@ -26,6 +26,8 @@ function bppiv_dashboard_page(){ ?>
             'adminUrl' => admin_url(),
             'deleteDataOnUninstall' => (bool) get_option( 'bppiv_delete_data_on_uninstall', false ),
             'uninstallNonce'        => wp_create_nonce( 'bppiv_uninstall_nonce' ),
+            'googleMapsApiKey'      => bppiv_get_google_maps_api_key(),
+            'settingsNonce'         => wp_create_nonce( 'bppiv_settings_nonce' ),
         ] ) ); ?>'
     ></div> 
 <?php }
@@ -50,9 +52,7 @@ function bppiv_adminEnqueueScripts( $screen ) {
     $is_product_edit = 'product' === $post_type && in_array( $screen, array( 'post.php', 'post-new.php' ), true );
 
     if ( $is_product_edit || in_array( $post_type, ['bppiv-image-viewer', 'virtual_tour', 'product_spot'], true ) ) {
-        wp_enqueue_script('bppiv-admin-post', BPPIV_PLUGIN_DIR . 'build/admin-post.js', [], BPPIV_VERSION, true);
-        wp_enqueue_style('bppiv-admin-post', BPPIV_PLUGIN_DIR . 'build/admin-post.css', [], BPPIV_VERSION);
-        wp_style_add_data( 'bppiv-admin-post', 'rtl', 'replace' );
+        bppiv_enqueue_admin_post_assets();
     }
 }
 

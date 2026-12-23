@@ -9,11 +9,12 @@
     box-sizing: border-box;
   }
 
-  .bBlocksVideo360Viewer {
+  .bppiv-video-360-viewer {
     display: flex;
     flex-direction: column;
 
     .panoramaVideo360Viewer {
+      position: relative;
       overflow: hidden;
       width: 100%;
       aspect-ratio: 16 / 9;

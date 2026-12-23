@@ -21,7 +21,7 @@ const General = ({ attributes, setAttributes, setCurrentScene }) => {
   const getNextSceneId = () => {
     if (!scenes || scenes.length === 0) return 'scene_1';
     const maxId = scenes.reduce((max, scene) => {
-      const id = parseInt(scene.tour_id.split('_')[1]);
+      const id = parseInt(String(scene?.tour_id || '').split('_')[1], 10) || 0;
       return id > max ? id : max;
     }, 0);
     return `scene_${maxId + 1}`;
@@ -77,7 +77,7 @@ const General = ({ attributes, setAttributes, setCurrentScene }) => {
           initialTabName={tabSl}
           tabs={[
             { name: "index", title: __("Index", "panorama") },
-            { name: "hamMenu", title: __("Hamberger Menu", "panorama") },
+            { name: "hamMenu", title: __("Hamburger Menu", "panorama") },
           ]}
           onSelect={(tab) => setAttributes({ options: updateData(options, tab, "tabSl") })}
         >

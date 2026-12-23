@@ -8,6 +8,7 @@ import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 
 import Layout from './Layout';
 import Settings from './Settings';
+import MapsApiKey from './MapsApiKey';
 
 import { compareCta, compareHero, demoInfo, pricingInfo, productInfo, welcomeInfo } from '../utils/data';
 
@@ -27,7 +28,7 @@ const App = (props) => {
 
 				<Route path='feature-comparison' element={<FeatureCompareBase plans={['free', 'pro']} product={productInfo} hero={compareHero} ctaBanner={compareCta} {...props} />} />
 
-				<Route path='settings' element={<Settings {...props} />} />
+				<Route path='settings' element={<div className='bppiv-settings-stack'><Settings {...props} /><MapsApiKey {...props} /></div>} />
 
 				<Route path='our-plugins' element={<OurPlugins {...props} />} />
 

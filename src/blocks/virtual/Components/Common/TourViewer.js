@@ -1,17 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { PRO_HOTSPOT_TYPES, addTempHotspot, createModifiedHotspots, handleMouseDownEvent, handleMouseUpEvent, initializePannellumViewer, saveHotspot } from '../../utils/functions';
-import PopupWrapper from './PopupWrapper';
 import defaultImage from './../../../../default_panorama_image.png'
-import UploadImage from './UploadImage';
 import HotspotList from './HotspotList';
 import { hambergerMenu } from '../../utils/icons';
 import useGutenbergDragFix from '../../../../hooks/useGutenbergDragFix';
 
-const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected = false, currentScene, setCurrentScene, selectBlock, clientId }) => {
-    const { scenes, options = {} } = attributes;
+// Editor-only parts (UploadImage, PopupWrapper) come from Edit.js, so their editor CSS stays out of the front-end bundle.
+const TourViewer = ({ attributes, setAttributes, isBackend = false, editorParts = {}, postId = 0, isSelected = false, currentScene, setCurrentScene, selectBlock, clientId }) => {
+    const { options = {} } = attributes;
+    // Only well-formed scenes, so damaged block data cannot stop the tour (or the next tours on the page).
+    const scenes = (Array.isArray(attributes.scenes) ? attributes.scenes : []).filter((scene) => scene && 'object' === typeof scene && 'string' === typeof scene.tour_id);
+    const { UploadImage, PopupWrapper } = editorParts;
     const { tabSl, isShowSceneHotspot } = options;
-    const { hotSpots: hotspotData = [] } = currentScene || {};
+    const hotspotData = Array.isArray(currentScene?.hotSpots) ? currentScene.hotSpots : [];
     const panoRef = useRef(null);
     const tourWrapperRef = useRef(null);
     const [tempHotspot, setTempHotspot] = useState(null);
@@ -29,10 +31,13 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected =
         if (isBackend) return;
         const analyticsData = window.bppivAnalyticsData;
         if (!analyticsData || !analyticsData.enabled || !analyticsData.endpoint) return;
+        // The post that shows this tour (from render.php), so counts also work on archives and in block themes.
+        const trackedPostId = parseInt(postId, 10) || parseInt(analyticsData.postId, 10) || 0;
+        if (!trackedPostId) return;
 
         const formData = new FormData();
         formData.append('event_type', eventType);
-        if (analyticsData.postId) formData.append('post_id', analyticsData.postId);
+        formData.append('post_id', trackedPostId);
         if (extraData.hotspotLabel) formData.append('hotspot_label', extraData.hotspotLabel);
         if (extraData.dwellTime) formData.append('dwell_time', extraData.dwellTime);
 
@@ -42,8 +47,6 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected =
             fetch(analyticsData.endpoint, { method: 'POST', body: formData, keepalive: true }).catch(() => { });
         }
     };
-
-    window.bppivTrackAnalytics = trackAnalyticsEvent;
 
     useEffect(() => {
         if (isBackend) return;
@@ -190,14 +193,13 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected =
             modifiedScenes[scene.tour_id] = {
                 ...sceneWithTitleAuthor,
                 ...scenePanoramaConfig,
-                hotSpots: scene.hotSpots.flatMap((spot, index) =>
-                    PRO_HOTSPOT_TYPES.includes(spot.type) ? [] : [createModifiedHotspots(scenes, scene, spot, isBackend, index, setPopupData, setAttributes, options?.isLabel)]
+                hotSpots: (Array.isArray(scene.hotSpots) ? scene.hotSpots : []).flatMap((spot, index) =>
+                    !spot || 'object' !== typeof spot || PRO_HOTSPOT_TYPES.includes(spot.type) ? [] : [createModifiedHotspots(scenes, scene, spot, isBackend, index, setPopupData, setAttributes, options?.isLabel, viewerRef, trackAnalyticsEvent)]
                 )
             };
         });
 
         const viewer = initializePannellumViewer(panoRef, modifiedScenes, options, isBackend, currentScene?.tour_id);
-        window.bppivTourViewer = viewer;
 
         {
             isBackend && viewer.on('scenechange', (sceneId) => {
@@ -289,7 +291,7 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected =
     }, [tempHotspot]);
 
     const handleSaveHotspot = () => {
-        saveHotspot(popupData, scenes, currentScene, setAttributes, setPopupData, setTempHotspot);
+        saveHotspot(popupData, scenes, currentScene, setAttributes, setPopupData, setTempHotspot, viewerRef);
     }
 
     const renderSceneViewer = () => {
@@ -345,11 +347,11 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, isSelected =
 
         return (
             <>
-                {isBackend && !activeScene?.panorama && activeScene?.panoramaFormat !== 'cubemap' && <UploadImage {...{ currentScene: activeScene, scenes, setAttributes, selectBlock, clientId }} />}
+                {isBackend && UploadImage && !activeScene?.panorama && activeScene?.panoramaFormat !== 'cubemap' && <UploadImage {...{ currentScene: activeScene, scenes, setAttributes, selectBlock, clientId }} />}
 
                 <div ref={panoRef} />
 
-                {(activeScene?.panorama || (isCurrentSceneCubemap && isCurrentSceneAllFacesUploaded)) && popupData && isBackend && <PopupWrapper {...{ scenes, setAttributes, currentScene: activeScene, hotspotData, popupData, setPopupData, isDropdownOpen, setIsDropdownOpen, setTempHotspot, handleSaveHotspot }} />}
+                {(activeScene?.panorama || (isCurrentSceneCubemap && isCurrentSceneAllFacesUploaded)) && popupData && isBackend && PopupWrapper && <PopupWrapper {...{ scenes, setAttributes, currentScene: activeScene, hotspotData, popupData, setPopupData, isDropdownOpen, setIsDropdownOpen, setTempHotspot, handleSaveHotspot }} />}
             </>
         );
     };

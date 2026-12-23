@@ -16,7 +16,7 @@ const Style = ({ attributes: rawAttributes, id, device = "desktop" }) => {
 	const hotspotSl = `${productSpotSl} .hotspot`;
 	const simpleInfoSl = `${productSpotSl} .simpleInfo`;
 	const infoSl = `${productSpotSl} .info`;
-	const tippyInfoSl = `${productSpotSl} .tippy-box[data-theme~='hotspot']`;
+	const tippyInfoSl = `${productSpotSl} .bppiv-tooltip`;
 	const titleSl = `${productSpotSl} .title`;
 	const descSl = `${productSpotSl} .desc`;
 	const btnGroupSl = `${productSpotSl} .btnGroup`;

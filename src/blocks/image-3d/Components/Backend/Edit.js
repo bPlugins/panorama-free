@@ -7,6 +7,7 @@ import PanoramicImageViewer from "../Common/PanoramicImageViewer";
 import Style from "../Common/Style";
 import Settings from "./Settings/Settings";
 import { updateData } from '../../../../../../bpl-tools/utils/functions';
+import { getEditorDevice } from "../../../../utils/editorDevice";
 
 
 const Edit = (props) => {
@@ -27,7 +28,7 @@ const Edit = (props) => {
         {!isSelected && <div className="bPlBlockBeforeSelect"></div>}
 
         {imageUrl ? (
-          <div className="bBlocksImg3dViewer" >
+          <div className="bppiv-image-3d-viewer bBlocksImg3dViewer" >
             <PanoramicImageViewer {...{ attributes, setAttributes, isButton: true, isBackend: true, isSelected }} />
           </div>
         ) : (
@@ -47,8 +48,6 @@ const Edit = (props) => {
 };
 export default withSelect((select) => {
   return {
-    device: select("core/edit-post")
-      .__experimentalGetPreviewDeviceType()
-      ?.toLowerCase(),
+    device: getEditorDevice(select),
   };
 })(Edit);

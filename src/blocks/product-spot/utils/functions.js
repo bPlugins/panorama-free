@@ -90,7 +90,8 @@ export const getSpotIcon = (iconMode, globalIcon) => globalIcon || defaultHotspo
 
 // Pro-only options always use their default values in the free plugin, whatever is saved:
 // single icon mode, Show/Hide Title & Description, Image Radius, hotspot Border & Padding,
-// info Radius & Padding (the theme's value), Typography and the Info Index Group.
+// info Radius & Padding (the theme's value), Typography and the Info Index Group's columns, gap and radius.
+// The Info Index colours have free controls (block settings and Elementor), so the saved colours are used.
 export const freeAttributes = (attributes) => produce(attributes || {}, (draft) => {
   draft.iconMode = 'global';
   draft.options = { ...(draft.options || {}), isTitle: true, isDesc: true };
@@ -109,10 +110,16 @@ export const freeAttributes = (attributes) => produce(attributes || {}, (draft) 
   }
   if (styles.title) styles.title.typo = { fontSize: 16, fontWeight: '700', fontFamily: 'inter' };
   if (styles.desc) styles.desc.typo = { fontSize: 14, fontFamily: 'inter' };
+  const savedGroup = styles.btnGroup || {};
+  const pick = (saved, fallback) => (saved && typeof saved === 'object' ? { ...fallback, ...saved } : fallback);
   styles.btnGroup = {
     column: 6,
     gap: '10px',
-    index: { colors: { color: '#4b5563', bg: '#f9f9f9' }, hoverColors: { color: '#4b5563', bg: '#c8c0c091' }, radius: '50%' },
-    activeIndex: { colors: { color: '#ffffff', bg: '#0f34da' } },
+    index: {
+      colors: pick(savedGroup.index?.colors, { color: '#4b5563', bg: '#f9f9f9' }),
+      hoverColors: pick(savedGroup.index?.hoverColors, { color: '#4b5563', bg: '#c8c0c091' }),
+      radius: '50%',
+    },
+    activeIndex: { colors: pick(savedGroup.activeIndex?.colors, { color: '#ffffff', bg: '#0f34da' }) },
   };
 });

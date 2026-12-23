@@ -1,14 +1,5 @@
 $primaryColor: #4527a4;
 
-.bBlocksInspectorInfo {
-  padding: 6px;
-
-  a {
-    text-decoration: none;
-    font-weight: 700;
-  }
-}
-
 .wp-block-panorama-google-street {
   position: relative;
 
@@ -23,7 +14,7 @@ $primaryColor: #4527a4;
     z-index: 10;
   }
 
-  .bBlocksGoogleStreetViewer{
+  .bppiv-google-street-viewer{
     .panoramaGoogleStreetViewer {
       position: relative; 
       .setInitialLookButton {
