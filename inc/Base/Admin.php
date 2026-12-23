@@ -14,7 +14,7 @@ class Admin {
 
 	public function bppiv_plugin_action_links( $links ) {
 		$help_url  = admin_url( 'edit.php?post_type=bppiv-image-viewer&page=bppiv-support' );
-		$help_link = '<a href="' . esc_url( $help_url ) . '">'
+		$help_link = '<a href="' . esc_url( $help_url ) . '" style="color:#FF7A00;font-weight:bold;">'
 			. esc_html__( 'Help &amp; Demos', 'panorama' ) . '</a>';
 		$links[]   = $help_link;
 		return $links;
