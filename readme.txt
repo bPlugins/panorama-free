@@ -288,7 +288,7 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 == Changelog ==
 
 = 1.9.3 - 23 Dec, 2026 =
-* **Security:** Colours and style values can no longer load outside files, saved text is encoded safely, and form data is sanitized when it is read.
+* **Security:** Colours and style values can no longer load outside files, saved text is encoded safely, Virtual Tour and Image 360 titles, authors and hotspot texts are cleaned before they are shown, and form data is sanitized when it is read.
 * **Update:** Image 3D, Video, Video 360 and Panorama - Gutenberg Block use Photo Sphere Viewer 5.15.1 instead of Panolens.js, three.js r117 and Video.js. Product Spot tooltips use Floating UI.
 * **Update:** Google Street View uses the Google Maps JavaScript API with your own API key (Help & Demos > Settings).
 * **Update:** Font Awesome 7.3.1 and the latest npm libraries. Unused Codestar fields (Chosen, date pickers) are removed.
