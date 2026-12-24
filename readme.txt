@@ -288,7 +288,7 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 == Changelog ==
 
 = 1.9.3 - 23 Dec, 2026 =
-* **Security:** Viewers start only with the settings the plugin prints, so markup typed into a post cannot start a viewer, change its styles or load Google Maps. Colours, style values and hotspot icons can no longer load outside files, Virtual Tour and Image 360 texts are cleaned before they are shown, and form data is sanitized when it is read.
+* **Security:** Viewers start only with the settings the plugin prints, so markup or shortcode text typed into a post cannot start a viewer, change its styles or load Google Maps. The settings script is escaped where it is printed. Colours, style values and hotspot icons can no longer load outside files, Virtual Tour and Image 360 texts are cleaned before they are shown, and form data is sanitized when it is read.
 * **Removed:** The Gallery and Tour 360° blocks and panorama types moved to Panorama Pro in 1.9.2. Saved content and settings are kept: editors see a short note, and they show again with Pro.
 * **Update:** Image 3D, Video, Video 360 and Panorama - Gutenberg Block use Photo Sphere Viewer 5.15.1 instead of Panolens.js, three.js r117 and Video.js. Product Spot tooltips use Floating UI.
 * **Update:** Google Street View uses the Google Maps JavaScript API with your own API key (Help & Demos > Settings).

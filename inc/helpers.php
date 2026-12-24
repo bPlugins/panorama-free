@@ -227,16 +227,19 @@ function bppiv_get_google_maps_api_key() {
  * into a post cannot start a viewer or change its settings.
  *
  * The data goes with the block's view script when that script is still to be printed (normal pages, the live preview),
- * so escaped output paths never see a <script> tag. Otherwise the inline script is returned for the caller to print.
+ * so escaped output paths never see a <script> tag. Otherwise the inline script is printed here, with
+ * wp_print_inline_script_tag(). WordPress runs shortcodes over post content after blocks render, so the script
+ * contains no [ or ]: the data goes in as one JSON string literal with every bracket written as \u005B / \u005D.
  *
  * @param string        $id    Element id of the viewer (from wp_unique_id()).
  * @param array         $data  Viewer settings.
  * @param WP_Block|null $block The block being rendered.
- * @return string An inline script to print after the viewer, or '' when it goes with the view script.
  */
 function bppiv_viewer_data( $id, $data, $block = null ) {
-    $flags  = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
-    $script = 'window.bppivViewers=window.bppivViewers||{};window.bppivViewers[' . wp_json_encode( (string) $id, $flags ) . ']=' . wp_json_encode( $data, $flags ) . ';';
+    $flags   = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
+    $json    = wp_json_encode( (object) array( (string) $id => $data ), $flags );
+    $literal = str_replace( array( '[', ']' ), array( '\u005B', '\u005D' ), (string) wp_json_encode( (string) $json, $flags ) );
+    $script  = 'window.bppivViewers=Object.assign(window.bppivViewers||{},JSON.parse(' . $literal . '));';
 
     $registry   = &bppiv_viewer_data_registry();
     $registry[] = $script;
@@ -245,11 +248,11 @@ function bppiv_viewer_data( $id, $data, $block = null ) {
     foreach ( $handles as $handle ) {
         if ( wp_script_is( $handle, 'registered' ) && ! wp_script_is( $handle, 'done' ) ) {
             wp_add_inline_script( $handle, $script, 'before' );
-            return '';
+            return;
         }
     }
 
-    return wp_get_inline_script_tag( $script . 'document.dispatchEvent(new Event("bppiv:mount"));' );
+    wp_print_inline_script_tag( $script . 'document.dispatchEvent(new Event("bppiv:mount"));' );
 }
 
 /**

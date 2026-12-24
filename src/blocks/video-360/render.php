@@ -10,4 +10,4 @@ if ( ! empty( $bppiv_resolved_attributes['videoUrl'] ) ) {
 }
 ?>
 <div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> id='<?php echo esc_attr( $id ); ?>'></div>
-<?php echo bppiv_viewer_data( $id, $bppiv_resolved_attributes, $block ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- an inline script made by wp_get_inline_script_tag() from JSON-encoded data.
+<?php bppiv_viewer_data( $id, $bppiv_resolved_attributes, $block ); // Prints the viewer's settings script.
