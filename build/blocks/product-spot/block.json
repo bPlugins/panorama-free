@@ -15,8 +15,7 @@
   "textdomain": "panorama",
   "attributes": {
     "align": {
-      "type": "string",
-      "default": ""
+      "type": "string"
     },
     "alignment": {
       "type": "string",

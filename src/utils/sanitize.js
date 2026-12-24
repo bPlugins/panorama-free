@@ -1,9 +1,27 @@
 import DOMPurify from 'dompurify';
 
 // Icons may be inline SVG or simple HTML (e.g. <i class="...">); scripts/handlers are stripped.
-export const sanitizeIcon = (html) => DOMPurify.sanitize(typeof html === 'string' ? html : '', {
-	USE_PROFILES: { html: true, svg: true, svgFilters: true }
-});
+// Hotspot icons: shapes and text only. Nothing that loads a file (images, links, style, url() other than a gradient
+// or clip path inside the icon) is kept.
+const LOCAL_REF = /^\s*url\(\s*#[A-Za-z][\w.-]*\s*\)\s*$/;
+const dropIconUrls = (node, data) => {
+	if (/url/i.test(data.attrValue || '') && !LOCAL_REF.test(data.attrValue)) {
+		data.keepAttr = false;
+	}
+};
+
+export const sanitizeIcon = (html) => {
+	DOMPurify.addHook('uponSanitizeAttribute', dropIconUrls);
+	try {
+		return DOMPurify.sanitize(typeof html === 'string' ? html : '', {
+			USE_PROFILES: { html: true, svg: true, svgFilters: true },
+			FORBID_TAGS: ['style', 'foreignObject', 'image', 'img', 'use', 'a', 'feImage', 'video', 'audio', 'source', 'picture'],
+			FORBID_ATTR: ['style', 'href', 'xlink:href', 'src', 'srcset', 'action', 'formaction', 'background', 'poster'],
+		});
+	} finally {
+		DOMPurify.removeHook('uponSanitizeAttribute', dropIconUrls);
+	}
+};
 
 // For controls that compare the icon string (e.g. IconLibrary's active state): keeps the
 // original string when it is already clean, otherwise falls back to the sanitized markup.

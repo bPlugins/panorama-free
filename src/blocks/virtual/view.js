@@ -9,10 +9,11 @@ import TourViewer from "./Components/Common/TourViewer";
 const mountViewers = () => {
   unmountDetachedRoots();
 
-  const blockNameEls = document.querySelectorAll(".wp-block-panorama-virtual-tour[data-attributes]");
+  const blockNameEls = document.querySelectorAll(".wp-block-panorama-virtual-tour[id]");
   blockNameEls.forEach((blockNameEl) => {
-    const attributes = readAttributes(blockNameEl);
-    if (!attributes) return;
+    const data = readAttributes(blockNameEl);
+    if (!data) return;
+    const { _bppivPostId: postId = 0, ...attributes } = data;
 
     const VirtualView = () => {
       const [currentScene, setCurrentScene] = useState((Array.isArray(attributes.scenes) && attributes.scenes[0]) || null);
@@ -21,15 +22,13 @@ const mountViewers = () => {
         <>
           <Style {...{ attributes, id: blockNameEl.id }} />
 
-          <TourViewer {...{ attributes, currentScene, setCurrentScene, postId: blockNameEl.dataset.postId }} />
+          <TourViewer {...{ attributes, currentScene, setCurrentScene, postId: parseInt(postId, 10) || 0 }} />
 
         </>
       );
     }
 
     trackRoot(blockNameEl, createRoot(blockNameEl)).render(<VirtualView />);
-
-    blockNameEl?.removeAttribute("data-attributes");
   });
 
 };

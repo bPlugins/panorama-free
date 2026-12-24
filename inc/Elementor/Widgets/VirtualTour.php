@@ -411,7 +411,7 @@ class VirtualTour extends Base {
 			array(
 				esc_html__( 'Video, image and WooCommerce product hotspots', 'panorama' ),
 				esc_html__( 'Compass', 'panorama' ),
-				esc_html__( 'Mouse wheel, keyboard & double-click zoom control', 'panorama' ),
+				esc_html__( 'Options to turn off mouse-wheel, keyboard and double-click zoom', 'panorama' ),
 				array(
 					'label' => esc_html__( 'Scene transitions with adjustable duration', 'panorama' ),
 					'new'   => true,

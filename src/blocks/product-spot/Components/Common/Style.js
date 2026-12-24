@@ -1,9 +1,11 @@
+import { isSafeId } from '../../../../utils/viewerRoots';
 import { sanitizeStyleAttributes } from '../../../../utils/sanitize';
 import { getBorderBoxCSS, getColorsCSS, getTypoCSS } from '../../../../../../bpl-tools/utils/getCSS';
 import { mobileBreakpoint, tabBreakpoint } from '../../../../../../bpl-tools/utils/data';
 
 
 const Style = ({ attributes: rawAttributes, id, device = "desktop" }) => {
+  if (!isSafeId(id)) return null;
   const attributes = sanitizeStyleAttributes(rawAttributes);
 	const { alignment, styles } = attributes || {};
 	const { width, imgRadius, hotspot = {}, info = {}, title = {}, desc = {}, btnGroup } = styles || {};

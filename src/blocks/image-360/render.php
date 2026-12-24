@@ -15,5 +15,14 @@ if ( ! empty( $bppiv_resolved_attributes['cubeMap'] ) && is_array( $bppiv_resolv
 		}
 	}
 }
+// Only the settings the free viewer uses are printed; Pro-only settings stay saved for Panorama Pro.
+unset( $bppiv_resolved_attributes['previewImgUrl'], $bppiv_resolved_attributes['loadButtonText'], $bppiv_resolved_attributes['customControl'] );
+if ( isset( $bppiv_resolved_attributes['options'] ) && is_array( $bppiv_resolved_attributes['options'] ) ) {
+	$bppiv_resolved_attributes['options'] = array_intersect_key(
+		$bppiv_resolved_attributes['options'],
+		array_flip( array( 'hideDefaultCtrl', 'initialViewPosition', 'initialView', 'isRotate', 'autoRotateSpeed', 'orientation' ) )
+	);
+}
 ?>
-<div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> id='<?php echo esc_attr( $id ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $bppiv_resolved_attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'></div>
+<div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> id='<?php echo esc_attr( $id ); ?>'></div>
+<?php echo bppiv_viewer_data( $id, $bppiv_resolved_attributes, $block ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- an inline script made by wp_get_inline_script_tag() from JSON-encoded data.

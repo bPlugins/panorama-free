@@ -6,7 +6,7 @@ import "./style.scss";
 import Style from "./Components/Common/Style";
 
 document.addEventListener("DOMContentLoaded", () => {
-  const panoramaEls = document.querySelectorAll(".wp-block-bpgb-panorama");
+  const panoramaEls = document.querySelectorAll(".wp-block-bpgb-panorama[id]");
 
   panoramaEls.forEach((panoramaEl) => {
     const attributes = readAttributes(panoramaEl);
@@ -26,7 +26,5 @@ document.addEventListener("DOMContentLoaded", () => {
         
       </>
     );
-
-    panoramaEl?.removeAttribute("data-attributes");
   });
 });

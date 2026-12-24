@@ -27,16 +27,33 @@ export const unmountDetachedRoots = () => {
 	}
 };
 
+/** Element ids the plugin gives its viewers (wp_unique_id) and editor previews (block-<clientId>). */
+const SAFE_ID = /^[A-Za-z][\w-]{0,99}$/;
+
+export const isSafeId = (id) => typeof id === 'string' && SAFE_ID.test(id);
+
+const mountedEls = new WeakSet();
+const usedData = new WeakSet();
+
 /**
- * The block settings the server printed in data-attributes, or null when they cannot be read. One broken viewer
- * must not stop the other viewers on the page from loading, so the caller skips it.
+ * The settings the server printed for this viewer (window.bppivViewers, keyed by the element id), or null.
+ *
+ * Settings, ids and keys are never read from the page markup, so markup typed into a post cannot start a viewer or
+ * change its settings. Each element and each printed settings object is used once.
  */
 export const readAttributes = (el) => {
-	try {
-		const attributes = JSON.parse(el?.dataset?.attributes || 'null');
-		return attributes && typeof attributes === 'object' ? attributes : null;
-	} catch (e) {
-		el?.removeAttribute('data-attributes');
+	const id = el?.id;
+	if (!el || mountedEls.has(el) || !isSafeId(id)) {
 		return null;
 	}
+
+	const viewers = window.bppivViewers;
+	const data = viewers && Object.prototype.hasOwnProperty.call(viewers, id) ? viewers[id] : null;
+	if (!data || typeof data !== 'object' || Array.isArray(data) || usedData.has(data)) {
+		return null;
+	}
+
+	mountedEls.add(el);
+	usedData.add(data);
+	return data;
 };

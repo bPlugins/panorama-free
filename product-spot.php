@@ -14,9 +14,6 @@ class BPPIV_Product_Spot {
 		add_action('add_meta_boxes', [$this, 'psb_register_meta_boxes' ]);
 		add_action('save_post_product', [$this, 'save_product_spot_meta'], 10, 2);
 		add_action('wp_ajax_bppiv_save_product_spot', [$this, 'ajax_save_product_spot']);
-		// Old action and nonce names (1.9.2 and older), kept for one release so a product editor opened before the
-		// update can still save. Deprecated: remove in the release after this one.
-		add_action('wp_ajax_psb_save_product_spot', [$this, 'ajax_save_product_spot_legacy']);
 		add_action( 'wp_enqueue_scripts', [$this, 'psb_frontend_enqueue_styles']);
 	}
 
@@ -164,11 +161,7 @@ class BPPIV_Product_Spot {
 	function save_product_spot_meta( $post_id, $post ) {
         if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
 
-        // Nonce verification (the old psb_ nonce is accepted for one release, see the constructor).
         $nonce_ok = isset( $_POST['bppiv_product_spot_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['bppiv_product_spot_nonce'] ) ), 'bppiv_save_product_spot_' . $post_id );
-        if ( ! $nonce_ok ) {
-            $nonce_ok = isset( $_POST['psb_meta_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['psb_meta_nonce'] ) ), 'psb_save_meta_' . $post_id );
-        }
         if ( ! $nonce_ok ) {
             return;
         }
@@ -198,14 +191,8 @@ class BPPIV_Product_Spot {
         $this->save_product_spot_request();
 	}
 
-	// The 1.9.2 action name with its own nonce (deprecated, see the constructor).
-	public function ajax_save_product_spot_legacy() {
-        check_ajax_referer( 'psb_nonce', 'nonce' );
-        $this->save_product_spot_request();
-	}
-
 	private function save_product_spot_request() {
-        // phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked by the two AJAX callbacks above.
+        // phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked by ajax_save_product_spot() above.
         $post_id  = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitize_blocks_json() decodes the JSON and sanitizes every value.
         $blocks   = isset( $_POST['blocks'] ) ? $this->sanitize_blocks_json( wp_unslash( $_POST['blocks'] ) ) : null;

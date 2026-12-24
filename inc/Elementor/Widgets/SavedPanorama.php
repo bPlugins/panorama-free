@@ -193,6 +193,8 @@ class SavedPanorama extends Base {
 			return;
 		}
 
+		$data_start = count( bppiv_viewer_data_registry() );
 		echo wp_kses( do_shortcode( sprintf( '[%s id="%d"]', $sources[ $parts[0] ][1], $post_id ) ), bppiv_output_allowed_html() );
+		bppiv_print_viewer_data_since( $data_start );
 	}
 }

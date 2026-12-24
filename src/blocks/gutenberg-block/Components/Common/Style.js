@@ -1,5 +1,7 @@
+import { isSafeId } from '../../../../utils/viewerRoots';
 import { sanitizeStyleAttributes } from '../../../../utils/sanitize';
 const Style = ({ attributes: rawAttributes, id }) => {
+  if (!isSafeId(id)) return null;
   const attributes = sanitizeStyleAttributes(rawAttributes);
   const { panoType, alignment, width, height } = attributes || {};
 

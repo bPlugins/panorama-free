@@ -9,6 +9,36 @@ class Blocks {
 
 	public function register() {
 		add_action( 'init', [ $this, 'bppiv_register_blocks' ] );
+		add_action( 'wp_loaded', [ $this, 'register_pro_block_placeholders' ] );
+	}
+
+	/**
+	 * Gallery and Tour 360° were blocks of this plugin up to 1.9.1 and are now part of Panorama Pro. When Pro is not
+	 * active, saved blocks of these types show editors a short note and visitors nothing (registered on wp_loaded, after any
+	 * block registered on init). Their saved settings are not changed, so they show again when Pro is active.
+	 */
+	public function register_pro_block_placeholders() {
+		$registry = \WP_Block_Type_Registry::get_instance();
+		foreach ( [ 'panorama/gallery', 'panorama/tour' ] as $name ) {
+			if ( ! $registry->is_registered( $name ) ) {
+				register_block_type(
+					$name,
+					[
+						'render_callback' => [ $this, 'render_pro_block_placeholder' ],
+					]
+				);
+			}
+		}
+	}
+
+	/**
+	 * @return string The note for users who can edit the post, otherwise nothing.
+	 */
+	public function render_pro_block_placeholder() {
+		if ( ! current_user_can( 'edit_post', (int) get_the_ID() ) ) {
+			return '';
+		}
+		return '<p class="bppiv-unsupported-type">' . esc_html__( 'This Gallery or Tour 360° block is part of Panorama Pro, so it is not shown. Its settings are kept.', 'panorama' ) . '</p>';
 	}
 
 	public function bppiv_register_blocks() {

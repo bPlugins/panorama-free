@@ -405,9 +405,9 @@ class BPPIV_MetaBox {
          array(
            'type'    => 'content',
            'content' => $this->pro_feature_html( array(
-             'Smart Auto-Rotation'   => 'Fine-tune the delay before rotation resumes after user interaction.',
-             'Device Motion'         => 'Look around the panorama by moving the phone (gyroscope).',
-             'Custom UI Colors'      => 'Set your own button colors and hover effects.',
+             __( 'Smart Auto-Rotation', 'panorama' )   => __( 'Fine-tune the delay before rotation resumes after user interaction.', 'panorama' ),
+             __( 'Device Motion', 'panorama' )         => __( 'Look around the panorama by moving the phone (gyroscope).', 'panorama' ),
+             __( 'Custom UI Colors', 'panorama' )      => __( 'Set your own button colors and hover effects.', 'panorama' ),
            ), __( 'Panorama Pro adds to Image 3D:', 'panorama' ) ),
            'class'   => 'bppiv-pro-image',
          ),
@@ -415,7 +415,7 @@ class BPPIV_MetaBox {
          array(
            'type'    => 'content',
            'content' => $this->pro_feature_html( array(
-             'Smart Auto-Rotation'   => 'Fine-tune the delay before rotation resumes after user interaction.',
+             __( 'Smart Auto-Rotation', 'panorama' )   => __( 'Fine-tune the delay before rotation resumes after user interaction.', 'panorama' ),
            ), __( 'Panorama Pro adds to Google Street View:', 'panorama' ) ),
            'class'   => 'bppiv-pro-image3d',
          ),
@@ -423,14 +423,14 @@ class BPPIV_MetaBox {
          array(
            'type'    => 'content',
            'content' => $this->pro_feature_html( array(
-             'Smart Auto-Rotation'   => 'Fine-tune the delay before rotation resumes after user interaction.',
-             'Custom Control Bar'    => 'Replace the default controls with a fully customizable control bar.',
-             'Click to Load'         => 'Turn auto-load off, so the panorama loads only when the visitor clicks it.',
-             'Drag Setting'          => 'Turn off dragging with the mouse or touch.',
-             'Navigation Compass'    => 'Display an interactive compass to help users orient themselves.',
-             'Title & Author Overlay' => 'Show a title and author credit over an Image 360 panorama. Virtual Tour scenes have it in the free plugin.',
-             'Zoom Settings'         => 'Turn off scroll zoom or double-click zoom.',
-             'Keyboard Setting'      => 'Turn off the keyboard arrow-key controls.',
+             __( 'Smart Auto-Rotation', 'panorama' )   => __( 'Fine-tune the delay before rotation resumes after user interaction.', 'panorama' ),
+             __( 'Custom Control Bar', 'panorama' )    => __( 'Replace the default controls with a fully customizable control bar.', 'panorama' ),
+             __( 'Click to Load', 'panorama' )         => __( 'Turn auto-load off, so the panorama loads only when the visitor clicks it.', 'panorama' ),
+             __( 'Drag Setting', 'panorama' )          => __( 'Turn off dragging with the mouse or touch.', 'panorama' ),
+             __( 'Navigation Compass', 'panorama' )    => __( 'Display an interactive compass to help users orient themselves.', 'panorama' ),
+             __( 'Title & Author Overlay', 'panorama' ) => __( 'Show a title and author credit over an Image 360 panorama. Virtual Tour scenes have it in the free plugin.', 'panorama' ),
+             __( 'Zoom Settings', 'panorama' )         => __( 'Turn off scroll zoom or double-click zoom.', 'panorama' ),
+             __( 'Keyboard Setting', 'panorama' )      => __( 'Turn off the keyboard arrow-key controls.', 'panorama' ),
            ), __( 'Panorama Pro adds to Image 360:', 'panorama' ) ),
            'class'   => 'bppiv-pro-image360',
          ),
@@ -438,9 +438,9 @@ class BPPIV_MetaBox {
          array(
            'type'    => 'content',
            'content' => $this->pro_feature_html( array(
-             'Fullscreen Button'        => 'Hide the fullscreen button.',
-             'Settings Button'          => 'Hide the playback settings button.',
-             'Seek Bar & Play/Pause'    => 'Hide the seek bar and the play/pause button.',
+             __( 'Fullscreen Button', 'panorama' )        => __( 'Hide the fullscreen button.', 'panorama' ),
+             __( 'Settings Button', 'panorama' )          => __( 'Hide the playback settings button.', 'panorama' ),
+             __( 'Seek Bar & Play/Pause', 'panorama' )    => __( 'Hide the seek bar and the play/pause button.', 'panorama' ),
            ), __( 'Panorama Pro adds to Video:', 'panorama' ) ),
            'class'   => 'bppiv-pro-video',
          ),
@@ -448,10 +448,10 @@ class BPPIV_MetaBox {
          array(
            'type'    => 'content',
            'content' => $this->pro_feature_html( array(
-             'Fullscreen Toggle'     => 'Allow viewers to enter immersive fullscreen mode.',
-             'Remaining Time'        => 'Display the remaining playback time on the player.',
-             'Picture in Picture'    => 'Enable floating mini-player for multitasking.',
-             'Playback Speed'        => 'Let viewers adjust video playback speed.',
+             __( 'Fullscreen Toggle', 'panorama' )     => __( 'Allow viewers to enter immersive fullscreen mode.', 'panorama' ),
+             __( 'Remaining Time', 'panorama' )        => __( 'Display the remaining playback time on the player.', 'panorama' ),
+             __( 'Picture in Picture', 'panorama' )    => __( 'Enable floating mini-player for multitasking.', 'panorama' ),
+             __( 'Playback Speed', 'panorama' )        => __( 'Let viewers adjust video playback speed.', 'panorama' ),
            ), __( 'Panorama Pro adds to Video 360:', 'panorama' ) ),
            'class'   => 'bppiv-pro-video2',
          ),
@@ -487,7 +487,7 @@ class BPPIV_MetaBox {
           'type'     => 'select',
           'title'    => __( 'Viewer Alignment', 'panorama' ),
           'desc'     => __( 'Align the viewer container to the left, center, or right of the page.', 'panorama' ),
-          'options'  => array( 'start' => 'Left', 'center' => 'Center', 'end' => 'Right' ),
+          'options'  => array( 'start' => __( 'Left', 'panorama' ), 'center' => __( 'Center', 'panorama' ), 'end' => __( 'Right', 'panorama' ) ),
           'default'  => 'center'
         ),
       )

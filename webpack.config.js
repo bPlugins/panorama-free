@@ -39,7 +39,14 @@ class ReplaceShortLinks {
       compilation.hooks.processAssets.tap({ name: "ReplaceShortLinks", stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 1 }, (assets) => {
         Object.keys(assets).filter((name) => name.endsWith(".js")).forEach((name) => {
           const js = assets[name].source().toString();
-          const cleaned = js.replace(/https:\/\/bit\.ly\/3cXEKWf/g, "https://github.com/immerjs/immer/blob/main/src/utils/errors.ts");
+          let cleaned = js.replace(/https:\/\/bit\.ly\/3cXEKWf/g, "https://github.com/immerjs/immer/blob/main/src/utils/errors.ts");
+          // The editor script uses the prefixed spacing class names that the editor CSS has (see ScopeSharedEditorCss).
+          if (isEditorBundle(name)) {
+            cleaned = cleaned.replace(/"([\w .-]*)"/g, (match, str) => {
+              const out = prefixClassString(str);
+              return out === str ? match : `"${out}"`;
+            });
+          }
           if (cleaned !== js) {
             compilation.updateAsset(name, new sources.RawSource(cleaned));
           }
@@ -87,14 +94,29 @@ const bplToolsFreeTextRule = {
 };
 
 // The bpl-tools editor styles bundled into this plugin use generic names (spacing helpers such as .mt10 and .gap5,
-// the "open" animation) and a few rules for WordPress's own editor. In this plugin's copy they are limited to the
-// block settings sidebar, popovers and dialogs, and the editor rules to Panorama blocks.
+// the "open" animation, bPl* animations) and a few rules for WordPress's own editor. In this plugin's copy the spacing
+// helpers get a "bppiv-" prefix in the editor CSS and in the editor script that uses them, the animations are renamed
+// with "bppiv-", the button rule applies only inside this plugin's panels and the editor rules only to Panorama
+// blocks. Rules for boxes this plugin never shows are dropped. bpl-tools itself is not changed.
 const PANORAMA_BLOCK_TYPES = '[data-type^="panorama/"],[data-type="bpgb/panorama"],[data-type="psb/product-spot"]';
-const EDITOR_PANELS = ".block-editor-block-inspector,.components-popover,.components-modal__frame,.bPlPanelBody,.bPlDropdownPopover";
-const scopeSharedSelector = (selector) => {
+const DROP_SELECTOR = /bPlBlockIcon|\.onSale|\.bPlNotice\.premium|bPlVideoModal|bPlDashboardButtons|bPlDashboardContainer|pricingLicenseSwitcher|pricingMultiPlanFeatures|pricingFeatureCheck|bPlDashboardDemosGallery|CalendarDay|DayPicker/;
+// The loading spinner is used by the block editor only, not by the dashboard.
+const DROP_SELECTOR_DASHBOARD = /bPlLoading/;
+const PREFIX_CLASS = /^(?:gap|m[tblr])\d+$/;
+const PREFIX_CLASS_IN_CSS = /\.((?:gap|m[tblr])\d+)(?![\w-])/g;
+const isEditorBundle = (name) => /^blocks\/(index\.js|(style-)?index(-rtl)?\.css)$/.test(name.replace(/\\/g, "/"));
+const isDashboardCss = (name) => /^admin-dashboard(-rtl)?\.css$/.test(name.replace(/\\/g, "/"));
+// "mt20 mb5" -> "bppiv-mt20 bppiv-mb5" in a string of class names; other strings are not changed.
+const prefixClassString = (str) => str.split(" ").map((token) => (PREFIX_CLASS.test(token) ? `bppiv-${token}` : token)).join(" ");
+const scopeSharedSelector = (selector, editorBundle) => {
   const s = selector.trim();
-  if (/^\.(gap|m[tblr])\d+$/.test(s) || s === ".components-button.has-icon .dashicon") {
-    return `:where(${EDITOR_PANELS}) ${s}`;
+  if (editorBundle && PREFIX_CLASS_IN_CSS.test(s)) {
+    PREFIX_CLASS_IN_CSS.lastIndex = 0;
+    return s.replace(PREFIX_CLASS_IN_CSS, ".bppiv-$1");
+  }
+  PREFIX_CLASS_IN_CSS.lastIndex = 0;
+  if (s === ".components-button.has-icon .dashicon") {
+    return `:where(.bPlPanelBody,.bplPanelBody) ${s}`;
   }
   if (s === ".edit-post-visual-editor .editor-styles-wrapper") {
     return `${s}:has(${PANORAMA_BLOCK_TYPES})`;
@@ -104,6 +126,7 @@ const scopeSharedSelector = (selector) => {
   }
   return selector;
 };
+const KEYFRAMES_BLOCK = (name) => new RegExp(`@keyframes\\s+${name}\\s*\\{(?:[^{}]*\\{[^{}]*\\})*[^{}]*\\}`, "g");
 class ScopeSharedEditorCss {
   apply(compiler) {
     compiler.hooks.thisCompilation.tap("ScopeSharedEditorCss", (compilation) => {
@@ -111,14 +134,28 @@ class ScopeSharedEditorCss {
       compilation.hooks.processAssets.tap({ name: "ScopeSharedEditorCss", stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 2 }, (assets) => {
         Object.keys(assets).filter((name) => name.endsWith(".css")).forEach((name) => {
           const css = assets[name].source().toString();
-          const scoped = css
-            // bpl-tools colours every bPlugins block icon (svg.bPlBlockIcon) in the inserter; this plugin's icons set their own colour.
-            .replace(/(?<=^|[{};])[^{};@]*bPlBlockIcon[^{};]*\{[^{}]*\}/g, "")
-            // Sale and premium notice styles from bpl-tools that the free plugin never shows.
-            .replace(/(?<=^|[{};])[^{};@]*(?:\.onSale|\.bPlNotice\.premium)[^{};]*\{[^{}]*\}/g, "")
+          const drop = (sel) => DROP_SELECTOR.test(sel) || (isDashboardCss(name) && DROP_SELECTOR_DASHBOARD.test(sel));
+          let scoped = css
+            // A rule list whose selectors are all dropped goes away; otherwise only the dropped selectors go.
+            .replace(/(?<=^|[{};])([^{};@]+)\{([^{}]*)\}/g, (match, selectors, body) => {
+              const kept = selectors.split(",").filter((sel) => !drop(sel));
+              if (!kept.length) {
+                return "";
+              }
+              return kept.map((sel) => scopeSharedSelector(sel, isEditorBundle(name))).join(",") + "{" + body + "}";
+            })
             .replace(/@keyframes\s+open(?![\w-])/g, "@keyframes bppiv-open")
-            .replace(/animation(-name)?:\s*open(?![\w-])/g, "animation$1:bppiv-open")
-            .replace(/(^|[{};])([^{};@]+)\{/g, (match, before, selectors) => before + selectors.split(",").map(scopeSharedSelector).join(",") + "{");
+            .replace(/animation(-name)?:\s*open(?![\w-])/g, "animation$1:bppiv-open");
+          // bPl* animations: renamed with "bppiv-"; an animation no rule uses any more is removed.
+          const names = [...new Set([...scoped.matchAll(/@keyframes\s+(b[Pp]l[\w-]+)/g)].map((m) => m[1]))];
+          names.forEach((kf) => {
+            const uses = scoped.replace(KEYFRAMES_BLOCK(kf), "");
+            if (!new RegExp(`(?<![\\w.#-])${kf}(?![\\w-])`).test(uses)) {
+              scoped = scoped.replace(KEYFRAMES_BLOCK(kf), "");
+              return;
+            }
+            scoped = scoped.replace(new RegExp(`(?<![\\w.#-])${kf}(?![\\w-])`, "g"), `bppiv-${kf}`);
+          });
           if (scoped !== css) {
             compilation.updateAsset(name, new sources.RawSource(scoped));
           }

@@ -82,6 +82,19 @@ function bppiv_kses_svg( $svg ) {
 
     $svg = trim( wp_kses( $svg, bppiv_svg_allowed_html() ) );
 
+    // fill, stroke and clip-path may point at a gradient or clip path inside the icon (url(#id)), never at a file.
+    $svg = preg_replace_callback(
+        '/\\s(fill|stroke|clip-path)\\s*=\\s*(["\'])(.*?)\\2/is',
+        function ( $match ) {
+            $value = html_entity_decode( $match[3], ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+            if ( false === stripos( $value, 'url' ) && false === strpos( $value, '(' ) ) {
+                return $match[0];
+            }
+            return preg_match( '/^\\s*url\\(\\s*#[A-Za-z][\\w.-]*\\s*\\)\\s*$/', $value ) ? $match[0] : '';
+        },
+        $svg
+    );
+
     return 0 === strpos( $svg, '<svg' ) ? $svg : '';
 }
 
@@ -206,4 +219,59 @@ function bppiv_enqueue_admin_post_assets() {
 function bppiv_get_google_maps_api_key() {
     $key = (string) get_option( 'bppiv_google_maps_api_key', '' );
     return preg_match( '/^[A-Za-z0-9_-]{10,100}$/', $key ) ? $key : '';
+}
+
+/**
+ * Hands a viewer's settings to its view script. The settings are printed by the plugin in an inline script keyed by
+ * the viewer's element id, so the view script never reads settings, ids or keys from the page markup: markup typed
+ * into a post cannot start a viewer or change its settings.
+ *
+ * The data goes with the block's view script when that script is still to be printed (normal pages, the live preview),
+ * so escaped output paths never see a <script> tag. Otherwise the inline script is returned for the caller to print.
+ *
+ * @param string        $id    Element id of the viewer (from wp_unique_id()).
+ * @param array         $data  Viewer settings.
+ * @param WP_Block|null $block The block being rendered.
+ * @return string An inline script to print after the viewer, or '' when it goes with the view script.
+ */
+function bppiv_viewer_data( $id, $data, $block = null ) {
+    $flags  = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
+    $script = 'window.bppivViewers=window.bppivViewers||{};window.bppivViewers[' . wp_json_encode( (string) $id, $flags ) . ']=' . wp_json_encode( $data, $flags ) . ';';
+
+    $registry   = &bppiv_viewer_data_registry();
+    $registry[] = $script;
+
+    $handles = ( $block instanceof WP_Block && $block->block_type ) ? (array) $block->block_type->view_script_handles : array();
+    foreach ( $handles as $handle ) {
+        if ( wp_script_is( $handle, 'registered' ) && ! wp_script_is( $handle, 'done' ) ) {
+            wp_add_inline_script( $handle, $script, 'before' );
+            return '';
+        }
+    }
+
+    return wp_get_inline_script_tag( $script . 'document.dispatchEvent(new Event("bppiv:mount"));' );
+}
+
+/**
+ * The viewer data scripts made during this request, in order.
+ *
+ * @return array
+ */
+function &bppiv_viewer_data_registry() {
+    static $registry = array();
+    return $registry;
+}
+
+/**
+ * Prints the viewer data made since $start. Used after markup that was echoed through wp_kses() (Elementor widgets,
+ * the live preview), where the view script may already be on the page and no footer follows.
+ *
+ * @param int $start Number of entries before the markup was rendered (count( bppiv_viewer_data_registry() )).
+ */
+function bppiv_print_viewer_data_since( $start ) {
+    $registry = bppiv_viewer_data_registry();
+    $scripts  = array_slice( $registry, (int) $start );
+    if ( $scripts ) {
+        wp_print_inline_script_tag( implode( '', $scripts ) . 'document.dispatchEvent(new Event("bppiv:mount"));' );
+    }
 }

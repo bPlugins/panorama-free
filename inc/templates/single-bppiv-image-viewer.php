@@ -26,12 +26,14 @@ add_action('wp_enqueue_scripts', function(){
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html <?php language_attributes(); ?>>
 <head>
-    <meta charset="UTF-8">
+    <meta charset="<?php bloginfo( 'charset' ); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
-    <title>Panorama</title>
+    <?php if ( ! current_theme_supports( 'title-tag' ) ) : ?>
+    <title><?php echo esc_html( wp_get_document_title() ); ?></title>
+    <?php endif; ?>
    <?php wp_head(); ?>
 </head>
 <body>

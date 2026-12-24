@@ -1,6 +1,8 @@
+import { isSafeId } from '../../../../utils/viewerRoots';
 import { sanitizeStyleAttributes } from '../../../../utils/sanitize';
 
 const Style = ({ attributes: rawAttributes, id, device = "desktop" }) => {
+  if (!isSafeId(id)) return null;
   const attributes = sanitizeStyleAttributes(rawAttributes);
   const { width, alignSl} = attributes.layout;
 

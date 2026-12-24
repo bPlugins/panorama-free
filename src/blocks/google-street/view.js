@@ -9,10 +9,11 @@ import GoogleStreetViewer from "./Components/Common/GoogleStreetViewer";
 const mountViewers = () => {
   unmountDetachedRoots();
 
-  const PanoramicImageViewerEls = document.querySelectorAll(".wp-block-panorama-google-street[data-attributes]");
+  const PanoramicImageViewerEls = document.querySelectorAll(".wp-block-panorama-google-street[id]");
   PanoramicImageViewerEls.forEach((PanoramicImageViewerEl) => {
-    const attributes = readAttributes(PanoramicImageViewerEl);
-    if (!attributes) return;
+    const data = readAttributes(PanoramicImageViewerEl);
+    if (!data) return;
+    const { _bppivMapsKey: mapsKey = "", ...attributes } = data;
     const editorSetAttributes = getElementorSetAttributes(PanoramicImageViewerEl);
 
     trackRoot(PanoramicImageViewerEl, createRoot(PanoramicImageViewerEl)).render(
@@ -20,12 +21,10 @@ const mountViewers = () => {
         <Style attributes={attributes} id={PanoramicImageViewerEl.id} />
 
         <div className="bppiv-google-street-viewer bBlocksGoogleStreetViewer">
-          <GoogleStreetViewer attributes={attributes} apiKey={PanoramicImageViewerEl.dataset.mapsKey || ""} isButton={Boolean(editorSetAttributes)} setAttributes={editorSetAttributes || undefined} />
+          <GoogleStreetViewer attributes={attributes} apiKey={typeof mapsKey === "string" ? mapsKey : ""} isButton={Boolean(editorSetAttributes)} setAttributes={editorSetAttributes || undefined} />
         </div>
       </>
     );
-
-    PanoramicImageViewerEl?.removeAttribute("data-attributes");
   });
 };
 

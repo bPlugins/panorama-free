@@ -18,8 +18,7 @@
       "default": ""
     },
     "align": {
-      "type": "string",
-      "default": ""
+      "type": "string"
     },
     "cId": {
       "type": "string",

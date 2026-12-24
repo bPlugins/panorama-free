@@ -112,7 +112,9 @@ abstract class Base extends Widget_Base {
 			'innerContent' => array(),
 		);
 
+		$data_start = count( bppiv_viewer_data_registry() );
 		echo wp_kses( render_block( $block ), bppiv_output_allowed_html() );
+		bppiv_print_viewer_data_since( $data_start );
 	}
 
 	/* ---------------------------------------------------------------------

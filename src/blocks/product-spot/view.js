@@ -10,7 +10,7 @@ import { freeAttributes } from './utils/functions';
 const mountViewers = () => {
 	unmountDetachedRoots();
 
-	const productSpotEls = document.querySelectorAll('.wp-block-psb-product-spot[data-attributes]');
+	const productSpotEls = document.querySelectorAll('.wp-block-psb-product-spot[id]');
 
 	productSpotEls.forEach(productSpotEl => {
 		const rawAttributes = readAttributes(productSpotEl);
@@ -27,8 +27,6 @@ const mountViewers = () => {
 			</div>
 
 		</>);
-
-		productSpotEl?.removeAttribute('data-attributes');
 	});
 };
 

@@ -193,7 +193,7 @@ class Image360 extends Base {
 				esc_html__( 'Custom navigation controls', 'panorama' ),
 				esc_html__( 'Compass', 'panorama' ),
 				esc_html__( 'Title & author overlay', 'panorama' ),
-				esc_html__( 'Mouse wheel, keyboard & double-click zoom control', 'panorama' ),
+				esc_html__( 'Options to turn off mouse-wheel, keyboard and double-click zoom', 'panorama' ),
 				esc_html__( 'Disable dragging', 'panorama' ),
 				esc_html__( 'Auto-rotate inactivity delay', 'panorama' ),
 				array(

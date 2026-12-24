@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import React, { useEffect, useRef, useState } from "react";
 import { PRO_HOTSPOT_TYPES } from "../../utils/functions";
 
@@ -34,7 +35,7 @@ const HotspotList = ({ scenes, viewerRef, setIsHamMenuOpen, tabSl, currentScene 
                                 className={`hotspot-scene-title ${isSelected ? "active" : ""}`}
                                 onClick={() => handleSceneClick(scene.tour_id)}
                             >
-                                {scene.title === "" ? "Untitled" : scene.title}
+                                {scene.title === "" ? __("Untitled", "panorama") : scene.title}
                             </div>
 
                             {isSelected && (
@@ -65,7 +66,7 @@ const HotspotList = ({ scenes, viewerRef, setIsHamMenuOpen, tabSl, currentScene 
                                             );
                                         })
                                     ) : (
-                                        <p className="hotspot-empty">No hotspots found.</p>
+                                        <p className="hotspot-empty">{__("No hotspots found.", "panorama")}</p>
                                     )}
                                 </div>
                             )}

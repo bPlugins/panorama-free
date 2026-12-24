@@ -19,5 +19,7 @@ if ( ! empty( $bppiv_resolved_attributes['scenes'] ) && is_array( $bppiv_resolve
 		}
 	}
 }
+$bppiv_resolved_attributes['_bppivPostId'] = (int) get_the_ID();
 ?>
-<div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> id='<?php echo esc_attr( $id ); ?>' data-post-id='<?php echo esc_attr( (int) get_the_ID() ); ?>' data-attributes='<?php echo esc_attr( wp_json_encode( $bppiv_resolved_attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'></div>
+<div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> id='<?php echo esc_attr( $id ); ?>'></div>
+<?php echo bppiv_viewer_data( $id, $bppiv_resolved_attributes, $block ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- an inline script made by wp_get_inline_script_tag() from JSON-encoded data.

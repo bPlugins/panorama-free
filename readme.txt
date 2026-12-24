@@ -165,7 +165,7 @@ The plugin connects to the services below only in the situations described. Noth
 
 = Source Code =
 
-The human-readable source of every compiled file in `build/` and `public/elementor/` (the `src/` folder, `package.json`, `webpack.config.js`, `i18n.js` and `bin/`) is on GitHub: [**Panorama on GitHub**](https://github.com/bPlugins/panorama-free). The code of this version is under the tag [v1.9.3](https://github.com/bPlugins/panorama-free/tree/v1.9.3). You can also report bugs and contribute there. The shared editor and dashboard components come from [bpl-tools](https://github.com/bPlugins/bpl-tools).
+The human-readable source of every compiled file in `build/` and `public/elementor/` (the `src/` folder, `package.json`, `webpack.config.js`, `i18n.js` and `bin/`) is on GitHub: [**Panorama on GitHub**](https://github.com/bPlugins/panorama-free). The code of this version is under the tag [v1.9.3](https://github.com/bPlugins/panorama-free/tree/v1.9.3). Versions 1.0.0–1.6.1, 1.7.1, 1.7.3, 1.8.1, 1.8.3 and 1.9.0 were released before the public repository or from code that is not in it; every release from 1.9.3 on is tagged. You can also report bugs and contribute there. The shared editor and dashboard components come from [bpl-tools](https://github.com/bPlugins/bpl-tools).
 
 To build: put `bpl-tools` version [2.3.0](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) (git tag v2.3.0) next to the plugin folder (`wp-content/plugins/bpl-tools`), then run `npm install` and `npx wp-scripts build --webpack-copy-php` in the plugin folder.
 
@@ -288,14 +288,15 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 == Changelog ==
 
 = 1.9.3 - 23 Dec, 2026 =
-* **Security:** Colours and style values can no longer load outside files, saved text is encoded safely, Virtual Tour and Image 360 titles, authors and hotspot texts are cleaned before they are shown, and form data is sanitized when it is read.
+* **Security:** Viewers start only with the settings the plugin prints, so markup typed into a post cannot start a viewer, change its styles or load Google Maps. Colours, style values and hotspot icons can no longer load outside files, Virtual Tour and Image 360 texts are cleaned before they are shown, and form data is sanitized when it is read.
+* **Removed:** The Gallery and Tour 360° blocks and panorama types moved to Panorama Pro in 1.9.2. Saved content and settings are kept: editors see a short note, and they show again with Pro.
 * **Update:** Image 3D, Video, Video 360 and Panorama - Gutenberg Block use Photo Sphere Viewer 5.15.1 instead of Panolens.js, three.js r117 and Video.js. Product Spot tooltips use Floating UI.
 * **Update:** Google Street View uses the Google Maps JavaScript API with your own API key (Help & Demos > Settings).
 * **Update:** Font Awesome 7.3.1 and the latest npm libraries. Unused Codestar fields (Chosen, date pickers) are removed.
 * **Improvement:** Help & Demos opens once after activation, and the Freemius notice shows only on the plugin's pages.
 * **Improvement:** Front-end pages load no editor scripts, and the plugin's CSS applies only to its own blocks.
-* **Fix:** Blocks in the Widgets editor, two Virtual Tours on one page, the Product Spot "Active Colors" setting, and texts that could not be translated.
-* **Tweak:** Requires WordPress 6.6. Blocks get bppiv- class names beside the old ones, which keep working.
+* **Fix:** Blocks in the Widgets editor, two Virtual Tours on one page, the Product Spot "Active Colors" setting, posts with the Gutenberg block showing unsaved changes, and texts that could not be translated.
+* **Tweak:** Requires WordPress 6.6. Blocks, element ids and editor helpers get bppiv- names; the old block class names keep working.
 
 = 1.9.2 - 14 Dec, 2026 =
 * **New:** Analytics shows Today, 7, 30 and 90 days. New prefixed shortcodes [bppiv_virtual_tour] and [bppiv_product_spot]; the old names keep working.
@@ -322,7 +323,7 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 * **Improved:** Helpful guidance note displayed to editors when a viewer has no media selected.
 * **Fixed:** Dragging a new Virtual Tour hotspot in the block editor pin positioning.
 * **Fixed:** Google Street View shortcode PHP 7.1/7.2 compatibility.
-* **Fixed:** Gallery "Load More" item indexing and popup close button positioning (Pro).
+* **Fixed:** Gallery "Load More" item indexing and popup close button positioning.
 * **Security:** Hardened viewer HTML output, the analytics tracking endpoint, and CSV export (Pro).
 
 = 1.8.4 - 26 Oct, 2026 =
@@ -481,3 +482,8 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 
 = 1.0.0 =
 * Initial Release
+
+== Upgrade Notice ==
+
+= 1.9.3 =
+Security fixes. Gallery and Tour 360° are part of Panorama Pro: saved galleries and tours are kept and show again with Pro.

@@ -9,7 +9,7 @@ import "./style.scss";
 const mountViewers = () => {
   unmountDetachedRoots();
 
-  const PanoramicImageViewerEls = document.querySelectorAll(".wp-block-panorama-video[data-attributes]");
+  const PanoramicImageViewerEls = document.querySelectorAll(".wp-block-panorama-video[id]");
   PanoramicImageViewerEls.forEach((PanoramicImageViewerEl) => {
     const attributes = readAttributes(PanoramicImageViewerEl);
     if (!attributes) return;
@@ -24,8 +24,6 @@ const mountViewers = () => {
         </div>
       </>
     );
-
-    PanoramicImageViewerEl?.removeAttribute("data-attributes");
   });
 };
 

@@ -1,5 +1,7 @@
+import { isSafeId } from '../../../../utils/viewerRoots';
 import { sanitizeStyleAttributes } from '../../../../utils/sanitize';
 const Style = ({ attributes: rawAttributes, id, device = "desktop" }) => {
+  if (!isSafeId(id)) return null;
   const attributes = sanitizeStyleAttributes(rawAttributes);
 	const { showSceneListAlign, tabSl } = attributes.options;
 	const { alignSl, width, height } = attributes.layout;

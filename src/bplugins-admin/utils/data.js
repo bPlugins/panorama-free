@@ -193,14 +193,15 @@ export const welcomeInfo = (adminUrl) => ({
 			type: 'new',
 			version: '1.9.3 - 23 Dec, 2026',
 			list: [
-				__('<strong>Security:</strong> Colours and style values can no longer load outside files, saved text is encoded safely, Virtual Tour and Image 360 titles, authors and hotspot texts are cleaned before they are shown, and form data is sanitized when it is read.', 'panorama'),
+				__('<strong>Security:</strong> Viewers start only with the settings the plugin prints, so markup typed into a post cannot start a viewer, change its styles or load Google Maps. Colours, style values and hotspot icons can no longer load outside files, Virtual Tour and Image 360 texts are cleaned before they are shown, and form data is sanitized when it is read.', 'panorama'),
+				__('<strong>Removed:</strong> The Gallery and Tour 360° blocks and panorama types moved to Panorama Pro in 1.9.2. Saved content and settings are kept: editors see a short note, and they show again with Pro.', 'panorama'),
 				__('<strong>Update:</strong> Image 3D, Video, Video 360 and Panorama - Gutenberg Block use Photo Sphere Viewer 5.15.1 instead of Panolens.js, three.js r117 and Video.js. Product Spot tooltips use Floating UI.', 'panorama'),
 				__('<strong>Update:</strong> Google Street View uses the Google Maps JavaScript API with your own API key (Help & Demos > Settings).', 'panorama'),
 				__('<strong>Update:</strong> Font Awesome 7.3.1 and the latest npm libraries. Unused Codestar fields (Chosen, date pickers) are removed.', 'panorama'),
 				__('<strong>Improvement:</strong> Help & Demos opens once after activation, and the Freemius notice shows only on the plugin\'s pages.', 'panorama'),
 				__('<strong>Improvement:</strong> Front-end pages load no editor scripts, and the plugin\'s CSS applies only to its own blocks.', 'panorama'),
-				__('<strong>Fix:</strong> Blocks in the Widgets editor, two Virtual Tours on one page, the Product Spot "Active Colors" setting, and texts that could not be translated.', 'panorama'),
-				__('<strong>Tweak:</strong> Requires WordPress 6.6. Blocks get bppiv- class names beside the old ones, which keep working.', 'panorama'),
+				__('<strong>Fix:</strong> Blocks in the Widgets editor, two Virtual Tours on one page, the Product Spot "Active Colors" setting, posts with the Gutenberg block showing unsaved changes, and texts that could not be translated.', 'panorama'),
+				__('<strong>Tweak:</strong> Requires WordPress 6.6. Blocks, element ids and editor helpers get bppiv- names; the old block class names keep working.', 'panorama'),
 			]
 		},
 		{
@@ -416,6 +417,9 @@ export const productInfo = {
                 },
                 {
                     "title": "Enjoy smooth, user-friendly controls for immersive experiences."
+                },
+                {
+                    "title": "Video control bar on/off, and Progress Bar and Play/Pause switches in Video 360."
                 },
                 {
                     "title": "Original resolution images for sharper large panoramas."

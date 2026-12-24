@@ -181,13 +181,13 @@ export const addTempHotspot = (currentScene, viewer, hotspot, isDraggingRef, set
 
     if (hasImage && viewer) {
         try {
-            viewer.removeHotSpot("temp-hotspot");
+            viewer.removeHotSpot("bppiv-temp-hotspot");
         } catch (e) {
             // Hotspot might not exist yet
         }
 
         viewer.addHotSpot({
-            id: "temp-hotspot",
+            id: "bppiv-temp-hotspot",
             pitch: hotspot.pitch,
             yaw: hotspot.yaw,
             type: "custom",
@@ -228,7 +228,7 @@ export const addTempHotspot = (currentScene, viewer, hotspot, isDraggingRef, set
                         if (coords) {
                             const config = viewer.getConfig();
                             if (config && config.hotSpots) {
-                                const hs = config.hotSpots.find(h => h.id === "temp-hotspot");
+                                const hs = config.hotSpots.find(h => h.id === "bppiv-temp-hotspot");
                                 if (hs) {
                                     hs.pitch = coords[0];
                                     hs.yaw = coords[1];

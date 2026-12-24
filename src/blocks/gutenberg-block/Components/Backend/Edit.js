@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { __ } from "@wordpress/i18n";
 import { withSelect } from "@wordpress/data";
 import { useBlockProps } from "@wordpress/block-editor";
@@ -15,10 +14,6 @@ const Edit = (props) => {
   const { panoType, panoImage, panoVideo } = attributes;
 
   const isButton = true;
-
-  useEffect(() => {
-    clientId && setAttributes({ cId: clientId });
-  }, [clientId]);
 
   const blockProps = useBlockProps({
     id: `block-${clientId}`,
