@@ -287,16 +287,16 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 
 == Changelog ==
 
-= 1.9.3 - 23 Dec, 2026 =
-* **Security:** Viewers start only with the settings the plugin prints, so markup or shortcode text typed into a post cannot start a viewer, change its styles or load Google Maps. The settings script is escaped where it is printed. Colours, style values and hotspot icons can no longer load outside files, Virtual Tour and Image 360 texts are cleaned before they are shown, and form data is sanitized when it is read.
-* **Removed:** The Gallery and Tour 360° blocks and panorama types moved to Panorama Pro in 1.9.2. Saved content and settings are kept: editors see a short note, and they show again with Pro.
-* **Update:** Image 3D, Video, Video 360 and Panorama - Gutenberg Block use Photo Sphere Viewer 5.15.1 instead of Panolens.js, three.js r117 and Video.js. Product Spot tooltips use Floating UI.
-* **Update:** Google Street View uses the Google Maps JavaScript API with your own API key (Help & Demos > Settings).
-* **Update:** Font Awesome 7.3.1 and the latest npm libraries. Unused Codestar fields (Chosen, date pickers) are removed.
-* **Improvement:** Help & Demos opens once after activation, and the Freemius notice shows only on the plugin's pages.
-* **Improvement:** Front-end pages load no editor scripts, and the plugin's CSS applies only to its own blocks.
-* **Fix:** Blocks in the Widgets editor, two Virtual Tours on one page, the Product Spot "Active Colors" setting, posts with the Gutenberg block showing unsaved changes, and texts that could not be translated.
-* **Tweak:** Requires WordPress 6.6. Blocks, element ids and editor helpers get bppiv- names; the old block class names keep working.
+= 1.9.3 - 26 Dec, 2026 =
+* **Security:** Viewer settings, styles and form data are sanitized, and output is escaped.
+* **Removed:** Gallery and Tour 360° moved to Panorama Pro; saved content is kept.
+* **Update:** Photo Sphere Viewer 5.15.1 replaces Panolens.js, three.js r117 and Video.js.
+* **Update:** Google Street View uses your own Google Maps API key.
+* **Update:** Font Awesome 7.3.1 and the latest libraries.
+* **Improvement:** The Freemius notice shows only on the plugin's pages.
+* **Improvement:** Front-end pages load no editor scripts.
+* **Fix:** Fixed blocks in the Widgets editor, two Virtual Tours on one page, Product Spot colours and translations.
+* **Tweak:** Requires WordPress 6.6, and class names use the bppiv- prefix.
 
 = 1.9.2 - 14 Dec, 2026 =
 * **New:** Analytics shows Today, 7, 30 and 90 days. New prefixed shortcodes [bppiv_virtual_tour] and [bppiv_product_spot]; the old names keep working.
