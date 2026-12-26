@@ -15,7 +15,7 @@ const TippyDraggble = ({
     hotspots,
     handleStop,
     handleDeleteHotspot,
-    isTitle, isDesc, iconMode, globalIcon
+    globalIcon
 }) => {
     const position = {
         x: (hotspot.x / 100) * containerSize.width - 12,
@@ -33,8 +33,8 @@ const TippyDraggble = ({
                 <HotspotTooltip
                     content={
                         <>
-                            {isTitle && <Title {...{ selectedHotspot, setAttributes, hotspots }} />}
-                            {isDesc && <Description {...{ selectedHotspot, setAttributes, hotspots }} />}
+                            <Title {...{ selectedHotspot, setAttributes, hotspots }} />
+                            <Description {...{ selectedHotspot, setAttributes, hotspots }} />
                         </>
                     }
                     onShow={() => setActiveHotspot(hotspot.id)}
@@ -43,7 +43,7 @@ const TippyDraggble = ({
                     <div>
                         <span
                             className="icon"                  
-                            dangerouslySetInnerHTML={{ __html: sanitizeIcon(getSpotIcon(iconMode, globalIcon, hotspot?.icon)) }}
+                            dangerouslySetInnerHTML={{ __html: sanitizeIcon(getSpotIcon(globalIcon)) }}
                         />
                         <span
                             className="deleteIcon"

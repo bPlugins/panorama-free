@@ -3,7 +3,7 @@ import SpotDraggable from "../SpotDraggable/SpotDraggable";
 import { getSpotIcon } from "../../../utils/functions";
 
 const DraggableHotspot = ({ attributes, hotspot, containerSize, boundsTarget = ".image", handleStop, activeHotspot, setActiveHotspot, handleDeleteHotspot }) => {
-    const { iconMode, globalIcon } = attributes;
+    const { globalIcon } = attributes;
 
     return (
         <SpotDraggable
@@ -21,7 +21,7 @@ const DraggableHotspot = ({ attributes, hotspot, containerSize, boundsTarget = "
 
                 <span
                     className="icon"
-                    dangerouslySetInnerHTML={{ __html: sanitizeIcon(getSpotIcon(iconMode, globalIcon, hotspot?.icon)) }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeIcon(getSpotIcon(globalIcon)) }}
                 />
 
                 <p className="deleteIcon"

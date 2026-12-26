@@ -26,8 +26,6 @@ const SidePanel = ({ attributes, setAttributes, isBackend = true, Hotspot, edito
   const imageAndHotspotRef = useRef(null);
   const infoBoxRef = useRef(null);
 
-  const { options } = attributes || {};
-  const { isTitle, isDesc } = options || {};
 
   const backendHotspotProps = isBackend ? { containerSize, boundsTarget: ".imageAndHotspot", handleStop, handleDeleteHotspot } : {}
   
@@ -75,14 +73,14 @@ const SidePanel = ({ attributes, setAttributes, isBackend = true, Hotspot, edito
               {
                 isBackend ? (
                   <>
-                    {isTitle && Title && <Title {...{ selectedHotspot, setAttributes, hotspots }} />}
-                    {isDesc && Description && <Description {...{ selectedHotspot, setAttributes, hotspots }} />}
+                    {Title && <Title {...{ selectedHotspot, setAttributes, hotspots }} />}
+                    {Description && <Description {...{ selectedHotspot, setAttributes, hotspots }} />}
                   </>
 
                 ) : (
                   <>
-                    {isTitle && <TitleF {...{ selectedHotspot }} />}
-                    {isDesc && <DescriptionF {...{ selectedHotspot }} />}
+                    <TitleF {...{ selectedHotspot }} />
+                    <DescriptionF {...{ selectedHotspot }} />
                   </>
                 )
               }

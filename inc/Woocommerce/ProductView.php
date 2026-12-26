@@ -49,24 +49,18 @@ class ProductView{
     }
 
     /**
-     * The free settings of the product viewer. Video Panorama, Auto Rotate Speed, Show/Hide Controls,
-     * Initial View and Title & Author are Pro features, so their saved values are not used:
-     * the viewer always shows the image with its default view and controls.
+     * The settings the product viewer reads (see public/assets/js/product.js). Other saved keys are not printed.
      *
      * @param mixed $meta Saved product panorama settings.
      * @return array
      */
-    public static function free_meta( $meta ) {
+    public static function viewer_meta( $meta ) {
         $meta = is_array( $meta ) ? $meta : array();
         $keys = array(
             'panorama_format_360', 'image_src', 'haov_360', 'vaov_360', 'voffset_360', 'viewer_position', 'autoRotate',
             'cubemap_front_360', 'cubemap_right_360', 'cubemap_back_360', 'cubemap_left_360', 'cubemap_up_360', 'cubemap_down_360',
         );
-        $free                 = array_intersect_key( $meta, array_flip( $keys ) );
-        $free['type']         = 'image';
-        $free['initialView']  = array( 'top' => 0, 'right' => 0, 'bottom' => 100 );
-        $free['showControls'] = '1';
-        return $free;
+        return array_intersect_key( $meta, array_flip( $keys ) );
     }
 
     /**
@@ -208,7 +202,7 @@ class ProductView{
     }
 
     public function model(){
-        $meta = self::free_meta( $this->meta );
+        $meta = self::viewer_meta( $this->meta );
 
         wp_enqueue_script('bppiv-pannellum-js');
         wp_enqueue_style('bppiv-pannellum-css');

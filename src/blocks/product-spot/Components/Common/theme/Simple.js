@@ -21,8 +21,6 @@ const Simple = ({ attributes, setAttributes, isBackend = true, Hotspot, editorPa
     hotspots=[]
   } = useHotspotManager(attributes, setAttributes);
 
-  const { options } = attributes || {};
-  const { isTitle, isDesc } = options || {};
 
   const backendHotspotProps = isBackend ? { containerSize, handleStop, handleDeleteHotspot } : {}
 
@@ -43,14 +41,14 @@ const Simple = ({ attributes, setAttributes, isBackend = true, Hotspot, editorPa
           {
             isBackend ? (
               <>
-                {isTitle && Title && <Title {...{ selectedHotspot, setAttributes, hotspots }} />}
-                {isDesc && Description && <Description {...{ selectedHotspot, setAttributes, hotspots }} />}
+                {Title && <Title {...{ selectedHotspot, setAttributes, hotspots }} />}
+                {Description && <Description {...{ selectedHotspot, setAttributes, hotspots }} />}
               </>
 
             ) : (
               <>
-                {isTitle && <TitleF {...{ selectedHotspot }} />}
-                {isDesc && <DescriptionF {...{ selectedHotspot }} />}
+                <TitleF {...{ selectedHotspot }} />
+                <DescriptionF {...{ selectedHotspot }} />
               </>
             )
           }

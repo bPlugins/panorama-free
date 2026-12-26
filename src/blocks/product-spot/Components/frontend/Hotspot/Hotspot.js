@@ -2,7 +2,7 @@ import { sanitizeIcon } from '../../../../../utils/sanitize';
 import { getSpotIcon } from "../../../utils/functions";
 
 const Hotspot = ({ activeHotspot, hotspot, setActiveHotspot, attributes }) => {
-    const {iconMode, globalIcon } = attributes || {};
+    const { globalIcon } = attributes || {};
     return (
         <div
             className={`hotspot ${activeHotspot === hotspot.id ? 'activeHotspot' : ''}`}
@@ -11,7 +11,7 @@ const Hotspot = ({ activeHotspot, hotspot, setActiveHotspot, attributes }) => {
         >
              <span
                 className="icon"
-                dangerouslySetInnerHTML={{ __html: sanitizeIcon(getSpotIcon(iconMode, globalIcon, hotspot?.icon)) }}
+                dangerouslySetInnerHTML={{ __html: sanitizeIcon(getSpotIcon(globalIcon)) }}
               />
         </div>
     )

@@ -13,13 +13,11 @@ import DraggableHotspot from "./DraggableHotspot/DraggableHotspot";
 import { updateData } from '../../../../../../bpl-tools/utils/functions';
 import { MediaPlaceholder } from '../Panels/MediaPlaceholder';
 import ClipBoard from '../../../../components/ClipBoard/ShortcodeBox';
-import { freeAttributes } from '../../utils/functions';
 
 
 const Edit = (props) => {
   const { attributes, setAttributes, clientId, device, currentPostId, CPTType } = props;
   const { img = {} } = attributes || {};
-  const viewAttributes = freeAttributes(attributes);
 
   const settingprops = {
     attributes,
@@ -39,12 +37,12 @@ const Edit = (props) => {
       {CPTType === "product_spot" && <ClipBoard {...{ shortcode, title: 'Product Spot' }} />}
 
       <div {...useBlockProps({ draggable: false })}>
-        <Style {...{ attributes: viewAttributes, id: `block-${clientId}`, device }} />
+        <Style {...{ attributes, id: `block-${clientId}`, device }} />
 
         <div className="productSpotWrapper">
           {
             img?.url ? <div className="productSpot">
-              <Theme {...{ attributes: viewAttributes, setAttributes, Hotspot: DraggableHotspot, editorParts }} />
+              <Theme {...{ attributes, setAttributes, Hotspot: DraggableHotspot, editorParts }} />
             </div> : <MediaPlaceholder
               placeholder={__("Paste or type a image URL", "panorama")}
               onChange={(v) =>

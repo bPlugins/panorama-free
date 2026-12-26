@@ -34,82 +34,77 @@ document.addEventListener("DOMContentLoaded", async () => {
       cubemap_left_360,
       cubemap_up_360,
       cubemap_down_360,
-      initialView,
-      autoRotate,
-      showControls,
-      type
+      autoRotate
     } = settings;
     container.removeAttribute("data-settings");
 
-    if (type === "image") {
-      const isCubemap = panorama_format_360 === "cubemap";
-      const isAllFacesUploaded = Boolean(
-        cubemap_front_360 &&
-        cubemap_right_360 &&
-        cubemap_back_360 &&
-        cubemap_left_360 &&
-        cubemap_up_360 &&
-        cubemap_down_360
-      );
+    const isCubemap = panorama_format_360 === "cubemap";
+    const isAllFacesUploaded = Boolean(
+      cubemap_front_360 &&
+      cubemap_right_360 &&
+      cubemap_back_360 &&
+      cubemap_left_360 &&
+      cubemap_up_360 &&
+      cubemap_down_360
+    );
 
-      const options = {
-        autoLoad: true,
-        autoRotate: Boolean(parseInt(autoRotate)),
-        pitch: parseInt(initialView?.top || 0),
-        yaw: parseInt(initialView?.right || 0),
-        hfov: parseInt(initialView?.bottom || 100),
-        showControls: Boolean(parseInt(showControls)),
-      };
+    const options = {
+      autoLoad: true,
+      autoRotate: Boolean(parseInt(autoRotate)),
+      pitch: 0,
+      yaw: 0,
+      hfov: 100,
+      showControls: true,
+    };
 
-      if (isCubemap && isAllFacesUploaded) {
-        options.type = "cubemap";
-        options.cubeMap = [
-          cubemap_front_360,
-          cubemap_right_360,
-          cubemap_back_360,
-          cubemap_left_360,
-          cubemap_up_360,
-          cubemap_down_360,
-        ];
-      } else if (panorama_format_360 === "cylindrical") {
-        const currentHaov = parseFloat(haov_360 ?? 360);
-        const currentVaov = parseFloat(vaov_360 ?? 180);
-        const currentVOffset = parseFloat(voffset_360 ?? 0);
-        options.type = "equirectangular";
-        options.panorama = image_src;
-        options.haov = currentHaov;
-        options.vaov = currentVaov;
-        options.vOffset = currentVOffset;
-        if (currentVaov < 180) {
-          options.maxPitch = currentVaov / 2;
-          options.minPitch = -currentVaov / 2;
-        }
-        if (currentHaov < 360) {
-          options.maxYaw = currentHaov / 2;
-          options.minYaw = -currentHaov / 2;
-        }
-      } else {
-        options.type = "equirectangular";
-        options.panorama = image_src;
+    if (isCubemap && isAllFacesUploaded) {
+      options.type = "cubemap";
+      options.cubeMap = [
+        cubemap_front_360,
+        cubemap_right_360,
+        cubemap_back_360,
+        cubemap_left_360,
+        cubemap_up_360,
+        cubemap_down_360,
+      ];
+    } else if (panorama_format_360 === "cylindrical") {
+      const currentHaov = parseFloat(haov_360 ?? 360);
+      const currentVaov = parseFloat(vaov_360 ?? 180);
+      const currentVOffset = parseFloat(voffset_360 ?? 0);
+      options.type = "equirectangular";
+      options.panorama = image_src;
+      options.haov = currentHaov;
+      options.vaov = currentVaov;
+      options.vOffset = currentVOffset;
+      if (currentVaov < 180) {
+        options.maxPitch = currentVaov / 2;
+        options.minPitch = -currentVaov / 2;
       }
-
-      options.escapeHTML = true;
-      const pViewer = pannellum.viewer(container, options);
-
-      const tabBtn = document.querySelector("#tab-title-bppiv_panorama_tab a, .bppiv_panorama_tab_tab a");
-      if (tabBtn) {
-        tabBtn.addEventListener("click", () => {
-          setTimeout(() => {
-            if (container.offsetWidth > 0) {
-              container.style.height = `${container.offsetWidth * 0.55}px`;
-            }
-            if (pViewer && typeof pViewer.resize === "function") {
-              pViewer.resize();
-            }
-            window.dispatchEvent(new Event("resize"));
-          }, 150);
-        });
+      if (currentHaov < 360) {
+        options.maxYaw = currentHaov / 2;
+        options.minYaw = -currentHaov / 2;
       }
+    } else {
+      options.type = "equirectangular";
+      options.panorama = image_src;
+    }
+
+    options.escapeHTML = true;
+    const pViewer = pannellum.viewer(container, options);
+
+    const tabBtn = document.querySelector("#tab-title-bppiv_panorama_tab a, .bppiv_panorama_tab_tab a");
+    if (tabBtn) {
+      tabBtn.addEventListener("click", () => {
+        setTimeout(() => {
+          if (container.offsetWidth > 0) {
+            container.style.height = `${container.offsetWidth * 0.55}px`;
+          }
+          if (pViewer && typeof pViewer.resize === "function") {
+            pViewer.resize();
+          }
+          window.dispatchEvent(new Event("resize"));
+        }, 150);
+      });
     }
   });
 });

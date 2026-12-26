@@ -6,12 +6,11 @@ import { updateData } from "../../../../../../../../bpl-tools/utils/functions";
 import { sanitizeStyleAttributes } from "../../../../../../utils/sanitize";
 
 const Style = ({ attributes, setAttributes, device }) => {
-  const { themeSl, hotspots = [], styles, options } = attributes;
+  const { themeSl, hotspots = [], styles } = attributes;
   // The colour controls show their value as a swatch, so they get the cleaned copy (a saved value that would load a
   // file shows as empty); changes are still written into the saved styles.
   const { width, hotspot, info = {}, title = {}, desc = {}, btnGroup } = sanitizeStyleAttributes(styles || {});
   const { colors = {}, iconWidth, iconHeight } = hotspot || {};
-  const { isTitle, isDesc } = options || {};
   const { index = {}, activeIndex = {} } = btnGroup || {};
 
   return (
@@ -96,7 +95,7 @@ const Style = ({ attributes, setAttributes, device }) => {
       </>
       }
 
-      {(isTitle || isDesc) && <PanelBody className='bPlPanelBody' title={__('info Box', 'panorama')} initialOpen={false}>
+      <PanelBody className='bPlPanelBody' title={__('info Box', 'panorama')} initialOpen={false}>
         <ColorControl
           label={__("Background:", "panorama")}
           value={info.bg}
@@ -108,9 +107,9 @@ const Style = ({ attributes, setAttributes, device }) => {
         <Notice status='info' isIcon={true}>
           {__('Radius & Padding are available in the Pro version.', 'panorama')}
         </Notice>
-      </PanelBody>}
+      </PanelBody>
 
-      {hotspots?.length > 0 && <>  {isTitle && <PanelBody className='bPlPanelBody' title={__('Title', 'panorama')} initialOpen={false}>
+      {hotspots?.length > 0 && <PanelBody className='bPlPanelBody' title={__('Title', 'panorama')} initialOpen={false}>
         <ColorControl
           label={__("Color:", "panorama")}
           value={title.color}
@@ -122,10 +121,10 @@ const Style = ({ attributes, setAttributes, device }) => {
         <Notice status='info' isIcon={true}>
           {__('Typography is available in the Pro version.', 'panorama')}
         </Notice>
-      </PanelBody>} </>
+      </PanelBody>
       }
 
-      {hotspots?.length > 0 && <>{isDesc && <PanelBody className='bPlPanelBody' title={__('Description', 'panorama')} initialOpen={false}>
+      {hotspots?.length > 0 && <PanelBody className='bPlPanelBody' title={__('Description', 'panorama')} initialOpen={false}>
         <ColorControl
           label={__("Color:", "panorama")}
           value={desc.color}
@@ -137,7 +136,7 @@ const Style = ({ attributes, setAttributes, device }) => {
         <Notice status='info' isIcon={true}>
           {__('Typography is available in the Pro version.', 'panorama')}
         </Notice>
-      </PanelBody>} </>
+      </PanelBody>
       }
 
       {hotspots?.length > 0 && <> {themeSl === "sidepanel" && <PanelBody className='bPlPanelBody' title={__('Info Index Group', 'panorama')} initialOpen={false}>

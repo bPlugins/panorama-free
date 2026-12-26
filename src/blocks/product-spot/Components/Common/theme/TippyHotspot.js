@@ -24,8 +24,7 @@ export function TippyHotspots({ attributes, setAttributes, isBackend = true, edi
   } = useHotspotManager(attributes, setAttributes);
 
 
-  const { options, iconMode, globalIcon } = attributes || {};
-  const { isTitle, isDesc } = options || {};
+  const { globalIcon } = attributes || {};
 
  
 
@@ -50,7 +49,7 @@ export function TippyHotspots({ attributes, setAttributes, isBackend = true, edi
               hotspots,
               handleStop,
               handleDeleteHotspot,
-              isTitle, isDesc, iconMode, globalIcon
+              globalIcon
             }}
           /> :
           <div
@@ -61,8 +60,8 @@ export function TippyHotspots({ attributes, setAttributes, isBackend = true, edi
             <HotspotTooltip
               content={
                 <>
-                  {isTitle && <TitleF {...{ selectedHotspot }} />}
-                  {isDesc && <DescriptionF {...{ selectedHotspot }} />}
+                  <TitleF {...{ selectedHotspot }} />
+                  <DescriptionF {...{ selectedHotspot }} />
                 </>
               }
               onShow={() => setActiveHotspot(hotspot.id)}
@@ -71,7 +70,7 @@ export function TippyHotspots({ attributes, setAttributes, isBackend = true, edi
 
               <span
                 className="icon"
-                dangerouslySetInnerHTML={{ __html: sanitizeIcon(getSpotIcon(iconMode, globalIcon, hotspot?.icon)) }}
+                dangerouslySetInnerHTML={{ __html: sanitizeIcon(getSpotIcon(globalIcon)) }}
               />
 
             </HotspotTooltip>

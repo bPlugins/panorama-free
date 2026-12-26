@@ -85,41 +85,5 @@ export const themeSwitch = (theme = 'simple', attributes) => produce(attributes,
 	}
 });
 
-// A different icon for each hotspot (single icon mode) is a Pro feature: the free plugin uses the global icon.
-export const getSpotIcon = (iconMode, globalIcon) => globalIcon || defaultHotspotIcon;
-
-// Pro-only options always use their default values in the free plugin, whatever is saved:
-// single icon mode, Show/Hide Title & Description, Image Radius, hotspot Border & Padding,
-// info Radius & Padding (the theme's value), Typography and the Info Index Group's columns, gap and radius.
-// The Info Index colours have free controls (block settings and Elementor), so the saved colours are used.
-export const freeAttributes = (attributes) => produce(attributes || {}, (draft) => {
-  draft.iconMode = 'global';
-  draft.options = { ...(draft.options || {}), isTitle: true, isDesc: true };
-
-  const styles = draft.styles;
-  if (!styles) return;
-
-  styles.imgRadius = '8px';
-  if (styles.hotspot) {
-    styles.hotspot.padding = '10px';
-    styles.hotspot.border = { width: '2px', style: 'solid', color: '#fff', radius: '50%' };
-  }
-  if (styles.info) {
-    styles.info.radius = '8px';
-    styles.info.padding = 'tippy' === draft.themeSl ? '0px' : '15px';
-  }
-  if (styles.title) styles.title.typo = { fontSize: 16, fontWeight: '700', fontFamily: 'inter' };
-  if (styles.desc) styles.desc.typo = { fontSize: 14, fontFamily: 'inter' };
-  const savedGroup = styles.btnGroup || {};
-  const pick = (saved, fallback) => (saved && typeof saved === 'object' ? { ...fallback, ...saved } : fallback);
-  styles.btnGroup = {
-    column: 6,
-    gap: '10px',
-    index: {
-      colors: pick(savedGroup.index?.colors, { color: '#4b5563', bg: '#f9f9f9' }),
-      hoverColors: pick(savedGroup.index?.hoverColors, { color: '#4b5563', bg: '#c8c0c091' }),
-      radius: '50%',
-    },
-    activeIndex: { colors: pick(savedGroup.activeIndex?.colors, { color: '#ffffff', bg: '#0f34da' }) },
-  };
-});
+// Every hotspot shows the block's icon.
+export const getSpotIcon = (globalIcon) => globalIcon || defaultHotspotIcon;
