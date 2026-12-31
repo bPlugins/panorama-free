@@ -99,17 +99,7 @@ class GoogleStreet extends Base {
 
 		$this->end_controls_section();
 
-		$this->register_extra_controls();
-
 		$this->register_layout_controls();
-	}
-
-	protected function register_extra_controls() {
-		$this->register_pro_notice(
-			array(
-				esc_html__( 'Auto-rotate activation delay', 'panorama' ),
-			)
-		);
 	}
 
 	protected function get_block_attributes( $settings ) {

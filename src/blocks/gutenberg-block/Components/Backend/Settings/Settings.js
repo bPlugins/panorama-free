@@ -148,17 +148,11 @@ const Settings = ({ attributes, setAttributes }) => {
             </>
           ) : null}
 
-          <Notice status='info' isIcon={true}>
-            {"video" === panoType
-              ? __(
-                "Hiding the settings, seek bar, play/pause and fullscreen controls is available in the Pro version.",
-                "panorama"
-              )
-              : __(
-                "Device Motion Button & Inactivity Delay are available in the Pro version.",
-                "panorama"
-              )}
-          </Notice>
+          {"video" !== panoType && (
+            <Notice status='info' isIcon={true}>
+              {__("The Device Motion Button is available in the Pro version.", "panorama")}
+            </Notice>
+          )}
         </PanelBody>
 
       </InspectorControls>

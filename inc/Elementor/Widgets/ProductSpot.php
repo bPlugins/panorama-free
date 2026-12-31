@@ -206,7 +206,7 @@ class ProductSpot extends Base {
 	}
 
 	/**
-	 * Extra controls inside the Settings section (the Pro version adds its controls here).
+	 * Extra controls inside the Settings section.
 	 */
 	protected function register_extra_settings_controls() {}
 
@@ -351,7 +351,7 @@ class ProductSpot extends Base {
 		$this->end_controls_section();
 	}
 
-	// Hooks for the Pro version.
+	// Extra style controls.
 	protected function register_extra_image_style_controls() {}
 	protected function register_extra_hotspot_style_controls() {}
 	protected function register_extra_info_style_controls() {}
@@ -512,7 +512,7 @@ class ProductSpot extends Base {
 	}
 
 	/**
-	 * Pro-only attributes (the Pro version overrides this).
+	 * Extra block attributes.
 	 */
 	protected function add_pro_attributes( $attributes, $settings ) {
 		return $attributes;

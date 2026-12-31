@@ -2,7 +2,6 @@ import { PanelBody, RangeControl, TextControl, ToggleControl } from "@wordpress/
 import { __ } from "@wordpress/i18n";
 import { updateData } from "../../../../../../../../bpl-tools/utils/functions";
 import { useState } from "@wordpress/element";
-import { Notice } from '../../../../../../../../bpl-tools/Components';
 
 const General = ({ attributes, setAttributes }) => {
   const { panoId, options = {} } = attributes;
@@ -93,10 +92,6 @@ const General = ({ attributes, setAttributes }) => {
         )}
         </>
       )}
-
-      <Notice status='info' isIcon={true}>
-        {__('Auto Rotate Inactivity Delay is available in the Pro version.', 'panorama')}
-      </Notice>
 
     </PanelBody>
 

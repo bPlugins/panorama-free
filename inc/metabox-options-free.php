@@ -164,21 +164,6 @@ class BPPIV_MetaBox {
           'dependency'   => array( 'bppiv_type|panorama_format_360', '==|==', 'image360|cubemap' ),
         ),
         array(
-          'id'           => 'bppiv_original_resolution_notice',
-          'type'         => 'content',
-          'content'      => '
-            <div style="background: linear-gradient(135deg, #f0f7ff 0%, #e6f0fa 100%); border: 1px solid #cce3f9; border-left: 4px solid #146ef5; border-radius: 0; padding: 14px 18px; margin: 15px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.03);">
-              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-                <strong style="font-size: 14px; color: #0d3d84; font-weight: 700;">' . esc_html__( 'Original Resolution Images', 'panorama' ) . '</strong>
-              </div>
-              <p style="font-size: 13px; line-height: 1.5; color: #334e68; margin: 0;">
-                ' . esc_html__( 'With Pro, show your image at the size you uploaded it instead of the 2560px copy WordPress makes of big images, for a sharper panorama.', 'panorama' ) . '
-              </p>
-            </div>
-          ',
-          'dependency'   => array( 'bppiv_type', 'any', 'image,image360' ),
-        ),
-        array(
           'id'           => 'bppiv_video_src',
           'type'         => 'media',
           'library'      => 'video',
@@ -405,50 +390,27 @@ class BPPIV_MetaBox {
          array(
            'type'    => 'content',
            'content' => $this->pro_feature_html( array(
-             __( 'Smart Auto-Rotation', 'panorama' )   => __( 'Fine-tune the delay before rotation resumes after user interaction.', 'panorama' ),
              __( 'Device Motion', 'panorama' )         => __( 'Look around the panorama by moving the phone (gyroscope).', 'panorama' ),
              __( 'Custom UI Colors', 'panorama' )      => __( 'Set your own button colors and hover effects.', 'panorama' ),
            ), __( 'Panorama Pro adds to Image 3D:', 'panorama' ) ),
            'class'   => 'bppiv-pro-image',
          ),
-         // Pro features for Google Street View
-         array(
-           'type'    => 'content',
-           'content' => $this->pro_feature_html( array(
-             __( 'Smart Auto-Rotation', 'panorama' )   => __( 'Fine-tune the delay before rotation resumes after user interaction.', 'panorama' ),
-           ), __( 'Panorama Pro adds to Google Street View:', 'panorama' ) ),
-           'class'   => 'bppiv-pro-image3d',
-         ),
          // Pro features for Image 360 
          array(
            'type'    => 'content',
            'content' => $this->pro_feature_html( array(
-             __( 'Smart Auto-Rotation', 'panorama' )   => __( 'Fine-tune the delay before rotation resumes after user interaction.', 'panorama' ),
              __( 'Custom Control Bar', 'panorama' )    => __( 'Replace the default controls with a fully customizable control bar.', 'panorama' ),
              __( 'Click to Load', 'panorama' )         => __( 'Turn auto-load off, so the panorama loads only when the visitor clicks it.', 'panorama' ),
-             __( 'Drag Setting', 'panorama' )          => __( 'Turn off dragging with the mouse or touch.', 'panorama' ),
              __( 'Navigation Compass', 'panorama' )    => __( 'Display an interactive compass to help users orient themselves.', 'panorama' ),
-             __( 'Title & Author Overlay', 'panorama' ) => __( 'Show a title and author credit over an Image 360 panorama. Virtual Tour scenes have it in the free plugin.', 'panorama' ),
              __( 'Zoom Settings', 'panorama' )         => __( 'Turn off scroll zoom or double-click zoom.', 'panorama' ),
              __( 'Keyboard Setting', 'panorama' )      => __( 'Turn off the keyboard arrow-key controls.', 'panorama' ),
            ), __( 'Panorama Pro adds to Image 360:', 'panorama' ) ),
            'class'   => 'bppiv-pro-image360',
          ),
-         // Pro features for Video (normal)
-         array(
-           'type'    => 'content',
-           'content' => $this->pro_feature_html( array(
-             __( 'Fullscreen Button', 'panorama' )        => __( 'Hide the fullscreen button.', 'panorama' ),
-             __( 'Settings Button', 'panorama' )          => __( 'Hide the playback settings button.', 'panorama' ),
-             __( 'Seek Bar & Play/Pause', 'panorama' )    => __( 'Hide the seek bar and the play/pause button.', 'panorama' ),
-           ), __( 'Panorama Pro adds to Video:', 'panorama' ) ),
-           'class'   => 'bppiv-pro-video',
-         ),
          // Pro features for Video 360 (only actual pro fields)
          array(
            'type'    => 'content',
            'content' => $this->pro_feature_html( array(
-             __( 'Fullscreen Toggle', 'panorama' )     => __( 'Allow viewers to enter immersive fullscreen mode.', 'panorama' ),
              __( 'Remaining Time', 'panorama' )        => __( 'Display the remaining playback time on the player.', 'panorama' ),
              __( 'Picture in Picture', 'panorama' )    => __( 'Enable floating mini-player for multitasking.', 'panorama' ),
              __( 'Playback Speed', 'panorama' )        => __( 'Let viewers adjust video playback speed.', 'panorama' ),

@@ -103,7 +103,7 @@ const General = ({ attributes, setAttributes }) => {
       />
 
       <Notice status='info' isIcon={true}>
-        {__('Remaining Time, Picture in Picture, Fullscreen Control & Playback Speed Control are available in the Pro version.', 'panorama')}
+        {__('Remaining Time, Picture in Picture and Playback Speed Control are available in the Pro version.', 'panorama')}
       </Notice>
     </PanelBody>
   );

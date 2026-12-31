@@ -190,6 +190,15 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
+			type: 'fix',
+			version: '1.9.4 - 31 Dec, 2026',
+			list: [
+				__('<strong>Fix:</strong> Panoramas show exactly the image you chose, also the original upload next to a scaled copy.', 'panorama'),
+				__('<strong>Fix:</strong> Image 3D panoramas made with version 1.7.3 or older keep their image when you edit them.', 'panorama'),
+				__('<strong>Tweak:</strong> The notes about Pro name only what the free plugin does not have.', 'panorama')
+			]
+		},
+		{
 			type: 'new',
 			version: '1.9.3 - 26 Dec, 2026',
 			list: [
@@ -248,7 +257,6 @@ export const welcomeInfo = (adminUrl) => ({
 	changelogsLimit: 1,
 	changelogsReadMoreLabel: __('View More Changelogs', 'panorama'),
 	proFeatures: [
-		__('Original Resolution Images — show large panoramas at the size you uploaded them for a sharper view.', 'panorama'),
 		__('Scene Transitions — Crossfade, Zoom & Walk-Through, Dip to Black and Blur effects between tour scenes.', 'panorama'),
 		__('Floor Plan Mini-Map — a dot for each scene, the visitor\'s view direction and click-to-go navigation.', 'panorama'),
 		__('QR Code — a printable QR code for every page or panorama with a 360° view, to open the tour on a phone.', 'panorama'),
@@ -258,7 +266,6 @@ export const welcomeInfo = (adminUrl) => ({
 		__('WooCommerce product 360° video.', 'panorama'),
 		__('Rich Image, Video, and Product hotspots in Multi-Scene Virtual Tours.', 'panorama'),
 		__('Preview Cover Image with custom load button for faster page loading speed.', 'panorama'),
-		__('Auto-rotate inactivity delay in Image 360, Image 3D, Street View and 360 video (Virtual Tours have it in the free plugin).', 'panorama'),
 		__('Responsive Panorama Gallery & Grid layouts with Load More pagination.', 'panorama'),
 		__('360° Video Picture-in-Picture mode and playback speed controls (0.5x to 2x).', 'panorama'),
 	]
@@ -422,25 +429,13 @@ export const productInfo = {
                     "title": "Video control bar on/off, and Progress Bar and Play/Pause switches in Video 360."
                 },
                 {
-                    "title": "Original resolution images for sharper large panoramas."
-                },
-                {
-                    "title": "Auto-rotate inactivity delay in Image 360, Image 3D, Street View and 360 video."
-                },
-                {
                     "title": "Add and customize navigation controls for panoramas easily."
-                },
-                {
-                    "title": "Separate on/off switches for the fullscreen, settings and seek-bar buttons of the Video player."
                 },
                 {
                     "title": "Includes picture-in-picture and playback speed options."
                 },
                 {
-                    "title": "Title and author overlay in Image 360 panoramas."
-                },
-                {
-                    "title": "Compass, and options to turn off zoom and keyboard controls (and dragging in Image 360)."
+                    "title": "Compass, and options to turn off zoom and keyboard controls."
                 },
                 {
                     "title": "Scene transitions, floor plan and image, video and product hotspots in virtual tours."

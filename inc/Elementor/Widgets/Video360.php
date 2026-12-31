@@ -88,7 +88,6 @@ class Video360 extends Base {
 			array(
 				esc_html__( 'Remaining time display', 'panorama' ),
 				esc_html__( 'Picture-in-Picture button', 'panorama' ),
-				esc_html__( 'Fullscreen button', 'panorama' ),
 				esc_html__( 'Playback speed control', 'panorama' ),
 			)
 		);

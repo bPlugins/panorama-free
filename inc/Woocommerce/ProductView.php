@@ -49,7 +49,7 @@ class ProductView{
     }
 
     /**
-     * The settings the product viewer reads (see public/assets/js/product.js). Other saved keys are not printed.
+     * The settings the product viewer reads (see public/assets/js/product.js).
      *
      * @param mixed $meta Saved product panorama settings.
      * @return array

@@ -1,7 +1,7 @@
 import { PanelBody, RangeControl, ToggleControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 import DemoMedia from "../../../../../../components/DemoMedia/DemoMedia";
-import { InlineMediaUpload, Notice } from "../../../../../../../../bpl-tools/Components";
+import { InlineMediaUpload } from "../../../../../../../../bpl-tools/Components";
 import { updateData } from "../../../../../../../../bpl-tools/utils/functions";
 import NewBadge from "../../../../../../components/NewBadge/NewBadge";
 
@@ -115,9 +115,6 @@ const General = ({ attributes, setAttributes }) => {
         onChange={(v) => setAttributes({ options: updateData(options, v ?? 100, "defaultVolume") })}
       />
 
-      <Notice status='info' isIcon={true}>
-        {__('Hiding the settings, seek bar, play/pause and fullscreen controls is available in the Pro version.', 'panorama')}
-      </Notice>
     </PanelBody>
   );
 };

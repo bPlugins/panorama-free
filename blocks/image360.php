@@ -20,13 +20,9 @@ $bppiv_block = call_user_func( function() use ( $get_value, $bppiv_meta, $bppiv_
                 "up" => $bppiv_meta['cubemap_up_360'] ?? '',
                 "down" => $bppiv_meta['cubemap_down_360'] ?? '',
             ],
-            // Pro settings are not read from the saved meta: the free plugin always uses their default values.
-            "previewImgUrl" => '',
-            "loadButtonText" => 'Click to Load Panorama',
             "options" => [
                 "isRotate" => $get_value('bppiv_auto_rotate', true, true),
                 "autoRotateSpeed" => $bppiv_meta['bppiv_speed'] ?? 1,
-                "autoRotateInactivityDelay" => 3000,
                 "hideDefaultCtrl" => $get_value('control_show_hide', true),
                 "initialView" => $get_value('initial_view', true),
                 "initialViewPosition" => [
@@ -34,19 +30,8 @@ $bppiv_block = call_user_func( function() use ( $get_value, $bppiv_meta, $bppiv_
                     "yaw" => (float)$get_value('initial_view_property', false, 0, 'right'),
                     "hfov" => (float)$get_value('initial_view_property', false, 0, 'bottom')
                 ],
-                "autoLoad" => true,
-                "draggable" => true,
-                "compass" => false,
                 "orientation" => $get_value('orientation_360', true),
-                "titleAuthor" => false,
-                "title" => '',
-                "author" => '',
-                "mouseZoom" => true,
-                "disableKeyboardCtrl" => false,
-                "doubleClickZoom" => true,
-                "isByline" => true,
             ],
-            "customControl" => false,
             "layout" => [
                 "alignSl" => [
                     "desktop" =>$bppiv_meta['bppiv_alignment'] ?? "center",

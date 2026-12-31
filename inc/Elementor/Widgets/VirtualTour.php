@@ -402,7 +402,7 @@ class VirtualTour extends Base {
 	}
 
 	/**
-	 * Extra controls inside the Tour Settings section (the Pro version adds its controls here).
+	 * Extra controls inside the Tour Settings section.
 	 */
 	protected function register_extra_settings_controls() {}
 
@@ -627,7 +627,7 @@ class VirtualTour extends Base {
 	}
 
 	/**
-	 * Pro-only attributes (the Pro version overrides this).
+	 * Extra block attributes.
 	 */
 	protected function add_pro_attributes( $attributes, $settings ) {
 		return $attributes;

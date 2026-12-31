@@ -19,8 +19,8 @@ export const updateData = (attr, value, ...props) => {
     });
 };
 
-// Video, Image and WooCommerce Product hotspots are Pro features: the free tour does not show them.
-export const PRO_HOTSPOT_TYPES = ['video', 'image', 'product'];
+// Saved hotspot types this viewer does not draw.
+export const UNKNOWN_HOTSPOT_TYPES = ['video', 'image', 'product'];
 
 // viewerRef: this tour's own Pannellum viewer, so several tours on one page do not share one.
 export const createModifiedHotspots = (scenes, currentScene, spot, isBackend, index, setPopupData, setAttributes, isLabel, viewerRef = null, track = null) => ({
@@ -92,12 +92,8 @@ export const initializePannellumViewer = (panoRef, modifiedScenes, options = {},
         showZoomCtrl: !hideDefaultCtrl,
         autoRotate: isRotate ? autoRotateSpeed : 0,
         autoRotateInactivityDelay,
-        compass: false,
         orientationOnByDefault: !isBackend && Boolean(orientation),
-        mouseZoom: true,
         draggable,
-        disableKeyboardCtrl: false,
-        doubleClickZoom: true,
         scenes: modifiedScenes,
     });
 

@@ -27,7 +27,25 @@ class registerPostType{
         }
 
         add_filter('template_include', [$this, 'bppiv_load_custom_template']);
-       
+        add_action( 'load-post.php', [$this, 'normalize_image_source'] );
+    }
+
+    /**
+     * Panoramas made with version 1.7.3 or older store the Image 3D picture as an array (URL, ID, size). The upload field
+     * on this screen reads a URL, so the value is changed to the picture's URL before the screen opens.
+     */
+    public function normalize_image_source() {
+        $post_id = isset( $_GET['post'] ) && is_scalar( $_GET['post'] ) ? absint( wp_unslash( $_GET['post'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only reads which post is opened.
+        if ( ! $post_id || 'bppiv-image-viewer' !== get_post_type( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
+            return;
+        }
+
+        $meta = get_post_meta( $post_id, '_bppivimages_', true );
+        if ( is_array( $meta ) && isset( $meta['bppiv_image_src'] ) && is_array( $meta['bppiv_image_src'] ) ) {
+            $url                     = isset( $meta['bppiv_image_src']['url'] ) ? $meta['bppiv_image_src']['url'] : '';
+            $meta['bppiv_image_src'] = is_string( $url ) ? esc_url_raw( $url ) : '';
+            update_post_meta( $post_id, '_bppivimages_', wp_slash( $meta ) );
+        }
     }
 
     public function bppiv_load_custom_template($template) {

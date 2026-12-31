@@ -14,11 +14,6 @@ $bppiv_block = call_user_func( function() use ( $get_value, $bppiv_meta, $bppiv_
                 "play" => $get_value('video_play_pause_ctrl', true, true),
                 "progress" => $get_value('video_progress_ctrl', true, true),
                 "volume" => $get_value('video_volume_ctrl', true, true),
-                // Pro settings are not read from the saved meta: the free plugin always uses their default values.
-                "remainingTime" => false,
-                "pip" => false,
-                "fullscreen" => false,
-                "playbackSpeed" => false,
                 "initialView" => $get_value('initial_view_video', true),
                 "initialPosition" => [
                     "x" => (float)$get_value('initial_view_video_property', false, 0, 'top'),

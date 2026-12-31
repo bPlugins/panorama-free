@@ -15,7 +15,7 @@ if ( ! empty( $bppiv_resolved_attributes['cubeMap'] ) && is_array( $bppiv_resolv
 		}
 	}
 }
-// Only the settings the free viewer uses are printed; Pro-only settings stay saved for Panorama Pro.
+// Only the settings the viewer uses are printed.
 unset( $bppiv_resolved_attributes['previewImgUrl'], $bppiv_resolved_attributes['loadButtonText'], $bppiv_resolved_attributes['customControl'] );
 if ( isset( $bppiv_resolved_attributes['options'] ) && is_array( $bppiv_resolved_attributes['options'] ) ) {
 	$bppiv_resolved_attributes['options'] = array_intersect_key(

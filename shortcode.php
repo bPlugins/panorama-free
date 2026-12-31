@@ -128,8 +128,8 @@ function bppiv_render_panorama_meta( $bppiv_meta ) {
 
 // Shortcode for Product Spot Panorama viewer.
 /**
- * [panorama_product_viewer] is a Pro shortcode. The free plugin only keeps the tag registered,
- * so a page that has it does not show the raw shortcode text; it prints nothing.
+ * Pages can still contain [panorama_product_viewer]. The tag stays registered, so they do not show the raw
+ * shortcode text.
  *
  * @return string
  */

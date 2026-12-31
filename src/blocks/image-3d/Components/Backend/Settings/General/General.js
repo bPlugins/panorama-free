@@ -1,7 +1,6 @@
 import { PanelBody, RangeControl, ToggleControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 import DemoMedia from "../../../../../../components/DemoMedia/DemoMedia";
-import NewBadge from "../../../../../../components/NewBadge/NewBadge";
 import { InlineMediaUpload, Notice } from "../../../../../../../../bpl-tools/Components";
 import { updateData } from '../../../../../../../../bpl-tools/utils/functions';
 
@@ -28,11 +27,6 @@ const General = ({ attributes, setAttributes }) => {
         }}
       />
       <DemoMedia type="image3d" onUse={(v) => setAttributes({ imageUrl: updateData(imageUrl, v) })} />
-
-      <Notice status='info' isIcon={true} className="mt15">
-        <strong>{__("Original Resolution", "panorama")}</strong><NewBadge />{" "}
-        {__("With Pro, show your image at the size you uploaded it instead of the 2560px copy WordPress makes of big images, for a sharper panorama.", "panorama")}
-      </Notice>
 
       <ToggleControl
         className="mt20"
@@ -89,7 +83,7 @@ const General = ({ attributes, setAttributes }) => {
       />
 
       <Notice status='info' isIcon={true}>
-        {__('Auto Rotate Inactivity Delay & Device Motion Button (with Colors, Hover Colors) are available in the Pro version.', 'panorama')}
+        {__('The Device Motion Button (with Colors and Hover Colors) is available in the Pro version.', 'panorama')}
       </Notice>
     </PanelBody>
   );

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
-import { PRO_HOTSPOT_TYPES, addTempHotspot, createModifiedHotspots, handleMouseDownEvent, handleMouseUpEvent, initializePannellumViewer, saveHotspot } from '../../utils/functions';
+import { UNKNOWN_HOTSPOT_TYPES, addTempHotspot, createModifiedHotspots, handleMouseDownEvent, handleMouseUpEvent, initializePannellumViewer, saveHotspot } from '../../utils/functions';
 import defaultImage from './../../../../default_panorama_image.png'
 import HotspotList from './HotspotList';
 import { hambergerMenu } from '../../utils/icons';
@@ -194,7 +194,7 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, editorParts 
                 ...sceneWithTitleAuthor,
                 ...scenePanoramaConfig,
                 hotSpots: (Array.isArray(scene.hotSpots) ? scene.hotSpots : []).flatMap((spot, index) =>
-                    !spot || 'object' !== typeof spot || PRO_HOTSPOT_TYPES.includes(spot.type) ? [] : [createModifiedHotspots(scenes, scene, spot, isBackend, index, setPopupData, setAttributes, options?.isLabel, viewerRef, trackAnalyticsEvent)]
+                    !spot || 'object' !== typeof spot || UNKNOWN_HOTSPOT_TYPES.includes(spot.type) ? [] : [createModifiedHotspots(scenes, scene, spot, isBackend, index, setPopupData, setAttributes, options?.isLabel, viewerRef, trackAnalyticsEvent)]
                 )
             };
         });

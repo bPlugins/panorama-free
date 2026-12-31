@@ -184,7 +184,7 @@ class Image360 extends Base {
 	}
 
 	/**
-	 * Additional content sections (the Pro version adds its controls here).
+	 * Additional content sections.
 	 */
 	protected function register_extra_controls() {
 		$this->register_pro_notice(
@@ -192,14 +192,7 @@ class Image360 extends Base {
 				esc_html__( 'Preview image with "Click to Load" button', 'panorama' ),
 				esc_html__( 'Custom navigation controls', 'panorama' ),
 				esc_html__( 'Compass', 'panorama' ),
-				esc_html__( 'Title & author overlay', 'panorama' ),
 				esc_html__( 'Options to turn off mouse-wheel, keyboard and double-click zoom', 'panorama' ),
-				esc_html__( 'Disable dragging', 'panorama' ),
-				esc_html__( 'Auto-rotate inactivity delay', 'panorama' ),
-				array(
-					'label' => esc_html__( 'Original resolution images', 'panorama' ),
-					'new'   => true,
-				),
 			)
 		);
 	}

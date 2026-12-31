@@ -1,6 +1,6 @@
 import { __ } from "@wordpress/i18n";
 import React, { useEffect, useRef, useState } from "react";
-import { PRO_HOTSPOT_TYPES } from "../../utils/functions";
+import { UNKNOWN_HOTSPOT_TYPES } from "../../utils/functions";
 
 const HotspotList = ({ scenes, viewerRef, setIsHamMenuOpen, tabSl, currentScene }) => {
     const [selectedSceneId, setSelectedSceneId] = useState(null);
@@ -40,9 +40,9 @@ const HotspotList = ({ scenes, viewerRef, setIsHamMenuOpen, tabSl, currentScene 
 
                             {isSelected && (
                                 <div className="hotspot-list">
-                                    {Array.isArray(scene.hotSpots) && scene.hotSpots.some((spot) => spot && !PRO_HOTSPOT_TYPES.includes(spot.type)) ? (
+                                    {Array.isArray(scene.hotSpots) && scene.hotSpots.some((spot) => spot && !UNKNOWN_HOTSPOT_TYPES.includes(spot.type)) ? (
                                         scene.hotSpots.map((spot, i) => {
-                                            if (!spot || PRO_HOTSPOT_TYPES.includes(spot.type)) return null;
+                                            if (!spot || UNKNOWN_HOTSPOT_TYPES.includes(spot.type)) return null;
                                             const key = `${scene.tour_id}-${i}`;
                                             return (
                                                 <div

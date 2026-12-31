@@ -6,7 +6,6 @@ import InitialViewButton from "../../../../components/InitialViewButton";
 const ImageViewer = ({ attributes, setAttributes, isButton = true, isBackend = false, isSelected = false }) => {
   const { imageUrl, panoramaFormat = "equirectangular", haov = 360, vaov = 180, vOffset = 0, cubeMap = {}, options } = attributes || {};
 
-  // Only the options that have a control in the free version are read from the block.
   const {
     hideDefaultCtrl,
     initialViewPosition,
@@ -16,7 +15,7 @@ const ImageViewer = ({ attributes, setAttributes, isButton = true, isBackend = f
     orientation = false,
   } = options || {};
 
-  const { pitch, yaw, hfov } = initialViewPosition || {};
+  const { pitch = 0, yaw = 0, hfov = 120 } = initialViewPosition || {};
 
   const panoramaRef = useRef(null);
   const viewerInstance = useRef(null);
@@ -48,16 +47,11 @@ const ImageViewer = ({ attributes, setAttributes, isButton = true, isBackend = f
       const config = {
         autoLoad: true,
         showZoomCtrl: !hideDefaultCtrl,
-        draggable: true,
-        mouseZoom: true,
         showFullscreenCtrl: !hideDefaultCtrl,
         pitch,
         yaw,
         hfov,
-        disableKeyboardCtrl: false,
-        doubleClickZoom: true,
         autoRotate: isRotate ? autoRotateSpeed : 0,
-        compass: false,
         orientationOnByDefault: !isBackend && Boolean(orientation),
         autoRotateInactivityDelay: 3000,
       };
@@ -95,12 +89,6 @@ const ImageViewer = ({ attributes, setAttributes, isButton = true, isBackend = f
       }
 
       viewerInstance.current = guardPannellum().viewer(panoramaRef.current, config);
-
-      // The free viewer shows no title or author box.
-      setTimeout(() => {
-        const infoBox = panoramaRef.current?.querySelector(".pnlm-panorama-info");
-        if (infoBox) infoBox.remove();
-      }, 50);
 
       if (buttonRef.current && panoramaRef.current) {
         panoramaRef.current.appendChild(buttonRef.current);

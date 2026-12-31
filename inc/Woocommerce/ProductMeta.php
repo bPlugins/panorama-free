@@ -145,7 +145,7 @@ class ProductMeta{
                 'text_off' => __( 'No', 'panorama' ),
                 'default'  => false
               ),
-              // Pro Feature Notice
+              // What Panorama Pro adds.
               array(
                 'type' => 'content',
                 'content' => '
@@ -156,35 +156,15 @@ class ProductMeta{
                     <ul class="bppiv-pro-notice-list">
                       <li>
                         <span class="bppiv-pro-notice-check dashicons dashicons-yes" aria-hidden="true"></span>
-                        <div><strong>' . esc_html__('Product Shortcode', 'panorama') . '</strong>: <span class="bppiv-pro-notice-desc">' . esc_html__('Use shortcode to display panorama anywhere on your product page.', 'panorama') . '</span></div>
-                      </li>
-                      <li>
-                        <span class="bppiv-pro-notice-check dashicons dashicons-yes" aria-hidden="true"></span>
                         <div><strong>' . esc_html__('Video Panorama', 'panorama') . '</strong>: <span class="bppiv-pro-notice-desc">' . esc_html__('Select Video as panorama type for your WooCommerce products.', 'panorama') . '</span></div>
-                      </li>
-                      <li>
-                        <span class="bppiv-pro-notice-check dashicons dashicons-yes" aria-hidden="true"></span>
-                        <div><strong>' . esc_html__('Auto Rotate Speed', 'panorama') . '</strong>: <span class="bppiv-pro-notice-desc">' . esc_html__('Control rotation speed in degrees per second.', 'panorama') . '</span></div>
-                      </li>
-                      <li>
-                        <span class="bppiv-pro-notice-check dashicons dashicons-yes" aria-hidden="true"></span>
-                        <div><strong>' . esc_html__('Show/Hide Controls', 'panorama') . '</strong>: <span class="bppiv-pro-notice-desc">' . esc_html__('Toggle default panorama controls visibility.', 'panorama') . '</span></div>
-                      </li>
-                      <li>
-                        <span class="bppiv-pro-notice-check dashicons dashicons-yes" aria-hidden="true"></span>
-                        <div><strong>' . esc_html__('Initial View', 'panorama') . '</strong>: <span class="bppiv-pro-notice-desc">' . esc_html__('Set custom starting pitch, yaw, and zoom values.', 'panorama') . '</span></div>
                       </li>
                       <li>
                         <span class="bppiv-pro-notice-check dashicons dashicons-yes" aria-hidden="true"></span>
                         <div><strong>' . esc_html__('Video Controls', 'panorama') . '</strong>: <span class="bppiv-pro-notice-desc">' . esc_html__('Auto Play, Mute, Loop, and Show Controls for video panorama.', 'panorama') . '</span></div>
                       </li>
-                      <li>
-                        <span class="bppiv-pro-notice-check dashicons dashicons-yes" aria-hidden="true"></span>
-                        <div><strong>' . esc_html__('Title & Author', 'panorama') . '</strong>: <span class="bppiv-pro-notice-desc">' . esc_html__('Display custom title and author info on the panorama viewer.', 'panorama') . '</span></div>
-                      </li>
                     </ul>
                     <div class="bppiv-pro-notice-foot">
-                      <a class="bppiv-pro-notice-btn" href="' . esc_url( admin_url('edit.php?post_type=bppiv-image-viewer&page=bppiv-support#/pricing') ) . '" target="_blank"><span class="dashicons dashicons-star-filled" aria-hidden="true"></span>' . esc_html__('Upgrade to Pro', 'panorama') . '</a>
+                      <a class="bppiv-pro-notice-btn" href="' . esc_url( admin_url('edit.php?post_type=bppiv-image-viewer&page=bppiv-support#/pricing') ) . '" target="_blank"><span class="dashicons dashicons-star-filled" aria-hidden="true"></span>' . esc_html__('Learn more about Pro', 'panorama') . '</a>
                       <span class="bppiv-pro-notice-note">' . esc_html__('Your products and settings are kept.', 'panorama') . '</span>
                     </div>
                   </div>

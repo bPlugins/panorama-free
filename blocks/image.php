@@ -11,16 +11,13 @@ $bppiv_block = call_user_func( function() use ( $get_value, $bppiv_meta, $bppiv_
             "options" => [
                 "autoRotate" => $get_value('bppiv_auto_rotate', true, true),
                 "autoRotateSpeed" => $bppiv_meta['bppiv_speed'] ?? 1,
-                // Pro settings are not read from the saved meta: the free plugin always uses their default values.
-                "autoRotateInactivityDelay" => 3000,
                 "hideDefaultCtrl" => $get_value('control_show_hide', true),
                 "initialView" => $get_value('initial_view', true),
                 "initialPosition" => [
                     "x" => (float)$get_value('initial_view_image_property', false, 0, 'top'),
                     "y" => (float)$get_value('initial_view_image_property', false, 0, 'right'),
                     "z" => (float)$get_value('initial_view_image_property', false, 0, 'bottom')
-                ],
-                "isDeviceMotion" => false
+                ]
             ],
             "layout" => [
                 "alignSl" => [
@@ -37,14 +34,6 @@ $bppiv_block = call_user_func( function() use ( $get_value, $bppiv_meta, $bppiv_
                     "desktop" => $bppiv_height,
                     "tablet" => $bppiv_height,
                     "mobile" => $bppiv_height
-                ],
-                "buttonColors" => [
-                    "color" =>  $bppiv_meta['motion_button_text_color'] ?? '',
-                    "bg" =>  $bppiv_meta['motion_button_btn_bg'] ?? ''
-                ],
-                "buttonHoverColors" => [
-                    "color" =>  $bppiv_meta['hover_motion_button_text_color'] ?? '',
-                    "bg" =>  $bppiv_meta['hover_motion_button_btn_bg'] ?? ''
                 ]
             ]
         ],

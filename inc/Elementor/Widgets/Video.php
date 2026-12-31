@@ -130,19 +130,7 @@ class Video extends Base {
 
 		$this->end_controls_section();
 
-		$this->register_extra_controls();
-
 		$this->register_layout_controls();
-	}
-
-	protected function register_extra_controls() {
-		$this->register_pro_notice(
-			array(
-				esc_html__( 'Show / hide the fullscreen button', 'panorama' ),
-				esc_html__( 'Show / hide the settings button', 'panorama' ),
-				esc_html__( 'Show / hide the progress bar & play/pause button', 'panorama' ),
-			)
-		);
 	}
 
 	protected function get_block_attributes( $settings ) {

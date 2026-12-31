@@ -5,7 +5,6 @@ import InitialViewButton from "../../../../components/InitialViewButton";
 
 const PanoramicImageViewer = ({ attributes, setAttributes, isButton = true, isBackend = false, isSelected = false }) => {
   const { imageUrl, options = {} } = attributes;
-  // Only the options that have a control in the free version are read from the block.
   const { autoRotate, autoRotateSpeed, hideDefaultCtrl, initialView, initialPosition } = options;
 
   const imageContainerRef = useRef(null);

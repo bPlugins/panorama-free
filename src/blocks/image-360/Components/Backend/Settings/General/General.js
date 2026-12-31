@@ -1,7 +1,6 @@
 import { PanelBody, RangeControl, ToggleControl, SelectControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 import DemoMedia from "../../../../../../components/DemoMedia/DemoMedia";
-import NewBadge from "../../../../../../components/NewBadge/NewBadge";
 import { updateData } from "../../../../../../../../bpl-tools/utils/functions";
 import { InlineMediaUpload, Notice } from "../../../../../../../../bpl-tools/Components";
 import CubeMapUpload from "../../../../../../components/CubeMapUpload/CubeMapUpload";
@@ -118,13 +117,6 @@ const General = ({ attributes, setAttributes }) => {
         </>
       )}
 
-      {panoramaFormat !== "cubemap" && (
-        <Notice status='info' isIcon={true} className="mt15">
-          <strong>{__("Original Resolution", "panorama")}</strong><NewBadge />{" "}
-          {__("With Pro, show your image at the size you uploaded it instead of the 2560px copy WordPress makes of big images, for a sharper panorama.", "panorama")}
-        </Notice>
-      )}
-
       <ToggleControl
         className="mt15"
         checked={isRotate}
@@ -214,7 +206,7 @@ const General = ({ attributes, setAttributes }) => {
       />
 
       <Notice status='info' isIcon={true}>
-        {__('Auto Rotate Inactivity Delay, Custom Controls, Click to Load (with Preview Image and Load Button Text), Compass and Title & Author are available in the Pro version. Pro can also turn off dragging, mouse zoom, double-click zoom and the keyboard controls.', 'panorama')}
+        {__('Custom Controls, Click to Load (with Preview Image and Load Button Text) and Compass are available in the Pro version. Pro can also turn off mouse zoom, double-click zoom and the keyboard controls.', 'panorama')}
       </Notice>
     </PanelBody>
   );

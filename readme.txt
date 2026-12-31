@@ -4,7 +4,7 @@ Tags: 360 panorama, virtual tour, panorama viewer, 360 video, 360 image
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.1
-Stable tag: 1.9.3
+Stable tag: 1.9.4
 Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -92,14 +92,13 @@ See which panoramas and hotspots visitors actually use. Tracking is private and 
 * **Cinematic scene transitions:** Crossfade, zoom and walk-through, dip to black, or blur to clear.
 * **Floor plan mini-map** with room pins and radar vision cones.
 * **Instant QR code sharing** with PNG download and Copy Link.
-* **Original resolution images:** Serve 4K, 8K and 12K panoramas without WordPress downsizing.
 * **WooCommerce product hotspots** with price badges and Add to Cart buttons, plus sales and revenue tracking.
 * **Extended analytics:** custom date ranges, an engagement trend chart, top clicked hotspots, a content performance table, a live activity stream and CSV export.
 * **Gallery and Tour 360 blocks and widgets:** Several panoramas and videos in a grid with Load More, and a tour viewer with a thumbnail drawer.
 * **Rich media hotspots:** Photo galleries and YouTube or Vimeo video popups.
-* **Custom control bar:** A styled Image 360 bar with pan buttons that replaces the default zoom and fullscreen buttons, a fullscreen button for Video 360, and speed and picture-in-picture buttons for 360 video.
+* **Custom control bar:** A styled Image 360 bar with pan buttons, and speed and picture-in-picture buttons for 360 video.
 * **Preview cover image** and load button for faster pages.
-* **WooCommerce 360 product video**, initial view and title overlay.
+* **WooCommerce 360 product video.**
 * **Compass guide and Kiosk mode** for showrooms and exhibitions.
 
 = How to Add a 360 Panorama or Virtual Tour to WordPress =
@@ -165,7 +164,7 @@ The plugin connects to the services below only in the situations described. Noth
 
 = Source Code =
 
-The human-readable source of every compiled file in `build/` and `public/elementor/` (the `src/` folder, `package.json`, `webpack.config.js`, `i18n.js` and `bin/`) is on GitHub: [**Panorama on GitHub**](https://github.com/bPlugins/panorama-free). The code of this version is under the tag [v1.9.3](https://github.com/bPlugins/panorama-free/tree/v1.9.3). Versions 1.0.0–1.6.1, 1.7.1, 1.7.3, 1.8.1, 1.8.3 and 1.9.0 were released before the public repository or from code that is not in it; every release from 1.9.3 on is tagged. You can also report bugs and contribute there. The shared editor and dashboard components come from [bpl-tools](https://github.com/bPlugins/bpl-tools).
+The human-readable source of every compiled file in `build/` and `public/elementor/` (the `src/` folder, `package.json`, `webpack.config.js`, `i18n.js` and `bin/`) is on GitHub: [**Panorama on GitHub**](https://github.com/bPlugins/panorama-free). The code of this version is under the tag [v1.9.4](https://github.com/bPlugins/panorama-free/tree/v1.9.4). Versions 1.0.0–1.6.1, 1.7.1, 1.7.3, 1.8.1, 1.8.3 and 1.9.0 were released before the public repository or from code that is not in it; every release from 1.9.3 on is tagged. You can also report bugs and contribute there. The shared editor and dashboard components come from [bpl-tools](https://github.com/bPlugins/bpl-tools).
 
 To build: put `bpl-tools` version [2.3.0](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) (git tag v2.3.0) next to the plugin folder (`wp-content/plugins/bpl-tools`), then run `npm install` and `npx wp-scripts build --webpack-copy-php` in the plugin folder.
 
@@ -253,7 +252,7 @@ Open Google Maps in a desktop browser and enter Street View at your location. In
 Yes, as long as the camera exports a standard equirectangular image in JPG, PNG or WebP.
 
 = What is the recommended image size for 360 panoramas? =
-For a sharp standard view, use 4096 × 2048 (4K). With the Pro Original Resolution feature, you can upload 6000 × 3000, 8192 × 4096 (8K) or larger without WordPress shrinking the image to 2560 pixels.
+For a sharp standard view, use 4096 × 2048 (4K). WordPress makes a 2560-pixel copy of bigger images (its name ends in "-scaled"), and the Media Library inserts that copy. To show your upload at full size, paste its address without "-scaled" into the image field.
 
 = Does it work on mobile devices? =
 Yes. The viewer is fully responsive, supports touch swipe, and offers gyroscope-based Device Orientation so visitors can look around by tilting their phone.
@@ -268,7 +267,7 @@ Yes. Every saved panorama (Panorama Viewer, All Panoramas) has embed code that w
 Yes. Paste the direct link of the image or video into the media field instead of choosing a file from the Media Library. The visitor's browser then loads the file from that host.
 
 = What is the difference between the Free and Pro versions? =
-Free includes 9 Gutenberg blocks, 8 Elementor widgets, virtual tours with as many scenes and hotspots as you need, WooCommerce product page embeds, and analytics for today and the last 7, 30 or 90 days. Pro adds floor plan mini-maps, cinematic transitions, original resolution images, QR code sharing, WooCommerce product hotspots and CSV export.
+Free includes 9 Gutenberg blocks, 8 Elementor widgets, virtual tours with as many scenes and hotspots as you need, WooCommerce product page embeds, and analytics for today and the last 7, 30 or 90 days. Pro adds floor plan mini-maps, cinematic transitions, QR code sharing, WooCommerce product hotspots and CSV export.
 
 = Where can I report security vulnerabilities? =
 Report them through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fb819-4b62-4820-a920-21dde4762ab6).
@@ -286,6 +285,11 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 9. WooCommerce Panorama Settings — 360° product viewer configuration metabox on the product edit screen.
 
 == Changelog ==
+
+= 1.9.4 - 31 Dec, 2026 =
+* **Fix:** Panoramas show exactly the image you chose, also the original upload next to a scaled copy.
+* **Fix:** Image 3D panoramas made with version 1.7.3 or older keep their image when you edit them.
+* **Tweak:** The notes about Pro name only what the free plugin does not have.
 
 = 1.9.3 - 26 Dec, 2026 =
 * **Security:** Viewer settings, styles and form data are sanitized, and output is escaped.
