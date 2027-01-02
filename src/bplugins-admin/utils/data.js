@@ -191,10 +191,11 @@ export const welcomeInfo = (adminUrl) => ({
 	changelogs: [
 		{
 			type: 'fix',
-			version: '1.9.4 - 31 Dec, 2026',
+			version: '1.9.4 - 2 Jan, 2027',
 			list: [
 				__('<strong>Fix:</strong> Panoramas show exactly the image you chose, also the original upload next to a scaled copy.', 'panorama'),
 				__('<strong>Fix:</strong> Image 3D panoramas made with version 1.7.3 or older keep their image when you edit them.', 'panorama'),
+				__('<strong>Fix:</strong> Virtual tours and product spots are no longer offered as menu links, as they have no page of their own.', 'panorama'),
 				__('<strong>Tweak:</strong> The notes about Pro name only what the free plugin does not have.', 'panorama')
 			]
 		},

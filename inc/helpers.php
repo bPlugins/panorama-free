@@ -212,6 +212,7 @@ function bppiv_get_google_maps_api_key() {
  * so escaped output paths never see a <script> tag. Otherwise the inline script is printed here, with
  * wp_print_inline_script_tag(). WordPress runs shortcodes over post content after blocks render, so the script
  * contains no [ or ]: the data goes in as one JSON string literal with every bracket written as \u005B / \u005D.
+ * An element with the id "bppivViewers" typed into a post also answers to that global name, so only a plain object is kept.
  *
  * @param string        $id    Element id of the viewer (from wp_unique_id()).
  * @param array         $data  Viewer settings.
@@ -221,7 +222,7 @@ function bppiv_viewer_data( $id, $data, $block = null ) {
     $flags   = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
     $json    = wp_json_encode( (object) array( (string) $id => $data ), $flags );
     $literal = str_replace( array( '[', ']' ), array( '\u005B', '\u005D' ), (string) wp_json_encode( (string) $json, $flags ) );
-    $script  = 'window.bppivViewers=Object.assign(window.bppivViewers||{},JSON.parse(' . $literal . '));';
+    $script  = 'window.bppivViewers=Object.assign((window.bppivViewers||0).constructor===Object?window.bppivViewers:{},JSON.parse(' . $literal . '));';
 
     $registry   = &bppiv_viewer_data_registry();
     $registry[] = $script;

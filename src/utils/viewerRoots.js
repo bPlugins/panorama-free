@@ -32,6 +32,9 @@ const SAFE_ID = /^[A-Za-z][\w-]{0,99}$/;
 
 export const isSafeId = (id) => typeof id === 'string' && SAFE_ID.test(id);
 
+// A plain object only: an element typed into a post with the same id as a global is not one.
+const isPlainObject = (value) => Boolean(value) && value.constructor === Object;
+
 const mountedEls = new WeakSet();
 const usedData = new WeakSet();
 
@@ -48,8 +51,8 @@ export const readAttributes = (el) => {
 	}
 
 	const viewers = window.bppivViewers;
-	const data = viewers && Object.prototype.hasOwnProperty.call(viewers, id) ? viewers[id] : null;
-	if (!data || typeof data !== 'object' || Array.isArray(data) || usedData.has(data)) {
+	const data = isPlainObject(viewers) && Object.prototype.hasOwnProperty.call(viewers, id) ? viewers[id] : null;
+	if (!isPlainObject(data) || usedData.has(data)) {
 		return null;
 	}
 

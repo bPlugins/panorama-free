@@ -37,7 +37,7 @@ $bppiv_avg_dwell = (float) $wpdb->get_var($wpdb->prepare('SELECT AVG(dwell_time)
 $bppiv_unique_hotspots = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(DISTINCT hotspot_label) FROM %i WHERE created_at >= %s AND event_type = %s AND hotspot_label != ''", $bppiv_logs_table, $bppiv_cutoff, 'hotspot_click'));
 // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
-$bppiv_avg_clicks_per_view = $bppiv_total_views > 0 ? round($bppiv_total_clicks / $bppiv_total_views, 1) : ($bppiv_total_clicks > 0 ? $bppiv_total_clicks : 0);
+$bppiv_avg_clicks_per_view = $bppiv_total_views > 0 ? round($bppiv_total_clicks / $bppiv_total_views, 1) : 0;
 
 ?>
 

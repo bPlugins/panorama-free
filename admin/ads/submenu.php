@@ -7,6 +7,7 @@ add_action('admin_menu', 'bppiv_add_submenu_page');
 add_action( 'admin_enqueue_scripts', 'bppiv_adminEnqueueScripts' );
 
 function bppiv_add_submenu_page(){
+    bppiv_redirect_freemius_pricing();
     add_submenu_page(
         'edit.php?post_type=bppiv-image-viewer',
         __( 'Help & Demos', 'panorama' ),
@@ -15,6 +16,16 @@ function bppiv_add_submenu_page(){
         'bppiv-support',
         'bppiv_dashboard_page'
     );
+}
+
+// Freemius' hidden pricing page loads data from its server. Its address opens the plugin's own Pricing tab, which makes
+// no request to another server.
+function bppiv_redirect_freemius_pricing(){
+    $page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    if ( 'panorama-pricing' === $page && current_user_can( 'manage_options' ) ) {
+        wp_safe_redirect( admin_url( 'edit.php?post_type=bppiv-image-viewer&page=bppiv-support#/pricing' ) );
+        exit;
+    }
 }
 
 function bppiv_dashboard_page(){ ?>

@@ -112,6 +112,8 @@ class registerPostType{
             ],
             'public' => true,
             'publicly_queryable' => false,
+            // These have no page of their own, so a menu link to one would lead nowhere.
+            'show_in_nav_menus' => false,
             'exclude_from_search' => true,
             'has_archive' => false,
             "show_in_rest" => true,
@@ -136,6 +138,8 @@ class registerPostType{
             ],
             'public' => true,
             'publicly_queryable' => false,
+            // These have no page of their own, so a menu link to one would lead nowhere.
+            'show_in_nav_menus' => false,
             'exclude_from_search' => true,
             'has_archive' => false,
             'show_in_rest' => true,

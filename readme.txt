@@ -181,6 +181,8 @@ This plugin bundles the following open-source libraries. All are GPL-compatible.
 * **npm libraries bundled in `build/`** (versions pinned in `package.json`): DOMPurify 3.5.2 (Apache 2.0 / MPL 2.0), Floating UI 0.27.20 (Product Spot tooltips), immer 11.2.26, dnd kit (core 6.3.1, sortable 10.0.0), React Router 7.18.8 (dashboard) and react-toastify 11.2.0 (WooCommerce Product Spot editor in the admin only). All MIT except DOMPurify.
 * **Icon sets of the icon picker** (`build/bpl-icons-*.js`, from bpl-tools): Bootstrap Icons 1.x (https://icons.getbootstrap.com, License: MIT), Font Awesome Free 6 icons (https://fontawesome.com, License: CC BY 4.0) and Lucide icons (https://lucide.dev, License: ISC).
 * **bpl-tools 2.3.0** — Shared editor and dashboard components. Source: https://github.com/bPlugins/bpl-tools. License: GPLv2 or later. When the plugin is built, the texts of these components get this plugin's text domain (`panorama`) so they can be translated (see `bin/add-text-domain-loader.js` on GitHub).
+* **Demo media** (`public/assets/demo/`): the demo image is "Golden Gate Hills" from Poly Haven (https://polyhaven.com/a/golden_gate_hills), CC0; the demo video is cut from NASA's "Fly Above Alaskan Glaciers in 360", public domain.
+* **Pictures in the editor and the dashboard** (the Product Spot theme previews and the dashboard picture): drawn by bPlugins for this plugin, GPLv2 or later.
 
 = Other Plugins by bPlugins =
 
@@ -286,9 +288,10 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 
 == Changelog ==
 
-= 1.9.4 - 31 Dec, 2026 =
+= 1.9.4 - 2 Jan, 2027 =
 * **Fix:** Panoramas show exactly the image you chose, also the original upload next to a scaled copy.
 * **Fix:** Image 3D panoramas made with version 1.7.3 or older keep their image when you edit them.
+* **Fix:** Virtual tours and product spots are no longer offered as menu links, as they have no page of their own.
 * **Tweak:** The notes about Pro name only what the free plugin does not have.
 
 = 1.9.3 - 26 Dec, 2026 =
