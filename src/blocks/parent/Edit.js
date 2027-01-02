@@ -1,6 +1,8 @@
-const { InnerBlocks, useBlockProps } = wp.blockEditor;
-const { useSelect, dispatch } = wp.data;
-const { useEffect } = wp.element;
+import { createBlock } from '@wordpress/blocks';
+import { InnerBlocks, useBlockProps } from '@wordpress/block-editor';
+import { dispatch, useSelect } from '@wordpress/data';
+import { useEffect } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
 
 const Edit = (props) => {
   const blockProps = useBlockProps();
@@ -13,14 +15,14 @@ const Edit = (props) => {
   useEffect(() => {
     if (isSelected) {
       // The Widgets editor has no core/edit-post store.
-      wp.data.dispatch("core/edit-post")?.openGeneralSidebar?.("edit-post/block");
+      dispatch("core/edit-post")?.openGeneralSidebar?.("edit-post/block");
     }
   }, [isSelected]);
 
   dispatch("core/block-editor").setTemplateValidity(true);
 
   const insertBlockType = (type) => {
-    const block = wp.blocks.createBlock(type === "bpgb/panorama" ? "bpgb/panorama" : `panorama/${type}`);
+    const block = createBlock(type === "bpgb/panorama" ? "bpgb/panorama" : `panorama/${type}`);
     return dispatch("core/block-editor").insertBlock(block, 0, clientId);
   };
 
@@ -36,7 +38,7 @@ const Edit = (props) => {
     return (
       <div {...blockProps}>
         <div className="bpl-panorama-editor">
-          <h2 className="panorama-title">Choose a viewer </h2>
+          <h2 className="panorama-title">{__('Choose a viewer', 'panorama')}</h2>
           <div className="panorama-buttons">
             <button
               className="panorama-button image-3d"
@@ -45,7 +47,7 @@ const Edit = (props) => {
               }}
             >
               <span className="icon">🧊</span>
-              <span className="text">Image 3D</span>
+              <span className="text">{__('Image 3D', 'panorama')}</span>
             </button>
             <button
               className="panorama-button image-360"
@@ -54,7 +56,7 @@ const Edit = (props) => {
               }}
             >
               <span className="icon">🌐</span>
-              <span className="text">Image 360°</span>
+              <span className="text">{__('Image 360°', 'panorama')}</span>
             </button>
 
             <button
@@ -64,7 +66,7 @@ const Edit = (props) => {
               }}
             >
               <span className="icon">🎥</span>
-              <span className="text">Video</span>
+              <span className="text">{__('Video', 'panorama')}</span>
             </button>
             <button
               className="panorama-button video-360"
@@ -73,7 +75,7 @@ const Edit = (props) => {
               }}
             >
               <span className="icon">🎬</span>
-              <span className="text"> Video 360°</span>
+              <span className="text">{__('Video 360°', 'panorama')}</span>
             </button>
             <button
               className="panorama-button google-street"
@@ -82,7 +84,7 @@ const Edit = (props) => {
               }}
             >
               <span className="icon">🗺️</span>
-              <span className="text">Google Street</span>
+              <span className="text">{__('Google Street', 'panorama')}</span>
             </button>
             <button
               className="panorama-button gutenberg-block"
@@ -91,7 +93,7 @@ const Edit = (props) => {
               }}
             >
               <span className="icon">🌄</span>
-              <span className="text">Panorama Gutenberg block</span>
+              <span className="text">{__('Panorama Gutenberg block', 'panorama')}</span>
             </button>
           </div>
           <InnerBlocks

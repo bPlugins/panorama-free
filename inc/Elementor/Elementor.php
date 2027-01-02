@@ -92,6 +92,7 @@ class Elementor {
 
 		if ( ! wp_style_is( 'bppiv-pannellum-css', 'registered' ) ) {
 			wp_register_style( 'bppiv-pannellum-css', BPPIV_PLUGIN_DIR . 'public/assets/css/library/pannellum.min.css', array(), '2.5.7' );
+			wp_add_inline_style( 'bppiv-pannellum-css', '.pnlm-container .pnlm-hotspot-base{left:0;right:auto}' );
 		}
 
 		wp_enqueue_script(

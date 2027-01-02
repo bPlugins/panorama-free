@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-$id = wp_unique_id( 'bppiv-image-360-' );
+$id = bppiv_viewer_id( 'bppiv-image-360-' );
 
 $bppiv_resolved_attributes = $attributes;
 if ( ! empty( $bppiv_resolved_attributes['imageUrl'] ) ) {

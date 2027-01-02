@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { useState, useEffect } from 'react';
 import { BlockEditorProvider, BlockInspector, BlockTools, WritingFlow, ObserveTyping, BlockList } from '@wordpress/block-editor';
 import { parse } from '@wordpress/blocks';
@@ -117,11 +118,11 @@ function BlockEditor() {
 
                 </BlockEditorProvider>
                 <p className="saveText" onClick={handleSaveClick} >
-                    {loading ? 'Saving...' : 'Save'}
+                    {loading ? __('Saving...', 'panorama') : __('Save', 'panorama')}
                 </p>
             </div>
             <div className="productPosition">
-                <p className="title">Product Spot Position</p>
+                <p className="title">{__('Product Spot Position', 'panorama')}</p>
                 <div className="options">
                     {["none", "top", "bottom", "replace"].map((pos) => (
                         <label
@@ -135,7 +136,7 @@ function BlockEditor() {
                                 checked={selectedSpotPosition === pos}
                                 onChange={(e) => setSelectedSpotPosition(e.target.value)}
                             />
-                            <span>{pos.charAt(0).toUpperCase() + pos.slice(1)}</span>
+                            <span>{{ none: __('None', 'panorama'), top: __('Top', 'panorama'), bottom: __('Bottom', 'panorama'), replace: __('Replace', 'panorama') }[pos]}</span>
                         </label>
                     ))}
                 </div>

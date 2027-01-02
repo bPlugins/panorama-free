@@ -11,7 +11,7 @@ jQuery(document).ready(function($) {
     if(!type) return;
     // Hide all groups first
     $('.bppiv-ctrl-image, .bppiv-ctrl-image360, .bppiv-ctrl-image-3d-val, .bppiv-ctrl-image-360-val, .bppiv-ctrl-video, .bppiv-ctrl-video-only, .bppiv-ctrl-video2, .bppiv-ctrl-video-val').hide();
-    $('.bppiv-pro-image, .bppiv-pro-image3d, .bppiv-pro-image360, .bppiv-pro-video, .bppiv-pro-video2').hide();
+    $('.bppiv-pro-image, .bppiv-pro-image360, .bppiv-pro-video2').hide();
 
     var isInitialViewOn = isSwitcherOn('initial_view');
     var isVideoInitialViewOn = isSwitcherOn('initial_view_video');
@@ -28,13 +28,10 @@ jQuery(document).ready(function($) {
     } else if (type === 'gstreet') {
       $('.bppiv-ctrl-image').show();
       if (isInitialViewOn) { $('.bppiv-ctrl-image-3d-val').show(); }
-      // Street View's only Pro option is the auto-rotation delay.
-      $('.bppiv-pro-image3d').show();
     } else if (type === 'video') {
       $('.bppiv-ctrl-video').show();
       $('.bppiv-ctrl-video-only').show();
       if (isVideoInitialViewOn) { $('.bppiv-ctrl-video-val').show(); }
-      $('.bppiv-pro-video').show();
     } else if (type === 'video2') {
       $('.bppiv-ctrl-video').show();
       $('.bppiv-ctrl-video2').show();
@@ -79,7 +76,7 @@ jQuery(document).ready(function ($) {
       var $list = $('<ol/>');
       $.each(help.steps, function (i, step) { $list.append($('<li/>').text(step)); });
       $box.append($list);
-      $box.append($('<p/>').text(help.example + ' ').append($('<code/>').text('https://www.google.com/maps/...panoid=JmSoPsBPhqWvaBmOqfFzgA')));
+      $box.append($('<p/>').text(help.example + ' ').append($('<code/>').text('https://www.google.com/maps/@...!1sJmSoPsBPhqWvaBmOqfFzgA!2e0...')));
       $box.append($('<p/>').text(help.idLabel + ' ').append($('<code/>').text('JmSoPsBPhqWvaBmOqfFzgA')));
       $box.append($('<button type="button" id="bppiv-pano-help-close" class="button"/>').text(help.close));
       $modal = $('<div id="bppiv-pano-help-modal"/>').append($box).appendTo('body');

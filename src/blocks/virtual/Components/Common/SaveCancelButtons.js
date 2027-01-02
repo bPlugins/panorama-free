@@ -1,18 +1,18 @@
-
+import { __ } from '@wordpress/i18n';
 const SaveCancelButtons = ({ onSave, onCancel, popupData }) => {
 
     return (
         <div className='saveAndCancelWrap'>
             {popupData.type && (
                 <button onClick={onSave} className="saveBtn" >
-                    {popupData.type === 'scene' ? 'Save Scene' : popupData.type === 'info' ? 'Save Info' : popupData.type === 'link' ? 'Save Link' : popupData.type === 'default-view' ? 'Save Default View' : 'Save'}
+                    {popupData.type === 'scene' ? __('Save Scene', 'panorama') : popupData.type === 'info' ? __('Save Info', 'panorama') : popupData.type === 'link' ? __('Save Link', 'panorama') : popupData.type === 'default-view' ? __('Save Default View', 'panorama') : __('Save', 'panorama')}
                 </button>
             )}
             <button
                 className="closeBtn"
                 onClick={onCancel}
             >
-                Cancel
+                {__('Cancel', 'panorama')}
             </button>
         </div>
     );

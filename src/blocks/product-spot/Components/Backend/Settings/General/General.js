@@ -68,7 +68,7 @@ const General = ({ attributes, setAttributes }) => {
             description: `hotspot description ${getNextId(hotspots)}`
           }}
           ItemSettings={HotspotItemPanel}
-          itemLabel="Spot"
+          itemLabel={__('Spot', 'panorama')}
         />
 
         {hotspots?.length > 0 && <Notice status='info' isIcon={true} className="bPlMT10">

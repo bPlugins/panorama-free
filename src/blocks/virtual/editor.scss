@@ -17,7 +17,7 @@ $primaryColor: #146EF5;
 
 // Hotspot popup: shown only in the editor, so it is not in the front-end CSS.
 .wp-block-panorama-virtual-tour {
-  .tourViewerWrapper {
+  .bppiv-tourViewerWrapper {
     .popupWrapper {
       position: absolute;
       top: 15px !important;
@@ -221,7 +221,7 @@ $primaryColor: #146EF5;
               text-align: left !important;
               font-size: 13px !important;
 
-              &.active {
+              &.bppiv-active {
                 background: rgb(30 144 255 / 30%) !important;
               }
 
@@ -238,12 +238,12 @@ $primaryColor: #146EF5;
                 border: 2px solid !important;
                 border-radius: 50% !important;
 
-                &.scene {
+                &.bppiv-scene {
                   border-color: #4CAF50 !important;
                   background-color: rgba(76, 175, 80, 0.1) !important;
                 }
 
-                &.info {
+                &.bppiv-info {
                   border-color: #2196F3 !important;
                   background-color: rgba(33, 150, 243, 0.1) !important;
                 }

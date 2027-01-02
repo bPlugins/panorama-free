@@ -221,11 +221,11 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
       )}
 
       <div style={{ marginTop: '10px' }}>
-        <label>HotSpots</label>
+        <label>{__('HotSpots', 'panorama')}</label>
         {hotspots?.map((val, i) =>
           <PanelRepeater
             className="bPlMT10"
-            title={`HotSpot - ${i + 1}`}
+            title={`${__('HotSpot', 'panorama')} - ${i + 1}`}
             index={i}
             handleDelete={handleDelete}
             handleCopy={handleCopy}
@@ -265,9 +265,9 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
               value={val?.type}
               onChange={(value) => updateHotspots(value, i, 'type')}
               options={[
-                { value: "scene", label: "Scene" },
-                { value: "info", label: "Info" },
-                { value: "link", label: "Link" },
+                { value: "scene", label: __('Scene', 'panorama') },
+                { value: "info", label: __('Info', 'panorama') },
+                { value: "link", label: __('Link', 'panorama') },
               ]}
             />
 
@@ -293,8 +293,8 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
                   value={val?.linkTarget || '_blank'}
                   onChange={(value) => updateHotspots(value, i, 'linkTarget')}
                   options={[
-                    { value: "_blank", label: "New Tab" },
-                    { value: "_self", label: "Same Tab" },
+                    { value: "_blank", label: __('New Tab', 'panorama') },
+                    { value: "_self", label: __('Same Tab', 'panorama') },
                   ]}
                 />
               </>
@@ -312,7 +312,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
             justifyContent: "center"
           }}
           onClick={addNewHotspot}
-        > Add New Hotspot</Button>
+        > {__('Add New Hotspot', 'panorama')}</Button>
       </div>
 
 

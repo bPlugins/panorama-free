@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import React, { useEffect } from "react";
 
 import SceneSelect from "./SceneSelect";
@@ -26,17 +27,17 @@ const SceneHotspotInput = ({ scenes, setAttributes,currentScene, popupData, setP
                 {hasHotspots && <TargetSelect {...{ scenes,popupData, setPopupData, hotspotData, isDropdownOpen, setIsDropdownOpen }} /> } 
 
                 <div className="input-container">
-                    <label htmlFor="hotspotText" className="input-label">Label : </label>
+                    <label htmlFor="hotspotText" className="input-label">{__('Label:', 'panorama')}</label>
                     <div>
                         <input
                             id="hotspotText"
                             type="text"
-                            placeholder="Input type text..."
+                            placeholder={__('Input text label...', 'panorama')}
                             value={popupData.text}
                             onChange={(e) => setPopupData({ ...popupData, text: e.target.value })}
                             className="input-field"
                         />
-                        <p className="input-description"> Enter a label </p>
+                        <p className="input-description">{__('Enter a label', 'panorama')}</p>
                     </div>
                 </div>
                 

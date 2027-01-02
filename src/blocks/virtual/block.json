@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "panorama/virtual-tour",
-	"version": "1.9.3",
+	"version": "1.9.4",
 	"title": "Virtual Tour",
 	"category": "widgets",
 	"description": "Create interactive 360° virtual tours with hotspots.",
@@ -15,6 +15,7 @@
 	"attributes": {
 		"align": {
 			"type": "string",
+			"enum": ["", "none", "left", "center", "right", "wide", "full"],
 			"default": "wide"
 		},
 		"scenes": {

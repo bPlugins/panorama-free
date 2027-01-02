@@ -10,6 +10,15 @@ class Blocks {
 	public function register() {
 		add_action( 'init', [ $this, 'bppiv_register_blocks' ] );
 		add_action( 'wp_loaded', [ $this, 'register_pro_block_placeholders' ] );
+		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue_pro_block_note' ] );
+	}
+
+	/**
+	 * Shows the note about Gallery and Tour 360° in the block editor too.
+	 */
+	public function enqueue_pro_block_note() {
+		wp_enqueue_script( 'bppiv-pro-block-note', BPPIV_PLUGIN_DIR . 'public/assets/js/pro-block-note.js', [ 'wp-hooks', 'wp-element', 'wp-components', 'wp-i18n' ], BPPIV_VERSION, true );
+		wp_set_script_translations( 'bppiv-pro-block-note', 'panorama', BPPIV_PATH . 'languages' );
 	}
 
 	/**
@@ -67,5 +76,10 @@ class Blocks {
 		}
 		register_block_type( BPPIV_PATH . 'build/blocks/virtual' );
 		register_block_type( BPPIV_PATH . 'build/blocks/product-spot' );
+
+		// A hotspot has its place on the picture, counted from the left, so this rule is not mirrored on right-to-left sites.
+		if ( is_rtl() ) {
+			wp_add_inline_style( 'psb-product-spot-style', '.wp-block-psb-product-spot .productSpotWrapper .productSpot .bppiv-hotspot{left:0;right:auto;transform:translate(-12px,-12px)}' );
+		}
 	}
 }

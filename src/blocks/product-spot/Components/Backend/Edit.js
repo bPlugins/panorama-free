@@ -34,7 +34,7 @@ const Edit = (props) => {
     <>
       {img?.url && <Settings {...settingprops} />}
 
-      {CPTType === "product_spot" && <ClipBoard {...{ shortcode, title: 'Product Spot' }} />}
+      {CPTType === "product_spot" && <ClipBoard {...{ shortcode, title: __('Product Spot', 'panorama') }} />}
 
       <div {...useBlockProps({ draggable: false })}>
         <Style {...{ attributes, id: `block-${clientId}`, device }} />

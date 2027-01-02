@@ -23,8 +23,8 @@ class BPPIV_MetaBox {
     }
   }
 
-  private function get_new_badge($text = 'NEW') {
-    return ' <span style="background:#146ef5;color:#fff;padding:2px 6px;border-radius:0;font-size:9px;font-weight:700;margin-left:5px;vertical-align:middle;display:inline-block;line-height:1.2;text-transform:uppercase;letter-spacing:0.5px;white-space:nowrap;">' . $text . '</span>';
+  private function get_new_badge($text = '') {
+    return ' <span style="background:#146ef5;color:#fff;padding:2px 6px;border-radius:0;font-size:9px;font-weight:700;margin-left:5px;vertical-align:middle;display:inline-block;line-height:1.2;text-transform:uppercase;letter-spacing:0.5px;white-space:nowrap;">' . esc_html( '' !== $text ? $text : __( 'NEW', 'panorama' ) ) . '</span>';
   }
 
   // private function get_upcoming_badge() {
@@ -63,7 +63,7 @@ class BPPIV_MetaBox {
         array(
           'id'           => 'panorama_format_360',
           'type'         => 'button_set',
-          'title'        => __('Panorama Format', 'panorama') . ' <span style="background:#146ef5;color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:0;text-transform:uppercase;line-height:1.2;display:inline-block;vertical-align:middle;letter-spacing:0.5px;margin-left:5px;">NEW</span>',
+          'title'        => __('Panorama Format', 'panorama') . ' <span style="background:#146ef5;color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:0;text-transform:uppercase;line-height:1.2;display:inline-block;vertical-align:middle;letter-spacing:0.5px;margin-left:5px;">' . esc_html__( 'NEW', 'panorama' ) . '</span>',
           'desc'         => __('Choose Equirectangular for standard 360° panoramic images, Cubemap to upload 6 cube face images, or Cylindrical for smartphone panoramas.', 'panorama'),
           'options'      => array(
             'equirectangular' => __('Equirectangular (Default)', 'panorama'),

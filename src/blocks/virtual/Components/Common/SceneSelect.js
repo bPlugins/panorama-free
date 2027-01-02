@@ -1,9 +1,10 @@
+import { __ } from '@wordpress/i18n';
 import { SelectControl } from '@wordpress/components';
 
 const SceneSelect = ({ scenes, popupData, setPopupData, hotspotData, setAttributes }) => {
     return (
         <div className='sceneWrapChild'>
-            <label htmlFor="hotspotText" className='label'>Scene : </label>
+            <label htmlFor="hotspotText" className='label'>{__('Scene:', 'panorama')}</label>
             <div>
                 <SelectControl
                     className="sceneSlBtn"
@@ -36,7 +37,7 @@ const SceneSelect = ({ scenes, popupData, setPopupData, hotspotData, setAttribut
                         };
                     })}
                 />
-                <p className="dropdown-label">Choose the Scene</p>
+                <p className="dropdown-label">{__('Choose the scene', 'panorama')}</p>
             </div>
         </div>
     );

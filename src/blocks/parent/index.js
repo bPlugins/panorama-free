@@ -1,6 +1,6 @@
 
-const { registerBlockType } = wp.blocks;
-const { InnerBlocks, useBlockProps } = wp.blockEditor;
+import { registerBlockType } from '@wordpress/blocks';
+import { InnerBlocks, useBlockProps } from '@wordpress/block-editor';
 import metadata from './block.json';
 import Edit from './Edit';
 import './parent.scss';

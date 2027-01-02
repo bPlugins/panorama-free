@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "panorama/video",
-  "version": "1.9.3",
+  "version": "1.9.4",
   "title": "Video",
   "category": "widgets",
   "description": "Interactive video Viewer for Panorama.",

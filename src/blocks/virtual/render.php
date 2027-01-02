@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-$id = wp_unique_id( 'bppiv-virtual-tour-' );
+$id = bppiv_viewer_id( 'bppiv-virtual-tour-' );
 
 $bppiv_resolved_attributes = $attributes;
 if ( ! empty( $bppiv_resolved_attributes['scenes'] ) && is_array( $bppiv_resolved_attributes['scenes'] ) ) {

@@ -21,15 +21,15 @@ const Style = ({ attributes: rawAttributes, id, device = "desktop" }) => {
 	const mainSl = `#${id}`;
 	const productSpotWrapperSl = `${mainSl} .productSpotWrapper`;
 	const productSpotSl = `${productSpotWrapperSl} .productSpot`;
-	const imageSl = `${productSpotSl} .image`;
-	const hotspotSl = `${productSpotSl} .hotspot`;
+	const imageSl = `${productSpotSl} .bppiv-image`;
+	const hotspotSl = `${productSpotSl} .bppiv-hotspot`;
 	const simpleInfoSl = `${productSpotSl} .simpleInfo`;
-	const infoSl = `${productSpotSl} .info`;
+	const infoSl = `${productSpotSl} .bppiv-info`;
 	const tippyInfoSl = `${productSpotSl} .bppiv-tooltip`;
-	const titleSl = `${productSpotSl} .title`;
-	const descSl = `${productSpotSl} .desc`;
+	const titleSl = `${productSpotSl} .bppiv-title`;
+	const descSl = `${productSpotSl} .bppiv-desc`;
 	const btnGroupSl = `${productSpotSl} .btnGroup`;
-	const iconSl = `${productSpotSl} .icon svg`;
+	const iconSl = `${productSpotSl} .bppiv-icon svg`;
 
 
 	const alignCSS = alignment === 'left' ? 'flex-start' : alignment === 'right' ? 'flex-end' : 'center';

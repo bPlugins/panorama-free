@@ -196,7 +196,13 @@ export const welcomeInfo = (adminUrl) => ({
 				__('<strong>Fix:</strong> Panoramas show exactly the image you chose, also the original upload next to a scaled copy.', 'panorama'),
 				__('<strong>Fix:</strong> Image 3D panoramas made with version 1.7.3 or older keep their image when you edit them.', 'panorama'),
 				__('<strong>Fix:</strong> Virtual tours and product spots are no longer offered as menu links, as they have no page of their own.', 'panorama'),
-				__('<strong>Tweak:</strong> The notes about Pro name only what the free plugin does not have.', 'panorama')
+				__('<strong>Tweak:</strong> The notes about Pro name only what the free plugin does not have.', 'panorama'),
+				__('<strong>Fix:</strong> Updating an old gallery or tour no longer deletes its pictures.', 'panorama'),
+				__('<strong>Fix:</strong> Hotspots are in the right place on right-to-left sites.', 'panorama'),
+				__('<strong>Fix:</strong> Viewers also start when a speed plugin delays the scripts.', 'panorama'),
+				__('<strong>Security:</strong> Settings are checked by type when saved, and saved tours and product spots are not listed for visitors.', 'panorama'),
+				__('<strong>Privacy:</strong> The deactivation form shows only after you opted in to Freemius.', 'panorama'),
+				__('<strong>Tweak:</strong> More texts can be translated. General class names of Product Spot and Virtual Tour start with "bppiv-"; update your own CSS if it uses the old names.', 'panorama')
 			]
 		},
 		{
@@ -204,7 +210,7 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '1.9.3 - 26 Dec, 2026',
 			list: [
 				__('<strong>Security:</strong> Viewer settings, styles and form data are sanitized, and output is escaped.', 'panorama'),
-				__('<strong>Removed:</strong> Gallery and Tour 360° moved to Panorama Pro; saved content is kept.', 'panorama'),
+				__('<strong>Removed:</strong> Gallery and Tour 360° are no longer in the free version and moved to Panorama Pro. Saved galleries and tours do not show without Pro; their settings are kept.', 'panorama'),
 				__('<strong>Update:</strong> Photo Sphere Viewer 5.15.1 replaces Panolens.js, three.js r117 and Video.js.', 'panorama'),
 				__('<strong>Update:</strong> Google Street View uses your own Google Maps API key.', 'panorama'),
 				__('<strong>Update:</strong> Font Awesome 7.3.1 and the latest libraries.', 'panorama'),

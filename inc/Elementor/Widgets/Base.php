@@ -217,6 +217,21 @@ abstract class Base extends Widget_Base {
 	}
 
 	/**
+	 * Name of an upload field for one face of a cube map.
+	 */
+	protected static function cube_face_label( $face ) {
+		$labels = array(
+			'front' => __( 'Front Face', 'panorama' ),
+			'right' => __( 'Right Face', 'panorama' ),
+			'back'  => __( 'Back Face', 'panorama' ),
+			'left'  => __( 'Left Face', 'panorama' ),
+			'up'    => __( 'Up Face', 'panorama' ),
+			'down'  => __( 'Down Face', 'panorama' ),
+		);
+		return esc_html( isset( $labels[ $face ] ) ? $labels[ $face ] : $face );
+	}
+
+	/**
 	 * Converts a slider value (array of size + unit) to a CSS length string.
 	 */
 	protected static function slider_to_css( $value ) {

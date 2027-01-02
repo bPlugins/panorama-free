@@ -33,7 +33,8 @@ const CustomItemsPanel = (properties) => {
     setAttributes({
       [arrKey]: [
         ...items.slice(0, index),
-        { ...items[index] },
+        // A copy needs its own scene name, or hotspots and the scene list mix up the two.
+        { ...items[index], tour_id: newItem.tour_id },
         ...items.slice(index),
       ],
     });

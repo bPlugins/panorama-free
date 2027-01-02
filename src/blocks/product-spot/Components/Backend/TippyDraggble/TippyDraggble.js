@@ -29,7 +29,7 @@ const TippyDraggble = ({
             bounds=".image"
             onStop={(e, data) => handleStop(e, data, hotspot.id)}
         >
-            <div className={`hotspot ${activeHotspot === hotspot.id ? 'activeHotspot' : ''}`}>
+            <div className={`bppiv-hotspot ${activeHotspot === hotspot.id ? 'activeHotspot' : ''}`}>
                 <HotspotTooltip
                     content={
                         <>
@@ -42,7 +42,7 @@ const TippyDraggble = ({
                 >
                     <div>
                         <span
-                            className="icon"                  
+                            className="bppiv-icon"                  
                             dangerouslySetInnerHTML={{ __html: sanitizeIcon(getSpotIcon(globalIcon)) }}
                         />
                         <span

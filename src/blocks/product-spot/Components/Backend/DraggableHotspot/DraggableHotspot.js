@@ -15,12 +15,12 @@ const DraggableHotspot = ({ attributes, hotspot, containerSize, boundsTarget = "
             onStop={(e, data) => handleStop(e, data, hotspot.id)}
         >
             <div
-                className={`hotspot ${activeHotspot === hotspot.id ? 'activeHotspot' : ''}`}
+                className={`bppiv-hotspot ${activeHotspot === hotspot.id ? 'activeHotspot' : ''}`}
                 onClick={() => setActiveHotspot(activeHotspot === hotspot.id ? null : hotspot.id)}
             >
 
                 <span
-                    className="icon"
+                    className="bppiv-icon"
                     dangerouslySetInnerHTML={{ __html: sanitizeIcon(getSpotIcon(globalIcon)) }}
                 />
 

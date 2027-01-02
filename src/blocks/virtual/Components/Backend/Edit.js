@@ -39,7 +39,7 @@ const Edit = (props) => {
     <>
       <Settings {...{ attributes, setAttributes, device, setCurrentScene }} />
 
-      {CTPType === "virtual_tour" && <ClipBoard {...{ shortcode, title: 'Virtual Tour' }} />}
+      {CTPType === "virtual_tour" && <ClipBoard {...{ shortcode, title: __('Virtual Tour', 'panorama') }} />}
 
       <div {...useBlockProps({ draggable: false })}>
 

@@ -9,7 +9,7 @@ const Title = ({ selectedHotspot = {}, setAttributes = () => { }, hotspots = [] 
             tagName="h3"
             value={title}
             onChange={(val) => updateHotspotField(hotspots, setAttributes, id, 'title', val)}
-            className="title"
+            className="bppiv-title"
         />
     )
 }

@@ -26,7 +26,7 @@ const General = ({ attributes, setAttributes }) => {
             }}
             onClick={() => setShowHelp(true)}
           >
-            How to find Panorama ID?
+            {__('How to find Panorama ID?', 'panorama')}
           </span>
         }
         value={panoId}
@@ -98,30 +98,30 @@ const General = ({ attributes, setAttributes }) => {
     {showHelp && (
       <div className="panorama-help-modal">
         <div className="content">
-          <h3>How to Find Google Street View Panorama ID</h3>
+          <h3>{__('How to Find Google Street View Panorama ID', 'panorama')}</h3>
 
           <ol>
-            <li>Open <b>Google Maps</b></li>
-            <li>Search your desired location</li>
-            <li>Drag the yellow Street View icon onto a road</li>
-            <li>When Street View opens, copy the browser URL</li>
-            <li>Find <b>panoid=</b> in the URL</li>
-            <li>Copy the text after <b>panoid=</b></li>
+            <li>{__('Open Google Maps', 'panorama')}</li>
+            <li>{__('Search your location', 'panorama')}</li>
+            <li>{__('Drag the yellow Street View icon onto a road', 'panorama')}</li>
+            <li>{__('Copy the URL from your browser', 'panorama')}</li>
+            <li>{__('Find !1s in the URL (older links: panoid=)', 'panorama')}</li>
+            <li>{__('Copy the text after it, up to the next !', 'panorama')}</li>
           </ol>
 
-          <p><b>Example URL:</b></p>
+          <p><b>{__('Example:', 'panorama')}</b></p>
           <code>
-            https://www.google.com/maps/...panoid=JmSoPsBPhqWvaBmOqfFzgA
+            https://www.google.com/maps/@...!1sJmSoPsBPhqWvaBmOqfFzgA!2e0...
           </code>
 
-          <p><b>Panorama ID:</b></p>
+          <p><b>{__('Panorama ID:', 'panorama')}</b></p>
           <code>JmSoPsBPhqWvaBmOqfFzgA</code>
 
           <button
             className="close"
             onClick={() => setShowHelp(false)}
           >
-            Close
+            {__('Close', 'panorama')}
           </button>
         </div>
       </div>

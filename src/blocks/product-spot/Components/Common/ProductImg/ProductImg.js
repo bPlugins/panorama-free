@@ -4,7 +4,7 @@ const ProductImg = ({ imageRef, img = {} }) => {
         <img ref={imageRef}
             src={img?.url}
             alt={img?.alt || 'product-image'}
-            className="image"
+            className="bppiv-image"
         />
     )
 }

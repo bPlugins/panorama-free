@@ -78,8 +78,7 @@ class Image360 extends Base {
 			$this->add_control(
 				'cube_' . $face,
 				array(
-					/* translators: %s: cube face name, e.g. Front. */
-					'label'     => sprintf( esc_html__( '%s Face', 'panorama' ), ucfirst( $face ) ),
+					'label'     => self::cube_face_label( $face ),
 					'type'      => Controls_Manager::MEDIA,
 					'default'   => array( 'url' => '' ),
 					'condition' => array( 'panorama_format' => 'cubemap' ),

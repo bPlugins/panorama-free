@@ -3,7 +3,7 @@
   "apiVersion": 3,
   "name": "bpgb/panorama",
   "title": "Panorama - Gutenberg Block",
-  "version": "1.9.3",
+  "version": "1.9.4",
   "description": "Panoramic 360 Degree Views.",
   "category": "widgets",
   "keywords": [
@@ -18,7 +18,8 @@
       "default": ""
     },
     "align": {
-      "type": "string"
+      "type": "string",
+      "enum": ["", "none", "left", "center", "right", "wide", "full"]
     },
     "cId": {
       "type": "string",

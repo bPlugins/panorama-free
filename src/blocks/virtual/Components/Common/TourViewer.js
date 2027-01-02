@@ -359,9 +359,9 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, editorParts 
     return (
         <div ref={tourWrapperRef} className={`bpgb-virtual-tour-wrapper${isFullscreen ? ' is-fullscreen' : ''}`} style={{ width: '100%', height: '100%', position: 'relative' }}>
             {tabSl === "index" ? <>
-                <div className='tourBody'>
-                    <div className='tourViewerWrapper'>
-                        <div className='tourViewer'>
+                <div className='bppiv-tourBody'>
+                    <div className='bppiv-tourViewerWrapper'>
+                        <div className='bppiv-tourViewer'>
                             {renderSceneViewer()}
                         </div>
                     </div>
@@ -369,10 +369,10 @@ const TourViewer = ({ attributes, setAttributes, isBackend = false, editorParts 
                 </div>
             </>
                 :
-                <div className='tourViewerWrapper'>
-                    <div className='tourViewer'>
+                <div className='bppiv-tourViewerWrapper'>
+                    <div className='bppiv-tourViewer'>
                         {renderSceneViewer()}
-                        {isShowSceneHotspot && <div className='hambergerMenu' onClick={() => setIsHamMenuOpen(!isHamMenuOpen)}>{hambergerMenu}</div>}
+                        {isShowSceneHotspot && <div className='bppiv-hambergerMenu' onClick={() => setIsHamMenuOpen(!isHamMenuOpen)}>{hambergerMenu}</div>}
                         {(isShowSceneHotspot && isHamMenuOpen) && <HotspotList {...{ scenes, viewerRef, setIsHamMenuOpen, currentScene }} />}
                     </div>
                 </div>

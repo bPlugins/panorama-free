@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-02T05:45:52+00:00\n"
+"POT-Creation-Date: 2027-01-02T09:52:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: panorama\n"
@@ -42,6 +42,18 @@ msgstr ""
 #: admin/ads/submenu.php:13
 #: admin/ads/submenu.php:14
 msgid "Help & Demos"
+msgstr ""
+
+#: inc/Analytics/AnalyticsManager.php:113
+msgid "Invalid event type"
+msgstr ""
+
+#: inc/Analytics/AnalyticsManager.php:117
+msgid "Invalid dwell time"
+msgstr ""
+
+#: inc/Analytics/AnalyticsManager.php:127
+msgid "Too many requests"
 msgstr ""
 
 #: inc/Analytics/AnalyticsManager.php:154
@@ -114,15 +126,21 @@ msgstr ""
 msgid "AVG. ENGAGEMENT TIME"
 msgstr ""
 
+#. translators: %s: number of seconds.
 #: inc/Analytics/templates/analytics-page.php:114
+#, php-format
+msgid "%ss"
+msgstr ""
+
+#: inc/Analytics/templates/analytics-page.php:117
 msgid "Active 360 view duration"
 msgstr ""
 
-#: inc/Analytics/templates/analytics-page.php:120
+#: inc/Analytics/templates/analytics-page.php:123
 msgid "The engagement trend chart, top clicked hotspots, content performance table, live activity stream, WooCommerce cart metrics and CSV export are available in Panorama Pro."
 msgstr ""
 
-#: inc/Analytics/templates/analytics-page.php:121
+#: inc/Analytics/templates/analytics-page.php:124
 msgid "Learn more"
 msgstr ""
 
@@ -131,36 +149,37 @@ msgid "Help &amp; Demos"
 msgstr ""
 
 #: inc/Base/Ajax.php:21
-#: inc/Base/Ajax.php:54
+#: inc/Base/Ajax.php:59
 msgid "Invalid security token."
 msgstr ""
 
 #: inc/Base/Ajax.php:25
-#: inc/Base/Ajax.php:59
+#: inc/Base/Ajax.php:64
 msgid "You do not have permission to manage options."
 msgstr ""
 
-#: inc/Base/Ajax.php:34
-msgid "The API key is removed. Street View viewers show a notice until a key is set."
-msgstr ""
-
-#: inc/Base/Ajax.php:39
+#: inc/Base/Ajax.php:30
+#: inc/Base/Ajax.php:44
 msgid "This does not look like a Google API key. It has only letters, digits, \"-\" and \"_\"."
 msgstr ""
 
-#: inc/Base/Ajax.php:46
+#: inc/Base/Ajax.php:39
+msgid "The API key is removed. Street View viewers show a notice until a key is set."
+msgstr ""
+
+#: inc/Base/Ajax.php:51
 msgid "API key saved."
 msgstr ""
 
-#: inc/Base/Ajax.php:71
+#: inc/Base/Ajax.php:76
 msgid "Data will be deleted on uninstall."
 msgstr ""
 
-#: inc/Base/Ajax.php:72
+#: inc/Base/Ajax.php:77
 msgid "Data will be preserved on uninstall."
 msgstr ""
 
-#: inc/Base/Blocks.php:41
+#: inc/Base/Blocks.php:50
 msgid "This Gallery or Tour 360° block is part of Panorama Pro, so it is not shown. Its settings are kept."
 msgstr ""
 
@@ -219,26 +238,26 @@ msgstr ""
 msgid "The demo file could not be copied."
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:86
+#: inc/Base/EnqueueAssets.php:99
 #: build/blocks/index.js:215
 #: build/blocks/index.js:217
 msgid "Copied!"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:87
+#: inc/Base/EnqueueAssets.php:100
 #: build/admin-post.js:1
 msgid "Press Ctrl+C to copy"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:88
+#: inc/Base/EnqueueAssets.php:101
 msgid "Type:"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:89
+#: inc/Base/EnqueueAssets.php:102
 msgid "Change the panorama type in Configuration"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:90
+#: inc/Base/EnqueueAssets.php:103
 #: inc/Elementor/Widgets/Image3D.php:49
 #: inc/Elementor/Widgets/Image360.php:65
 #: inc/Elementor/Widgets/ProductSpot.php:43
@@ -248,52 +267,62 @@ msgstr ""
 msgid "Image"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:91
+#: inc/Base/EnqueueAssets.php:104
 #: inc/Elementor/Widgets/Video360.php:46
 #: build/admin-dashboard.js:145
 msgid "360° Video"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:99
+#: inc/Base/EnqueueAssets.php:112
+#: build/blocks/index.js:58
 msgid "How to Find Google Street View Panorama ID"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:101
+#: inc/Base/EnqueueAssets.php:114
+#: build/blocks/index.js:58
 msgid "Open Google Maps"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:102
+#: inc/Base/EnqueueAssets.php:115
+#: build/blocks/index.js:58
 msgid "Search your location"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:103
+#: inc/Base/EnqueueAssets.php:116
+#: build/blocks/index.js:58
 msgid "Drag the yellow Street View icon onto a road"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:104
+#: inc/Base/EnqueueAssets.php:117
+#: build/blocks/index.js:58
 msgid "Copy the URL from your browser"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:105
-msgid "Find panoid= in the URL"
+#: inc/Base/EnqueueAssets.php:118
+#: build/blocks/index.js:58
+msgid "Find !1s in the URL (older links: panoid=)"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:106
-msgid "Copy the text after panoid="
+#: inc/Base/EnqueueAssets.php:119
+#: build/blocks/index.js:58
+msgid "Copy the text after it, up to the next !"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:108
+#: inc/Base/EnqueueAssets.php:121
+#: build/blocks/index.js:58
 msgid "Example:"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:109
+#: inc/Base/EnqueueAssets.php:122
+#: build/blocks/index.js:59
 msgid "Panorama ID:"
 msgstr ""
 
-#: inc/Base/EnqueueAssets.php:110
-#: inc/Base/registerPostType.php:315
+#: inc/Base/EnqueueAssets.php:123
+#: inc/Base/registerPostType.php:321
 #: build/blocks/gutenberg-block/view.js:6
 #: build/blocks/image-3d/view.js:8
+#: build/blocks/index.js:59
 #: build/blocks/index.js:105
 #: build/blocks/video-360/view.js:8
 #: build/blocks/video/view.js:8
@@ -354,432 +383,465 @@ msgstr ""
 msgid "Choose a panorama type and add an image or video to see the preview."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:62
+#: inc/Base/MetaboxLayout.php:130
 msgid "What to show: a 3D image, a 360° image or video or a Google Street View."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:63
+#: inc/Base/MetaboxLayout.php:131
 msgid "The image to show. Upload one or choose it from the Media Library."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:64
+#: inc/Base/MetaboxLayout.php:132
 msgid "Equirectangular for a normal 360° photo, Cubemap for 6 cube face images, Cylindrical for a phone panorama."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:65
+#: inc/Base/MetaboxLayout.php:133
 msgid "How many degrees the image covers left to right. A full 360° photo is 360."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:66
+#: inc/Base/MetaboxLayout.php:134
 msgid "How many degrees the image covers top to bottom. A full 360° photo is 180."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:67
+#: inc/Base/MetaboxLayout.php:135
 msgid "Moves a partial panorama up or down, in degrees. Usually 0."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:68
+#: inc/Base/MetaboxLayout.php:136
 msgid "The 360° (equirectangular) photo to show. Upload it or paste an image link."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:69
+#: inc/Base/MetaboxLayout.php:137
 msgid "The cube face that looks forward."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:70
+#: inc/Base/MetaboxLayout.php:138
 msgid "The cube face on the right."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:71
+#: inc/Base/MetaboxLayout.php:139
 msgid "The cube face behind the viewer."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:72
+#: inc/Base/MetaboxLayout.php:140
 msgid "The cube face on the left."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:73
+#: inc/Base/MetaboxLayout.php:141
 msgid "The cube face above the viewer (sky or ceiling)."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:74
+#: inc/Base/MetaboxLayout.php:142
 msgid "The cube face below the viewer (floor or ground)."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:75
+#: inc/Base/MetaboxLayout.php:143
 msgid "The 360° video to play. Upload one or choose it from the Media Library."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:76
+#: inc/Base/MetaboxLayout.php:144
 msgid "The ID of the Google Street View panorama to show."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:77
+#: inc/Base/MetaboxLayout.php:145
 msgid "Width of the viewer, e.g. 100% or 800px."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:78
+#: inc/Base/MetaboxLayout.php:146
 msgid "Height of the viewer."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:79
+#: inc/Base/MetaboxLayout.php:147
 msgid "Places the viewer on the left, center or right of the page."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:80
+#: inc/Base/MetaboxLayout.php:148
 msgid "The view turns by itself after the page loads."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:81
+#: inc/Base/MetaboxLayout.php:149
 msgid "How fast the view turns. A negative value turns the other way."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:82
+#: inc/Base/MetaboxLayout.php:150
 msgid "Hides the built-in zoom and fullscreen buttons."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:83
+#: inc/Base/MetaboxLayout.php:151
 msgid "Choose the angle and zoom the panorama opens with."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:84
+#: inc/Base/MetaboxLayout.php:152
 msgid "Opening angle and zoom: Pitch = up/down, Yaw = left/right, HFOV = zoom (smaller is closer)."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:85
-#: inc/Base/MetaboxLayout.php:87
+#: inc/Base/MetaboxLayout.php:153
+#: inc/Base/MetaboxLayout.php:155
 msgid "Opening position: X = left/right, Y = up/down, Z = zoom."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:86
+#: inc/Base/MetaboxLayout.php:154
 msgid "Choose the angle and zoom the video opens with."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:88
+#: inc/Base/MetaboxLayout.php:156
 msgid "Phone and tablet visitors can look around by tilting their device."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:89
-#: inc/Base/MetaboxLayout.php:91
+#: inc/Base/MetaboxLayout.php:157
+#: inc/Base/MetaboxLayout.php:159
 msgid "The video starts playing by itself. Browsers allow this only when the video is muted."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:90
+#: inc/Base/MetaboxLayout.php:158
 msgid "The video starts without sound. Needed for Auto Play."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:92
+#: inc/Base/MetaboxLayout.php:160
 msgid "The video starts again when it ends."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:93
+#: inc/Base/MetaboxLayout.php:161
 msgid "Shows the video control bar."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:94
+#: inc/Base/MetaboxLayout.php:162
 msgid "Shows a volume button and slider, so visitors can turn the sound up or down."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:95
+#: inc/Base/MetaboxLayout.php:163
 #: inc/metabox-options-free.php:318
 msgid "The volume the video starts at. Visitors can change it with the volume control."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:96
+#: inc/Base/MetaboxLayout.php:164
 msgid "Shows the play/pause button."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:97
+#: inc/Base/MetaboxLayout.php:165
 msgid "Shows the bar to jump to any part of the video."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:98
+#: inc/Base/MetaboxLayout.php:166
 msgid "Shows the volume button."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:129
+#: inc/Base/MetaboxLayout.php:197
 msgid "Show a 360° image or a video on the product page."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:131
+#: inc/Base/MetaboxLayout.php:199
 msgid "The 360° (equirectangular) photo of the product. Upload it or paste an image link."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:141
+#: inc/Base/MetaboxLayout.php:209
 msgid "The video of the product. Upload one or choose it from the Media Library."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:142
+#: inc/Base/MetaboxLayout.php:210
 msgid "Turn on for a 360° video, so visitors can drag to look around."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:143
+#: inc/Base/MetaboxLayout.php:211
 msgid "Where the viewer shows on the product page: above or below the product images, instead of the main image, or in a \"360° View\" tab. \"None\" does not show the viewer on the product page."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:146
+#: inc/Base/MetaboxLayout.php:214
 msgid "Shows the zoom and fullscreen buttons on the viewer."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:151
+#: inc/Base/MetaboxLayout.php:219
 msgid "Shows the play, progress and volume controls on the video."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:152
+#: inc/Base/MetaboxLayout.php:220
 msgid "A title shown in the top-left corner of the viewer."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:153
+#: inc/Base/MetaboxLayout.php:221
 msgid "A credit name shown under the title."
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:179
-#: inc/Base/MetaboxLayout.php:189
+#: inc/Base/MetaboxLayout.php:249
+#: inc/Base/MetaboxLayout.php:259
 #: inc/metabox-options-free.php:36
 msgid "Configuration"
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:180
-#: inc/Base/MetaboxLayout.php:190
+#: inc/Base/MetaboxLayout.php:250
+#: inc/Base/MetaboxLayout.php:260
 #: inc/metabox-options-free.php:189
 msgid "Rotation & Controls"
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:181
+#: inc/Base/MetaboxLayout.php:251
 #: inc/metabox-options-free.php:426
 msgid "Dimensions"
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:182
+#: inc/Base/MetaboxLayout.php:252
 msgid "Styles"
 msgstr ""
 
-#: inc/Base/MetaboxLayout.php:191
+#: inc/Base/MetaboxLayout.php:261
 msgid "Title & Author"
-msgstr ""
-
-#: inc/Base/registerPostType.php:68
-#: inc/Base/registerPostType.php:69
-#: inc/Base/registerPostType.php:70
-#: inc/Elementor/Elementor.php:52
-msgid "Panorama Viewer"
 msgstr ""
 
 #: inc/Base/registerPostType.php:71
 #: inc/Base/registerPostType.php:72
-#: inc/Base/registerPostType.php:104
-#: inc/Base/registerPostType.php:130
+#: inc/Base/registerPostType.php:73
+#: inc/Elementor/Elementor.php:52
+msgid "Panorama Viewer"
+msgstr ""
+
+#: inc/Base/registerPostType.php:74
+#: inc/Base/registerPostType.php:75
+#: inc/Base/registerPostType.php:107
+#: inc/Base/registerPostType.php:135
 #: build/admin-dashboard.js:147
 #: build/blocks/index.js:148
+#: build/blocks/index.js:149
 #: build/blocks/index.js:289
 msgid "Add New"
 msgstr ""
 
-#: inc/Base/registerPostType.php:73
+#: inc/Base/registerPostType.php:76
 msgid "New Panorama "
 msgstr ""
 
-#: inc/Base/registerPostType.php:74
+#: inc/Base/registerPostType.php:77
 msgid "Edit Panorama "
 msgstr ""
 
-#: inc/Base/registerPostType.php:75
+#: inc/Base/registerPostType.php:78
 msgid "View Panorama "
 msgstr ""
 
-#: inc/Base/registerPostType.php:76
+#: inc/Base/registerPostType.php:79
 #: build/admin-dashboard.js:149
 msgid "All Panoramas"
 msgstr ""
 
-#: inc/Base/registerPostType.php:77
+#: inc/Base/registerPostType.php:80
 msgid "Sorry, we couldn't find the Panorama you are looking for."
 msgstr ""
 
-#: inc/Base/registerPostType.php:81
+#: inc/Base/registerPostType.php:84
 msgid "Panorama Options."
 msgstr ""
 
-#: inc/Base/registerPostType.php:102
+#: inc/Base/registerPostType.php:105
 #: inc/Elementor/Widgets/VirtualTour.php:28
 msgid "360° Virtual Tour"
 msgstr ""
 
-#: inc/Base/registerPostType.php:103
+#: inc/Base/registerPostType.php:106
 #: build/admin-dashboard.js:145
+#: build/blocks/index.js:329
 msgid "Virtual Tour"
 msgstr ""
 
-#: inc/Base/registerPostType.php:105
+#: inc/Base/registerPostType.php:108
 msgid "Add New Tour"
 msgstr ""
 
-#: inc/Base/registerPostType.php:106
+#: inc/Base/registerPostType.php:109
 msgid "Edit Tour"
 msgstr ""
 
-#: inc/Base/registerPostType.php:107
+#: inc/Base/registerPostType.php:110
 msgid "There was no tour please add one"
 msgstr ""
 
-#: inc/Base/registerPostType.php:108
+#: inc/Base/registerPostType.php:111
 msgid "Search Tour"
 msgstr ""
 
-#: inc/Base/registerPostType.php:109
+#: inc/Base/registerPostType.php:112
 msgid "View Tour"
 msgstr ""
 
-#: inc/Base/registerPostType.php:110
+#: inc/Base/registerPostType.php:113
 msgid "No Tour found in trash"
 msgstr ""
 
-#: inc/Base/registerPostType.php:111
+#: inc/Base/registerPostType.php:114
 msgid "Tour updated"
 msgstr ""
 
-#: inc/Base/registerPostType.php:128
-#: inc/Base/registerPostType.php:129
+#: inc/Base/registerPostType.php:133
+#: inc/Base/registerPostType.php:134
 #: inc/Elementor/Widgets/ProductSpot.php:21
 #: product-spot.php:247
 #: build/admin-dashboard.js:146
+#: build/blocks/index.js:219
 msgid "Product Spot"
 msgstr ""
 
-#: inc/Base/registerPostType.php:131
+#: inc/Base/registerPostType.php:136
 msgid "Add New Product Spot"
 msgstr ""
 
-#: inc/Base/registerPostType.php:132
+#: inc/Base/registerPostType.php:137
 msgid "Edit Product Spot"
 msgstr ""
 
-#: inc/Base/registerPostType.php:133
+#: inc/Base/registerPostType.php:138
 msgid "There was no product spot please add one"
 msgstr ""
 
-#: inc/Base/registerPostType.php:134
+#: inc/Base/registerPostType.php:139
 msgid "Search Product Spot"
 msgstr ""
 
-#: inc/Base/registerPostType.php:135
+#: inc/Base/registerPostType.php:140
 msgid "View Product Spot"
 msgstr ""
 
-#: inc/Base/registerPostType.php:136
+#: inc/Base/registerPostType.php:141
 msgid "No Product Spot found in trash"
 msgstr ""
 
-#: inc/Base/registerPostType.php:137
+#: inc/Base/registerPostType.php:142
 msgid "Product Spot updated"
 msgstr ""
 
-#: inc/Base/registerPostType.php:208
-#: inc/Base/registerPostType.php:224
-#: inc/Base/registerPostType.php:292
+#: inc/Base/registerPostType.php:214
+#: inc/Base/registerPostType.php:230
+#: inc/Base/registerPostType.php:298
 #: product-spot.php:369
 #: build/admin-dashboard.js:145
 #: build/admin-dashboard.js:147
 msgid "Shortcode"
 msgstr ""
 
-#: inc/Base/registerPostType.php:209
-#: inc/Base/registerPostType.php:225
+#: inc/Base/registerPostType.php:215
+#: inc/Base/registerPostType.php:231
 #: product-spot.php:370
 msgid "Date"
 msgstr ""
 
-#: inc/Base/registerPostType.php:217
-#: inc/Base/registerPostType.php:233
+#: inc/Base/registerPostType.php:223
+#: inc/Base/registerPostType.php:239
 #: product-spot.php:378
 #: build/admin-post.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: inc/Base/registerPostType.php:293
+#: inc/Base/registerPostType.php:299
 msgid "Paste it in any post or page."
 msgstr ""
 
-#: inc/Base/registerPostType.php:295
+#: inc/Base/registerPostType.php:301
 msgid "Click to select"
 msgstr ""
 
-#: inc/Base/registerPostType.php:298
+#: inc/Base/registerPostType.php:304
 msgid "Copy"
 msgstr ""
 
-#: inc/Base/registerPostType.php:304
+#: inc/Base/registerPostType.php:310
 #: build/blocks/index.js:215
 msgid "Embed"
 msgstr ""
 
-#: inc/Base/registerPostType.php:305
+#: inc/Base/registerPostType.php:311
 msgid "Show this panorama on other websites."
 msgstr ""
 
-#: inc/Base/registerPostType.php:308
+#: inc/Base/registerPostType.php:314
 msgid "Get Embed Code"
 msgstr ""
 
-#: inc/Base/registerPostType.php:316
+#: inc/Base/registerPostType.php:322
 msgid "Embed Panorama"
 msgstr ""
 
-#: inc/Base/registerPostType.php:317
+#: inc/Base/registerPostType.php:323
 msgid "Copy this code and paste it into an HTML or Custom HTML block on any website."
 msgstr ""
 
-#: inc/Base/registerPostType.php:323
+#: inc/Base/registerPostType.php:329
 #: build/blocks/index.js:217
 msgid "Copy Embed Code"
 msgstr ""
 
-#: inc/Base/registerPostType.php:326
+#: inc/Base/registerPostType.php:332
 msgid "<strong>Note:</strong> For Video 360°, the iframe and the height-resizer script work together. If the video looks misaligned on your page, wrap both inside a <code>&lt;div&gt;</code> container."
 msgstr ""
 
-#: inc/Base/registerPostType.php:328
+#: inc/Base/registerPostType.php:334
 msgid "<strong>Note:</strong> If the panorama looks misaligned on your page, wrap the iframe inside a <code>&lt;div&gt;</code> container. This fixes alignment in some editors."
 msgstr ""
 
-#: inc/Base/registerPostType.php:330
+#: inc/Base/registerPostType.php:336
 msgid "<strong>Note:</strong> If the embedded panorama does not show, go to <em>Settings → Permalinks</em> in your WordPress dashboard and click <em>Save Changes</em> to refresh the URLs."
 msgstr ""
 
 #. translators: %s: Rating URL.
-#: inc/Base/registerPostType.php:343
+#: inc/Base/registerPostType.php:349
 #, php-format
 msgid "If you like <strong> Panorama Viewer </strong> please leave us a <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">&#9733;&#9733;&#9733;&#9733;&#9733;</a> rating. Your Review is very important to us as it helps us to grow more. "
 msgstr ""
 
-#: inc/Base/registerPostType.php:359
+#: inc/Base/registerPostType.php:365
 #: build/admin-dashboard.js:142
+#: build/blocks/index.js:327
+#: build/dashboardBlockEditor.js:37
 msgid "Save"
 msgstr ""
 
-#: inc/Base/registerPostType.php:368
+#: inc/Base/registerPostType.php:374
 msgid "Shortcode updated "
+msgstr ""
+
+#: inc/Base/SavedItemsRestController.php:32
+msgid "Sorry, you are not allowed to read these items."
 msgstr ""
 
 #: inc/Elementor/Widgets/Base.php:48
 msgid "Select a media file to display the panorama."
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:279
+#: inc/Elementor/Widgets/Base.php:224
+msgid "Front Face"
+msgstr ""
+
+#: inc/Elementor/Widgets/Base.php:225
+msgid "Right Face"
+msgstr ""
+
+#: inc/Elementor/Widgets/Base.php:226
+msgid "Back Face"
+msgstr ""
+
+#: inc/Elementor/Widgets/Base.php:227
+msgid "Left Face"
+msgstr ""
+
+#: inc/Elementor/Widgets/Base.php:228
+msgid "Up Face"
+msgstr ""
+
+#: inc/Elementor/Widgets/Base.php:229
+msgid "Down Face"
+msgstr ""
+
+#: inc/Elementor/Widgets/Base.php:294
 #: inc/Elementor/Widgets/VirtualTour.php:288
 msgid "Media Library"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:283
+#: inc/Elementor/Widgets/Base.php:298
 #: inc/Elementor/Widgets/VirtualTour.php:292
 msgid "External URL"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:331
+#: inc/Elementor/Widgets/Base.php:346
 msgid "Layout"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:339
+#: inc/Elementor/Widgets/Base.php:354
 #: inc/Elementor/Widgets/ProductSpot.php:276
 #: inc/metabox-options-free.php:433
 #: build/blocks/index.js:99
@@ -792,7 +854,7 @@ msgstr ""
 msgid "Width"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:355
+#: inc/Elementor/Widgets/Base.php:370
 #: inc/Elementor/Widgets/ProductSpot.php:277
 #: inc/metabox-options-free.php:441
 #: build/blocks/index.js:99
@@ -803,48 +865,53 @@ msgstr ""
 msgid "Height"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:370
+#: inc/Elementor/Widgets/Base.php:385
 #: inc/Elementor/Widgets/ProductSpot.php:115
 msgid "Alignment"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:374
+#: inc/Elementor/Widgets/Base.php:389
 #: inc/Elementor/Widgets/ProductSpot.php:119
 #: inc/Elementor/Widgets/VirtualTour.php:140
 #: inc/metabox-options-free.php:452
 #: build/blocks/index.js:68
+#: build/blocks/index.js:301
 msgid "Left"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:378
+#: inc/Elementor/Widgets/Base.php:393
 #: inc/Elementor/Widgets/ProductSpot.php:123
 #: inc/metabox-options-free.php:452
 msgid "Center"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:382
+#: inc/Elementor/Widgets/Base.php:397
 #: inc/Elementor/Widgets/ProductSpot.php:127
 #: inc/Elementor/Widgets/VirtualTour.php:144
 #: inc/metabox-options-free.php:452
 #: build/blocks/index.js:68
+#: build/blocks/index.js:301
 msgid "Right"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:422
+#: inc/Elementor/Widgets/Base.php:437
 msgid "Custom Initial View"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:426
+#: inc/Elementor/Widgets/Base.php:441
 msgid "Rotate the preview to the view you want and click \"Set as Initial View\", or type the values below."
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:465
+#: inc/Elementor/Widgets/Base.php:480
 msgid "Pro Features"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:472
+#: inc/Elementor/Widgets/Base.php:487
 #: inc/Elementor/Widgets/Video.php:95
+#: inc/metabox-options-free.php:27
+#: inc/metabox-options-free.php:66
 #: inc/metabox-options-free.php:492
+#: inc/Woocommerce/ProductMeta.php:25
 #: build/blocks/index.js:135
 #: build/blocks/index.js:138
 #: build/blocks/index.js:222
@@ -853,18 +920,18 @@ msgstr ""
 msgid "NEW"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:482
+#: inc/Elementor/Widgets/Base.php:497
 #: inc/metabox-options-free.php:477
 msgid "Panorama Pro adds:"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:485
+#: inc/Elementor/Widgets/Base.php:500
 #: inc/metabox-options-free.php:500
 #: inc/Woocommerce/ProductMeta.php:167
 msgid "Learn more about Pro"
 msgstr ""
 
-#: inc/Elementor/Widgets/Base.php:486
+#: inc/Elementor/Widgets/Base.php:501
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -915,7 +982,7 @@ msgstr ""
 
 #: inc/Elementor/Widgets/GoogleStreet.php:64
 #: inc/Elementor/Widgets/Image3D.php:55
-#: inc/Elementor/Widgets/Image360.php:132
+#: inc/Elementor/Widgets/Image360.php:131
 #: inc/Elementor/Widgets/Video.php:55
 #: inc/Elementor/Widgets/Video360.php:55
 msgid "Viewer Settings"
@@ -923,10 +990,11 @@ msgstr ""
 
 #: inc/Elementor/Widgets/GoogleStreet.php:70
 #: inc/Elementor/Widgets/Image3D.php:61
-#: inc/Elementor/Widgets/Image360.php:138
+#: inc/Elementor/Widgets/Image360.php:137
 #: inc/Elementor/Widgets/VirtualTour.php:160
 #: inc/metabox-options-free.php:196
 #: build/blocks/index.js:57
+#: build/blocks/index.js:115
 #: build/blocks/index.js:125
 #: build/blocks/index.js:137
 #: build/blocks/index.js:301
@@ -935,14 +1003,14 @@ msgstr ""
 
 #: inc/Elementor/Widgets/GoogleStreet.php:79
 #: inc/Elementor/Widgets/Image3D.php:70
-#: inc/Elementor/Widgets/Image360.php:147
+#: inc/Elementor/Widgets/Image360.php:146
 #: inc/Elementor/Widgets/VirtualTour.php:170
 msgid "Rotate Speed"
 msgstr ""
 
 #: inc/Elementor/Widgets/GoogleStreet.php:92
 #: inc/Elementor/Widgets/Image3D.php:83
-#: inc/Elementor/Widgets/Image360.php:161
+#: inc/Elementor/Widgets/Image360.php:160
 #: inc/Elementor/Widgets/VirtualTour.php:196
 msgid "Hide Default Controls"
 msgstr ""
@@ -950,6 +1018,7 @@ msgstr ""
 #: inc/Elementor/Widgets/Image3D.php:20
 #: inc/metabox-options-free.php:46
 #: build/admin-dashboard.js:144
+#: build/blocks/parent/index.js:2
 msgid "Image 3D"
 msgstr ""
 
@@ -973,6 +1042,7 @@ msgstr ""
 #: inc/Elementor/Widgets/Image360.php:22
 #: inc/metabox-options-free.php:47
 #: build/admin-dashboard.js:144
+#: build/blocks/parent/index.js:3
 msgid "Image 360°"
 msgstr ""
 
@@ -981,17 +1051,17 @@ msgid "Select a 360° image to display the panorama."
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:39
-#: inc/Elementor/Widgets/VirtualTour.php:385
+#: inc/Elementor/Widgets/VirtualTour.php:384
 msgid "Pitch"
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:40
-#: inc/Elementor/Widgets/VirtualTour.php:386
+#: inc/Elementor/Widgets/VirtualTour.php:385
 msgid "Yaw"
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:41
-#: inc/Elementor/Widgets/VirtualTour.php:384
+#: inc/Elementor/Widgets/VirtualTour.php:383
 msgid "Zoom (HFOV)"
 msgstr ""
 
@@ -1021,57 +1091,50 @@ msgstr ""
 msgid "Upload all six cube faces."
 msgstr ""
 
-#. translators: %s: cube face name, e.g. Front.
-#: inc/Elementor/Widgets/Image360.php:82
-#: inc/Elementor/Widgets/VirtualTour.php:327
-#, php-format
-msgid "%s Face"
-msgstr ""
-
-#: inc/Elementor/Widgets/Image360.php:95
-#: inc/Elementor/Widgets/VirtualTour.php:340
+#: inc/Elementor/Widgets/Image360.php:94
+#: inc/Elementor/Widgets/VirtualTour.php:339
 msgid "Horizontal Angle (HAOV)"
 msgstr ""
 
-#: inc/Elementor/Widgets/Image360.php:107
-#: inc/Elementor/Widgets/VirtualTour.php:352
+#: inc/Elementor/Widgets/Image360.php:106
+#: inc/Elementor/Widgets/VirtualTour.php:351
 msgid "Vertical Angle (VAOV)"
 msgstr ""
 
-#: inc/Elementor/Widgets/Image360.php:119
-#: inc/Elementor/Widgets/VirtualTour.php:364
+#: inc/Elementor/Widgets/Image360.php:118
+#: inc/Elementor/Widgets/VirtualTour.php:363
 msgid "Vertical Offset"
 msgstr ""
 
-#: inc/Elementor/Widgets/Image360.php:153
+#: inc/Elementor/Widgets/Image360.php:152
 msgid "Use a negative value to rotate the other way."
 msgstr ""
 
-#: inc/Elementor/Widgets/Image360.php:170
+#: inc/Elementor/Widgets/Image360.php:169
 #: inc/Elementor/Widgets/VirtualTour.php:214
 msgid "Gyroscope (Device Orientation)"
 msgstr ""
 
-#: inc/Elementor/Widgets/Image360.php:173
+#: inc/Elementor/Widgets/Image360.php:172
 #: inc/Elementor/Widgets/VirtualTour.php:217
 msgid "Lets mobile visitors look around by moving their device."
 msgstr ""
 
-#: inc/Elementor/Widgets/Image360.php:192
+#: inc/Elementor/Widgets/Image360.php:191
 msgid "Preview image with \"Click to Load\" button"
 msgstr ""
 
-#: inc/Elementor/Widgets/Image360.php:193
+#: inc/Elementor/Widgets/Image360.php:192
 msgid "Custom navigation controls"
+msgstr ""
+
+#: inc/Elementor/Widgets/Image360.php:193
+#: inc/Elementor/Widgets/VirtualTour.php:412
+msgid "Compass"
 msgstr ""
 
 #: inc/Elementor/Widgets/Image360.php:194
 #: inc/Elementor/Widgets/VirtualTour.php:413
-msgid "Compass"
-msgstr ""
-
-#: inc/Elementor/Widgets/Image360.php:195
-#: inc/Elementor/Widgets/VirtualTour.php:414
 msgid "Options to turn off mouse-wheel, keyboard and double-click zoom"
 msgstr ""
 
@@ -1115,6 +1178,8 @@ msgid "Tooltip Theme"
 msgstr ""
 
 #: inc/Elementor/Widgets/ProductSpot.php:104
+#: build/blocks/index.js:145
+#: build/blocks/product-spot/view.js:89
 msgid "Simple"
 msgstr ""
 
@@ -1123,6 +1188,8 @@ msgid "Side Panel"
 msgstr ""
 
 #: inc/Elementor/Widgets/ProductSpot.php:106
+#: build/blocks/index.js:145
+#: build/blocks/product-spot/view.js:89
 msgid "Tippy"
 msgstr ""
 
@@ -1148,7 +1215,7 @@ msgstr ""
 
 #: inc/Elementor/Widgets/ProductSpot.php:179
 #: build/blocks/index.js:147
-#: build/blocks/index.js:153
+#: build/blocks/index.js:154
 msgid "Description"
 msgstr ""
 
@@ -1197,7 +1264,7 @@ msgid "Max Width"
 msgstr ""
 
 #: inc/Elementor/Widgets/ProductSpot.php:270
-#: build/blocks/index.js:151
+#: build/blocks/index.js:152
 msgid "Hotspot"
 msgstr ""
 
@@ -1322,6 +1389,7 @@ msgstr ""
 #: inc/metabox-options-free.php:48
 #: build/admin-dashboard.js:145
 #: build/blocks/index.js:113
+#: build/blocks/parent/index.js:3
 msgid "Video"
 msgstr ""
 
@@ -1378,6 +1446,7 @@ msgstr ""
 #: inc/Elementor/Widgets/Video360.php:20
 #: inc/metabox-options-free.php:49
 #: build/admin-dashboard.js:145
+#: build/blocks/parent/index.js:3
 msgid "Video 360°"
 msgstr ""
 
@@ -1470,7 +1539,12 @@ msgid "Allow Dragging"
 msgstr ""
 
 #: inc/Elementor/Widgets/VirtualTour.php:241
-#: build/blocks/index.js:319
+#: build/blocks/index.js:298
+#: build/blocks/index.js:300
+#: build/blocks/index.js:305
+#: build/blocks/index.js:320
+#: build/blocks/virtual/view.js:52
+#: public/elementor/elementor-editor.js:2
 msgid "Scene"
 msgstr ""
 
@@ -1489,25 +1563,25 @@ msgstr ""
 msgid "360° Image"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:376
+#: inc/Elementor/Widgets/VirtualTour.php:375
 #: inc/metabox-options-free.php:229
 #: inc/metabox-options-free.php:329
 msgid "Initial View"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:379
+#: inc/Elementor/Widgets/VirtualTour.php:378
 msgid "Or use \"Set Default View\" in Edit Hotspots."
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:412
+#: inc/Elementor/Widgets/VirtualTour.php:411
 msgid "Video, image and WooCommerce product hotspots"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:416
+#: inc/Elementor/Widgets/VirtualTour.php:415
 msgid "Scene transitions with adjustable duration"
 msgstr ""
 
-#: inc/Elementor/Widgets/VirtualTour.php:420
+#: inc/Elementor/Widgets/VirtualTour.php:419
 msgid "Floor plan mini-map with a dot for each scene"
 msgstr ""
 
@@ -1563,7 +1637,7 @@ msgstr ""
 #: inc/metabox-options-free.php:79
 #: inc/Woocommerce/ProductMeta.php:94
 #: build/blocks/index.js:136
-#: build/blocks/index.js:295
+#: build/blocks/index.js:296
 msgid "Horizontal Angle of View (HAOV)"
 msgstr ""
 
@@ -1711,7 +1785,7 @@ msgstr ""
 #: build/blocks/index.js:57
 #: build/blocks/index.js:125
 #: build/blocks/index.js:137
-#: build/blocks/index.js:301
+#: build/blocks/index.js:302
 msgid "Hide Default Control"
 msgstr ""
 
@@ -1780,6 +1854,7 @@ msgstr ""
 
 #: inc/metabox-options-free.php:277
 #: inc/metabox-options-free.php:359
+#: build/blocks/index.js:114
 #: build/blocks/index.js:223
 #: build/blocks/index.js:230
 msgid "Auto Play"
@@ -1790,6 +1865,7 @@ msgid "Automatically start playing the video. Note: Most browsers require \"Mute
 msgstr ""
 
 #: inc/metabox-options-free.php:285
+#: build/blocks/index.js:114
 msgid "Video Mute"
 msgstr ""
 
@@ -1798,6 +1874,7 @@ msgid "Mute the video audio by default. Recommended for autoplay compatibility."
 msgstr ""
 
 #: inc/metabox-options-free.php:293
+#: build/blocks/index.js:115
 msgid "Video Loop"
 msgstr ""
 
@@ -1981,6 +2058,7 @@ msgstr ""
 
 #: inc/Woocommerce/ProductMeta.php:130
 #: build/blocks/index.js:69
+#: build/dashboardBlockEditor.js:37
 msgid "None"
 msgstr ""
 
@@ -2489,12 +2567,12 @@ msgid "one-time"
 msgstr ""
 
 #: build/admin-dashboard.js:98
-#: build/admin-dashboard.js:155
+#: build/admin-dashboard.js:156
 msgid "Compare"
 msgstr ""
 
 #: build/admin-dashboard.js:98
-#: build/admin-dashboard.js:155
+#: build/admin-dashboard.js:156
 msgid "Free vs Pro at a glance"
 msgstr ""
 
@@ -2937,170 +3015,194 @@ msgid "<strong>Tweak:</strong> The notes about Pro name only what the free plugi
 msgstr ""
 
 #: build/admin-dashboard.js:149
+msgid "<strong>Fix:</strong> Updating an old gallery or tour no longer deletes its pictures."
+msgstr ""
+
+#: build/admin-dashboard.js:149
+msgid "<strong>Fix:</strong> Hotspots are in the right place on right-to-left sites."
+msgstr ""
+
+#: build/admin-dashboard.js:149
+msgid "<strong>Fix:</strong> Viewers also start when a speed plugin delays the scripts."
+msgstr ""
+
+#: build/admin-dashboard.js:150
+msgid "<strong>Security:</strong> Settings are checked by type when saved, and saved tours and product spots are not listed for visitors."
+msgstr ""
+
+#: build/admin-dashboard.js:150
+msgid "<strong>Privacy:</strong> The deactivation form shows only after you opted in to Freemius."
+msgstr ""
+
+#: build/admin-dashboard.js:150
+msgid "<strong>Tweak:</strong> More texts can be translated. General class names of Product Spot and Virtual Tour start with \"bppiv-\"; update your own CSS if it uses the old names."
+msgstr ""
+
+#: build/admin-dashboard.js:150
 msgid "<strong>Security:</strong> Viewer settings, styles and form data are sanitized, and output is escaped."
 msgstr ""
 
-#: build/admin-dashboard.js:149
-msgid "<strong>Removed:</strong> Gallery and Tour 360° moved to Panorama Pro; saved content is kept."
+#: build/admin-dashboard.js:150
+msgid "<strong>Removed:</strong> Gallery and Tour 360° are no longer in the free version and moved to Panorama Pro. Saved galleries and tours do not show without Pro; their settings are kept."
 msgstr ""
 
-#: build/admin-dashboard.js:149
+#: build/admin-dashboard.js:150
 msgid "<strong>Update:</strong> Photo Sphere Viewer 5.15.1 replaces Panolens.js, three.js r117 and Video.js."
 msgstr ""
 
-#: build/admin-dashboard.js:150
+#: build/admin-dashboard.js:151
 msgid "<strong>Update:</strong> Google Street View uses your own Google Maps API key."
 msgstr ""
 
-#: build/admin-dashboard.js:150
+#: build/admin-dashboard.js:151
 msgid "<strong>Update:</strong> Font Awesome 7.3.1 and the latest libraries."
 msgstr ""
 
-#: build/admin-dashboard.js:150
+#: build/admin-dashboard.js:151
 msgid "<strong>Improvement:</strong> The Freemius notice shows only on the plugin's pages."
 msgstr ""
 
-#: build/admin-dashboard.js:150
+#: build/admin-dashboard.js:151
 msgid "<strong>Improvement:</strong> Front-end pages load no editor scripts."
 msgstr ""
 
-#: build/admin-dashboard.js:150
+#: build/admin-dashboard.js:151
 msgid "<strong>Fix:</strong> Fixed blocks in the Widgets editor, two Virtual Tours on one page, Product Spot colours and translations."
 msgstr ""
 
-#: build/admin-dashboard.js:150
+#: build/admin-dashboard.js:151
 msgid "<strong>Tweak:</strong> Requires WordPress 6.6, and class names use the bppiv- prefix."
 msgstr ""
 
-#: build/admin-dashboard.js:150
+#: build/admin-dashboard.js:151
 msgid "<strong>New:</strong> Analytics shows Today, 7, 30 and 90 days. New prefixed shortcodes [bppiv_virtual_tour] and [bppiv_product_spot]; the old names keep working."
 msgstr ""
 
-#: build/admin-dashboard.js:151
+#: build/admin-dashboard.js:152
 msgid "<strong>New:</strong> A \"Click our demo image\" link adds a demo 360° image or video with one click, and every setting has a short help text."
 msgstr ""
 
-#: build/admin-dashboard.js:151
+#: build/admin-dashboard.js:152
 msgid "<strong>Security:</strong> Shortcodes render only their own block and escape the output. Settings are saved only by users who can edit them, and Product Spot icons are saved as safe SVG."
 msgstr ""
 
-#: build/admin-dashboard.js:151
+#: build/admin-dashboard.js:152
 msgid "<strong>Security:</strong> Updated Pannellum to 2.5.7 and Video.js to 7.21.7, and removed the obfuscated PanoMoments code from Panolens.js."
 msgstr ""
 
-#: build/admin-dashboard.js:151
+#: build/admin-dashboard.js:152
 msgid "<strong>Privacy:</strong> Dashboard images, plans and plugin lists are bundled, so nothing loads from other servers. Analytics keeps only what the free page shows, for 90 days, and skips bots."
 msgstr ""
 
-#: build/admin-dashboard.js:151
+#: build/admin-dashboard.js:152
 msgid "<strong>Improvement:</strong> No locked or Pro-only settings, lock icons or limits in the free plugin. Virtual Tours and Product Spots have unlimited scenes and hotspots."
 msgstr ""
 
-#: build/admin-dashboard.js:152
+#: build/admin-dashboard.js:153
 msgid "<strong>Improvement:</strong> Scripts and styles load only where they are needed, libraries ship as readable code, and the readme links the source code and lists every external service and library."
 msgstr ""
 
-#: build/admin-dashboard.js:152
+#: build/admin-dashboard.js:153
 msgid "<strong>Fix:</strong> Video mute button, the empty Video 360 control bar, the cut-off control bar on videos that are not 16:9, several Street View viewers on one page, and the WooCommerce Product Spot editor."
 msgstr ""
 
-#: build/admin-dashboard.js:152
+#: build/admin-dashboard.js:153
 msgid "<strong>Fix:</strong> Every text uses the panorama text domain, right-to-left styles load, and the \"Save\" button text can be translated."
 msgstr ""
 
-#: build/admin-dashboard.js:152
+#: build/admin-dashboard.js:153
 msgid "<strong>Tweak:</strong> CSS names and Product Spot classes and ids use the plugin prefix, and the free and Pro lists match what each version includes."
 msgstr ""
 
-#: build/admin-dashboard.js:152
+#: build/admin-dashboard.js:153
 msgid "<strong>Removed:</strong> The Black Friday page, the QR Code upsell panel, an old admin style sheet and unused Pro-only code."
 msgstr ""
 
-#: build/admin-dashboard.js:153
+#: build/admin-dashboard.js:154
 msgid "<strong>New:</strong> Elementor widgets for all panorama types — 360° Image, 3D Image, Video, 360° Video, Google Street View, Virtual Tour, Product Spot and Saved Panorama."
 msgstr ""
 
-#: build/admin-dashboard.js:153
+#: build/admin-dashboard.js:154
 msgid "<strong>New:</strong> Live preview in the panorama settings and the WooCommerce product panorama settings."
 msgstr ""
 
-#: build/admin-dashboard.js:153
+#: build/admin-dashboard.js:154
 msgid "<strong>New:</strong> Volume control for Panorama Video: a volume button and slider in the player, and a Default Volume setting for the volume the video starts at."
 msgstr ""
 
-#: build/admin-dashboard.js:153
+#: build/admin-dashboard.js:154
 msgid "<strong>New:</strong> \"Today\" date range in the Analytics dashboard."
 msgstr ""
 
-#: build/admin-dashboard.js:153
+#: build/admin-dashboard.js:154
 msgid "<strong>Improved:</strong> Block settings show the help for each field in a \"?\" tooltip, like the panorama settings."
 msgstr ""
 
-#: build/admin-dashboard.js:153
+#: build/admin-dashboard.js:154
 msgid "<strong>Improved:</strong> Panorama Video player: the control bar sits at the bottom of the video and the progress bar uses the full width."
 msgstr ""
 
-#: build/admin-dashboard.js:154
+#: build/admin-dashboard.js:155
 msgid "<strong>Improved:</strong> Virtual Tour fullscreen keeps the scene and hotspot list and the hotspot popups on screen."
 msgstr ""
 
-#: build/admin-dashboard.js:154
+#: build/admin-dashboard.js:155
 msgid "<strong>Improved:</strong> The Virtual Tour hotspot editor lists scenes by their titles instead of their IDs."
 msgstr ""
 
-#: build/admin-dashboard.js:154
+#: build/admin-dashboard.js:155
 msgid "<strong>Improved:</strong> A panorama with no image or video yet shows a short note to people who can edit it, instead of an empty viewer."
 msgstr ""
 
-#: build/admin-dashboard.js:154
+#: build/admin-dashboard.js:155
 msgid "<strong>Fixed:</strong> Dragging a new Virtual Tour hotspot in the block editor: the \"+\" now stays under the cursor."
 msgstr ""
 
-#: build/admin-dashboard.js:154
+#: build/admin-dashboard.js:155
 msgid "<strong>Fixed:</strong> Google Street View shortcode caused a fatal error on PHP 7.1 and 7.2."
 msgstr ""
 
-#: build/admin-dashboard.js:154
+#: build/admin-dashboard.js:155
 msgid "<strong>Fixed:</strong> Gallery \"Load More\" could open the wrong item, and the popup close button went outside the viewer."
 msgstr ""
 
-#: build/admin-dashboard.js:155
+#: build/admin-dashboard.js:156
 msgid "<strong>Fixed:</strong> Some Google Street View and Video options were missing in the block editor and panorama settings."
 msgstr ""
 
-#: build/admin-dashboard.js:155
+#: build/admin-dashboard.js:156
 msgid "<strong>Fixed:</strong> Video 360° player controls stayed hidden when Autoplay was on."
 msgstr ""
 
-#: build/admin-dashboard.js:155
+#: build/admin-dashboard.js:156
 msgid "<strong>Fixed:</strong> A panorama in the Trash was still shown by its shortcode to logged-in admins."
 msgstr ""
 
-#: build/admin-dashboard.js:155
+#: build/admin-dashboard.js:156
 msgid "<strong>Fixed:</strong> The Upgrade to Pro button in the panorama settings opened a page that does not exist."
 msgstr ""
 
-#: build/admin-dashboard.js:155
+#: build/admin-dashboard.js:156
 msgid "<strong>Security:</strong> Hardened viewer output, the embed script, analytics tracking and the CSV export."
 msgstr ""
 
-#: build/admin-dashboard.js:155
+#: build/admin-dashboard.js:156
 msgid "View More Changelogs"
 msgstr ""
 
-#: build/admin-dashboard.js:155
+#: build/admin-dashboard.js:156
 msgid "Everything in the Free column works in this plugin. The Pro column shows what Panorama Pro adds."
 msgstr ""
 
-#: build/admin-dashboard.js:156
+#: build/admin-dashboard.js:157
 msgid "Need the Pro features?"
 msgstr ""
 
-#: build/admin-dashboard.js:156
+#: build/admin-dashboard.js:157
 msgid "Panorama Pro adds galleries, scene transitions, a floor plan, more analytics and more options, with updates and priority support and a 14-day money-back guarantee."
 msgstr ""
 
-#: build/admin-dashboard.js:156
+#: build/admin-dashboard.js:157
 msgid "See Pro plans"
 msgstr ""
 
@@ -3121,7 +3223,7 @@ msgstr ""
 #: build/blocks/image-3d/view.js:9
 #: build/blocks/image-360/view.js:40
 #: build/blocks/index.js:106
-#: build/blocks/video-360/view.js:9
+#: build/blocks/video-360/view.js:10
 #: build/blocks/video/view.js:9
 msgid "Initial view saved"
 msgstr ""
@@ -3137,7 +3239,7 @@ msgid "The viewer is not ready yet"
 msgstr ""
 
 #: build/blocks/google-street/view.js:41
-#: build/blocks/gutenberg-block/view.js:7
+#: build/blocks/gutenberg-block/view.js:8
 #: build/blocks/image-3d/view.js:10
 #: build/blocks/image-360/view.js:40
 #: build/blocks/index.js:106
@@ -3152,16 +3254,16 @@ msgid "This Street View panorama cannot be loaded. Check the panorama ID and you
 msgstr ""
 
 #: build/blocks/google-street/view.js:44
-#: build/blocks/index.js:109
+#: build/blocks/index.js:110
 msgid "Street View needs your Google Maps API key. Add it in Panorama → Help & Demos → Settings."
 msgstr ""
 
 #: build/blocks/google-street/view.js:44
-#: build/blocks/index.js:109
+#: build/blocks/index.js:110
 msgid "Street View is not available: no Google Maps API key is set."
 msgstr ""
 
-#: build/blocks/gutenberg-block/view.js:5
+#: build/blocks/gutenberg-block/view.js:6
 #: build/blocks/image-3d/view.js:8
 #: build/blocks/index.js:104
 #: build/blocks/video-360/view.js:8
@@ -3171,7 +3273,7 @@ msgstr ""
 
 #: build/blocks/gutenberg-block/view.js:6
 #: build/blocks/image-3d/view.js:8
-#: build/blocks/index.js:104
+#: build/blocks/index.js:105
 #: build/blocks/video-360/view.js:8
 #: build/blocks/video/view.js:8
 msgid "Zoom out"
@@ -3179,7 +3281,7 @@ msgstr ""
 
 #: build/blocks/gutenberg-block/view.js:6
 #: build/blocks/image-3d/view.js:8
-#: build/blocks/index.js:104
+#: build/blocks/index.js:105
 #: build/blocks/video-360/view.js:8
 #: build/blocks/video/view.js:8
 msgid "Zoom in"
@@ -3187,7 +3289,7 @@ msgstr ""
 
 #: build/blocks/gutenberg-block/view.js:6
 #: build/blocks/image-3d/view.js:8
-#: build/blocks/index.js:104
+#: build/blocks/index.js:105
 #: build/blocks/video-360/view.js:8
 #: build/blocks/video/view.js:8
 msgid "Move up"
@@ -3195,7 +3297,7 @@ msgstr ""
 
 #: build/blocks/gutenberg-block/view.js:6
 #: build/blocks/image-3d/view.js:8
-#: build/blocks/index.js:104
+#: build/blocks/index.js:105
 #: build/blocks/video-360/view.js:8
 #: build/blocks/video/view.js:8
 msgid "Move down"
@@ -3203,7 +3305,7 @@ msgstr ""
 
 #: build/blocks/gutenberg-block/view.js:6
 #: build/blocks/image-3d/view.js:8
-#: build/blocks/index.js:104
+#: build/blocks/index.js:105
 #: build/blocks/video-360/view.js:8
 #: build/blocks/video/view.js:8
 msgid "Move left"
@@ -3211,7 +3313,7 @@ msgstr ""
 
 #: build/blocks/gutenberg-block/view.js:6
 #: build/blocks/image-3d/view.js:8
-#: build/blocks/index.js:104
+#: build/blocks/index.js:105
 #: build/blocks/video-360/view.js:8
 #: build/blocks/video/view.js:8
 msgid "Move right"
@@ -3276,7 +3378,7 @@ msgstr ""
 #: build/blocks/gutenberg-block/view.js:6
 #: build/blocks/image-3d/view.js:8
 #: build/blocks/index.js:105
-#: build/blocks/video-360/view.js:8
+#: build/blocks/video-360/view.js:9
 #: build/blocks/video/view.js:8
 msgid "Play/Pause"
 msgstr ""
@@ -3284,7 +3386,7 @@ msgstr ""
 #: build/blocks/gutenberg-block/view.js:6
 #: build/blocks/image-3d/view.js:8
 #: build/blocks/index.js:105
-#: build/blocks/video-360/view.js:8
+#: build/blocks/video-360/view.js:9
 #: build/blocks/video/view.js:8
 msgid "Volume"
 msgstr ""
@@ -3324,6 +3426,10 @@ msgid "Enter Panorama ID"
 msgstr ""
 
 #: build/blocks/index.js:57
+msgid "How to find Panorama ID?"
+msgstr ""
+
+#: build/blocks/index.js:57
 #: build/blocks/index.js:114
 #: build/blocks/index.js:125
 #: build/blocks/index.js:137
@@ -3341,6 +3447,7 @@ msgid "Shows a button on the viewer that lets you save the current camera angle 
 msgstr ""
 
 #: build/blocks/index.js:59
+#: build/blocks/index.js:239
 msgid "Primary"
 msgstr ""
 
@@ -3368,11 +3475,11 @@ msgstr ""
 msgid "Heading"
 msgstr ""
 
-#: build/blocks/index.js:59
+#: build/blocks/index.js:60
 msgid "Titles and headings"
 msgstr ""
 
-#: build/blocks/index.js:59
+#: build/blocks/index.js:60
 #: build/blocks/index.js:297
 msgid "Text"
 msgstr ""
@@ -3428,6 +3535,7 @@ msgstr ""
 #: build/blocks/index.js:66
 #: build/blocks/index.js:80
 #: build/blocks/index.js:153
+#: build/blocks/index.js:154
 msgid "Color:"
 msgstr ""
 
@@ -3482,10 +3590,12 @@ msgid "All Sides"
 msgstr ""
 
 #: build/blocks/index.js:68
+#: build/dashboardBlockEditor.js:37
 msgid "Top"
 msgstr ""
 
 #: build/blocks/index.js:68
+#: build/dashboardBlockEditor.js:37
 msgid "Bottom"
 msgstr ""
 
@@ -3541,7 +3651,7 @@ msgstr ""
 msgid "Sunset Orange"
 msgstr ""
 
-#: build/blocks/index.js:69
+#: build/blocks/index.js:68
 msgid "Emerald Green"
 msgstr ""
 
@@ -3558,6 +3668,7 @@ msgid "Gradient"
 msgstr ""
 
 #: build/blocks/index.js:69
+#: build/blocks/index.js:238
 msgid "Default"
 msgstr ""
 
@@ -3641,11 +3752,11 @@ msgstr ""
 msgid "Zoom In Left"
 msgstr ""
 
-#: build/blocks/index.js:70
+#: build/blocks/index.js:69
 msgid "Zoom In Right"
 msgstr ""
 
-#: build/blocks/index.js:70
+#: build/blocks/index.js:69
 msgid "Zoom Out"
 msgstr ""
 
@@ -3666,7 +3777,7 @@ msgid "Zoom Out Left"
 msgstr ""
 
 #: build/blocks/index.js:79
-#: build/blocks/index.js:152
+#: build/blocks/index.js:153
 #: build/blocks/index.js:154
 msgid "Colors:"
 msgstr ""
@@ -3769,12 +3880,17 @@ msgid "URL"
 msgstr ""
 
 #: build/blocks/index.js:94
+#: build/blocks/index.js:111
 #: build/blocks/index.js:213
 msgid "Apply"
 msgstr ""
 
 #: build/blocks/index.js:99
 msgid "Google Street Viewer Style"
+msgstr ""
+
+#: build/blocks/index.js:99
+msgid "Please add panorama ID"
 msgstr ""
 
 #: build/blocks/index.js:100
@@ -3786,7 +3902,7 @@ msgid "Panorama Image Viewer Alignment"
 msgstr ""
 
 #: build/blocks/index.js:100
-#: build/blocks/index.js:115
+#: build/blocks/index.js:116
 #: build/blocks/index.js:127
 #: build/blocks/index.js:140
 #: build/blocks/index.js:225
@@ -3811,8 +3927,20 @@ msgstr ""
 #: build/blocks/index.js:140
 #: build/blocks/index.js:225
 #: build/blocks/index.js:232
-#: build/blocks/index.js:304
+#: build/blocks/index.js:305
 msgid "Panorama in right"
+msgstr ""
+
+#: build/blocks/index.js:111
+msgid "Enter a panorama ID to get started."
+msgstr ""
+
+#: build/blocks/index.js:111
+msgid "Enter Google Street View Panorama ID"
+msgstr ""
+
+#: build/blocks/index.js:111
+msgid "Example Panorama ID:"
 msgstr ""
 
 #: build/blocks/index.js:113
@@ -3832,13 +3960,16 @@ msgid "Enter Video URL"
 msgstr ""
 
 #: build/blocks/index.js:114
-#: build/blocks/index.js:151
 #: build/blocks/index.js:152
 msgid "Width:"
 msgstr ""
 
 #: build/blocks/index.js:114
 msgid "height:"
+msgstr ""
+
+#: build/blocks/index.js:115
+msgid "Show/Hide Control Bar"
 msgstr ""
 
 #: build/blocks/index.js:115
@@ -3871,7 +4002,7 @@ msgstr ""
 msgid "Click our <a>demo image 3D</a> to see how it looks."
 msgstr ""
 
-#: build/blocks/index.js:125
+#: build/blocks/index.js:124
 #: build/blocks/index.js:136
 msgid "Image URL"
 msgstr ""
@@ -3968,25 +4099,30 @@ msgstr ""
 
 #: build/blocks/index.js:141
 #: build/blocks/index.js:317
-#: build/blocks/index.js:329
+#: build/blocks/index.js:330
 #: build/blocks/virtual/view.js:67
 #: public/elementor/elementor-editor.js:2
 msgid "Cubemap (6 Cube Faces) Mode"
 msgstr ""
 
 #. translators: %d: number of cube faces uploaded so far.
-#: build/blocks/index.js:142
-#: build/blocks/index.js:329
+#: build/blocks/index.js:141
+#: build/blocks/index.js:330
 #, js-format
 msgid "Uploaded %d of 6 cube faces. Please upload all 6 faces in the sidebar."
 msgstr ""
 
 #: build/blocks/index.js:142
-#: build/blocks/index.js:317
-#: build/blocks/index.js:329
+#: build/blocks/index.js:318
+#: build/blocks/index.js:330
 #: build/blocks/virtual/view.js:68
 #: public/elementor/elementor-editor.js:2
 msgid "Please upload all 6 square cube faces (Front, Right, Back, Left, Up, Down) in the right sidebar settings."
+msgstr ""
+
+#: build/blocks/index.js:145
+#: build/blocks/product-spot/view.js:89
+msgid "Side-Panel"
 msgstr ""
 
 #: build/blocks/index.js:145
@@ -3997,7 +4133,7 @@ msgstr ""
 msgid "X Position"
 msgstr ""
 
-#: build/blocks/index.js:146
+#: build/blocks/index.js:147
 msgid "Y Position"
 msgstr ""
 
@@ -4037,6 +4173,10 @@ msgstr ""
 
 #: build/blocks/index.js:150
 msgid "Select Icon:"
+msgstr ""
+
+#: build/blocks/index.js:150
+msgid "Spot"
 msgstr ""
 
 #: build/blocks/index.js:150
@@ -4088,7 +4228,7 @@ msgstr ""
 msgid "Active Colors:"
 msgstr ""
 
-#: build/blocks/index.js:154
+#: build/blocks/index.js:155
 msgid "Radius is available in the Pro version."
 msgstr ""
 
@@ -4195,6 +4335,14 @@ msgstr ""
 msgid "Remaining Time, Picture in Picture and Playback Speed Control are available in the Pro version."
 msgstr ""
 
+#: build/blocks/index.js:291
+msgid "Duplicate Hotspot"
+msgstr ""
+
+#: build/blocks/index.js:292
+msgid "Delete Hotspot"
+msgstr ""
+
 #: build/blocks/index.js:293
 msgid "Scene ID"
 msgstr ""
@@ -4218,7 +4366,31 @@ msgid "Scene Format"
 msgstr ""
 
 #: build/blocks/index.js:297
+msgid "HotSpots"
+msgstr ""
+
+#: build/blocks/index.js:297
+msgid "HotSpot"
+msgstr ""
+
+#: build/blocks/index.js:297
 msgid "Type :"
+msgstr ""
+
+#: build/blocks/index.js:298
+#: build/blocks/index.js:305
+#: build/blocks/index.js:320
+#: build/blocks/virtual/view.js:53
+#: public/elementor/elementor-editor.js:2
+msgid "Info"
+msgstr ""
+
+#: build/blocks/index.js:298
+#: build/blocks/index.js:305
+#: build/blocks/index.js:320
+#: build/blocks/virtual/view.js:52
+#: public/elementor/elementor-editor.js:2
+msgid "Link"
 msgstr ""
 
 #: build/blocks/index.js:298
@@ -4231,6 +4403,18 @@ msgstr ""
 
 #: build/blocks/index.js:298
 msgid "Target :"
+msgstr ""
+
+#: build/blocks/index.js:298
+msgid "New Tab"
+msgstr ""
+
+#: build/blocks/index.js:298
+msgid "Same Tab"
+msgstr ""
+
+#: build/blocks/index.js:299
+msgid "Add New Hotspot"
 msgstr ""
 
 #: build/blocks/index.js:299
@@ -4249,7 +4433,7 @@ msgstr ""
 msgid "Index"
 msgstr ""
 
-#: build/blocks/index.js:300
+#: build/blocks/index.js:301
 msgid "Scene List Align:"
 msgstr ""
 
@@ -4261,7 +4445,7 @@ msgstr ""
 msgid "Draggable"
 msgstr ""
 
-#: build/blocks/index.js:302
+#: build/blocks/index.js:303
 msgid "Compass, Cinematic Scene Transitions and Floor Plan are available in the Pro version. Pro can also turn off mouse zoom, double-click zoom and the keyboard controls."
 msgstr ""
 
@@ -4279,8 +4463,8 @@ msgstr ""
 msgid "Untitled"
 msgstr ""
 
-#: build/blocks/index.js:309
-#: build/blocks/virtual/view.js:57
+#: build/blocks/index.js:310
+#: build/blocks/virtual/view.js:58
 #: public/elementor/elementor-editor.js:2
 msgid "No hotspots found."
 msgstr ""
@@ -4293,39 +4477,62 @@ msgstr ""
 msgid "Uploaded %d of 6 cube faces. Please upload all 6 faces in the right sidebar settings."
 msgstr ""
 
-#: build/blocks/index.js:319
-msgid "Info"
-msgstr ""
-
-#: build/blocks/index.js:320
-msgid "Link"
-msgstr ""
-
-#: build/blocks/index.js:320
+#: build/blocks/index.js:321
 msgid "Set Default View"
+msgstr ""
+
+#: build/blocks/index.js:321
+msgid "Setup Info Hotspot"
+msgstr ""
+
+#: build/blocks/index.js:321
+#: build/blocks/index.js:324
+#: build/blocks/index.js:325
+msgid "Label:"
+msgstr ""
+
+#: build/blocks/index.js:321
+#: build/blocks/index.js:324
+#: build/blocks/index.js:325
+msgid "Input text label..."
+msgstr ""
+
+#: build/blocks/index.js:321
+#: build/blocks/index.js:324
+#: build/blocks/index.js:325
+msgid "Enter a label"
+msgstr ""
+
+#: build/blocks/index.js:321
+msgid "Scene:"
+msgstr ""
+
+#: build/blocks/index.js:322
+msgid "Choose the scene"
+msgstr ""
+
+#: build/blocks/index.js:322
+#: build/blocks/index.js:326
+msgid "Target:"
+msgstr ""
+
+#: build/blocks/index.js:323
+msgid "Select a target"
+msgstr ""
+
+#: build/blocks/index.js:323
+msgid "Choose the target"
 msgstr ""
 
 #: build/blocks/index.js:324
 msgid "Setup Link Hotspot"
 msgstr ""
 
-#: build/blocks/index.js:324
-msgid "Label:"
-msgstr ""
-
-#: build/blocks/index.js:324
-msgid "Input text label..."
-msgstr ""
-
-#: build/blocks/index.js:324
-msgid "Enter a label"
-msgstr ""
-
-#: build/blocks/index.js:324
+#: build/blocks/index.js:325
 msgid "URL:"
 msgstr ""
 
-#: build/blocks/index.js:324
+#: build/blocks/index.js:325
 msgid "https://example.com"
 msgstr ""
 
@@ -4333,32 +4540,77 @@ msgstr ""
 msgid "Enter the redirection link"
 msgstr ""
 
-#: build/blocks/index.js:325
-msgid "Target:"
-msgstr ""
-
-#: build/blocks/index.js:325
+#: build/blocks/index.js:326
 msgid "New Tab (_blank)"
 msgstr ""
 
-#: build/blocks/index.js:325
+#: build/blocks/index.js:326
 msgid "Same Tab (_self)"
 msgstr ""
 
-#: build/blocks/index.js:325
+#: build/blocks/index.js:326
 msgid "Choose how to open the link"
 msgstr ""
 
+#: build/blocks/index.js:326
+msgid "Save Scene"
+msgstr ""
+
+#: build/blocks/index.js:326
+msgid "Save Info"
+msgstr ""
+
+#: build/blocks/index.js:326
+msgid "Save Link"
+msgstr ""
+
+#: build/blocks/index.js:326
+msgid "Save Default View"
+msgstr ""
+
 #: build/blocks/index.js:327
+#: public/elementor/elementor-editor.js:2
+msgid "Cancel"
+msgstr ""
+
+#: build/blocks/index.js:327
+msgid "What do you want to add at this point?"
+msgstr ""
+
+#: build/blocks/index.js:328
 msgid "Paste or type a 360° panorama image URL"
+msgstr ""
+
+#: build/blocks/parent/index.js:2
+msgid "Choose a viewer"
+msgstr ""
+
+#: build/blocks/parent/index.js:3
+msgid "Google Street"
+msgstr ""
+
+#: build/blocks/parent/index.js:4
+msgid "Panorama Gutenberg block"
+msgstr ""
+
+#: build/dashboardBlockEditor.js:37
+msgid "Saving..."
+msgstr ""
+
+#: build/dashboardBlockEditor.js:37
+msgid "Product Spot Position"
+msgstr ""
+
+#: build/dashboardBlockEditor.js:37
+msgid "Replace"
+msgstr ""
+
+#: public/assets/js/pro-block-note.js:19
+msgid "This Gallery or Tour 360° block is part of Panorama Pro, so it is not shown. Its settings are kept as long as you leave the block as it is."
 msgstr ""
 
 #: public/elementor/elementor-editor.js:2
 msgid "Click anywhere on the scene to add a hotspot or set the scene's default view. Click a hotspot to edit or delete it, or drag it to move it."
-msgstr ""
-
-#: public/elementor/elementor-editor.js:2
-msgid "Cancel"
 msgstr ""
 
 #: public/elementor/elementor-editor.js:2

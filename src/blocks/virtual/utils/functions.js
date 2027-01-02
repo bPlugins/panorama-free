@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { guardPannellum, safeUrl, sanitizeHTML } from '../../../utils/sanitize';
 import { produce } from "immer";
 
@@ -22,6 +23,9 @@ export const updateData = (attr, value, ...props) => {
 // Saved hotspot types this viewer does not draw.
 export const UNKNOWN_HOTSPOT_TYPES = ['video', 'image', 'product'];
 
+// Shown when a hotspot has no text of its own.
+export const getHotspotTypeName = (type) => (type === 'scene' ? __('Scene', 'panorama') : type === 'link' ? __('Link', 'panorama') : __('Info', 'panorama'));
+
 // viewerRef: this tour's own Pannellum viewer, so several tours on one page do not share one.
 export const createModifiedHotspots = (scenes, currentScene, spot, isBackend, index, setPopupData, setAttributes, isLabel, viewerRef = null, track = null) => ({
     ...spot,
@@ -35,7 +39,10 @@ export const createModifiedHotspots = (scenes, currentScene, spot, isBackend, in
 
         const tooltip = document.createElement('div');
         tooltip.className = 'hotspot-title-tooltip';
-        tooltip.innerHTML = sanitizeHTML(spot.text) || (spot.type === 'scene' ? 'Scene' : spot.type === 'link' ? 'Link' : 'Info');
+        tooltip.innerHTML = sanitizeHTML(spot.text);
+        if (!tooltip.innerHTML) {
+            tooltip.textContent = getHotspotTypeName(spot.type);
+        }
         hotSpotDiv.appendChild(tooltip);
 
         if (!isLabel) {

@@ -7,9 +7,9 @@ export const generalStyleTabs = [
 
 
 export const themeOptions = [
-	{ label: "Simple", value: "simple" },
-	{ label: "Side-Panel", value: "sidepanel" },
-	{ label: "Tippy", value: "tippy" }
+	{ label: __("Simple", "panorama"), value: "simple" },
+	{ label: __("Side-Panel", "panorama"), value: "sidepanel" },
+	{ label: __("Tippy", "panorama"), value: "tippy" }
 ];
 export const iconModeOptions = [
 	{ label: __("Global", "panorama"), value: "global" }

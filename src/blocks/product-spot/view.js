@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import { trackRoot, unmountDetachedRoots, readAttributes } from '../../utils/viewerRoots';
+import { trackRoot, unmountDetachedRoots, readAttributes, onPageReady } from '../../utils/viewerRoots';
 import './style.scss';
 import Style from './Components/Common/Style';
 import Theme from './Components/Common/theme';
@@ -30,7 +30,7 @@ const mountViewers = () => {
 
 document.addEventListener('bppiv:mount', mountViewers);
 
-document.addEventListener('DOMContentLoaded', () => {
+onPageReady(() => {
 	mountViewers();
 
 	// WooCommerce Product Page

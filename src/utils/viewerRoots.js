@@ -27,7 +27,19 @@ export const unmountDetachedRoots = () => {
 	}
 };
 
-/** Element ids the plugin gives its viewers (wp_unique_id) and editor previews (block-<clientId>). */
+/**
+ * Runs the function when the page is ready. A script optimizer can run a view script after the page has loaded; then
+ * the "DOMContentLoaded" event is already over, and the function runs at once.
+ */
+export const onPageReady = (fn) => {
+	if ('loading' === document.readyState) {
+		document.addEventListener('DOMContentLoaded', () => fn());
+	} else {
+		fn();
+	}
+};
+
+/** Element ids the plugin gives its viewers (bppiv_viewer_id) and editor previews (block-<clientId>). */
 const SAFE_ID = /^[A-Za-z][\w-]{0,99}$/;
 
 export const isSafeId = (id) => typeof id === 'string' && SAFE_ID.test(id);

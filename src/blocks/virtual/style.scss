@@ -5,12 +5,12 @@ $primaryColor: #4527a4;
   .bpgb-virtual-tour-wrapper.is-fullscreen {
     background: #fff;
 
-    .tourBody,
-    .tourViewerWrapper {
+    .bppiv-tourBody,
+    .bppiv-tourViewerWrapper {
       height: 100%;
     }
 
-    .tourViewerWrapper .tourViewer {
+    .bppiv-tourViewerWrapper .bppiv-tourViewer {
       width: 100% !important;
       height: 100% !important;
     }
@@ -29,19 +29,19 @@ $primaryColor: #4527a4;
     box-sizing: border-box
   }
 
-  .tourBody {
+  .bppiv-tourBody {
     display: flex;
   }
 
-  .tourViewerWrapper {
+  .bppiv-tourViewerWrapper {
     width: 100%;
     position: relative;
     display: flex;
 
-    .tourViewer {
+    .bppiv-tourViewer {
       position: relative;
 
-      .tourViewerPlaceholder {
+      .bppiv-tourViewerPlaceholder {
         position: absolute;
         left: 25%;
         top: 35%;
@@ -55,7 +55,7 @@ $primaryColor: #4527a4;
 
     }
 
-    .hambergerMenu {
+    .bppiv-hambergerMenu {
       position: absolute;
       top: 10px;
       right: 10px;
@@ -154,7 +154,7 @@ $primaryColor: #4527a4;
     gap: 10px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
 
-    .crossBtn {
+    .bppiv-crossBtn {
       align-self: flex-end;
       border: none;
       background: #f1f5f9;
@@ -215,13 +215,13 @@ $primaryColor: #4527a4;
           align-items: center;
           justify-content: space-between;
 
-          &.active {
+          &.bppiv-active {
             background: linear-gradient(135deg, #3b82f6, #2563eb);
             color: #ffffff;
             font-weight: 600;
           }
 
-          &:hover:not(.active) {
+          &:hover:not(.bppiv-active) {
             background-color: #e2e8f0;
             color: #0f172a;
           }
@@ -262,7 +262,7 @@ $primaryColor: #4527a4;
             transition: all 0.2s ease;
             border: 1px solid #f1f5f9;
 
-            &.active {
+            &.bppiv-active {
               background-color: $primaryColor !important;
               color: #ffffff !important;
               border-color: $primaryColor !important;
@@ -275,29 +275,22 @@ $primaryColor: #4527a4;
                 background-color: #ffffff !important;
                 border-color: #ffffff !important;
 
-                &.scene {
+                &.bppiv-scene {
                   color: #10b981 !important;
                 }
 
-                &.info {
+                &.bppiv-info {
                   color: #3b82f6 !important;
                 }
 
-                &.link {
+                &.bppiv-link {
                   color: #0284c7 !important;
                 }
 
-                &.video {
-                  color: #ef4444 !important;
-                }
-
-                &.image {
-                  color: #22c55e !important;
-                }
               }
             }
 
-            &:hover:not(.active) {
+            &:hover:not(.bppiv-active) {
               background-color: #f1f5f9;
               color: #0f172a;
               border-color: #e2e8f0;
@@ -325,35 +318,24 @@ $primaryColor: #4527a4;
               font-style: normal;
               flex-shrink: 0;
 
-              &.scene {
+              &.bppiv-scene {
                 border-color: #10b981;
                 background-color: rgba(16, 185, 129, 0.1);
                 color: #10b981;
               }
 
-              &.info {
+              &.bppiv-info {
                 border-color: #3b82f6;
                 background-color: rgba(59, 130, 246, 0.1);
                 color: #3b82f6;
               }
 
-              &.link {
+              &.bppiv-link {
                 border-color: #0284c7;
                 background-color: rgba(2, 132, 199, 0.1);
                 color: #0284c7;
               }
 
-              &.video {
-                border-color: #ef4444;
-                background-color: rgba(239, 68, 68, 0.1);
-                color: #ef4444;
-              }
-
-              &.image {
-                border-color: #22c55e;
-                background-color: rgba(34, 197, 94, 0.1);
-                color: #22c55e;
-              }
             }
           }
 
@@ -368,7 +350,7 @@ $primaryColor: #4527a4;
     }
   }
 
-  .icon {
+  .bppiv-icon {
     font-style: inherit;
   }
 }
@@ -431,7 +413,7 @@ $primaryColor: #4527a4;
   }
 
   .hotspot-icon {
-    &.link {
+    &.bppiv-link {
       border-color: #1e90ff !important;
       background-color: rgba(30, 144, 255, 0.1) !important;
       font-size: 10px !important;

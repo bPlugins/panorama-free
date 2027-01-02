@@ -5,7 +5,8 @@ import DOMPurify from 'dompurify';
 // or clip path inside the icon) is kept.
 const LOCAL_REF = /^\s*url\(\s*#[A-Za-z][\w.-]*\s*\)\s*$/;
 const dropIconUrls = (node, data) => {
-	if (/url/i.test(data.attrValue || '') && !LOCAL_REF.test(data.attrValue)) {
+	// A backslash can hide "url" from this test (\75 rl), and no icon needs one.
+	if (/url|\\/i.test(data.attrValue || '') && !LOCAL_REF.test(data.attrValue)) {
 		data.keepAttr = false;
 	}
 };
@@ -114,7 +115,7 @@ const CSS_BREAKOUT_CHARS = /[<>{};\\]/g;
 // The only CSS functions a style value may use: colours, variables, maths, gradients and transforms. Anything else
 // (url(), image-set(), src(), element(), expression() ...) could make the browser load a file, so a value that uses
 // another function is not used at all (an empty value falls back to the default).
-const ALLOWED_CSS_FUNCTIONS = new Set(['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'color-mix', 'var', 'calc', 'min', 'max', 'clamp', 'linear-gradient', 'radial-gradient', 'conic-gradient', 'repeating-linear-gradient', 'repeating-radial-gradient', 'repeating-conic-gradient', 'cubic-bezier', 'steps', 'translate', 'translatex', 'translatey', 'rotate', 'scale']);
+const ALLOWED_CSS_FUNCTIONS = new Set(['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'color-mix', 'light-dark', 'var', 'calc', 'min', 'max', 'clamp', 'linear-gradient', 'radial-gradient', 'conic-gradient', 'repeating-linear-gradient', 'repeating-radial-gradient', 'repeating-conic-gradient', 'cubic-bezier', 'steps', 'translate', 'translatex', 'translatey', 'rotate', 'scale']);
 
 // True when a CSS value (a colour, size, inline style ...) uses only the allowed functions and no @import or javascript:.
 export const isSafeCss = (value) => {

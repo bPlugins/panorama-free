@@ -169,7 +169,7 @@ function bppiv_sanitize_css_value( $value ) {
     if ( preg_match( '/@import|javascript:|expression/i', $value ) ) {
         return '';
     }
-    $allowed = array( 'rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'color-mix', 'var', 'calc', 'min', 'max', 'clamp', 'linear-gradient', 'radial-gradient', 'conic-gradient', 'repeating-linear-gradient', 'repeating-radial-gradient', 'repeating-conic-gradient', 'cubic-bezier', 'steps', 'translate', 'translatex', 'translatey', 'rotate', 'scale' );
+    $allowed = array( 'rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'color-mix', 'light-dark', 'var', 'calc', 'min', 'max', 'clamp', 'linear-gradient', 'radial-gradient', 'conic-gradient', 'repeating-linear-gradient', 'repeating-radial-gradient', 'repeating-conic-gradient', 'cubic-bezier', 'steps', 'translate', 'translatex', 'translatey', 'rotate', 'scale' );
     preg_match_all( '/[a-z_-][a-z0-9_-]*(?=\s*\()/i', $value, $functions );
     foreach ( $functions[0] as $function ) {
         if ( ! in_array( strtolower( $function ), $allowed, true ) ) {
@@ -204,6 +204,21 @@ function bppiv_get_google_maps_api_key() {
 }
 
 /**
+ * Element id of a viewer. The last part is random and changes with every page view, so nobody can type a box with the
+ * id of a viewer into a post and take over its settings.
+ *
+ * @param string $prefix Start of the id, e.g. "bppiv-video-".
+ * @return string
+ */
+function bppiv_viewer_id( $prefix ) {
+    static $key = '';
+    if ( '' === $key ) {
+        $key = strtolower( wp_generate_password( 10, false ) );
+    }
+    return wp_unique_id( $prefix ) . '-' . $key;
+}
+
+/**
  * Hands a viewer's settings to its view script. The settings are printed by the plugin in an inline script keyed by
  * the viewer's element id, so the view script never reads settings, ids or keys from the page markup: markup typed
  * into a post cannot start a viewer or change its settings.
@@ -214,7 +229,7 @@ function bppiv_get_google_maps_api_key() {
  * contains no [ or ]: the data goes in as one JSON string literal with every bracket written as \u005B / \u005D.
  * An element with the id "bppivViewers" typed into a post also answers to that global name, so only a plain object is kept.
  *
- * @param string        $id    Element id of the viewer (from wp_unique_id()).
+ * @param string        $id    Element id of the viewer (from bppiv_viewer_id()).
  * @param array         $data  Viewer settings.
  * @param WP_Block|null $block The block being rendered.
  */
@@ -261,3 +276,39 @@ function bppiv_print_viewer_data_since( $start ) {
         wp_print_inline_script_tag( implode( '', $scripts ) . 'document.dispatchEvent(new Event("bppiv:mount"));' );
     }
 }
+
+/**
+ * Keeps settings the free settings boxes do not show (galleries, tours and other options made with Panorama Pro or an
+ * older version) when the post is saved. Without this, one click on "Update" would delete them.
+ *
+ * @param array  $data    Settings about to be saved.
+ * @param int    $post_id Post ID.
+ * @param object $box     The settings box.
+ * @return array
+ */
+function bppiv_keep_hidden_settings( $data, $post_id, $box ) {
+    $saved = get_post_meta( $post_id, $box->unique, true );
+    if ( ! is_array( $data ) || ! is_array( $saved ) ) {
+        return $data;
+    }
+
+    // Settings with no field in this box stay as they are.
+    $shown = array();
+    foreach ( $box->sections as $section ) {
+        foreach ( isset( $section['fields'] ) ? $section['fields'] : array() as $field ) {
+            if ( ! empty( $field['id'] ) ) {
+                $shown[ $field['id'] ] = true;
+            }
+        }
+    }
+    $data += array_diff_key( $saved, $shown );
+
+    // A gallery or tour has no type button here, so no type is sent. It keeps its type until another one is chosen.
+    if ( empty( $data['bppiv_type'] ) && ! empty( $saved['bppiv_type'] ) ) {
+        $data['bppiv_type'] = $saved['bppiv_type'];
+    }
+
+    return $data;
+}
+add_filter( 'csf__bppivimages__save', 'bppiv_keep_hidden_settings', 5, 3 );
+add_filter( 'csf__bppiv_product__save', 'bppiv_keep_hidden_settings', 5, 3 );

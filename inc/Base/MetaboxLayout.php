@@ -20,28 +20,96 @@ class MetaboxLayout {
     const PRODUCT_PREFIX = '_bppiv_product_';
 
     /**
+     * Cleans the settings of both boxes by field type when they are saved. Runs on the "csf_{box}_save" filters. The
+     * saved format does not change; a value of the wrong kind becomes empty. Fields that are not listed here (for
+     * example fields of Panorama Pro) are returned as they came.
+     *
+     * @param mixed $data Settings that are about to be saved.
+     * @return mixed
+     */
+    public static function sanitize_settings( $data ) {
+        if ( ! is_array( $data ) ) {
+            return $data;
+        }
+
+        $types = array(
+            'url'    => array( 'bppiv_image_src', 'image_src', 'image_src_360', 'cubemap_front_360', 'cubemap_right_360', 'cubemap_back_360', 'cubemap_left_360', 'cubemap_up_360', 'cubemap_down_360' ),
+            'number' => array( 'haov_360', 'vaov_360', 'voffset_360', 'bppiv_speed', 'video_default_volume' ),
+            'switch' => array( 'bppiv_auto_rotate', 'control_show_hide', 'orientation_360', 'initial_view', 'bppiv_auto_play', 'bppiv_video_mute', 'bppiv_video_loop', 'control_show_hide_video', 'video_volume_control', 'initial_view_video', 'bppiv_video_autoplay', 'video_play_pause_ctrl', 'video_progress_ctrl', 'video_volume_ctrl', 'autoRotate' ),
+            'choice' => array( 'bppiv_type', 'panorama_format_360', 'bppiv_alignment', 'viewer_position' ),
+            'text'   => array( 'bppiv_pano_id' ),
+            'size'   => array( 'initial_view_property', 'initial_view_image_property', 'initial_view_video_property', 'bppiv_image_width', 'bppiv_image_height' ),
+            'media'  => array( 'bppiv_video_src' ),
+        );
+
+        foreach ( $types as $type => $ids ) {
+            foreach ( $ids as $id ) {
+                if ( isset( $data[ $id ] ) ) {
+                    $data[ $id ] = self::sanitize_setting( $type, $data[ $id ] );
+                }
+            }
+        }
+
+        return $data;
+    }
+
+    /**
+     * @param string $type  One of the types in sanitize_settings().
+     * @param mixed  $value Value from the form.
+     * @return mixed
+     */
+    private static function sanitize_setting( $type, $value ) {
+        if ( 'size' === $type || 'media' === $type ) {
+            if ( ! is_array( $value ) ) {
+                return array();
+            }
+            foreach ( $value as $key => $part ) {
+                if ( ! is_scalar( $part ) ) {
+                    $value[ $key ] = '';
+                } elseif ( 'media' === $type && in_array( $key, array( 'url', 'thumbnail' ), true ) ) {
+                    $value[ $key ] = esc_url_raw( $part );
+                } elseif ( 'size' === $type && 'unit' !== $key ) {
+                    $value[ $key ] = is_numeric( $part ) ? $part : '';
+                } else {
+                    $value[ $key ] = sanitize_text_field( $part );
+                }
+            }
+            return $value;
+        }
+
+        if ( ! is_scalar( $value ) ) {
+            return '';
+        }
+
+        switch ( $type ) {
+            case 'url':
+                return esc_url_raw( $value );
+            case 'number':
+                return is_numeric( $value ) ? $value : '';
+            case 'switch':
+                // Off is saved as "0" or as an empty text, and both are kept.
+                return '0' === (string) $value ? '0' : ( $value ? '1' : '' );
+            case 'choice':
+                return sanitize_key( $value );
+            default:
+                return sanitize_text_field( $value );
+        }
+    }
+
+    /**
      * Field id => tab. Fields not listed stay in Configuration.
      */
     private static function tab_map() {
         $tabs = array(
             'controls'   => array(
-                'bppiv_auto_rotate', 'bppiv_speed', 'auto_rotate_inactivity_delay', 'control_show_hide',
-                'initial_view', 'initial_view_property', 'initial_view_image_property',
-                'initial_view_video', 'initial_view_video_property', 'custom_control', 'is_motion_button',
-                'bppiv_auto_load', 'previewImgUrl', 'loadButtonText', 'draggable_360', 'compass_360', 'orientation_360',
-                'bppiv_auto_play', 'bppiv_video_mute', 'bppiv_video_autoplay', 'bppiv_video_loop', 'control_show_hide_video',
-                'video_fullscreen_ctrl', 'video_setting_ctrl', 'video_video_range_ctrl', 'video_volume_control', 'video_default_volume', 'video_play_pause_ctrl',
-                'video_progress_ctrl', 'video_volume_ctrl', 'video2_fullscreen_ctrl', 'video_remaining_time_ctrl',
-                'video_pip_ctrl', 'video_playback_speed_ctrl', 'mouse_zoom', 'disable_keyboard_ctrl', 'double_click_zoom',
+                'bppiv_auto_rotate', 'bppiv_speed', 'control_show_hide', 'initial_view', 'initial_view_property',
+                'initial_view_image_property', 'initial_view_video', 'initial_view_video_property', 'orientation_360',
+                'bppiv_auto_play', 'bppiv_video_mute', 'bppiv_video_autoplay', 'bppiv_video_loop',
+                'control_show_hide_video', 'video_volume_control', 'video_default_volume', 'video_play_pause_ctrl',
+                'video_progress_ctrl', 'video_volume_ctrl',
             ),
             'dimensions' => array(
                 'bppiv_image_width', 'bppiv_image_height', 'bppiv_alignment',
-                'bppiv_gallery_limit', 'bppiv_gallery_column', 'bppiv_gallery_column_gap',
-            ),
-            'styles'     => array(
-                'gallery_title_typography', 'gallery_desc_typography', 'bppiv_enable_readmore', 'gallery_readmore_color',
-                'loadMore_btn_text', 'loadMore_text_color', 'loadMore_btn_bg', 'loadMore_text_hover_color', 'loadMore_hover_bg',
-                'motion_button_text_color', 'motion_button_btn_bg', 'hover_motion_button_text_color', 'hover_motion_button_btn_bg',
             ),
         );
 
@@ -155,6 +223,8 @@ class MetaboxLayout {
     }
 
     public function register() {
+        add_filter( 'csf__bppivimages__save', array( __CLASS__, 'sanitize_settings' ) );
+        add_filter( 'csf__bppiv_product__save', array( __CLASS__, 'sanitize_settings' ) );
         add_filter( 'csf_' . self::PREFIX . '_args', array( $this, 'args' ), 20 );
         add_filter( 'csf_' . self::PREFIX . '_sections', array( $this, 'sections' ), 20 );
         add_filter( 'csf_' . self::PRODUCT_PREFIX . '_args', array( $this, 'args' ), 20 );

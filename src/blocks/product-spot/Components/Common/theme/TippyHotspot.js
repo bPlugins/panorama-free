@@ -30,7 +30,7 @@ export function TippyHotspots({ attributes, setAttributes, isBackend = true, edi
 
 
   return (
-    <div className="tippy" ref={containerRef}>
+    <div className="bppiv-tippy" ref={containerRef}>
       <div onClick={isBackend ? (e) => addSpot(e) : undefined}>
         <ProductImg {...{ imageRef, img }} />
       </div>
@@ -54,7 +54,7 @@ export function TippyHotspots({ attributes, setAttributes, isBackend = true, edi
           /> :
           <div
             key={hotspot.id}
-            className={`hotspot ${activeHotspot === hotspot.id ? 'activeHotspot' : ''}`}
+            className={`bppiv-hotspot ${activeHotspot === hotspot.id ? 'activeHotspot' : ''}`}
             style={{ left: `${hotspot.x}%`, top: `${hotspot.y}%` }}
           >
             <HotspotTooltip
@@ -69,7 +69,7 @@ export function TippyHotspots({ attributes, setAttributes, isBackend = true, edi
             >
 
               <span
-                className="icon"
+                className="bppiv-icon"
                 dangerouslySetInnerHTML={{ __html: sanitizeIcon(getSpotIcon(globalIcon)) }}
               />
 

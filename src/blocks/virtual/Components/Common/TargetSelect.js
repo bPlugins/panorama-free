@@ -1,10 +1,11 @@
+import { __ } from '@wordpress/i18n';
 const TargetSelect = ({ scenes, popupData, setPopupData, hotspotData, isDropdownOpen, setIsDropdownOpen }) => {
     const hotspot = scenes.find(scene => scene.tour_id === popupData.sceneId) || scenes[0];
     const targetHotspots = hotspot?.hotSpots || [];
 
     return (
         <div className='sceneWrapChild'>
-            <label htmlFor="hotspotText" className='label'>Target : </label>
+            <label htmlFor="hotspotText" className='label'>{__('Target:', 'panorama')}</label>
             <div>
                 <div className="dropdown-container">
                     <button
@@ -14,7 +15,7 @@ const TargetSelect = ({ scenes, popupData, setPopupData, hotspotData, isDropdown
                         <div className="icon-container">
                             {popupData.targetHotspot
                                 ? popupData.targetHotspot.text || `Hotspot ${hotspotData.indexOf(popupData.targetHotspot) + 1}`
-                                : 'Select a target'}
+                                : __('Select a target', 'panorama')}
                         </div>
                         <span className="dropdown-arrow">▼</span>
                     </button>
@@ -32,9 +33,9 @@ const TargetSelect = ({ scenes, popupData, setPopupData, hotspotData, isDropdown
                                         });
                                         setIsDropdownOpen(false);
                                     }}
-                                    className={`dropdown-item ${spot === popupData.targetHotspot ? 'active' : ''}`}
+                                    className={`dropdown-item ${spot === popupData.targetHotspot ? 'bppiv-active' : ''}`}
                                 >
-                                    <span className={`hotspot-icon ${spot.type === 'scene' ? 'scene' : 'info'}`}>
+                                    <span className={`hotspot-icon ${spot.type === 'scene' ? 'bppiv-scene' : 'bppiv-info'}`}>
                                         {spot.type === 'scene' ? '↑' : 'i'}
                                     </span>
                                     {spot.text || `Hotspot ${index + 1}`}
@@ -43,7 +44,7 @@ const TargetSelect = ({ scenes, popupData, setPopupData, hotspotData, isDropdown
                         </div>
                     )}
                 </div>
-                <p className="dropdown-label">Choose the target</p>
+                <p className="dropdown-label">{__('Choose the target', 'panorama')}</p>
             </div>
         </div>
     );

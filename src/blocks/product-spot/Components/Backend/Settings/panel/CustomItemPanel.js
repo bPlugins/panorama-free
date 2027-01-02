@@ -29,7 +29,8 @@ const CustomItemsPanel = (properties) => {
     setAttributes({
       [arrKey]: [
         ...items.slice(0, index),
-        { ...items[index] },
+        // A copy needs its own id, or both open and move together.
+        { ...items[index], id: newItem.id },
         ...items.slice(index),
       ],
     });

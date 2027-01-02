@@ -5,12 +5,12 @@ const Hotspot = ({ activeHotspot, hotspot, setActiveHotspot, attributes }) => {
     const { globalIcon } = attributes || {};
     return (
         <div
-            className={`hotspot ${activeHotspot === hotspot.id ? 'activeHotspot' : ''}`}
+            className={`bppiv-hotspot ${activeHotspot === hotspot.id ? 'activeHotspot' : ''}`}
             onClick={() => setActiveHotspot(activeHotspot === hotspot.id ? null : hotspot.id)}
             style={{ left: `${hotspot.x}%`, top: `${hotspot.y}%` }}
         >
              <span
-                className="icon"
+                className="bppiv-icon"
                 dangerouslySetInnerHTML={{ __html: sanitizeIcon(getSpotIcon(globalIcon)) }}
               />
         </div>

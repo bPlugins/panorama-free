@@ -26,7 +26,7 @@ const Simple = ({ attributes, setAttributes, isBackend = true, Hotspot, editorPa
 
   return (
     <>
-      <div className="simple" ref={containerRef} >
+      <div className="bppiv-simple" ref={containerRef} >
 
         <div onClick={isBackend ? (e) => addSpot(e) : undefined}>
           <ProductImg {...{ imageRef, img }} />

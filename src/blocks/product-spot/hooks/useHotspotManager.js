@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 
 const useHotspotManager = (attributes = {}, setAttributes = () => { }) => {
-    const { img = {}, themeSl, hotspots = [] } = attributes;
+    const { img = {}, themeSl, hotspots = [], activeIndex = 0 } = attributes;
     const [activeHotspot, setActiveHotspot] = useState(themeSl === "sidepanel" ? 1 : null);
     const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });
 
@@ -13,7 +13,8 @@ const useHotspotManager = (attributes = {}, setAttributes = () => { }) => {
     useEffect(() => {
         if (activeHotspot !== null) {
             const index = hotspots.findIndex(h => h.id === activeHotspot);
-            if (index !== -1) {
+            // Only a real change is written, so opening a post does not mark it as changed.
+            if (index !== -1 && index !== activeIndex) {
                 setAttributes({ activeIndex: index });
             }
         }
@@ -41,7 +42,7 @@ const useHotspotManager = (attributes = {}, setAttributes = () => { }) => {
 
 
     const handleAddHotspot = (e) => {
-        if (e.target.closest('.hotspot')) return;
+        if (e.target.closest('.bppiv-hotspot')) return;
 
         const rect = imageRef.current.getBoundingClientRect();
         const x = ((e.clientX - rect.left) / rect.width) * 100;

@@ -1,11 +1,11 @@
-import { readAttributes } from "../../utils/viewerRoots";
+import { readAttributes, onPageReady } from "../../utils/viewerRoots";
 import { createRoot } from "react-dom/client";
 import ViewerOfImage from "./Components/Common/ViewerOfImage";
 import ViewerOfVideo from "./Components/Common/ViewerOfVideo";
 import "./style.scss";
 import Style from "./Components/Common/Style";
 
-document.addEventListener("DOMContentLoaded", () => {
+onPageReady(() => {
   const panoramaEls = document.querySelectorAll(".wp-block-bpgb-panorama[id]");
 
   panoramaEls.forEach((panoramaEl) => {

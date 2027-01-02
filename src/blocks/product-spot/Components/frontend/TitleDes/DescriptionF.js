@@ -3,7 +3,7 @@ const DescriptionF = ({ selectedHotspot }) => {
   const {description} = selectedHotspot || {};
   
   return (
-      <p dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }} className="desc" />
+      <p dangerouslySetInnerHTML={{ __html: sanitizeHTML(description) }} className="bppiv-desc" />
   )
 }
 

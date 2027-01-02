@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-$id = wp_unique_id( 'bppiv-google-street-' );
+$id = bppiv_viewer_id( 'bppiv-google-street-' );
 
 $bppiv_viewer_settings                  = $attributes;
 $bppiv_viewer_settings['_bppivMapsKey'] = bppiv_get_google_maps_api_key();

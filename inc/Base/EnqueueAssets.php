@@ -39,11 +39,24 @@ class EnqueueAssets{
         //Pannellum
         wp_register_script( 'bppiv-pannellum-js', BPPIV_PLUGIN_DIR . 'public/assets/js/library/pannellum.js', [], file_exists(BPPIV_PATH . 'public/assets/js/library/pannellum.js') ? filemtime(BPPIV_PATH . 'public/assets/js/library/pannellum.js') : BPPIV_VERSION, true);
 
-        wp_register_script( 'bppiv-product', BPPIV_PLUGIN_DIR . 'public/assets/js/product.js', array(), BPPIV_VERSION, true );
+        // The viewer library is a dependency of each view script, so it always comes first, also when a script optimizer
+        // delays both files and keeps only their order.
+        foreach ( \WP_Block_Type_Registry::get_instance()->get_all_registered() as $block_type ) {
+            $handles = preg_match( '#^(panorama|bpgb)/#', $block_type->name ) ? (array) $block_type->view_script_handles : [];
+            $library = array_intersect( $handles, [ 'bppiv-photo-sphere-viewer', 'bppiv-pannellum-js' ] );
+            $script  = $library ? wp_scripts()->query( reset( $handles ) ) : false;
+            if ( $script ) {
+                $script->deps = array_values( array_unique( array_merge( $script->deps, $library ) ) );
+            }
+        }
+
+        wp_register_script( 'bppiv-product', BPPIV_PLUGIN_DIR . 'public/assets/js/product.js', array( 'bppiv-pannellum-js' ), BPPIV_VERSION, true );
         wp_register_style( 'bppiv-product', BPPIV_PLUGIN_DIR . 'public/assets/css/product.css', array(), BPPIV_VERSION, 'all' );
         
         //Pannellum CSS
         wp_register_style( 'bppiv-pannellum-css', BPPIV_PLUGIN_DIR . 'public/assets/css/library/pannellum.min.css', [], '2.5.7' );
+        // Pannellum places hotspots from the left edge; without this they start at the right edge on right-to-left sites.
+        wp_add_inline_style( 'bppiv-pannellum-css', '.pnlm-container .pnlm-hotspot-base{left:0;right:auto}' );
 
         // Views are counted only on the front end, not in the admin or the Elementor editor preview. The post ID
         // lets the tracking endpoint accept counts for published posts only.
@@ -102,8 +115,8 @@ class EnqueueAssets{
                             __( 'Search your location', 'panorama' ),
                             __( 'Drag the yellow Street View icon onto a road', 'panorama' ),
                             __( 'Copy the URL from your browser', 'panorama' ),
-                            __( 'Find panoid= in the URL', 'panorama' ),
-                            __( 'Copy the text after panoid=', 'panorama' ),
+                            __( 'Find !1s in the URL (older links: panoid=)', 'panorama' ),
+                            __( 'Copy the text after it, up to the next !', 'panorama' ),
                         ),
                         'example' => __( 'Example:', 'panorama' ),
                         'idLabel' => __( 'Panorama ID:', 'panorama' ),

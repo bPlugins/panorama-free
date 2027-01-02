@@ -76,7 +76,8 @@ const GoogleStreetViewer = ({ attributes, setAttributes, apiKey = "", isButton =
       });
 
       if (autoRotate) {
-        const degreesPerSecond = Math.max(0.1, parseFloat(autoRotateSpeed) || 1) * 6;
+        // A speed below 0 turns the other way; 0 or no number is the normal speed.
+        const degreesPerSecond = (parseFloat(autoRotateSpeed) || 1) * 6;
         let previous = performance.now();
         const rotate = (now) => {
           const elapsed = (now - previous) / 1000;

@@ -46,6 +46,16 @@ if ( ! $bppiv_pro_installed && (bool) get_option( 'bppiv_delete_data_on_uninstal
 		);
 
 		foreach ( $bppiv_posts as $bppiv_post_id ) {
+			// Other plugins also use the post types "virtual_tour" and "product_spot". Only posts with this plugin's
+			// block are its own; everything else stays.
+			$bppiv_block = array(
+				'virtual_tour' => '<!-- wp:panorama/virtual-tour',
+				'product_spot' => '<!-- wp:psb/product-spot',
+			);
+			if ( isset( $bppiv_block[ $bppiv_post_type ] ) && false === strpos( (string) get_post_field( 'post_content', $bppiv_post_id, 'raw' ), $bppiv_block[ $bppiv_post_type ] ) ) {
+				continue;
+			}
+
 			wp_delete_post( $bppiv_post_id, true );
 		}
 	}

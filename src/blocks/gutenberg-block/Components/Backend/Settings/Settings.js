@@ -94,21 +94,21 @@ const Settings = ({ attributes, setAttributes }) => {
                 <>
                   <ToggleControl
                     className="bPlMT10"
-                    label="Auto Play"
+                    label={__('Auto Play', 'panorama')}
                     checked={autoPlay}
                     onChange={(val) => setAttributes({ autoPlay: val })}
                   />
 
                   <ToggleControl
                     className="bPlMT10"
-                    label="Video Mute"
+                    label={__('Video Mute', 'panorama')}
                     checked={videoMute}
                     onChange={(val) => setAttributes({ videoMute: val })}
                   />
 
                   <ToggleControl
                     className="bPlMT10"
-                    label="Video Loop"
+                    label={__('Video Loop', 'panorama')}
                     checked={videoLoop}
                     onChange={(val) => setAttributes({ videoLoop: val })}
                   />
@@ -117,7 +117,7 @@ const Settings = ({ attributes, setAttributes }) => {
 
               <ToggleControl
                 className={panoType === "video" ? "bPlMT10" : "bPlMT20"}
-                label="Show/Hide Control Bar"
+                label={__('Show/Hide Control Bar', 'panorama')}
                 checked={hideControl}
                 onChange={(val) => setAttributes({ hideControl: val })}
               />
@@ -126,7 +126,7 @@ const Settings = ({ attributes, setAttributes }) => {
                 <>
                   <ToggleControl
                     className="bPlMT10"
-                    label="Auto Rotate"
+                    label={__('Auto Rotate', 'panorama')}
                     checked={autoRotate}
                     onChange={(val) => setAttributes({ autoRotate: val })}
                   />

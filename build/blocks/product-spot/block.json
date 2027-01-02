@@ -2,7 +2,7 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
   "name": "psb/product-spot",
-  "version": "1.9.3",
+  "version": "1.9.4",
   "title": "Product Spot",
   "category": "widgets",
   "description": "Add interactive hotspots to product image.",
@@ -15,7 +15,16 @@
   "textdomain": "panorama",
   "attributes": {
     "align": {
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "",
+        "none",
+        "left",
+        "center",
+        "right",
+        "wide",
+        "full"
+      ]
     },
     "alignment": {
       "type": "string",
@@ -31,7 +40,7 @@
     },
     "globalIcon": {
       "type": "string",
-      "default": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" id=\"plus\"><path d=\"M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4\"></path></svg>"
+      "default": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\"><path d=\"M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4\"></path></svg>"
     },
     "img": {
       "type": "object",

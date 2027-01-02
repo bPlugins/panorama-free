@@ -169,8 +169,7 @@
 }
 
 /* Help text under every settings field, with the "demo" link. */
-:is(#_bppivimages_, #_bppiv_product_) .csf-field .csf-desc-text,
-.bppiv-demo-wrap .csf-desc-text {
+:is(#_bppivimages_, #_bppiv_product_) .csf-field .csf-desc-text {
   margin-top: 6px;
   color: #64748b;
   font-size: 12.5px;
@@ -318,15 +317,6 @@ body.bppiv-modal-open {
   background: #f6f7f7;
 }
 
-.bppiv-save-note {
-  background: #f0f8ff;
-  border-left: 4px solid #2271b1;
-  padding: 8px 10px;
-  margin-top: 8px;
-  color: #1a3e6f;
-  border-radius: 0;
-}
-
 /* Panorama Type: the title sits above so every type fits on one line. */
 #_bppivimages_ .csf-field.bppiv-type-field .csf-title,
 #_bppivimages_ .csf-field.bppiv-type-field .csf-fieldset {
@@ -454,12 +444,6 @@ body.bppiv-modal-open {
 .bppiv-pro-notice-btn:focus {
   background: #0f5ed6;
   color: #fff;
-}
-
-.bppiv-pro-notice-btn .dashicons {
-  width: 16px;
-  height: 16px;
-  font-size: 16px;
 }
 
 .bppiv-pro-notice-note {

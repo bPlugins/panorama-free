@@ -16,8 +16,6 @@
 		'bppiv-video',
 		'bppiv-video-360',
 		'bppiv-google-street',
-		'bppiv-gallery',
-		'bppiv-tour',
 		'bppiv-virtual-tour',
 		'bppiv-product-spot',
 		'bppiv-saved-panorama'

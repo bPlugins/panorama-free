@@ -108,6 +108,11 @@ if ( function_exists( 'panorama_fs' ) ) {
             || in_array( $screen->post_type, array( 'bppiv-image-viewer', 'virtual_tour', 'product_spot' ), true );
     }, 10, 2 );
 
+    // Without an opt-in nothing may go to Freemius, so the deactivation form is shown only after an opt-in.
+    panorama_fs()->add_filter( 'show_deactivation_feedback_form', function () {
+        return panorama_fs()->is_registered() && ! Freemius::is_deactivation_snoozed();
+    } );
+
     // Freemius forgets a "Skip" when the same version is activated again and shows the opt-in once more. The choice is
     // read before Freemius's own activation code (priority 10) and given back after it.
     $bppiv_activate_hook = 'activate_' . plugin_basename( __FILE__ );

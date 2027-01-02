@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import TypeSelectionButtons from './TypeSelectionButtons';
 import InfoHotspotInput from './InfoHotspotInput';
 import SceneHotspotInput from './SceneHotspotInput';
@@ -7,7 +8,7 @@ import SaveCancelButtons from './SaveCancelButtons';
 const PopupWrapper = ({ scenes, setAttributes, currentScene, popupData, setPopupData, hotspotData, isDropdownOpen, setIsDropdownOpen, setTempHotspot, handleSaveHotspot }) => {
     return (
         <div className="popupWrapper">
-            <div className='selectSceneOrInfo'> What do you want to add at this point? </div>
+            <div className='selectSceneOrInfo'>{__('What do you want to add at this point?', 'panorama')}</div>
             <TypeSelectionButtons {...{ popupData, setPopupData }} />
 
             {popupData.type === 'info' && <InfoHotspotInput {...{ popupData, setPopupData }} />}

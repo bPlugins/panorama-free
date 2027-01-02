@@ -4,7 +4,7 @@ import { __ } from "@wordpress/i18n";
 const UploadImage = ({ currentScene, scenes, setAttributes, selectBlock, clientId }) => {
   
   return (
-    <div className="tourViewerPlaceholder" onMouseEnter={()=>selectBlock(clientId)}>
+    <div className="bppiv-tourViewerPlaceholder" onMouseEnter={()=>selectBlock(clientId)}>
         <MediaPlaceholder
             placeholder={__("Paste or type a 360° panorama image URL", "panorama")}
             onChange={({ url }) => {

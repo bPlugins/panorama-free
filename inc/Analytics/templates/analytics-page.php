@@ -109,7 +109,10 @@ $bppiv_avg_clicks_per_view = $bppiv_total_views > 0 ? round($bppiv_total_clicks 
         <div class="bppiv-kpi-card">
             <div class="bppiv-kpi-accent" style="background: #f59e0b;"></div>
             <div class="bppiv-kpi-label"><?php esc_html_e('AVG. ENGAGEMENT TIME', 'panorama'); ?></div>
-            <div class="bppiv-kpi-value"><?php echo esc_html(number_format_i18n($bppiv_avg_dwell, 1)); ?>s</div>
+            <div class="bppiv-kpi-value"><?php
+                /* translators: %s: number of seconds. */
+                echo esc_html( sprintf( __( '%ss', 'panorama' ), number_format_i18n( $bppiv_avg_dwell, 1 ) ) );
+                ?></div>
             <div class="bppiv-kpi-meta" style="color: #f59e0b;">
                 <span>⏱️</span> <span><?php esc_html_e('Active 360 view duration', 'panorama'); ?></span>
             </div>

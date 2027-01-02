@@ -2,6 +2,7 @@
 import simpleImg from '../images/simple.jpg';
 import sidepanelImg from '../images/sidepanel.jpg';
 import tippyImg from '../images/tippy.jpg';
+import { __ } from '@wordpress/i18n';
 import { produce } from 'immer';
 import { defaultHotspotIcon } from './icons';
 
@@ -32,21 +33,21 @@ export const updateHotspotField = (hotspots, setAttributes, hotspotId, field, va
 
 export const toolTipPresets = [
   {
-    label: "Simple",
+    label: __("Simple", "panorama"),
     value: "simple",
     img: simpleImg,
     height: "auto",
     width: "160px"
   },
   {
-    label: "Sidepanel",
+    label: __("Side-Panel", "panorama"),
     value: "sidepanel",
     img: sidepanelImg,
     height: "auto",
     width: "160px"
   },
   {
-    label: "Tippy",
+    label: __("Tippy", "panorama"),
     value: "tippy",
     img: tippyImg,
     height: "auto",

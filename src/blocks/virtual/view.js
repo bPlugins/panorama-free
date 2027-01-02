@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { trackRoot, unmountDetachedRoots, readAttributes } from "../../utils/viewerRoots";
+import { trackRoot, unmountDetachedRoots, readAttributes, onPageReady } from "../../utils/viewerRoots";
 import { useState } from "react";
 import "./style.scss";
 import Style from "./Components/Common/Style";
@@ -33,5 +33,5 @@ const mountViewers = () => {
 
 };
 
-document.addEventListener("DOMContentLoaded", mountViewers);
+onPageReady(mountViewers);
 document.addEventListener("bppiv:mount", mountViewers);

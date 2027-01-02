@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", async () => {
+const bppivStartProductPanoramas = () => {
   const panoramas = document.querySelectorAll("#bppiv_product_panorama");
 
   if (panoramas.length > 0 && window.bppivAnalyticsData && window.bppivAnalyticsData.enabled && window.bppivAnalyticsData.endpoint) {
@@ -107,7 +107,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       });
     }
   });
-});
+};
+
+// A script optimizer can run this file after the page has loaded; then the event is already over.
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bppivStartProductPanoramas);
+} else {
+  bppivStartProductPanoramas();
+}
 
 function jsonParse(json) {
   try {

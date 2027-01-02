@@ -7,9 +7,9 @@ const Style = ({ attributes: rawAttributes, id, device = "desktop" }) => {
 	const { alignSl, width, height } = attributes.layout;
 
 	const mainSl = `#${id}`;
-	const tourBodySl = `${mainSl} .tourBody`;
-	const tourViewerWrapperSl = `${mainSl} .tourViewerWrapper`;
-	const tourViewerSl = `${tourViewerWrapperSl} .tourViewer`;
+	const tourBodySl = `${mainSl} .bppiv-tourBody`;
+	const tourViewerWrapperSl = `${mainSl} .bppiv-tourViewerWrapper`;
+	const tourViewerSl = `${tourViewerWrapperSl} .bppiv-tourViewer`;
 	const hotspotContainerSl = `${mainSl} .hotspot-container`;
 
 	return (

@@ -88,7 +88,13 @@ const bplToolsNoGoogleFontsRule = {
 
 // In this plugin's copy of the bpl-tools styles the bPl* animations are renamed with "bppiv-", and rules for boxes this
 // plugin never shows are dropped. bpl-tools itself is not changed.
-const DROP_SELECTOR = /bPlBlockIcon|\.bPlNotice\.premium|bPlDashboardContainer|CalendarDay|DayPicker/;
+const DROP_SELECTOR = new RegExp([
+  "bPlBlockIcon", "\\.bPlNotice\\.premium", "bPlDashboardContainer", "CalendarDay", "DayPicker",
+  // Spacing helpers and boxes of bpl-tools that no screen of this plugin uses.
+  "\\.bPl(?:Gap\\d|M[LR]\\d|MT(?:0|3|5|30|35)(?!\\d)|MB(?:0|3|10|20|30|35)(?!\\d))", "\\.flex[1-6](?![\\w-])",
+  "\\.bPl(?:NowEditing|InspectorInfo|AutoTab|Toolbar|CustomPopover|ColorPopover|MediaArea)", "\\.bplMediaAreaErrorMessage",
+  "\\.media(?:AreaContainer|PlusBtn|Button|Delete|Image)", "\\.(?:rateUs|helpTooltip|helpItem|hotspotAddFirst)(?![\\w-])",
+].join("|"));
 // The loading spinner is used by the block editor only, not by the dashboard.
 const DROP_SELECTOR_DASHBOARD = /bPlLoading/;
 const isDashboardCss = (name) => /^admin-dashboard(-rtl)?\.css$/.test(name.replace(/\\/g, "/"));
@@ -120,6 +126,9 @@ class CleanSharedCss {
             }
             scoped = scoped.replace(new RegExp(`(?<![\\w.#-])${kf}(?![\\w-])`, "g"), `bppiv-${kf}`);
           });
+          // The full-screen class of Photo Sphere Viewer counts only on the box right around a viewer, so a link or text
+          // with the same class name cannot cover the page.
+          scoped = scoped.replace(/\.psv-fullscreen-emulation(?=\s*\{)/g, ".psv-fullscreen-emulation:has(> .psv-container)");
           if (scoped !== css) {
             compilation.updateAsset(name, new sources.RawSource(scoped));
           }

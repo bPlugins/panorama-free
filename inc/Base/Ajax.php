@@ -25,6 +25,11 @@ class Ajax {
 			wp_send_json_error( array( 'message' => __( 'You do not have permission to manage options.', 'panorama' ) ) );
 		}
 
+		// Only an empty text removes the saved key; a list or a missing value changes nothing.
+		if ( ! isset( $_POST['apiKey'] ) || ! is_string( $_POST['apiKey'] ) ) {
+			wp_send_json_error( array( 'message' => __( 'This does not look like a Google API key. It has only letters, digits, "-" and "_".', 'panorama' ) ) );
+		}
+
 		$api_key = isset( $_POST['apiKey'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['apiKey'] ) ) ) : '';
 
 		if ( '' === $api_key ) {

@@ -1,9 +1,9 @@
-Codestar Framework (Premium edition 2.3.1), by Codestar - http://codestarframework.com/
+Codestar Framework (Premium edition 2.3.1), by Codestar
 Bundled in Panorama by bPlugins, under the licence bought by bPlugins, with the bPlugins changes marked "bPlugins change" in the code.
 
 Codestar's licence statements:
 - "This framework is licensed 100% GPL." and "You can bundle the framework ( both free and premium ) in your free theme/plugin that you publish inside WordPress.org theme/plugin directory" - https://github.com/Codestar/codestar-framework
-- "the PHP code and integrated HTML are licensed under the General Public License (GPL)" - http://codestarframework.com/license/
+- "the PHP code and integrated HTML are licensed under the General Public License (GPL)" (licence page of the Codestar site, no longer online)
 
 The full text of the GNU General Public License, version 2, follows.
 

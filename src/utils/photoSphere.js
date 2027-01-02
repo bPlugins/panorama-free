@@ -40,7 +40,11 @@ export const viewToPosition = ({ yaw, pitch }) => {
 	};
 };
 
-// Interface texts of the viewer, translatable with the plugin's text domain.
+// Photo Sphere Viewer writes these texts with innerHTML, so a translation is shown as text and never as HTML.
+const escapeHTML = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+// Interface texts of the viewer, translatable with the plugin's text domain. The button names go into title
+// attributes as they are, so only the texts shown inside the viewer are escaped.
 const getLang = () => ({
 	zoom: __('Zoom', 'panorama'),
 	zoomOut: __('Zoom out', 'panorama'),
@@ -50,13 +54,13 @@ const getLang = () => ({
 	moveLeft: __('Move left', 'panorama'),
 	moveRight: __('Move right', 'panorama'),
 	fullscreen: __('Fullscreen', 'panorama'),
-	loading: __('Loading…', 'panorama'),
+	loading: escapeHTML(__('Loading…', 'panorama')),
 	menu: __('Menu', 'panorama'),
 	close: __('Close', 'panorama'),
-	twoFingers: __('Use two fingers to navigate', 'panorama'),
-	ctrlZoom: __('Use ctrl + scroll to zoom the image', 'panorama'),
-	loadError: __('The panorama cannot be loaded', 'panorama'),
-	webglError: __('Your browser does not seem to support WebGL', 'panorama'),
+	twoFingers: escapeHTML(__('Use two fingers to navigate', 'panorama')),
+	ctrlZoom: escapeHTML(__('Use ctrl + scroll to zoom the image', 'panorama')),
+	loadError: escapeHTML(__('The panorama cannot be loaded', 'panorama')),
+	webglError: escapeHTML(__('Your browser does not seem to support WebGL', 'panorama')),
 	videoPlay: __('Play/Pause', 'panorama'),
 	videoVolume: __('Volume', 'panorama'),
 });

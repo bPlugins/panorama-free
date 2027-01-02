@@ -64,6 +64,9 @@ class registerPostType{
     }
 
     public function init(){
+        require_once BPPIV_PATH . 'inc/Base/SavedItemsRestController.php';
+        add_filter( 'rest_post_search_query', [ SavedItemsRestController::class, 'filter_search' ] );
+
         $labels = array(
             'name'           => __( 'Panorama Viewer', 'panorama' ),
             'menu_name'      => __( 'Panorama Viewer', 'panorama' ),
@@ -117,6 +120,8 @@ class registerPostType{
             'exclude_from_search' => true,
             'has_archive' => false,
             "show_in_rest" => true,
+            // Only users who can edit posts may read them over REST.
+            'rest_controller_class' => SavedItemsRestController::class,
             // A new tour starts with the Virtual Tour block; it is not locked, so other blocks can be used too.
             // [virtual-tour] only renders the Virtual Tour block.
             "template" => [["panorama/virtual-tour"]],
@@ -143,6 +148,7 @@ class registerPostType{
             'exclude_from_search' => true,
             'has_archive' => false,
             'show_in_rest' => true,
+            'rest_controller_class' => SavedItemsRestController::class,
             'menu_icon' => 'dashicons-products',
             // Not locked: other blocks can be added. [product_spot] only renders the Product Spot block.
             'template' => [['psb/product-spot']],

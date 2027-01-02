@@ -110,11 +110,11 @@ class AnalyticsManager {
         // 1. Whitelist Valid Event Types
         $valid_events = ['impression', 'hotspot_click', 'dwell_time'];
         if (!in_array($event_type, $valid_events, true)) {
-            return new \WP_REST_Response(['success' => false, 'message' => 'Invalid event type'], 400);
+            return new \WP_REST_Response(['success' => false, 'message' => __( 'Invalid event type', 'panorama' )], 400);
         }
 
         if ('dwell_time' === $event_type && $dwell_time < 1) {
-            return new \WP_REST_Response(['success' => false, 'message' => 'Invalid dwell time'], 400);
+            return new \WP_REST_Response(['success' => false, 'message' => __( 'Invalid dwell time', 'panorama' )], 400);
         }
 
         $agent = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '';
@@ -124,7 +124,7 @@ class AnalyticsManager {
         }
 
         if ($this->is_rate_limited()) {
-            return new \WP_REST_Response(['success' => false, 'message' => 'Too many requests'], 429);
+            return new \WP_REST_Response(['success' => false, 'message' => __( 'Too many requests', 'panorama' )], 429);
         }
 
         // 2. Insert the event

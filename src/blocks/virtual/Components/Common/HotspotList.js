@@ -1,6 +1,6 @@
 import { __ } from "@wordpress/i18n";
 import React, { useEffect, useRef, useState } from "react";
-import { UNKNOWN_HOTSPOT_TYPES } from "../../utils/functions";
+import { UNKNOWN_HOTSPOT_TYPES, getHotspotTypeName } from "../../utils/functions";
 
 const HotspotList = ({ scenes, viewerRef, setIsHamMenuOpen, tabSl, currentScene }) => {
     const [selectedSceneId, setSelectedSceneId] = useState(null);
@@ -24,7 +24,7 @@ const HotspotList = ({ scenes, viewerRef, setIsHamMenuOpen, tabSl, currentScene 
 
     return (
         <div className="hotspot-container">
-           { tabSl !== "index" && <button className="crossBtn" onClick={() => setIsHamMenuOpen(false)}>X</button> } 
+           { tabSl !== "index" && <button className="bppiv-crossBtn" onClick={() => setIsHamMenuOpen(false)}>X</button> } 
             <div className="hotspot-scroll">
                 {scenes?.map((scene) => {
                     const isSelected = selectedSceneId === scene.tour_id;
@@ -32,7 +32,7 @@ const HotspotList = ({ scenes, viewerRef, setIsHamMenuOpen, tabSl, currentScene 
                     return (
                         <div key={scene.tour_id} className="hotspot-scene">
                             <div
-                                className={`hotspot-scene-title ${isSelected ? "active" : ""}`}
+                                className={`hotspot-scene-title ${isSelected ? "bppiv-active" : ""}`}
                                 onClick={() => handleSceneClick(scene.tour_id)}
                             >
                                 {scene.title === "" ? __("Untitled", "panorama") : scene.title}
@@ -53,15 +53,15 @@ const HotspotList = ({ scenes, viewerRef, setIsHamMenuOpen, tabSl, currentScene 
                                                         handleHotspotClick(spot);
                                                     }}
                                                     className={`hotspot-item ${
-                                                        activeHotspotKey === key ? "active" : ""
+                                                        activeHotspotKey === key ? "bppiv-active" : ""
                                                     }`}
                                                 >
-                                                    <span className={`hotspot-icon ${spot.type}`}>
+                                                    <span className={`hotspot-icon bppiv-${spot.type}`}>
                                                         {spot.type === 'scene' && '↑'}
                                                         {spot.type === 'link' && '🔗'}
                                                         {spot.type === 'info' && 'ⓘ'}
                                                     </span>
-                                                    <span className="hotspot-text">{spot.text || spot.type}</span>
+                                                    <span className="hotspot-text">{spot.text || getHotspotTypeName(spot.type)}</span>
                                                 </div>
                                             );
                                         })

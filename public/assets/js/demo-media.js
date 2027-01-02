@@ -131,7 +131,7 @@
 				error.hidden = false;
 			} )
 			.then( function () {
-				button.disabled = false;
+				button.removeAttribute( 'aria-busy' );
 				button.textContent = label;
 			} );
 	} );

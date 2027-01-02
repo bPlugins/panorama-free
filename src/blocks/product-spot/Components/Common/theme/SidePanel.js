@@ -56,7 +56,7 @@ const SidePanel = ({ attributes, setAttributes, isBackend = true, Hotspot, edito
   }, [img]);
 
   return (
-    <div className="sidePanel" ref={containerRef}>
+    <div className="bppiv-sidePanel" ref={containerRef}>
       <div className="imageAndHotspot" ref={imageAndHotspotRef}>
         <div onClick={isBackend ? (e) => addSpot(e) : undefined}>
           <ProductImg {...{ imageRef, img }} />
@@ -66,8 +66,8 @@ const SidePanel = ({ attributes, setAttributes, isBackend = true, Hotspot, edito
 
       </div>
 
-      <div className="infoBox" ref={infoBoxRef}>
-        <div className="info">
+      <div className="bppiv-infoBox" ref={infoBoxRef}>
+        <div className="bppiv-info">
           {
             hotspots?.length > 0 ? <>
               {

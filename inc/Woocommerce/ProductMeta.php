@@ -22,7 +22,7 @@ class ProductMeta{
               array(
                 'id'           => 'panorama_format_360',
                 'type'         => 'button_set',
-                'title'        => __('Panorama Format', 'panorama') . ' <span style="background:#146ef5;color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:0;text-transform:uppercase;line-height:1.2;display:inline-block;vertical-align:middle;letter-spacing:0.5px;margin-left:5px;">NEW</span>',
+                'title'        => __('Panorama Format', 'panorama') . ' <span style="background:#146ef5;color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:0;text-transform:uppercase;line-height:1.2;display:inline-block;vertical-align:middle;letter-spacing:0.5px;margin-left:5px;">' . esc_html__( 'NEW', 'panorama' ) . '</span>',
                 'desc'         => __('Choose Equirectangular for standard 360° panoramic images, Cubemap to upload 6 cube face images, or Cylindrical for smartphone panoramas.', 'panorama'),
                 'options'      => array(
                   'equirectangular' => __('Equirectangular (Default)', 'panorama'),
@@ -164,7 +164,7 @@ class ProductMeta{
                       </li>
                     </ul>
                     <div class="bppiv-pro-notice-foot">
-                      <a class="bppiv-pro-notice-btn" href="' . esc_url( admin_url('edit.php?post_type=bppiv-image-viewer&page=bppiv-support#/pricing') ) . '" target="_blank"><span class="dashicons dashicons-star-filled" aria-hidden="true"></span>' . esc_html__('Learn more about Pro', 'panorama') . '</a>
+                      <a class="bppiv-pro-notice-btn" href="' . esc_url( admin_url('edit.php?post_type=bppiv-image-viewer&page=bppiv-support#/pricing') ) . '" target="_blank">' . esc_html__('Learn more about Pro', 'panorama') . '</a>
                       <span class="bppiv-pro-notice-note">' . esc_html__('Your products and settings are kept.', 'panorama') . '</span>
                     </div>
                   </div>

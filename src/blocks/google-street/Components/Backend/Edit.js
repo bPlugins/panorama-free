@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import { useState } from "react";
 import { useBlockProps } from "@wordpress/block-editor";
 import { withSelect } from "@wordpress/data";
@@ -31,11 +32,11 @@ const Edit = (props) => {
             <div className="container">
               <div className="content">
                 <div className="icon">🗺️</div>
-                <p className="description"> Enter a panorama ID to get started.</p>
+                <p className="description">{__('Enter a panorama ID to get started.', 'panorama')}</p>
                 <div className="input-group">
                   <input
                     type="text"
-                    placeholder="Enter Google Street View Panorama ID"
+                    placeholder={__('Enter Google Street View Panorama ID', 'panorama')}
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value.trim())}
                   />
@@ -43,11 +44,11 @@ const Edit = (props) => {
                     onClick={() => setAttributes({ panoId: inputValue.trim() })}
                     className={!inputValue ? "disabled-btn" : "active-btn"}
                   >
-                    Apply
+                    {__('Apply', 'panorama')}
                   </button>
 
                 </div>
-                <small className="exampleId">Example Panorama ID : JmSoPsBPhqWvaBmOqfFzgA </small>
+                <small className="exampleId">{__('Example Panorama ID:', 'panorama')} JmSoPsBPhqWvaBmOqfFzgA</small>
               </div>
             </div>
           )}

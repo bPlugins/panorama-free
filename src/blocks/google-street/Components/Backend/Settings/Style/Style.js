@@ -48,7 +48,7 @@ const Style = ({ attributes, setAttributes, device }) => {
                 })
               }
             />
-          </> : <p>Please add panorama ID</p>
+          </> : <p>{__('Please add panorama ID', 'panorama')}</p>
         }
 
 

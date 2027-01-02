@@ -46,7 +46,7 @@ const General = ({ attributes, setAttributes, setCurrentScene }) => {
             "hotSpots": []
           }}
           ItemSettings={Item}
-          itemLabel="Scene"
+          itemLabel={__('Scene', 'panorama')}
           title="tour_id"
           design="sortable"
         />
@@ -89,7 +89,7 @@ const General = ({ attributes, setAttributes, setCurrentScene }) => {
                 labelPosition="left"
                 value={showSceneListAlign}
                 onChange={(v) => setAttributes({ options: updateData(options, v, "showSceneListAlign") })}
-                options={[{ value: "right", label: "Right" }, { value: "left", label: "Left" }]}
+                options={[{ value: "right", label: __('Right', 'panorama') }, { value: "left", label: __('Left', 'panorama') }]}
               />
               }
             </>

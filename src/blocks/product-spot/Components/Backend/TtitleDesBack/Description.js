@@ -9,7 +9,7 @@ const Description = ({ selectedHotspot = {}, setAttributes = () => { }, hotspots
             tagName="p"
             value={description}
             onChange={(val) => updateHotspotField(hotspots, setAttributes, id, 'description', val)}
-            className="desc"
+            className="bppiv-desc"
         />
     )
 }

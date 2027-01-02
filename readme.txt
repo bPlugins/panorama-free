@@ -19,7 +19,7 @@ https://youtu.be/yU92XDtcyWg
 
 **Panorama** is a 360 panorama viewer and virtual tour builder for WordPress. Add 360 images, 3D images, 360 videos, Google Street View and multi-scene virtual tours to any page, post, widget area or WooCommerce product. Use Gutenberg blocks, Elementor widgets or a shortcode. No coding required.
 
-The free version is complete. You get nine Gutenberg blocks, eight Elementor widgets, shortcodes, WooCommerce product integration, a built-in analytics dashboard, gyroscope navigation, a custom starting view, and virtual tours with as many scenes and hotspots as you need.
+The free version gives you nine Gutenberg blocks, eight Elementor widgets, shortcodes, WooCommerce product integration, a built-in analytics dashboard, gyroscope navigation, a custom starting view, and virtual tours with as many scenes and hotspots as you need.
 
 = What You Get for Free =
 
@@ -151,7 +151,7 @@ https://youtu.be/bs-U13KtYEA
 The plugin connects to the services below only in the situations described. Nothing is sent from your visitors' browsers to bPlugins, and the analytics are stored in your own database only.
 
 1. **Google Street View (Google Maps):** Street View needs your own Google Maps API key (Panorama > Help & Demos > Settings). Only on a page that shows a Google Street View panorama, and only when a key is saved, the visitor's browser loads the Google Maps JavaScript API from `maps.googleapis.com` with your key, and the Street View images of that Panorama ID from Google's servers. Google receives the visitor's IP address and browser details. Nothing is loaded if you do not use Street View or have not saved a key. Terms: [Google Maps Platform Terms](https://cloud.google.com/maps-platform/terms). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
-2. **Freemius:** Freemius handles the optional usage-data opt-in and the checkout for the Pro version. Data is sent only if you opt in, submit the deactivation form, or click a buy button on the Pricing or Feature Comparison tab of the Help & Demos page, which opens `checkout.freemius.com`. If you submit the feedback form when you deactivate the plugin, your answer and an anonymous site ID are sent to Freemius when the plugin is deleted, even if you did not opt in. See [what the opt-in sends](https://freemius.com/help/documentation/wordpress-sdk/opt-in-message/). Terms: [Freemius Terms](https://freemius.com/terms/). Privacy: [Freemius Privacy Policy](https://freemius.com/privacy/).
+2. **Freemius:** Freemius handles the optional usage-data opt-in and the checkout for the Pro version. Data is sent only if you opt in, or click a buy button on the Pricing or Feature Comparison tab of the Help & Demos page, which opens `checkout.freemius.com`. If you opt in, your name, email address, site address, site name, language and the WordPress, PHP and plugin versions are sent to `api.freemius.com` and `wp.freemius.com`, and the list of plugins and themes if you allow it on the opt-in screen. Only people who opted in see the feedback form when they deactivate the plugin; the answer is sent with the same site details. If you choose "Skip", nothing is sent. See [what the opt-in sends](https://freemius.com/help/documentation/wordpress-sdk/opt-in-message/). Terms: [Freemius Terms](https://freemius.com/terms/). Privacy: [Freemius Privacy Policy](https://freemius.com/privacy/).
 3. **Demo pages and videos on the Help & Demos page:** The admin-only Help & Demos page has links to live demos on `bblockswp.com` and to a tutorial video on YouTube. They open in a new browser tab, and only when you click them; then the demo site or YouTube receives your IP address and browser details. Nothing from these sites is loaded inside your dashboard. bblockswp.com is run by bPlugins: [Terms](https://bplugins.com/terms-of-service/), [Privacy](https://bplugins.com/privacy-policy/). YouTube: [Terms](https://www.youtube.com/t/terms), [Privacy](https://policies.google.com/privacy).
 4. **Your own media hosts:** If you paste a direct image or video link from another server (a CDN, cloud storage and so on), visitors' browsers load that file from that server. The terms and privacy policy of that host apply.
 
@@ -164,7 +164,7 @@ The plugin connects to the services below only in the situations described. Noth
 
 = Source Code =
 
-The human-readable source of every compiled file in `build/` and `public/elementor/` (the `src/` folder, `package.json`, `webpack.config.js`, `i18n.js` and `bin/`) is on GitHub: [**Panorama on GitHub**](https://github.com/bPlugins/panorama-free). The code of this version is under the tag [v1.9.4](https://github.com/bPlugins/panorama-free/tree/v1.9.4). Versions 1.0.0–1.6.1, 1.7.1, 1.7.3, 1.8.1, 1.8.3 and 1.9.0 were released before the public repository or from code that is not in it; every release from 1.9.3 on is tagged. You can also report bugs and contribute there. The shared editor and dashboard components come from [bpl-tools](https://github.com/bPlugins/bpl-tools).
+The human-readable source of every compiled file in `build/` and `public/elementor/` (the `src/` folder, `package.json`, `webpack.config.js`, `i18n.js` and `bin/`) is on GitHub: [**Panorama on GitHub**](https://github.com/bPlugins/panorama-free). The code of this version is under the tag [v1.9.4](https://github.com/bPlugins/panorama-free/tree/v1.9.4). You can also report bugs and contribute there. The shared editor and dashboard components come from [bpl-tools](https://github.com/bPlugins/bpl-tools).
 
 To build: put `bpl-tools` version [3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) (git tag v3.2.1) next to the plugin folder (`wp-content/plugins/bpl-tools`), then run `npm install` and `npx wp-scripts build --webpack-copy-php` in the plugin folder.
 
@@ -175,7 +175,7 @@ This plugin bundles the following open-source libraries. All are GPL-compatible.
 * **Pannellum 2.5.7** — Image 360 and Virtual Tour viewer. Source: https://github.com/mpetroff/pannellum. License: MIT. `public/assets/js/library/pannellum.js` is not minified: it is `src/js/libpannellum.js` and `src/js/pannellum.js` of Pannellum 2.5.7, joined as in the official build. bPlugins changes, marked "bPlugins change" in the file: a scene without an image does not throw an error, cubemap faces of different sizes are scaled to the same size, and device orientation is used only where the browser supports it. The stylesheet is the official 2.5.7 `build/pannellum.css`.
 * **Photo Sphere Viewer 5.15.1** — Image 3D, Video, Video 360 and Panorama - Gutenberg Block viewer, with its autorotate, video and equirectangular video plugins. Source: https://github.com/mistic100/Photo-Sphere-Viewer. License: MIT. Bundled from npm in `build/photo-sphere-viewer.js` and `.css`, loaded only on pages with one of these viewers.
 * **three.js 0.185.1** — WebGL rendering used by Photo Sphere Viewer (inside `build/photo-sphere-viewer.js`). Source: https://github.com/mrdoob/three.js. License: MIT.
-* **Codestar Framework 2.3.1 (Premium edition)** — Panorama and WooCommerce product settings boxes. Source: https://codestarframework.com. License: GPLv2 or later (the Premium edition is GPL too). Only the Metabox part is used; changes by bPlugins, marked "bPlugins change": user-rights checks, request data unslashed and sanitized, output escaped, the unused Chosen, date and date-time fields removed, Font Awesome bundled locally, no files loaded from CDNs or Google, and the plugin's own text domain.
+* **Codestar Framework 2.3.1 (Premium edition)** — Panorama and WooCommerce product settings boxes. Source: https://github.com/Codestar/codestar-framework (the free edition and the licence statement). License: GPLv2 or later (the Premium edition is GPL too). Only the Metabox part is used; changes by bPlugins, marked "bPlugins change": user-rights checks, request data unslashed and sanitized, output escaped, the unused Chosen, date and date-time fields removed, Font Awesome bundled locally, no files loaded from CDNs or Google, and the plugin's own text domain.
 * **Font Awesome Free 7.3.1** — Icons in the settings boxes (`vendor/csf/assets/vendor/fontawesome`, WOFF2 fonts only). Source: https://github.com/FortAwesome/Font-Awesome. License: icons CC BY 4.0, fonts SIL OFL 1.1, code MIT.
 * **Freemius SDK 2.13.5** — Opt-in usage data, licenses and checkout for Pro. Source: https://github.com/Freemius/wordpress-sdk. License: GPLv3.
 * **npm libraries bundled in `build/`** (versions pinned in `package.json`): DOMPurify 3.5.2 (Apache 2.0 / MPL 2.0), Floating UI 0.27.20 (Product Spot tooltips), immer 11.2.26, dnd kit (core 6.3.1, sortable 10.0.0), React Router 7.18.8 (dashboard) and react-toastify 11.2.0 (WooCommerce Product Spot editor in the admin only). All MIT except DOMPurify.
@@ -293,10 +293,16 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 * **Fix:** Image 3D panoramas made with version 1.7.3 or older keep their image when you edit them.
 * **Fix:** Virtual tours and product spots are no longer offered as menu links, as they have no page of their own.
 * **Tweak:** The notes about Pro name only what the free plugin does not have.
+* **Fix:** Updating an old gallery or tour no longer deletes its pictures.
+* **Fix:** Hotspots are in the right place on right-to-left sites.
+* **Fix:** Viewers also start when a speed plugin delays the scripts.
+* **Security:** Settings are checked by type when saved, and saved tours and product spots are not listed for visitors.
+* **Privacy:** The deactivation form shows only after you opted in to Freemius.
+* **Tweak:** More texts can be translated. General class names of Product Spot and Virtual Tour start with "bppiv-"; update your own CSS if it uses the old names.
 
 = 1.9.3 - 26 Dec, 2026 =
 * **Security:** Viewer settings, styles and form data are sanitized, and output is escaped.
-* **Removed:** Gallery and Tour 360° moved to Panorama Pro; saved content is kept.
+* **Removed:** Gallery and Tour 360° are no longer in the free version and moved to Panorama Pro. Saved galleries and tours do not show without Pro; their settings are kept.
 * **Update:** Photo Sphere Viewer 5.15.1 replaces Panolens.js, three.js r117 and Video.js.
 * **Update:** Google Street View uses your own Google Maps API key.
 * **Update:** Font Awesome 7.3.1 and the latest libraries.
@@ -491,6 +497,9 @@ Report them through the [Patchstack Vulnerability Disclosure Program](https://pa
 * Initial Release
 
 == Upgrade Notice ==
+
+= 1.9.4 =
+Gallery and Tour 360° blocks made with 1.9.1 or older no longer show without Panorama Pro (settings are kept). Clear your page cache after updating. Street View needs your own Google Maps API key.
 
 = 1.9.3 =
 Security fixes. Gallery and Tour 360° are part of Panorama Pro: saved galleries and tours are kept and show again with Pro.
