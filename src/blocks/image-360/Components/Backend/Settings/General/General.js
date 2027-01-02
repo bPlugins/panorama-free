@@ -59,7 +59,7 @@ const General = ({ attributes, setAttributes }) => {
       {panoramaFormat === "cylindrical" && (
         <>
           <RangeControl
-            className="mt15"
+            className="bPlMT15"
             label={__("Horizontal Angle of View (HAOV)", "panorama")}
             value={haov}
             min={60}
@@ -71,7 +71,7 @@ const General = ({ attributes, setAttributes }) => {
             onChange={(v) => setAttributes({ haov: v })}
           />
           <RangeControl
-            className="mt20"
+            className="bPlMT20"
             label={__("Vertical Angle of View (VAOV)", "panorama")}
             value={vaov}
             min={20}
@@ -83,7 +83,7 @@ const General = ({ attributes, setAttributes }) => {
             onChange={(v) => setAttributes({ vaov: v })}
           />
           <RangeControl
-            className="mt20 mb15"
+            className="bPlMT20 bPlMB15"
             label={__("Vertical Offset (vOffset)", "panorama")}
             value={vOffset}
             min={-30}
@@ -105,7 +105,7 @@ const General = ({ attributes, setAttributes }) => {
       ) : (
         <>
           <InlineMediaUpload
-            className="mt15"
+            className="bPlMT15"
             label={__("Image URL", "panorama")}
             placeholder={__("Enter or upload image URL", "panorama")}
             value={imageUrl}
@@ -118,7 +118,7 @@ const General = ({ attributes, setAttributes }) => {
       )}
 
       <ToggleControl
-        className="mt15"
+        className="bPlMT15"
         checked={isRotate}
         label={__("Auto Rotate", "panorama")}
         onChange={(v) =>
@@ -130,7 +130,7 @@ const General = ({ attributes, setAttributes }) => {
 
       {isRotate && (
         <RangeControl
-          className="mt20"
+          className="bPlMT20"
           label={__("Auto Rotate Speed", "panorama")}
           value={autoRotateSpeed}
           allowReset
@@ -146,7 +146,7 @@ const General = ({ attributes, setAttributes }) => {
       )}
 
       <ToggleControl
-        className={isRotate ? "mt15" : "mt10"}
+        className={isRotate ? "bPlMT15" : "bPlMT10"}
         checked={hideDefaultCtrl}
         label={__("Hide Default Control", "panorama")}
         onChange={(v) =>
@@ -157,7 +157,7 @@ const General = ({ attributes, setAttributes }) => {
       />
 
       <ToggleControl
-        className="mt10"
+        className="bPlMT10"
         checked={initialView}
         label={__("Set As Initial View Button", "panorama")}
         help={__(
@@ -172,7 +172,7 @@ const General = ({ attributes, setAttributes }) => {
       />
 
       <ToggleControl
-        className="mt10"
+        className="bPlMT10"
         checked={Boolean(orientation)}
         label={
           <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>

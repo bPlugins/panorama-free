@@ -166,7 +166,7 @@ The plugin connects to the services below only in the situations described. Noth
 
 The human-readable source of every compiled file in `build/` and `public/elementor/` (the `src/` folder, `package.json`, `webpack.config.js`, `i18n.js` and `bin/`) is on GitHub: [**Panorama on GitHub**](https://github.com/bPlugins/panorama-free). The code of this version is under the tag [v1.9.4](https://github.com/bPlugins/panorama-free/tree/v1.9.4). Versions 1.0.0–1.6.1, 1.7.1, 1.7.3, 1.8.1, 1.8.3 and 1.9.0 were released before the public repository or from code that is not in it; every release from 1.9.3 on is tagged. You can also report bugs and contribute there. The shared editor and dashboard components come from [bpl-tools](https://github.com/bPlugins/bpl-tools).
 
-To build: put `bpl-tools` version [2.3.0](https://github.com/bPlugins/bpl-tools/tree/v2.3.0) (git tag v2.3.0) next to the plugin folder (`wp-content/plugins/bpl-tools`), then run `npm install` and `npx wp-scripts build --webpack-copy-php` in the plugin folder.
+To build: put `bpl-tools` version [3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) (git tag v3.2.1) next to the plugin folder (`wp-content/plugins/bpl-tools`), then run `npm install` and `npx wp-scripts build --webpack-copy-php` in the plugin folder.
 
 = Third-Party Libraries =
 
@@ -180,7 +180,7 @@ This plugin bundles the following open-source libraries. All are GPL-compatible.
 * **Freemius SDK 2.13.5** — Opt-in usage data, licenses and checkout for Pro. Source: https://github.com/Freemius/wordpress-sdk. License: GPLv3.
 * **npm libraries bundled in `build/`** (versions pinned in `package.json`): DOMPurify 3.5.2 (Apache 2.0 / MPL 2.0), Floating UI 0.27.20 (Product Spot tooltips), immer 11.2.26, dnd kit (core 6.3.1, sortable 10.0.0), React Router 7.18.8 (dashboard) and react-toastify 11.2.0 (WooCommerce Product Spot editor in the admin only). All MIT except DOMPurify.
 * **Icon sets of the icon picker** (`build/bpl-icons-*.js`, from bpl-tools): Bootstrap Icons 1.x (https://icons.getbootstrap.com, License: MIT), Font Awesome Free 6 icons (https://fontawesome.com, License: CC BY 4.0) and Lucide icons (https://lucide.dev, License: ISC).
-* **bpl-tools 2.3.0** — Shared editor and dashboard components. Source: https://github.com/bPlugins/bpl-tools. License: GPLv2 or later. When the plugin is built, the texts of these components get this plugin's text domain (`panorama`) so they can be translated (see `bin/add-text-domain-loader.js` on GitHub).
+* **bpl-tools 3.2.1** — Shared editor and dashboard components. Source: https://github.com/bPlugins/bpl-tools. License: GPLv2 or later. When the plugin is built, the texts of these components get this plugin's text domain (`panorama`) so they can be translated (see `bin/add-text-domain-loader.js` on GitHub).
 * **Demo media** (`public/assets/demo/`): the demo image is "Golden Gate Hills" from Poly Haven (https://polyhaven.com/a/golden_gate_hills), CC0; the demo video is cut from NASA's "Fly Above Alaskan Glaciers in 360", public domain.
 * **Pictures in the editor and the dashboard** (the Product Spot theme previews and the dashboard picture): drawn by bPlugins for this plugin, GPLv2 or later.
 

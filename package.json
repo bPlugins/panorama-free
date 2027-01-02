@@ -42,7 +42,6 @@
     "react-ace": "15.0.0",
     "react-router-dom": "7.18.8",
     "react-toastify": "11.2.0",
-    "select-pure": "0.6.3",
     "three": "0.185.1"
   }
 }

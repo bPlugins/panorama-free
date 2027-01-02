@@ -29,7 +29,7 @@ const General = ({ attributes, setAttributes }) => {
       <DemoMedia type="image3d" onUse={(v) => setAttributes({ imageUrl: updateData(imageUrl, v) })} />
 
       <ToggleControl
-        className="mt20"
+        className="bPlMT20"
         checked={autoRotate}
         label={__("Auto Rotate", "panorama")}
         onChange={(v) =>
@@ -41,7 +41,7 @@ const General = ({ attributes, setAttributes }) => {
 
       {autoRotate && (
         <RangeControl
-          className="mt20"
+          className="bPlMT20"
           label={__("Auto Rotate Speed", "panorama")}
           value={autoRotateSpeed}
           allowReset
@@ -57,7 +57,7 @@ const General = ({ attributes, setAttributes }) => {
       )}
 
       <ToggleControl
-        className={autoRotate ? "mt15" : "mt10"}
+        className={autoRotate ? "bPlMT15" : "bPlMT10"}
         checked={hideDefaultCtrl}
         label={__("Hide Default Control", "panorama")}
         onChange={(v) =>
@@ -68,7 +68,7 @@ const General = ({ attributes, setAttributes }) => {
       />
 
       <ToggleControl
-        className="mt10"
+        className="bPlMT10"
         checked={initialView}
         label={__("Set As Initial View Button", "panorama")}
         help={__(

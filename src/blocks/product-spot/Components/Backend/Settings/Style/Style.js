@@ -47,7 +47,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           />
 
           <UnitControl
-            className="mt10"
+            className="bPlMT10"
             value={hotspot.height[device]}
             label={__("Height:", "panorama")}
             labelPosition="left"
@@ -74,7 +74,7 @@ const Style = ({ attributes, setAttributes, device }) => {
           />
 
           <UnitControl
-            className="mt10"
+            className="bPlMT10"
             value={iconHeight}
             label={__("Height:", "panorama")}
             labelPosition="left"
@@ -142,7 +142,7 @@ const Style = ({ attributes, setAttributes, device }) => {
       {hotspots?.length > 0 && <> {themeSl === "sidepanel" && <PanelBody className='bPlPanelBody' title={__('Info Index Group', 'panorama')} initialOpen={false}>
 
         <ColorsControl
-          className="mt20"
+          className="bPlMT20"
           label={__("Colors:", "panorama")}
           value={index.colors}
           onChange={(v) => {

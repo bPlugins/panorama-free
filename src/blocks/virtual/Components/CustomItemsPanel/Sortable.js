@@ -33,7 +33,7 @@ const SortableItem = ({
 
   return (
     <div ref={setNodeRef} style={style} className="bPlSortablePanelItem">
-      <div className="itemsPanelHeader mt10">
+      <div className="itemsPanelHeader bPlMT10">
         <div className="gripIcon" ref={setActivatorNodeRef} {...dragAttributes} {...listeners}>{gripIcon}</div>
 
         <div className="panel-header-title">

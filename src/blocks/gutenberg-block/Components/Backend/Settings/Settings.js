@@ -66,7 +66,7 @@ const Settings = ({ attributes, setAttributes }) => {
             (panoType === "video" && panoVideo?.url) ? (
             <>
               <UnitControl
-                className="mt20"
+                className="bPlMT20"
                 label={__("Width:", "panorama")}
                 labelPosition="left"
                 value={width}
@@ -75,7 +75,7 @@ const Settings = ({ attributes, setAttributes }) => {
               />
 
               <UnitControl
-                className="mt20"
+                className="bPlMT20"
                 label={__("height:", "panorama")}
                 labelPosition="left"
                 value={height}
@@ -84,7 +84,7 @@ const Settings = ({ attributes, setAttributes }) => {
               />
 
               <ToggleControl
-                className="mt20"
+                className="bPlMT20"
                 label={__("Set As Initial View Button", "panorama")}
                 checked={initialView}
                 onChange={(val) => setAttributes({ initialView: val })}
@@ -93,21 +93,21 @@ const Settings = ({ attributes, setAttributes }) => {
               {"video" === panoType && (
                 <>
                   <ToggleControl
-                    className="mt10"
+                    className="bPlMT10"
                     label="Auto Play"
                     checked={autoPlay}
                     onChange={(val) => setAttributes({ autoPlay: val })}
                   />
 
                   <ToggleControl
-                    className="mt10"
+                    className="bPlMT10"
                     label="Video Mute"
                     checked={videoMute}
                     onChange={(val) => setAttributes({ videoMute: val })}
                   />
 
                   <ToggleControl
-                    className="mt10"
+                    className="bPlMT10"
                     label="Video Loop"
                     checked={videoLoop}
                     onChange={(val) => setAttributes({ videoLoop: val })}
@@ -116,7 +116,7 @@ const Settings = ({ attributes, setAttributes }) => {
               )}
 
               <ToggleControl
-                className={panoType === "video" ? "mt10" : "mt20"}
+                className={panoType === "video" ? "bPlMT10" : "bPlMT20"}
                 label="Show/Hide Control Bar"
                 checked={hideControl}
                 onChange={(val) => setAttributes({ hideControl: val })}
@@ -125,7 +125,7 @@ const Settings = ({ attributes, setAttributes }) => {
               {"image" === panoType && (
                 <>
                   <ToggleControl
-                    className="mt10"
+                    className="bPlMT10"
                     label="Auto Rotate"
                     checked={autoRotate}
                     onChange={(val) => setAttributes({ autoRotate: val })}

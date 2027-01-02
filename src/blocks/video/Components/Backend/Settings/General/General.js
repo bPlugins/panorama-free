@@ -23,7 +23,7 @@ const General = ({ attributes, setAttributes }) => {
       title={__("View Adjustment Controls", "panorama")}
     >
       <InlineMediaUpload
-        className="mt10"
+        className="bPlMT10"
         label={__("Video URL", "panorama")}
         placeholder={__("Enter or upload video URL", "panorama")}
         types={["video"]}
@@ -35,7 +35,7 @@ const General = ({ attributes, setAttributes }) => {
       <DemoMedia type="video" onUse={(v) => setAttributes({ videoUrl: updateData(videoUrl, v) })} />
 
       <ToggleControl
-        className="mt15"
+        className="bPlMT15"
         checked={initialView}
         label={__("Set As Initial View Button", "panorama")}
         help={__(
@@ -50,7 +50,7 @@ const General = ({ attributes, setAttributes }) => {
       />
 
       <ToggleControl
-        className="mt10"
+        className="bPlMT10"
         checked={autoplay}
         label={__("Auto Play", "panorama")}
         help={__("To enable autoplay, please make sure 'Muted' is also turned on.", "panorama")}
@@ -62,7 +62,7 @@ const General = ({ attributes, setAttributes }) => {
       />
 
       <ToggleControl
-        className="mt10"
+        className="bPlMT10"
         checked={muted}
         label={__("Muted", "panorama")}
         onChange={(v) =>
@@ -73,7 +73,7 @@ const General = ({ attributes, setAttributes }) => {
       />
 
       <ToggleControl
-        className="mt10"
+        className="bPlMT10"
         checked={loop}
         label={__("Loop", "panorama")}
         onChange={(v) =>
@@ -84,7 +84,7 @@ const General = ({ attributes, setAttributes }) => {
       />
 
       <ToggleControl
-        className="mt10"
+        className="bPlMT10"
         checked={controlBar}
         label={__("Control Bar", "panorama")}
         onChange={(v) =>
@@ -96,7 +96,7 @@ const General = ({ attributes, setAttributes }) => {
 
       {controlBar && (
         <ToggleControl
-          className="mt10"
+          className="bPlMT10"
           checked={volume}
           label={<>{__("Volume Control", "panorama")}<NewBadge /></>}
           help={__("A volume button and slider in the control bar, so visitors can turn the sound up or down.", "panorama")}
@@ -105,7 +105,7 @@ const General = ({ attributes, setAttributes }) => {
       )}
 
       <RangeControl
-        className="mt15"
+        className="bPlMT15"
         label={<>{__("Default Volume", "panorama")}<NewBadge /></>}
         help={__("The volume the video starts at, from 0 to 100%.", "panorama")}
         value={defaultVolume}

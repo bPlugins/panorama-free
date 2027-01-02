@@ -156,7 +156,7 @@ This project uses modern high-performance libraries to deliver standard-setting 
 ### Development Workflow
 
 1. Clone the repository into your local WordPress `plugins` directory.
-2. Clone [bpl-tools](https://github.com/bPlugins/bpl-tools) into the same directory (required for dashboard components).
+2. Clone [bpl-tools 3.2.1](https://github.com/bPlugins/bpl-tools/tree/v3.2.1) (git tag v3.2.1) into the same directory (required for dashboard components).
 3. Install development dependencies:
    ```bash
    npm install

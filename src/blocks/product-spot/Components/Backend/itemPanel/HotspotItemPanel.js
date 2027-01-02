@@ -21,7 +21,7 @@ const HotspotItemPanel = ({ attributes = {}, setAttributes, arrKey, index, setAc
   return (
     <>
       <RangeControl
-        className="mt10"
+        className="bPlMT10"
         label={__("X Position", "panorama")}
         value={hotspots[index]?.x}
         onChange={(val) => updateHotspot("x", parseInt(val))}

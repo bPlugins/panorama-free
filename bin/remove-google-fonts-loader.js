@@ -1,0 +1,11 @@
+/**
+ * Webpack loader for the shared bPlugins components (bpl-tools) that are bundled into this plugin.
+ *
+ * The bpl-tools source files are shared by several plugins and are never changed here. This loader only changes
+ * the copy that goes into this plugin's build: the Google Fonts address in the typography helpers is removed, so no
+ * file of this plugin contains a request to fonts.googleapis.com (the plugin never loads fonts from Google).
+ */
+module.exports = function removeGoogleFontsLoader(source) {
+  // `https://fonts.googleapis.com/css2?family=...` template literals become an empty string.
+  return source.replace(/`https:\/\/fonts\.googleapis\.com[^`]*`/g, "''");
+};

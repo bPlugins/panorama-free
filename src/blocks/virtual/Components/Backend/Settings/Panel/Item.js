@@ -75,7 +75,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
       />
 
       <ToggleControl
-        className="mt20"
+        className="bPlMT20"
         label={__("Show Title & Author", "panorama")}
         checked={items?.isTitleAuthor}
         onChange={(v) => updateTour("isTitleAuthor", v)}
@@ -84,13 +84,13 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
       {items?.isTitleAuthor && (
         <>
           <TextControl
-            className="mt15"
+            className="bPlMT15"
             label={__("Title", "panorama")}
             value={items.title}
             onChange={(v) => updateTour("title", v)}
           />
           <TextControl
-            className="mt10"
+            className="bPlMT10"
             label={__("Author", "panorama")}
             value={items?.author}
             onChange={(v) => updateTour("author", v)}
@@ -99,7 +99,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
       )}
 
       <NumberControl
-        className="mt15"
+        className="bPlMT15"
         value={items.hfov}
         label={__("Hfov : ", "panorama")}
         labelPosition="left"
@@ -109,7 +109,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
       />
 
       <NumberControl
-        className="mt15"
+        className="bPlMT15"
         value={items.pitch}
         label={__("Pitch : ", "panorama")}
         labelPosition="left"
@@ -119,7 +119,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
       />
 
       <NumberControl
-        className="mt15"
+        className="bPlMT15"
         value={items.yaw}
         label={__("Yaw : ", "panorama")}
         labelPosition="left"
@@ -167,7 +167,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
       {items.panoramaFormat === "cylindrical" && (
         <>
           <RangeControl
-            className="mt15"
+            className="bPlMT15"
             label={__("Horizontal Angle of View (HAOV)", "panorama")}
             value={items.haov ?? 360}
             min={60}
@@ -179,7 +179,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
             onChange={(v) => updateTour("haov", v)}
           />
           <RangeControl
-            className="mt20"
+            className="bPlMT20"
             label={__("Vertical Angle of View (VAOV)", "panorama")}
             value={items.vaov ?? 180}
             min={20}
@@ -191,7 +191,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
             onChange={(v) => updateTour("vaov", v)}
           />
           <RangeControl
-            className="mt20 mb15"
+            className="bPlMT20 bPlMB15"
             label={__("Vertical Offset (vOffset)", "panorama")}
             value={items.vOffset ?? 0}
             min={-30}
@@ -212,7 +212,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
         />
       ) : (
         <InlineMediaUpload
-          className="mt15"
+          className="bPlMT15"
           label={__("Enter or upload image URL", "panorama")}
           placeholder={__("Enter or upload image URL", "panorama")}
           value={items.panorama}
@@ -224,7 +224,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
         <label>HotSpots</label>
         {hotspots?.map((val, i) =>
           <PanelRepeater
-            className="mt10"
+            className="bPlMT10"
             title={`HotSpot - ${i + 1}`}
             index={i}
             handleDelete={handleDelete}
@@ -242,7 +242,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
             />
 
             <NumberControl
-              className="mt10"
+              className="bPlMT10"
               value={val?.yaw}
               label={__("Yaw : ", "panorama")}
               labelPosition="left"
@@ -252,14 +252,14 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
             />
 
             <TextControl
-              className="mt10"
+              className="bPlMT10"
               label={__("Text", "panorama")}
               value={val?.text}
               onChange={(value) => updateHotspots(value, i, 'text')}
             />
 
             <SelectControl
-              className="mt20"
+              className="bPlMT20"
               label={__("Type :", "panorama")}
               labelPosition="left"
               value={val?.type}
@@ -272,7 +272,7 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
             />
 
             {val?.type === 'scene' && <TextControl
-              className="mt10"
+              className="bPlMT10"
               label={__("Target ID", "panorama")}
               value={val?.sceneId}
               onChange={(value) => updateHotspots(value, i, 'sceneId')}
@@ -281,13 +281,13 @@ const Item = ({ attributes, setAttributes, arrKey, index, setActiveIndex = false
             {val?.type === 'link' && (
               <>
                 <TextControl
-                  className="mt10"
+                  className="bPlMT10"
                   label={__("Link URL", "panorama")}
                   value={val?.linkUrl || ''}
                   onChange={(value) => updateHotspots(value, i, 'linkUrl')}
                 />
                 <SelectControl
-                  className="mt10"
+                  className="bPlMT10"
                   label={__("Target :", "panorama")}
                   labelPosition="left"
                   value={val?.linkTarget || '_blank'}

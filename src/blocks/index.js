@@ -6,4 +6,5 @@ import './product-spot/index.js'
 import './video/index.js';
 import './video-360/index.js';
 import './virtual/index.js';
+import './editor-rules.scss';
 import './inspector.scss';

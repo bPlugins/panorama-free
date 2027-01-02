@@ -9,6 +9,7 @@ import '@wordpress/block-library/build-style/editor.css';
 import '@wordpress/block-library/build-style/theme.css';
 
 import BlockEditor from './BlockEditor';
+import "../blocks/editor-rules.scss";
 import "./blockEditor.scss";
 
 registerCoreBlocks();

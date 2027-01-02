@@ -9,7 +9,7 @@ export const InlineDetailMediaUpload = props => {
 	const { className, label = '', value = {}, types = ['image'], onChange, placeholder = __('Enter URL', 'panorama'),isMeta=false } = props;
 
 	return <div className={className}>
-		{label && <Label className='mb5'>{label}</Label>}
+		{label && <Label className='bPlMB5'>{label}</Label>}
 
 		<PanelRow className={`bPlInlineMediaUpload`}>
 			<TextControl value={value?.url} onChange={url => onChange({ id: null, url, alt: '', title: '', caption: '',artist:'' })} placeholder={placeholder} />

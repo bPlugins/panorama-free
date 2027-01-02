@@ -21,7 +21,7 @@ const General = ({ attributes, setAttributes }) => {
       title={__("View Adjustment Controls", "panorama")}
     >
       <InlineMediaUpload
-        className="mt10"
+        className="bPlMT10"
         label={__("Video URL", "panorama")}
         placeholder={__("Enter or upload video URL", "panorama")}
         types={["video"]}
@@ -33,7 +33,7 @@ const General = ({ attributes, setAttributes }) => {
       <DemoMedia type="video" onUse={(v) => setAttributes({ videoUrl: updateData(videoUrl, v) })} />
 
       <ToggleControl
-        className="mt15"
+        className="bPlMT15"
         checked={autoplay}
         label={__("Auto Play", "panorama")}
         onChange={(v) =>
@@ -44,7 +44,7 @@ const General = ({ attributes, setAttributes }) => {
       />
 
       <ToggleControl
-        className="mt15"
+        className="bPlMT15"
         checked={loop}
         label={__("Loop", "panorama")}
         onChange={(v) =>
@@ -55,7 +55,7 @@ const General = ({ attributes, setAttributes }) => {
       />
 
       <ToggleControl
-        className="mt15"
+        className="bPlMT15"
         checked={play}
         label={__("Play/Pause Control", "panorama")}
         onChange={(v) =>
@@ -66,7 +66,7 @@ const General = ({ attributes, setAttributes }) => {
       />
 
       <ToggleControl
-        className="mt15"
+        className="bPlMT15"
         checked={progress}
         label={__("Progress Bar", "panorama")}
         onChange={(v) =>
@@ -77,7 +77,7 @@ const General = ({ attributes, setAttributes }) => {
       />
 
       <ToggleControl
-        className="mt15"
+        className="bPlMT15"
         checked={volume}
         label={__("Volume Control", "panorama")}
         onChange={(v) =>
@@ -88,7 +88,7 @@ const General = ({ attributes, setAttributes }) => {
       />
 
       <ToggleControl
-        className="mt15"
+        className="bPlMT15"
         checked={initialView}
         label={__("Set As Initial View Button", "panorama")}
         help={__(

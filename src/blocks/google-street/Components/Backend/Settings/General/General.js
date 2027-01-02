@@ -38,7 +38,7 @@ const General = ({ attributes, setAttributes }) => {
       {panoId && (
         <>
         <ToggleControl
-          className="mt15"
+          className="bPlMT15"
           checked={initialView}
           label={__("Set As Initial View Button", "panorama")}
           help={__(
@@ -53,7 +53,7 @@ const General = ({ attributes, setAttributes }) => {
         />
 
         <ToggleControl
-          className="mt15"
+          className="bPlMT15"
           checked={hideDefaultCtrl}
           label={__("Hide Default Control", "panorama")}
           onChange={(v) =>
@@ -64,7 +64,7 @@ const General = ({ attributes, setAttributes }) => {
         />
 
         <ToggleControl
-          className="mt10"
+          className="bPlMT10"
           checked={autoRotate}
           label={__("Auto Rotate", "panorama")}
           onChange={(v) =>
@@ -76,7 +76,7 @@ const General = ({ attributes, setAttributes }) => {
 
         {autoRotate && (
           <RangeControl
-            className="mt20"
+            className="bPlMT20"
             label={__("Auto Rotate Speed", "panorama")}
             value={autoRotateSpeed}
             allowReset

@@ -86,7 +86,7 @@ const CustomItemsPanel = (properties) => {
           );
         })}
 
-       <Flex justify="center" className="addItem mt15">
+       <Flex justify="center" className="addItem bPlMT15">
         <Button
           variant="primary"
           label={__("Add New", "panorama") + " " + itemLabel}
@@ -103,7 +103,7 @@ const CustomItemsPanel = (properties) => {
 export default CustomItemsPanel;
 
 const ItemAction = ({ items, index, duplicateItem, removeItem }) => (
-  <PanelRow className="itemAction mt20 mb15">
+  <PanelRow className="itemAction bPlMT20 bPlMB15">
     <Button
       className="duplicateItem"
       label={__("Duplicate", "panorama")}

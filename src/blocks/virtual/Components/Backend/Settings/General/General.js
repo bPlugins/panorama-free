@@ -54,7 +54,7 @@ const General = ({ attributes, setAttributes, setCurrentScene }) => {
 
       <PanelBody className="bPlPanelBody" title={__("Options", "panorama")}>
         <ToggleControl
-          className="mt10"
+          className="bPlMT10"
           label={__("Always Show Label", "panorama")}
           checked={isLabel}
           onChange={(v) =>
@@ -63,7 +63,7 @@ const General = ({ attributes, setAttributes, setCurrentScene }) => {
         />
 
         <ToggleControl
-          className="mt10"
+          className="bPlMT10"
           label={__("Show Scene and Hotspot Lists", "panorama")}
           checked={isShowSceneHotspot}
           onChange={(v) =>
@@ -72,7 +72,7 @@ const General = ({ attributes, setAttributes, setCurrentScene }) => {
         />
 
         {isShowSceneHotspot && <TabPanel
-          className="bPlTabPanel small mt15"
+          className="bPlTabPanel small bPlMT15"
           activeClass="activeTab"
           initialTabName={tabSl}
           tabs={[
@@ -84,7 +84,7 @@ const General = ({ attributes, setAttributes, setCurrentScene }) => {
           {(tab) => (
             <>
               {"index" === tab.name && <SelectControl
-                className="mt15"
+                className="bPlMT15"
                 label={__("Scene List Align:", "panorama")}
                 labelPosition="left"
                 value={showSceneListAlign}
@@ -97,7 +97,7 @@ const General = ({ attributes, setAttributes, setCurrentScene }) => {
         </TabPanel>}
 
         <ToggleControl
-          className="mt10"
+          className="bPlMT10"
           label={__("Auto Rotate", "panorama")}
           checked={isRotate}
           onChange={(v) =>
@@ -108,7 +108,7 @@ const General = ({ attributes, setAttributes, setCurrentScene }) => {
         {isRotate && (
           <>
             <RangeControl
-              className="mt20"
+              className="bPlMT20"
               label={__("Auto Rotate Speed", "panorama")}
               value={autoRotateSpeed}
               allowReset
@@ -123,7 +123,7 @@ const General = ({ attributes, setAttributes, setCurrentScene }) => {
             />
             {autoRotateSpeed !== 0 && (
               <RangeControl
-                className="mt20"
+                className="bPlMT20"
                 label={__("Auto Rotate Inactivity Delay", "panorama")}
                 value={autoRotateInactivityDelay}
                 allowReset
@@ -141,7 +141,7 @@ const General = ({ attributes, setAttributes, setCurrentScene }) => {
         )}
 
         <ToggleControl
-          className={isRotate ? "mt15" : "mt10"}
+          className={isRotate ? "bPlMT15" : "bPlMT10"}
           checked={hideDefaultCtrl}
           label={__("Hide Default Control", "panorama")}
           onChange={(v) =>
@@ -152,7 +152,7 @@ const General = ({ attributes, setAttributes, setCurrentScene }) => {
         />
 
         <ToggleControl
-          className="mt10"
+          className="bPlMT10"
           checked={draggable}
           label={__("Draggable", "panorama")}
           onChange={(v) =>
@@ -163,7 +163,7 @@ const General = ({ attributes, setAttributes, setCurrentScene }) => {
         />
 
         <ToggleControl
-          className="mt10"
+          className="bPlMT10"
           checked={Boolean(orientation)}
           label={
             <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>

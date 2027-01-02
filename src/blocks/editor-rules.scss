@@ -1,0 +1,18 @@
+// WordPress editor rules for this plugin's blocks and settings panels only.
+$blocks: '[data-type^="panorama/"],[data-type="bpgb/panorama"],[data-type="psb/product-spot"]';
+
+// Full-width Panorama blocks use the whole editor width.
+.edit-post-visual-editor .editor-styles-wrapper:has(#{$blocks}) {
+  max-width: inherit !important;
+}
+
+.block-editor-block-list__block[data-align="full"]:is(#{$blocks}),
+.wp-block[data-align="full"]:is(#{$blocks}) {
+  max-width: 100% !important;
+}
+
+// Icon buttons in the settings panels.
+:where(.bPlPanelBody) .components-button.has-icon .dashicon,
+:where(.bplPanelBody) .components-button.has-icon .dashicon {
+  margin: 0;
+}

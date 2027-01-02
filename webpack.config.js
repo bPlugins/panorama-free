@@ -39,14 +39,7 @@ class ReplaceShortLinks {
       compilation.hooks.processAssets.tap({ name: "ReplaceShortLinks", stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 1 }, (assets) => {
         Object.keys(assets).filter((name) => name.endsWith(".js")).forEach((name) => {
           const js = assets[name].source().toString();
-          let cleaned = js.replace(/https:\/\/bit\.ly\/3cXEKWf/g, "https://github.com/immerjs/immer/blob/main/src/utils/errors.ts");
-          // The editor script uses the prefixed spacing class names that the editor CSS has (see ScopeSharedEditorCss).
-          if (isEditorBundle(name)) {
-            cleaned = cleaned.replace(/"([\w .-]*)"/g, (match, str) => {
-              const out = prefixClassString(str);
-              return out === str ? match : `"${out}"`;
-            });
-          }
+          const cleaned = js.replace(/https:\/\/bit\.ly\/3cXEKWf/g, "https://github.com/immerjs/immer/blob/main/src/utils/errors.ts");
           if (cleaned !== js) {
             compilation.updateAsset(name, new sources.RawSource(cleaned));
           }
@@ -84,54 +77,27 @@ const bplToolsTextDomainRule = {
   use: [require.resolve("./bin/add-text-domain-loader.js")],
 };
 
-// Removes the Google Fonts address and "Unlock" wording from this plugin's copy of the bpl-tools code (see the loader).
-const bplToolsFreeTextRule = {
+// Removes the Google Fonts address from this plugin's copy of the bpl-tools code (see the loader).
+const bplToolsNoGoogleFontsRule = {
   test: /\.jsx?$/,
   include: path.resolve(__dirname, "../bpl-tools"),
   exclude: /node_modules/,
   enforce: "pre",
-  use: [require.resolve("./bin/free-text-loader.js")],
+  use: [require.resolve("./bin/remove-google-fonts-loader.js")],
 };
 
-// The bpl-tools editor styles bundled into this plugin use generic names (spacing helpers such as .mt10 and .gap5,
-// the "open" animation, bPl* animations) and a few rules for WordPress's own editor. In this plugin's copy the spacing
-// helpers get a "bppiv-" prefix in the editor CSS and in the editor script that uses them, the animations are renamed
-// with "bppiv-", the button rule applies only inside this plugin's panels and the editor rules only to Panorama
-// blocks. Rules for boxes this plugin never shows are dropped. bpl-tools itself is not changed.
-const PANORAMA_BLOCK_TYPES = '[data-type^="panorama/"],[data-type="bpgb/panorama"],[data-type="psb/product-spot"]';
-const DROP_SELECTOR = /bPlBlockIcon|\.onSale|\.bPlNotice\.premium|bPlVideoModal|bPlDashboardButtons|bPlDashboardContainer|pricingLicenseSwitcher|pricingMultiPlanFeatures|pricingFeatureCheck|bPlDashboardDemosGallery|CalendarDay|DayPicker/;
+// In this plugin's copy of the bpl-tools styles the bPl* animations are renamed with "bppiv-", and rules for boxes this
+// plugin never shows are dropped. bpl-tools itself is not changed.
+const DROP_SELECTOR = /bPlBlockIcon|\.bPlNotice\.premium|bPlDashboardContainer|CalendarDay|DayPicker/;
 // The loading spinner is used by the block editor only, not by the dashboard.
 const DROP_SELECTOR_DASHBOARD = /bPlLoading/;
-const PREFIX_CLASS = /^(?:gap|m[tblr])\d+$/;
-const PREFIX_CLASS_IN_CSS = /\.((?:gap|m[tblr])\d+)(?![\w-])/g;
-const isEditorBundle = (name) => /^blocks\/(index\.js|(style-)?index(-rtl)?\.css)$/.test(name.replace(/\\/g, "/"));
 const isDashboardCss = (name) => /^admin-dashboard(-rtl)?\.css$/.test(name.replace(/\\/g, "/"));
-// "mt20 mb5" -> "bppiv-mt20 bppiv-mb5" in a string of class names; other strings are not changed.
-const prefixClassString = (str) => str.split(" ").map((token) => (PREFIX_CLASS.test(token) ? `bppiv-${token}` : token)).join(" ");
-const scopeSharedSelector = (selector, editorBundle) => {
-  const s = selector.trim();
-  if (editorBundle && PREFIX_CLASS_IN_CSS.test(s)) {
-    PREFIX_CLASS_IN_CSS.lastIndex = 0;
-    return s.replace(PREFIX_CLASS_IN_CSS, ".bppiv-$1");
-  }
-  PREFIX_CLASS_IN_CSS.lastIndex = 0;
-  if (s === ".components-button.has-icon .dashicon") {
-    return `:where(.bPlPanelBody,.bplPanelBody) ${s}`;
-  }
-  if (s === ".edit-post-visual-editor .editor-styles-wrapper") {
-    return `${s}:has(${PANORAMA_BLOCK_TYPES})`;
-  }
-  if (s === ".block-editor-block-list__block[data-align=full]" || s === ".wp-block[data-align=full]") {
-    return `${s}:is(${PANORAMA_BLOCK_TYPES})`;
-  }
-  return selector;
-};
 const KEYFRAMES_BLOCK = (name) => new RegExp(`@keyframes\\s+${name}\\s*\\{(?:[^{}]*\\{[^{}]*\\})*[^{}]*\\}`, "g");
-class ScopeSharedEditorCss {
+class CleanSharedCss {
   apply(compiler) {
-    compiler.hooks.thisCompilation.tap("ScopeSharedEditorCss", (compilation) => {
+    compiler.hooks.thisCompilation.tap("CleanSharedCss", (compilation) => {
       const { Compilation, sources } = compiler.webpack;
-      compilation.hooks.processAssets.tap({ name: "ScopeSharedEditorCss", stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 2 }, (assets) => {
+      compilation.hooks.processAssets.tap({ name: "CleanSharedCss", stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 2 }, (assets) => {
         Object.keys(assets).filter((name) => name.endsWith(".css")).forEach((name) => {
           const css = assets[name].source().toString();
           const drop = (sel) => DROP_SELECTOR.test(sel) || (isDashboardCss(name) && DROP_SELECTOR_DASHBOARD.test(sel));
@@ -142,10 +108,8 @@ class ScopeSharedEditorCss {
               if (!kept.length) {
                 return "";
               }
-              return kept.map((sel) => scopeSharedSelector(sel, isEditorBundle(name))).join(",") + "{" + body + "}";
-            })
-            .replace(/@keyframes\s+open(?![\w-])/g, "@keyframes bppiv-open")
-            .replace(/animation(-name)?:\s*open(?![\w-])/g, "animation$1:bppiv-open");
+              return kept.join(",") + "{" + body + "}";
+            });
           // bPl* animations: renamed with "bppiv-"; an animation no rule uses any more is removed.
           const names = [...new Set([...scoped.matchAll(/@keyframes\s+(b[Pp]l[\w-]+)/g)].map((m) => m[1]))];
           names.forEach((kf) => {
@@ -166,7 +130,7 @@ class ScopeSharedEditorCss {
 }
 
 // bpl-tools sits next to this plugin and has no node_modules of its own in a clean checkout (readme.txt build steps).
-// Its imports (immer, react-ace, select-pure, @dnd-kit ...) resolve from this plugin's packages, one copy each.
+// Its imports (immer, react-ace, @dnd-kit ...) resolve from this plugin's packages, one copy each.
 const sharedResolve = {
   ...defaultConfig.resolve,
   modules: [path.resolve(__dirname, "node_modules"), "node_modules"],
@@ -193,7 +157,7 @@ const blocksConfig = {
     ...plugins,
     new ESLintPlugin(),
     new StripRemoteFontImports(),
-    new ScopeSharedEditorCss(),
+    new CleanSharedCss(),
     new ReplaceShortLinks(),
     new AssetPhpAbspathGuard()
   ],
@@ -213,7 +177,7 @@ const blocksConfig = {
         use: [require.resolve("./bin/json-as-object-literal-loader.js")],
       },
       bplToolsTextDomainRule,
-      bplToolsFreeTextRule,
+      bplToolsNoGoogleFontsRule,
       ...(defaultConfig.module ? defaultConfig.module.rules : []),
     ],
   },
@@ -248,7 +212,7 @@ const elementorConfig = {
   },
   module: {
     ...defaultConfig.module,
-    rules: [bplToolsTextDomainRule, bplToolsFreeTextRule, ...(defaultConfig.module ? defaultConfig.module.rules : [])],
+    rules: [bplToolsTextDomainRule, bplToolsNoGoogleFontsRule, ...(defaultConfig.module ? defaultConfig.module.rules : [])],
   },
   plugins: [
     ...defaultConfig.plugins.filter((plugin) => plugin && !['PhpFilePathsPlugin', 'CopyPlugin', 'RtlCssPlugin', 'CleanWebpackPlugin'].includes(plugin.constructor.name)),

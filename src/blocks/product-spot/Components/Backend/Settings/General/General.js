@@ -48,7 +48,7 @@ const General = ({ attributes, setAttributes }) => {
         initialOpen={false}
       >
         {hotspots?.length > 0 && <IconLibrary
-          className="mt10"
+          className="bPlMT10"
           label={__("Select Icon:", "panorama")}
           labelPosition="left"
           value={getSafeIconValue(globalIcon)}
@@ -56,7 +56,7 @@ const General = ({ attributes, setAttributes }) => {
         />}
 
         <CustomItemsPanel
-          className="mt15"
+          className="bPlMT15"
           {...{ attributes, setAttributes, activeIndex }}
           arrKey="hotspots"
           newItem={{
@@ -71,7 +71,7 @@ const General = ({ attributes, setAttributes }) => {
           itemLabel="Spot"
         />
 
-        {hotspots?.length > 0 && <Notice status='info' isIcon={true} className="mt10">
+        {hotspots?.length > 0 && <Notice status='info' isIcon={true} className="bPlMT10">
           {__('A different icon for each spot, hiding the title or description, and the index buttons column and gap are available in the Pro version.', 'panorama')}
         </Notice>}
       </PanelBody>
